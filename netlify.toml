@@ -5,3 +5,9 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# Vite-generated assets have content hashes; public/ images keep revalidation.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

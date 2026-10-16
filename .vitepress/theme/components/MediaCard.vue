@@ -1,7 +1,7 @@
 <template>
   <aside :class="['media-card', 'pos-' + position]" :style="{ '--media-width': width, '--aside-push': push }">
     <div class="media-container">
-      <video v-if="isVideo" :src="withBase(src)" :width="intrinsicWidth" :height="intrinsicHeight" autoplay :controls="manual" preload="auto" :aria-label="t(caption)" loop muted playsinline class="media-content"></video>
+      <LazyVideo v-if="isVideo" :src="src" :width="intrinsicWidth" :height="intrinsicHeight" :controls="manual" :aria-label="t(caption)" class="media-content" />
       <button v-else-if="src" type="button" class="media-zoom-trigger" :aria-label="`${t('放大图片：')}${t(caption) || t('机制演示')}`" aria-haspopup="dialog" @click="openImage">
         <img :src="withBase(src)" :alt="t(caption) || ''" :width="intrinsicWidth" :height="intrinsicHeight" :loading="loading" class="media-content" />
         <span class="media-zoom-hint" aria-hidden="true">{{ t("放大 ↗") }}</span>
@@ -31,6 +31,7 @@ import { useWikiLocale } from '../../data/locale.js'
 const { t } = useWikiLocale()
 import { computed, ref, onBeforeUnmount } from 'vue'
 import { withBase } from 'vitepress'
+import LazyVideo from './LazyVideo.vue'
 const imageDialog = ref(null)
 const openImage = () => imageDialog.value?.showModal()
 const closeOnBackdrop = event => {

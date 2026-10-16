@@ -73,8 +73,8 @@ const nodeStyle = computed(() => {
   const topPx = offsetY - props.node.y; // 饥荒中y轴向上为正，Web中向下为正，故用减法
   
   return {
-    left: `${leftPx}px`,
-    top: `${topPx}px`
+    left: `${leftPx / 521 * 100}%`,
+    top: `${topPx / 320 * 100}%`
   };
 });
 
@@ -105,8 +105,8 @@ const handleRightClick = () => {
 .skill-node:focus-visible { outline: 2px solid #f0cc85; outline-offset: 5px; border-radius: 3px; }
 .skill-node {
   position: absolute;
-  width: 32px;
-  height: 32px;
+  width: calc(100% * 32 / 521);
+  height: calc(100% * 32 / 320);
   transform: translate(-50%, -50%);
   cursor: pointer;
 }

@@ -1,4 +1,4 @@
-import DefaultTheme from 'vitepress/theme'
+import DefaultTheme from 'vitepress/theme-without-fonts'
 import LanguageSwitch from './components/LanguageSwitch.vue'
 import './term-preview-events.js'
 import './language-switch-events.js'

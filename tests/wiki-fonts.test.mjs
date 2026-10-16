@@ -1,0 +1,29 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { resolve, dirname } from 'node:path'
+import { fontCharacters } from '../scripts/wiki-fonts.mjs'
+
+test('font corpus includes async and dynamic text and picks up new content on the next build', t => {
+  const parent = resolve(tmpdir())
+  const root = mkdtempSync(resolve(parent, 'mem-wiki-font-test-'))
+  assert.equal(dirname(root), parent)
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const write = (path, text) => {
+    const file = resolve(root, path)
+    mkdirSync(dirname(file), { recursive: true })
+    writeFileSync(file, text)
+  }
+  write('index.md', '首页')
+  write('mechanics/skills_desc/example.md', '魂魄')
+  write('en/mechanics/example.md', 'Mangem café')
+  write('.vitepress/data/ui.js', String.raw`const label = '\u89c9\u9192'`)
+  write('.vitepress/theme/components/Example.vue', '<template>加载</template>')
+  let chars = new Set(fontCharacters(root))
+  for (const char of '首页魂魄觉醒加载é0123456789') assert.ok(chars.has(char), char)
+  assert.equal(chars.has('新'), false)
+  write('mechanics/skills_desc/new.md', '新')
+  chars = new Set(fontCharacters(root))
+  assert.ok(chars.has('新'), 'a rebuild must not retain the previous character set')
+})

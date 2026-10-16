@@ -57,6 +57,10 @@ first, then VitePress builds and validates links; `.vitepress/dist` is published
 Build output and cache directories are generated locally and are not tracked
 in Git. A fresh checkout needs `npm ci` and a build, not committed HTML files.
 
+Only Vite's content-hashed `/assets/*` files use long-lived immutable browser
+caching. HTML and unversioned `public/` media keep Netlify's revalidation policy;
+do not apply the immutable rule to `/skills/*` or `/videos/*`.
+
 ### Dependency maintenance
 VitePress remains on stable 1.6.4. The `speech-rule-engine` override updates its
 pinned XML parser to the security-patched `@xmldom/xmldom` 0.9.12; re-evaluate the
@@ -71,6 +75,19 @@ before using `--host` to expose it to a network. Recheck with `npm audit` when
 updating dependencies.
 
 ### Layout maintenance
+
+Keep the selected Noto Sans SC variable font. Production builds use
+`scripts/wiki-fonts.mjs` to subset the original Fontsource files against both
+language editions, async skill descriptions and shared component/data strings.
+The full weight axis is retained. Generated fonts live in `.vitepress/cache/`
+and Vite emits hashed assets; development uses the original complete fonts.
+If adding a new content source outside those directories, extend the collector
+so its characters remain in the production font. No manual font export is needed.
+
+The skill tree is server rendered; its 521 × 320 coordinate system is expressed
+as percentages and an aspect ratio, so it fits before JavaScript starts.
+Keep browser-only work in lifecycle hooks rather than wrapping the whole tree
+in `ClientOnly`.
 The base document layout lives in `.vitepress/theme/custom.css`. The archive
 pages share `archive.css`, with page-specific rules in `items.css` and
 `enemies.css`. Columns use the named `wiki-content` container and depend on
@@ -118,6 +135,12 @@ accessibility labels, and queries the actual emitted English search index.
 Exact Chinese `/mem` command arguments are preserved because they are game input.
 
 ### Media verification
+
+`MediaCard` and `ShowcaseBlock` share `LazyVideo`: video sources are assigned
+only when visible, playback pauses offscreen or in a hidden tab, and a reader's
+manual pause is preserved. Keep intrinsic width/height on media cards to reserve
+space before loading. Verify both initial request deferral and playback after
+scrolling into view when changing this behavior.
 
 When cutting demonstration clips, bind each time range to its exact source
 recording; timestamps alone are ambiguous across recordings. Preserve the

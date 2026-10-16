@@ -206,8 +206,7 @@ While its attack is on cooldown, Mangelune keeps moving away from its target. Af
 <MediaCard position="inline" manual
   src="/videos/myy_web.webm"
   caption="Mangelune and Mangem under attack by Greater Gestalts and an Enlightened Airstrike"
-  width="320px"
-/>
+  width="320px" :intrinsic-width="427" :intrinsic-height="240" />
 
 <div class="archive-copy">
 
@@ -236,8 +235,7 @@ Outside its weakened state, Mangelune has **super armor**, preventing hit stun, 
 <MediaCard position="inline" manual
   src="/videos/tjjg_web.webm"
   caption="Orbital Laser and Mangelune's Triple Strike"
-  width="320px"
-/>
+  width="320px" :intrinsic-width="569" :intrinsic-height="320" />
 
 <div class="archive-copy">
 
@@ -845,8 +843,7 @@ Each attack repeats its firing animation three times, launching **1 special homi
 <MediaCard position="inline" manual
   src="/videos/myytp_web.webm"
   caption="Friendly Mangelune wearing Brambleshade Armor against a pack of Hounds"
-  width="320px"
-/>
+  width="320px" :intrinsic-width="569" :intrinsic-height="320" />
 
 <div class="archive-copy">
 
@@ -1107,8 +1104,7 @@ Giving `Salt Crystals` or `Dreadstone` heals **20% of maximum health**, or **40%
 <MediaCard position="right" manual
   src="/videos/ysdmyh_web.webm"
   caption="Three Friendly Erimgnam summoned while wearing a Sage's Masque attack a Treeguard"
-  width="320px"
-/>
+  width="320px" :intrinsic-width="640" :intrinsic-height="360" />
 
 The player currently being followed must have learned [死体精通]. When [友善的荒尹沐] wears a `Sage's Masque`:
 
@@ -1229,8 +1225,7 @@ A body created through Head Out, capable of independent melee and following work
 <MediaCard position="inline" manual
   src="/videos/gd_web.webm"
   caption="An empowered body and Friendly Erimgnam carrying out the Till command"
-  width="320px"
-/>
+  width="320px" :intrinsic-width="640" :intrinsic-height="360" />
 
 <div class="archive-copy">
 
@@ -1305,8 +1300,7 @@ Outside combat, it wanders near its target rather than always keeping its distan
 <MediaCard position="inline" manual
   src="/videos/qfmy_web.webm"
   caption="A planar-empowered Lurking Terror resumes lurking after attacking a player"
-  width="320px"
-/>
+  width="320px" :intrinsic-width="640" :intrinsic-height="360" />
 
 <div class="archive-copy">
 

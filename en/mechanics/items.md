@@ -408,14 +408,12 @@ After separation, **the player controls the head, while the body acts as a follo
 
 <MediaCard position="inline" manual
   src="/videos/ftxd_web.webm"
-  caption="The body attacks a Beefalo herd with a Dreadsaw\nthat has every upgrade,\nwith Mark Mode and Revved Up active"
-/>
+  caption="The body attacks a Beefalo herd with a Dreadsaw\nthat has every upgrade,\nwith Mark Mode and Revved Up active" :intrinsic-width="320" :intrinsic-height="240" />
 
 <MediaCard position="inline" manual
   src="/videos/ftxdgz_web.webm"
   caption="Commanding the body to work during Head Out after learning the skills"
-  width="320px"
-/>
+  width="320px" :intrinsic-width="569" :intrinsic-height="320" />
 
 </div>
 

@@ -206,8 +206,7 @@ next:
 <MediaCard position="inline" manual 
   src="/videos/myy_web.webm" 
   caption="遭受大虚影袭击和启迪陷阱空袭的芒伊月和芒伊木" 
-  width="320px"
-/>
+  width="320px" :intrinsic-width="427" :intrinsic-height="240" />
 
 <div class="archive-copy">
 
@@ -236,8 +235,7 @@ next:
 <MediaCard position="inline" manual 
   src="/videos/tjjg_web.webm" 
   caption="天基激光与芒伊月的三连击" 
-  width="320px"
-/>
+  width="320px" :intrinsic-width="569" :intrinsic-height="320" />
 
 <div class="archive-copy">
 
@@ -845,8 +843,7 @@ P2 的芒伊月具有**根性**，生命值最低保留为 **1 点**。生命值
 <MediaCard position="inline" manual 
   src="/videos/myytp_web.webm" 
   caption="友善的芒伊月穿戴荆棘茄甲面对狗群" 
-  width="320px"
-/>
+  width="320px" :intrinsic-width="569" :intrinsic-height="320" />
 
 <div class="archive-copy">
 
@@ -1107,8 +1104,7 @@ P2 的芒伊月具有**根性**，生命值最低保留为 **1 点**。生命值
 <MediaCard position="right" manual
   src="/videos/ysdmyh_web.webm"
   caption="佩戴贤者面具后召唤出来的三个友善的沐尹荒正在攻击树精"
-  width="320px"
-/>
+  width="320px" :intrinsic-width="640" :intrinsic-height="360" />
 
 需当前跟随的目标学习了[死体精通]。[友善的荒尹沐]佩戴`贤者面具`后：
 
@@ -1229,8 +1225,7 @@ P2 的芒伊月具有**根性**，生命值最低保留为 **1 点**。生命值
 <MediaCard position="inline" manual 
   src="/videos/gd_web.webm" 
   caption="强化后的身体和友善的沐尹荒执行耕地命令"
-  width="320px"
-/>
+  width="320px" :intrinsic-width="640" :intrinsic-height="360" />
 
 <div class="archive-copy">
 
@@ -1305,8 +1300,7 @@ P2 的芒伊月具有**根性**，生命值最低保留为 **1 点**。生命值
 <MediaCard position="inline" manual
   src="/videos/qfmy_web.webm"
   caption="位面强化后的潜伏恐惧在攻击玩家后恢复潜伏"
-  width="320px"
-/>
+  width="320px" :intrinsic-width="640" :intrinsic-height="360" />
 
 <div class="archive-copy">
 

@@ -109,14 +109,13 @@ onMounted(() => {
 onUnmounted(() => window.removeEventListener('hashchange', syncHash))
 </script>
 
-<ClientOnly>
   <div class="skill-page-layout" ref="overviewRef" tabindex="-1">
     <SkillTreeSimulator ref="simulatorRef" :maxPoints="15" @select="onSkillSelect">
       <template #tree-header>
         <div class="skill-picker">
           <label for="skill-picker">Find by name</label>
           <select id="skill-picker" :value="currentSkillId || ''" @change="simulatorRef.selectNode($event.target.value)">
-            <option value="" disabled>Choose a skill or path lock</option>
+            <option value="" :selected="!currentSkillId" disabled>Choose a skill or path lock</option>
             <optgroup label="Skills"><option v-for="node in skills" :key="node.id" :value="node.id">{{ t(node.title) }}</option></optgroup>
             <optgroup label="Path Locks"><option v-for="node in locks" :key="node.id" :value="node.id">{{ t(skillTitle(node.id)) }}</option></optgroup>
           </select>
@@ -139,7 +138,6 @@ onUnmounted(() => window.removeEventListener('hashchange', syncHash))
       <button type="button" class="skill-return" @click="moveTo(overviewRef)">Back to Skill Tree ↑</button>
     </section>
   </div>
-</ClientOnly>
 
 <style>
 .skill-page-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 20px; width: 100%; }

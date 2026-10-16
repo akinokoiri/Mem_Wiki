@@ -6,6 +6,7 @@ import { wikiSearchOptions } from './data/wiki-search.js'
 import { skillTitle } from './data/skill-presentation.js'
 import { termDisplayNamesZh } from './data/terms-zh.js'
 import { termTranslations } from './data/terms-en.js'
+import { wikiFonts } from '../scripts/wiki-fonts.mjs'
 
 const archiveSidebar = [
   { text: '开始', items: [{ text: '极速上手', link: '/mechanics/lite_draft' }] },
@@ -23,6 +24,7 @@ const archiveSidebar = [
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
+  vite: { plugins: [wikiFonts()] },
   buildEnd(siteConfig) {
     checkWikiLinks(siteConfig.outDir)
   },

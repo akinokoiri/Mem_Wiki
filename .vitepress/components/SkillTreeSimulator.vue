@@ -4,8 +4,8 @@
       <slot name="tree-header" />
       <div class="skill-tree-board">
         <div class="tree-caption"><span>{{ t("技能树") }}</span><span>{{ t("剩余") }} <strong>{{ availablePoints }}</strong> {{ t("洞察") }}</span></div>
-        <div class="simulator-scaler" ref="scalerRef" :style="{ height: `${scaleFactor * 320}px` }" @click="resetSelection">
-          <div class="simulator-canvas" :style="{ transform: `scale(${scaleFactor})` }">
+        <div class="simulator-scaler" @click="resetSelection">
+          <div class="simulator-canvas">
             <div class="content-layer">
               <div class="skilltree-container">
                 <img :src="withBase('/skills/mem_background/mem_background.webp')" class="bg-img" draggable="false" alt="" />
@@ -29,7 +29,7 @@
 <script setup>
 import { useWikiLocale } from '../data/locale.js'
 const { t } = useWikiLocale()
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed } from 'vue'
 import { withBase } from 'vitepress'
 import { SKILL_NODES } from '../data/skilltree.js'
 import { resolveSkillId } from '../data/skill-links.js'
@@ -38,16 +38,6 @@ import SkillTreeNode from './SkillTreeNode.vue'
 
 const props = defineProps({ maxPoints: { type: Number, default: 15 } })
 const emit = defineEmits(['select'])
-const scalerRef = ref(null)
-const scaleFactor = ref(1)
-let resizeObserver
-onMounted(() => {
-  resizeObserver = new ResizeObserver(entries => {
-    for (const entry of entries) scaleFactor.value = entry.contentRect.width / 521
-  })
-  if (scalerRef.value) resizeObserver.observe(scalerRef.value)
-})
-onUnmounted(() => resizeObserver?.disconnect())
 
 const unlockedSkills = ref(new Set())
 const selectedNodeId = ref(null)
@@ -100,9 +90,8 @@ defineExpose({
 .skilltree-root { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; gap: 32px; width: 100%; }
 .skill-tree-stage { width: 100%; min-width: 0; border-top: 2px solid var(--ink-stroke); padding-top: 18px; }
 .skill-tree-board { width: 100%; min-width: 0; padding: 18px; border: 1px solid #6b5c47; border-radius: 5px; background: radial-gradient(ellipse at 45% 0%, #514536, #322c25 85%); box-shadow: inset 0 0 0 1px #d4b98914, 0 6px 16px #241d1414; }
-.simulator-scaler { position: relative; width: 100%; margin-top: 16px; }
-.simulator-canvas { position: absolute; top: 0; left: 0; width: 521px; height: 320px; transform-origin: top left; }
-.content-layer, .skilltree-container { position: absolute; top: 0; left: 0; width: 521px; height: 320px; }
+.simulator-scaler { position: relative; width: 100%; aspect-ratio: 521 / 320; margin-top: 16px; }
+.simulator-canvas, .content-layer, .skilltree-container { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; filter: grayscale(1) brightness(.84) sepia(.65) saturate(.75); }
 .tree-caption { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid #d4b98933; color: #e0d1b6; font-size: 14px; }
 .tree-caption > span:first-child { font-weight: 600; letter-spacing: .08em; }

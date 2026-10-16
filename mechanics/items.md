@@ -408,14 +408,12 @@ next:
 
 <MediaCard position="inline" manual 
   src="/videos/ftxd_web.webm" 
-  caption="身体正在用“升级了所有形态的电锯惊魂，\n并且开启了刻印形态和电锯轰鸣状态”的电锯惊魂\n攻击牛群"
-/>
+  caption="身体正在用“升级了所有形态的电锯惊魂，\n并且开启了刻印形态和电锯轰鸣状态”的电锯惊魂\n攻击牛群" :intrinsic-width="320" :intrinsic-height="240" />
 
 <MediaCard position="inline" manual 
   src="/videos/ftxdgz_web.webm" 
   caption="学习了技能后分头行动下指挥身体工作" 
-  width="320px"
-/>
+  width="320px" :intrinsic-width="569" :intrinsic-height="320" />
 
 </div>
 

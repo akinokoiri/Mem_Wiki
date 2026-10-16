@@ -1,4 +1,5 @@
 :root {
+  --vp-font-family-base: "Noto Sans SC Variable", system-ui, sans-serif;
   /* DST 风格配色 (核心保留) */
   --vp-c-brand: #b19cd9;
   --vp-c-brand-light: #c8b9e6;

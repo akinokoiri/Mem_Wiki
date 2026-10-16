@@ -162,7 +162,7 @@ next:
 
 <div class="archive-illustrated">
 
-<MediaCard position="inline" src="/videos/tjjg_web.webm" caption="芒伊月的三连击与天基激光" width="320px" :manual="true" />
+<MediaCard position="inline" src="/videos/tjjg_web.webm" caption="芒伊月的三连击与天基激光" width="320px" :manual="true" :intrinsic-width="569" :intrinsic-height="320" />
 
 <div class="archive-copy">
 

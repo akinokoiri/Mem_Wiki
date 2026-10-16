@@ -4,7 +4,7 @@
       <slot></slot>
     </div>
     <div class="showcase-media">
-      <video v-if="video" :src="withBase(video)" autoplay loop muted playsinline class="media-video"></video>
+      <LazyVideo v-if="video" :src="video" class="media-video" />
       <div v-else class="media-placeholder">{{ t("视频演示待补充") }}</div>
     </div>
   </div>
@@ -13,7 +13,7 @@
 <script setup>
 import { useWikiLocale } from '../../data/locale.js'
 const { t } = useWikiLocale()
-import { withBase } from 'vitepress'
+import LazyVideo from './LazyVideo.vue'
 defineProps({
   video: String,
   reverse: Boolean

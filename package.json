@@ -1,5 +1,6 @@
 {
   "devDependencies": {
+    "subset-font": "2.9.0",
     "vitepress": "^1.6.4"
   },
   "scripts": {

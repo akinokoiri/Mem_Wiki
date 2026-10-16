@@ -162,7 +162,7 @@ Both exclusive bosses come from [位面寄生] of a [尸体]; **you do not need 
 
 <div class="archive-illustrated">
 
-<MediaCard position="inline" src="/videos/tjjg_web.webm" caption="Mangelune's triple strike and Orbital Laser" width="320px" :manual="true" />
+<MediaCard position="inline" src="/videos/tjjg_web.webm" caption="Mangelune's triple strike and Orbital Laser" width="320px" :manual="true" :intrinsic-width="569" :intrinsic-height="320" />
 
 <div class="archive-copy">
 

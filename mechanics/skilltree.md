@@ -106,14 +106,13 @@ onMounted(() => {
 onUnmounted(() => window.removeEventListener('hashchange', syncHash))
 </script>
 
-<ClientOnly>
   <div class="skill-page-layout" ref="overviewRef" tabindex="-1">
     <SkillTreeSimulator ref="simulatorRef" :maxPoints="15" @select="onSkillSelect">
       <template #tree-header>
         <div class="skill-picker">
           <label for="skill-picker">按名称查找</label>
           <select id="skill-picker" :value="currentSkillId || ''" @change="simulatorRef.selectNode($event.target.value)">
-            <option value="" disabled>选择技能或路径锁</option>
+            <option value="" :selected="!currentSkillId" disabled>选择技能或路径锁</option>
             <optgroup label="技能"><option v-for="node in skills" :key="node.id" :value="node.id">{{ node.title }}</option></optgroup>
             <optgroup label="路径锁"><option v-for="node in locks" :key="node.id" :value="node.id">{{ skillTitle(node.id) }}</option></optgroup>
           </select>
@@ -136,7 +135,6 @@ onUnmounted(() => window.removeEventListener('hashchange', syncHash))
       <button type="button" class="skill-return" @click="moveTo(overviewRef)">返回技能树 ↑</button>
     </section>
   </div>
-</ClientOnly>
 
 <style>
 .skill-page-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 20px; width: 100%; }
