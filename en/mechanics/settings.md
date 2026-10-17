@@ -28,11 +28,15 @@ Under **World Selection → Mod Settings**, you can adjust Mangem's mechanics, v
 
 ## Changing Settings & Entering Values {#修改方式与数值输入}
 
-- **Keybindings**: After entering the game, scroll to the bottom of `ESC → Options → Controls` to change them. The “Keybindings” mod setting is only a pointer to that menu.
-- **Custom values and names**: Click the relevant value or name in the world's mod settings to enter it. If you only see “World Settings,” return to the world selection screen to make the change.
-- **Ranges and precision**: The listed ranges are the limits accepted by the manual input fields, inclusive of both endpoints. Options marked “integer” are rounded to the nearest whole number; other values generally retain two decimal places, while Soul Mark Health Constant retains three. Presets may use values outside the manual input ranges.
-- **Ratios and probabilities**: Enter decimals: for example, `0.2` means 20% and `1` means 100%. A multiplier of `1` retains the original rate. Time units are seconds or days, as specified for each option.
-- **Custom names**: Names cannot be empty; no more than 10 Chinese characters is recommended. Names apply to all players. Non-Chinese and mixed-language names are also subject to the input field's length limit.
+<div class="archive-rules">
+
+- **Keybindings** After entering the game, scroll to the bottom of `ESC → Options → Controls` to change them. The “Keybindings” mod setting is only a pointer to that menu.
+- **Custom values and names** Click the relevant value or name in the world's mod settings to enter it. If you only see “World Settings,” return to the world selection screen to make the change.
+- **Ranges and precision** The listed ranges are the limits accepted by the manual input fields, inclusive of both endpoints. Options marked “integer” are rounded to the nearest whole number; other values generally retain two decimal places, while Soul Mark Health Constant retains three. Presets may use values outside the manual input ranges.
+- **Ratios and probabilities** Enter decimals: for example, `0.2` means 20% and `1` means 100%. A multiplier of `1` retains the original rate. Time units are seconds or days, as specified for each option.
+- **Custom names** Names cannot be empty; no more than 10 Chinese characters is recommended. Names apply to all players. Non-Chinese and mixed-language names are also subject to the input field's length limit.
+
+</div>
 
 <p class="archive-table-note">On narrow screens, scroll tables horizontally to see defaults and complete descriptions.</p>
 
@@ -77,9 +81,13 @@ With “Jump Habit” on, jumping while stationary follows the cursor, while jum
 
 “Safe Jump” applies both to the cursor-directed jumps above and to the dedicated cursor-jump key:
 
-- **Strict**: Rejects the jump if the cursor is beyond maximum jump range or the landing point is ocean/void.
-- **Safe Landing**: If the cursor is out of range, jumps as far as possible in that direction; rejects the jump if the actual landing point is ocean/void.
-- **Off**: Still limits out-of-range jumps to the maximum distance, but allows ocean/void landings, which may cause drowning or falling.
+<div class="archive-rules">
+
+- **Strict** Rejects the jump if the cursor is beyond maximum jump range or the landing point is ocean/void.
+- **Safe Landing** If the cursor is out of range, jumps as far as possible in that direction; rejects the jump if the actual landing point is ocean/void.
+- **Off** Still limits out-of-range jumps to the maximum distance, but allows ocean/void landings, which may cause drowning or falling.
+
+</div>
 
 See [跳跃] for form requirements and distance calculations.
 
@@ -171,17 +179,25 @@ The relevant constant depends on the **detonator**, not the marked target. Units
 
 #### In-Game Skill Awakening {#技能局内觉醒}
 
-- **Off**: Learned skills take effect immediately, without completing in-world awakening challenges.
-- **On**: Some [封印技能] only take effect after their corresponding challenges are completed.
-- **Strict**: A skill must be learned before progress toward its challenge begins to accumulate.
+<div class="archive-rules">
+
+- **Off** Learned skills take effect immediately, without completing in-world awakening challenges.
+- **On** Some [封印技能] only take effect after their corresponding challenges are completed.
+- **Strict** A skill must be learned before progress toward its challenge begins to accumulate.
+
+</div>
 
 See [技能觉醒] for specific awakening conditions. The Wiki skill-tree simulator only checks prerequisites and points, not challenge progress in your world.
 
 #### Taunt & Lurking Terror {#嘲讽与潜伏恐惧}
 
-- **Disabled**: Disables low-Sanity taunting and Lurking Terror spawning.
-- **Nightmare Only**: Disables low-Sanity taunting while retaining Lurking Terror spawning.
-- **Both Enabled**: Retains both mechanics.
+<div class="archive-rules">
+
+- **Disabled** Disables low-Sanity taunting and Lurking Terror spawning.
+- **Nightmare Only** Disables low-Sanity taunting while retaining Lurking Terror spawning.
+- **Both Enabled** Retains both mechanics.
+
+</div>
 
 “Nightmare” in this setting refers to [潜伏恐惧], not every vanilla shadow creature. See [嘲讽] and [潜伏恐惧] for their respective triggers.
 
@@ -189,10 +205,13 @@ See [技能觉醒] for specific awakening conditions. The Wiki skill-tree simula
 
 **Off** by default. When enabled, normal deaths are recorded; rolling back to before a recorded death triggers a check. [灵魂出窍] does not count as a normal death. The beginner protection period is exempt, and rolling back more than 2 days does not trigger the penalty.
 
-- **5% chance**: Grants [再一次的机会].
-- **45.5% chance**: Applies a total of 100% [灵魂震荡].
-- **49.5% chance**: Applies a total of 150% [灵魂震荡].
-- New penalties accumulate with any unrecovered portion, subject to each stat's cap; [魂墙(技能)] only speeds recovery and does not grant immunity.
+| Chance | Result |
+| :--- | :--- |
+| **5%** | Grants [再一次的机会] |
+| **45.5%** | Applies a total of 100% [灵魂震荡] |
+| **49.5%** | Applies a total of 150% [灵魂震荡] |
+
+New penalties accumulate with any unrecovered portion, subject to each stat's cap; [魂墙(技能)] only speeds recovery and does not grant immunity.
 
 #### The Repair Tool's Two Modes {#修补工具的两种模式}
 
@@ -202,7 +221,11 @@ See [芒式修补工具] for complete calculations and interactive examples.
 
 ## Boss Settings {#boss-强化设置}
 
+<div class="section-lead">
+
 These settings adjust Bosses created by [位面寄生]. Special enhancements can change attacks, units on the battlefield, and warnings. All seven enhancements are off by default (probability options are 0).
+
+</div>
 
 <ComparisonTable label-id="boss-强化设置">
 

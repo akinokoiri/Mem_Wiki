@@ -28,6 +28,12 @@ The [芒芒的尸体] that Mangem leaves behind can be taken over by [位面寄�
 
 ## [#位面寄生]<DSTIcon icon="shadowaligned" />Planar Parasitism {#位面寄生}
 
+<div class="section-lead">
+
+[芒芒的尸体] may be parasitized when it spawns and revive as a boss: local shadow or lunar energy decides the chance and type; once a boss appears, the current world enters [位面封锁].
+
+</div>
+
 <div class="archive-illustrated">
 
 <MediaCard position="inline" loading="lazy"
@@ -63,8 +69,6 @@ Planar Parasitism has two types, [暗影位面寄生] and [月亮位面寄生], 
 
 </ComparisonTable>
 
-**Shared restriction**: [位面封锁] reduces both types' parasitism chance; no parasitism triggers during lockdown.
-
 <div class="archive-table-note">
 
 Use [芒芒尸体的设计图] to check the parasitism chance at your current location.
@@ -73,8 +77,9 @@ Use [芒芒尸体的设计图] to check the parasitism chance at your current lo
 
 <span id="def-位面封锁" class="dst-anchor"></span>
 
-After a parasitic boss spawns, the current world enters [位面封锁] for **10 days** by default, preventing new parasitism. The Forest and Caves have separate timers.
-
+::: info Planar Lockdown
+After a parasitic boss spawns, the current world enters [位面封锁] for **10 days** by default; the Forest and Caves have separate timers. No new parasitism triggers during lockdown, and other corpses already undergoing parasitism also fail. See [Planar Lockdown](/en/mechanics/statuses#def-位面封锁) for the status.
+:::
 
 ### Shadow Affinity Bias {#暗影亲和偏向}
 Because of Mangem's `Shadow Affinity`, when both shadow and lunar parasitism are possible:
@@ -84,8 +89,6 @@ Because of Mangem's `Shadow Affinity`, when both shadow and lunar parasitism are
 ### Parasitism Lock-in {#寄生锁定}
 Once [位面寄生] is confirmed, that [芒芒的尸体] can no longer be **ignited**: planar forces extinguish the flames. You must stop parasitism by other means.
 - Examples include destroying the corpse with an explosion, applying a [尸体防腐核心] upgrade, or dismantling the corpse.
-
-Once a parasitic boss spawns, any other corpses already undergoing parasitism also fail to complete it because of [位面封锁].
 
 ## Other Creatures {#其余生物}
 
@@ -128,9 +131,11 @@ Once a parasitic boss spawns, any other corpses already undergoing parasitism al
 
 ##### Spawn Conditions {#terror-spawn-conditions}
 
+<p class="archive-rule-summary"><span>Sanity &lt; <strong>50%</strong></span><span>Check every <strong>15–30 seconds</strong></span><span>Base <strong>40%</strong></span><span>Within <strong>15 units</strong> of the player</span><span>At most <strong>1</strong> at a time</span></p>
+
 While Mangem is alive and below **50%** maximum sanity, a spawn check occurs every **15–30 seconds**. Each Mangem can maintain at most **1 Lurking Terror that has not begun dissipating** at a time. On a successful roll, it tries to spawn on passable ground within **15 units** of the player.
 
-The base spawn chance is **40%**, modified by local [位面能量]: it is higher when [暗影能量] exceeds [月亮能量], and lower in the reverse case. If there is no valid location, nothing spawns on that check.
+The base spawn chance is **40%**, modified by local [位面能量]: it is higher when [暗影能量] exceeds [月亮能量] (up to **2.5 times**), and lower in the reverse case (down to **0.2 times**); the final chance is clamped to **5%–95%**. If there is no valid location, nothing spawns on that check.
 
 ##### Visibility and Enlightenment Zones {#terror-visibility}
 
@@ -179,7 +184,7 @@ Once sanity recovers to **50% or above**, the spawning component requests existi
 Lurking Terror can gain planar empowerment in two ways:
 
 - **Shadow Rift empowerment**: Gains planar empowerment while an open `Shadow Rift` exists in the current world. When the rift closes, individuals not innately empowered return to normal.
-- **Random empowerment at spawn**: Innately empowered individuals can spawn even without a Shadow Rift. The base chance is **10%**, also modified by shadow and lunar energy at the spawn location. Innate empowerment does not disappear when a rift closes.
+- **Random empowerment at spawn**: Innately empowered individuals can spawn even without a Shadow Rift. The base chance is **10%**, also modified by shadow and lunar energy at the spawn location, up to **30%**. Innate empowerment does not disappear when a rift closes.
 
 Empowerment grants **25 planar damage** and **Planar Entity resistance**, increases movement speed from **5 to 6.5**, adds a melee lunge, and changes drops and sanity rewards for killing it.
 

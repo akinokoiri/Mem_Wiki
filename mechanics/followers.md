@@ -20,6 +20,12 @@ next:
 
 ## 获得、名额与休眠 {#follower-lifecycle}
 
+<div class="section-lead">
+
+每只随从都要占用一座[芒芒的坟墓]，再把对应的虚影给予[芒芒的尸体]来复活；想收起随从时用休眠，它会返还虚影，死亡则不会。
+
+</div>
+
 <ComparisonTable label-id="follower-lifecycle" class="follower-choice-table">
 
 | 随从 | 给予尸体的物品 | 指挥信物 | 主要用途 |
@@ -37,7 +43,11 @@ next:
 
 ## [#友善的芒伊月]<DSTIcon icon="mem_yue_pet" />友善的芒伊月
 
+<div class="section-lead">
+
 默认以鬼火远程攻击。给予合适武器后，可以进入限时近战；**近战时间结束会摧毁武器**。治疗、修甲和重新注能是维持它持续作战的主要手段。
+
+</div>
 
 <nav class="phase-links" aria-label="友善芒伊月查阅入口">
 
@@ -232,7 +242,11 @@ next:
 
 ## [#友善的荒尹沐]<DSTIcon icon="shadowmem_pet" />友善的荒尹沐
 
+<div class="section-lead">
+
 默认只跟随[先驱意志]，不会主动工作、攻击、反击或逃跑。**先发出工作或战斗命令，再让影子和身体执行任务**；本体负责承受召唤负担、收集物品，并在分头战斗时发射鬼火。
+
+</div>
 
 <nav class="phase-links" aria-label="友善荒尹沐查阅入口">
 

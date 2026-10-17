@@ -86,9 +86,12 @@ Melee hits from the main unit and shadows also apply [魂魄刻印], which later
 
 ### On-Hit Responses: Ranged Counter and Weaving Life {#特殊机制-编织生命}
 
-**Ranged counter**: When the main unit is hit by a valid hostile target **more than 4 units away**, it fires an **extremely fast, non-homing, non-bouncing** [鬼火] at the attacker, with a **1-second** cooldown.
+<div class="archive-rules">
 
-**Weaving Life**: A single hit of at least **10 damage** from a player or their direct follower has a **40%** chance to summon [编织梦魇] nearby, with a **3-second** cooldown, halved in the Caves. It crawls toward the main unit, then self-destructs on approach to heal **50 health** (adjustable in mod settings). Self-destruction also has an **80%** chance to spawn extra enemies; see [Woven Nightmare](#def-编织梦魇).
+- **Ranged counter** When the main unit is hit by a valid hostile target **more than 4 units away**, it fires an **extremely fast, non-homing, non-bouncing** [鬼火] at the attacker, with a **1-second** cooldown.
+- **Weaving Life** A single hit of at least **10 damage** from a player or their direct follower has a **40%** chance to summon [编织梦魇] nearby, with a **3-second** cooldown, halved in the Caves. It crawls toward the main unit, then self-destructs on approach to heal **50 health** (adjustable in mod settings). Self-destruction also has an **80%** chance to spawn extra enemies; see [Woven Nightmare](#def-编织梦魇).
+
+</div>
 
 
 ## P2: Head-Body Separation and Encirclement {#p2-阶段-女王馈赠}
@@ -163,15 +166,33 @@ Relayed Ghost Fire does not harm allied associated units. It **only damages play
 
 ### On-Hit Responses, Healing, and Reattachment {#恢复与接头}
 
-- **Shadow support**: When hit, the head randomly calls shadows out of formation to attack the target.
-- **Ranged counter**: The head, body, and P2 shadows all retain [Ranged Counter](#特殊机制-编织生命), firing fast Ghost Fire when attacked by valid hostile targets **more than 4 units away**, each with a **1-second** cooldown.
-- **Weaving Life**: When a single hit from a player or their direct follower deals at least **10 damage**, the head has an **80%** chance to summon [编织梦魇], with a **5-second** cooldown. The body retains a **40%** chance and **3-second** cooldown. Both cooldowns are halved in the Caves; all resulting Woven Nightmares crawl toward and **heal the head**. Although the body loses no health, the 10-damage threshold is checked before damage transfer.
-- **Self-repair**: The head heals **5 health per second**.
-- **Reattachment**: After losing player aggro for more than **40 seconds**, the head rejoins the body and returns to **P1**.
+<div class="archive-rules">
+
+- **Shadow support** When hit, the head randomly calls shadows out of formation to attack the target.
+- **Ranged counter** The head, body, and P2 shadows all retain [Ranged Counter](#特殊机制-编织生命), firing fast Ghost Fire when attacked by valid hostile targets **more than 4 units away**, each with a **1-second** cooldown.
+- **Weaving Life** When a single hit from a player or their direct follower deals at least **10 damage**, the head has an **80%** chance to summon [编织梦魇], with a **5-second** cooldown. The body retains a **40%** chance and **3-second** cooldown. Both cooldowns are halved in the Caves; all resulting Woven Nightmares crawl toward and **heal the head**. Although the body loses no health, the 10-damage threshold is checked before damage transfer.
+- **Self-repair** The head heals **5 health per second**.
+- **Reattachment** After losing player aggro for more than **40 seconds**, the head rejoins the body and returns to **P1**.
+
+</div>
 
 ## Shared Mechanic: Soul Control and Mark Synergy {#特殊机制-灵魂驾驭}
 
+<div class="section-lead">
+
+Mangmire's side stacks [魂魄刻印] with melee and detonates it with [鬼火]: the more shadows and bodies on the field, the more stacks each hit applies and the harder the detonation hits.
+
+</div>
+
 <span id="def-闪耀刻印" class="dst-anchor"></span>
+
+<div class="flow-strip" aria-label="Mark synergy flow">
+
+1. Melee applies Soul Mark
+2. Ghost Fire detonates it
+3. The shooter gains Shining Mark
+
+</div>
 
 Mangmire and its associated units combine melee attacks and Ghost Fire as follows:
 
@@ -181,14 +202,22 @@ Mangmire and its associated units combine melee attacks and Ghost Fire as follow
 
 ## Optional Combat Settings {#shadow-settings}
 
+<div class="section-lead">
+
 The following options are off by default. Difficulty presets or changes to world settings may alter combat behavior.
+
+</div>
 
 See the [Mod Settings page](/en/mechanics/settings#荒尹沐) for demonstration videos and available values.
 
-- **Mangmire: In Lockstep**: When enabled, the P2 body still commands **2** extra shadows to repeat its attacks. These two do not act independently and are distinct from the encircling shadows summoned by the head.
-- **Mangmire: Cognitive Blockade**: When enabled, [沐尹荒] and [编织梦魇] also become **untargetable** at high sanity. When disabled, high sanity only affects visibility.
-- **Mangmire: Ghost Fire Overflow**: Default chance **0%**. When enabled, a single hit of at least **10 damage** from a player or their direct follower against the main unit, P2 head, body, or P2 shadow has the configured chance to fire an extra [鬼火] toward an ally capable of receiving it. Each has a **1-second** cooldown. P1's invincible shadows do not trigger this on-hit effect.
-- **Mangmire: Soul Echo**: Default chance **0%**. Ghost Fire hits against enemies may spawn additional independently acting shadows; see below.
+<div class="archive-rules">
+
+- **Mangmire: In Lockstep** When enabled, the P2 body still commands **2** extra shadows to repeat its attacks. These two do not act independently and are distinct from the encircling shadows summoned by the head.
+- **Mangmire: Cognitive Blockade** When enabled, [沐尹荒] and [编织梦魇] also become **untargetable** at high sanity. When disabled, high sanity only affects visibility.
+- **Mangmire: Ghost Fire Overflow** Default chance **0%**. When enabled, a single hit of at least **10 damage** from a player or their direct follower against the main unit, P2 head, body, or P2 shadow has the configured chance to fire an extra [鬼火] toward an ally capable of receiving it. Each has a **1-second** cooldown. P1's invincible shadows do not trigger this on-hit effect.
+- **Mangmire: Soul Echo** Default chance **0%**. Ghost Fire hits against enemies may spawn additional independently acting shadows; see below.
+
+</div>
 
 ### Soul Echo {#shadow-soul-echo}
 
@@ -200,8 +229,12 @@ With "Ghost Fire Overflow" also enabled, taking damage may produce extra Ghost F
 
 ## Muttering and World Effects {#其他机制}
 
-- **Planar Muttering**: Occasionally speaks fragments of Mangem's dialogue, with a chance to cause **visual anomalies** on the screens of targeted players.
-- **Shadow Forerunner**: While Mangmire exists, `masked creatures` in that world can synchronize their muttering **regardless of rift state**. If a creature killed by a masked creature can be parasitized, a `Herald of Tenebrau` appears and parasitizes it, ignoring rift and Cave restrictions.
+<div class="archive-rules">
+
+- **Planar Muttering** Occasionally speaks fragments of Mangem's dialogue, with a chance to cause **visual anomalies** on the screens of targeted players.
+- **Shadow Forerunner** While Mangmire exists, `masked creatures` in that world can synchronize their muttering **regardless of rift state**. If a creature killed by a masked creature can be parasitized, a `Herald of Tenebrau` appears and parasitizes it, ignoring rift and Cave restrictions.
+
+</div>
 
 ## Death and Drops {#荒尹沐-死亡}
 
@@ -265,8 +298,12 @@ Similar to the `Stalker's` `Woven Shadows`, these **approach a target and self-d
 
 **Enemies after self-destruction**: Self-destruction has an **80%** chance to spawn a nightmare creature, with an **8-second** cooldown after each spawn. The species depends on the environment:
 
-- **Surface**: Randomly spawns a `Crawling Horror`, `Terrorbeak`, or `Lurking Nightmare`.
-- **Caves**: Instead spawns an `Ink Blight`, randomly choosing `Rasp`, `Jitters`, `Shriek`, or `Rictus`.
+<div class="archive-rules">
+
+- **Surface** Randomly spawns a `Crawling Horror`, `Terrorbeak`, or `Lurking Nightmare`.
+- **Caves** Instead spawns an `Ink Blight`, randomly choosing `Rasp`, `Jitters`, `Shriek`, or `Rictus`.
+
+</div>
 
 These enemies prioritize players, also actively attack the <DSTIcon icon="moonaligned" />**Lunar faction**, and can be called by Mangmire's **group aggro**. Their death drops are scarcer. They disappear **after 45 seconds**, or **immediately** when outside the loaded area, producing no drops when they disappear.
 

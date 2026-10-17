@@ -20,6 +20,12 @@ Both followers are revived from [芒芒的尸体] and controlled through their r
 
 ## Obtaining Followers, Slots, and Hibernation {#follower-lifecycle}
 
+<div class="section-lead">
+
+Each follower occupies one [芒芒的坟墓] and is resurrected by giving the matching Gestalt to [芒芒的尸体]; to put a follower away, use hibernation, which returns the Gestalt, while death does not.
+
+</div>
+
 <ComparisonTable label-id="follower-lifecycle" class="follower-choice-table">
 
 | Follower | Item Given to Corpse | Command Token | Main Role |
@@ -37,7 +43,11 @@ Revival health depends on the **corpse's current freshness**. Each [芒芒的坟
 
 ## [#友善的芒伊月]<DSTIcon icon="mem_yue_pet" />Friendly Mangelune {#友善的芒伊月}
 
+<div class="section-lead">
+
 Uses ranged Ghost Fire attacks by default. Given a suitable weapon, it can enter timed melee; **the weapon is destroyed when melee time expires**. Healing, armor repairs, and recharging are the main ways to keep it fighting.
+
+</div>
 
 <nav class="phase-links" aria-label="Friendly Mangelune quick reference">
 
@@ -232,7 +242,11 @@ Drops **1 each** of `Nightmare Fuel`, `Bone Shards`, `Pure Brilliance`, and `Mor
 
 ## [#友善的荒尹沐]<DSTIcon icon="shadowmem_pet" />Friendly Mangmire {#友善的荒尹沐}
 
+<div class="section-lead">
+
 By default, only follows [先驱意志], without actively working, attacking, counterattacking, or fleeing. **Issue a work or combat command first, then have shadows and the body perform the task.** The main unit bears summoning costs, stores collected items, and fires Ghost Fire during split-form combat.
+
+</div>
 
 <nav class="phase-links" aria-label="Friendly Mangmire quick reference">
 

@@ -217,7 +217,11 @@ The crucial question during near death is therefore **whether the eleven-column 
 
 ## Equipment and Empowerment {#特殊机制-战时补给}
 
+<div class="section-lead">
+
 **Wartime Supplies**: Mangelune summons [启迪陷阱空投仓] and receives equipment on spawning. At each new day, if out of combat, it summons another pod and replaces its equipment.
+
+</div>
 
 - **Surface**: Uses a `Brightshade Sword`; armor is randomly chosen from `Bramble Husk`, `Brightshade Armor`, `Brambleshade Armor`, and `W.A.R.B.I.S. Armor`. With **Uncompromising Mode** enabled, it may also receive `Glassmail`.
 - **Caves**: Uses a `Glass Cutter` instead, and draws armor from the **full vanilla + Uncompromising Mode armor pool**.
@@ -239,7 +243,11 @@ When wearing the following equipment, it is replaced with the version listed und
 
 ## Optional Combat Settings {#moon-settings}
 
+<div class="section-lead">
+
 "Orbital Deployment", "Total War", and "Moonscorched Earth" are off by default. Difficulty presets or changes to world settings may alter reinforcements, targeting, and laser zones; the world's settings take precedence.
+
+</div>
 
 See the [Mod Settings page](/en/mechanics/settings#芒伊月) for demonstration videos.
 
@@ -270,10 +278,14 @@ In the Caves, each landing point has a **50%** chance to be blocked by rock, pre
 
 **Off** by default. When enabled, the following attacks cover more targets:
 
-- **Field and laser targeting**: Gestalt Fields search for players within **14 units**, P1 Lunar Lasers within **20 units**, and P2 Orbital Laser sweeps within **25 units**. Each locks onto at most **5 players**.
-- **Field waves**: The first selected target receives all three waves. Other targets always receive the second wave, have a **50%** chance of receiving the first, and never receive the third.
-- **Melee Counterattack and Triple Strike**: Become area attacks covering **180° in front with a 3-unit radius**, instead of single-target attacks. Target size also contributes to hit detection.
-- **Glassmail - Enlightened**: In addition to the main target, attempts to distribute shards to **up to 5 players within 20 units**; available shards still limit shots if ammunition is insufficient. The regeneration interval is unchanged, but each refill becomes **1 + players in range**, still capped at **8 shards**. The chance to lose a shard when hit decreases with player count: **100%** for 1 player, halved for each additional 1 player, reaching **6.25%** at 5 players.
+<div class="archive-rules">
+
+- **Field and laser targeting** Gestalt Fields search for players within **14 units**, P1 Lunar Lasers within **20 units**, and P2 Orbital Laser sweeps within **25 units**. Each locks onto at most **5 players**.
+- **Field waves** The first selected target receives all three waves. Other targets always receive the second wave, have a **50%** chance of receiving the first, and never receive the third.
+- **Melee Counterattack and Triple Strike** Become area attacks covering **180° in front with a 3-unit radius**, instead of single-target attacks. Target size also contributes to hit detection.
+- **Glassmail - Enlightened** In addition to the main target, attempts to distribute shards to **up to 5 players within 20 units**; available shards still limit shots if ammunition is insufficient. The regeneration interval is unchanged, but each refill becomes **1 + players in range**, still capped at **8 shards**. The chance to lose a shard when hit decreases with player count: **100%** for 1 player, halved for each additional 1 player, reaching **6.25%** at 5 players.
+
+</div>
 
 Multiplayer targeting only counts living players; P2's existing additional spiral targeting is independent of this toggle. The setting does not strengthen player-summoned lasers or Glassmail worn by Friendly Mangelune.
 
@@ -328,6 +340,7 @@ An item that cannot be stacked.
 ## Mangelune's Associated Creatures and Objects {#芒伊月衍生}
 
 ### [#启迪陷阱阵列]<DSTIcon icon="trap" />Enlightened Strike Array {#启迪陷阱阵列}
+
 [启迪陷阱阵列] is the falling state of an `Enlightening Snare`, dealing 30 **armor-piercing damage** to targets at the landing point.
 - Can form an [启迪陷阱空袭] (randomly spawning [敌意虚影·启迪] or `Enlightening Snares`) or an [启迪陷阱空投] (spawning only [启迪陷阱空投仓])
 - Spawning in the Caves causes an **earthquake**, and an [启迪陷阱空袭] has a 50% chance to disappear because it cannot break through the surface
@@ -358,4 +371,6 @@ An upgraded `Inimical Gestalt`.
 
 
 
-> Strictly speaking, [编织梦魇] are not derived from [芒伊月]; they are covered below in the [荒尹沐] section.
+::: info Woven Nightmare
+Strictly speaking, [编织梦魇] are not derived from [芒伊月]; they are covered below in the [荒尹沐] section.
+:::

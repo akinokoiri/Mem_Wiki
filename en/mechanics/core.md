@@ -107,12 +107,13 @@ Innate `Shadow Affinity` lets her see the true names of creatures such as Ink Bl
 
 #### [#嘲讽]Low-Sanity Taunt {#低理智嘲讽}
 
-<p class="archive-rule-summary"><span>Sanity &lt; <strong>50%</strong></span><span>Check every <strong>15–30 seconds</strong></span><span><strong>40%</strong> taunt within <strong>20 units</strong></span><span><strong>10%</strong> spawns Lurking Terror</span></p>
+<p class="archive-rule-summary"><span>Sanity &lt; <strong>50%</strong></span><span>Check every <strong>15–30 seconds</strong></span><span><strong>40%</strong> when insane, otherwise <strong>20%</strong></span><span>Taunts within <strong>20 units</strong></span></p>
 
 When **`Sanity` falls below 50%**, a “fear made manifest” check occurs:
 
-- **Frequency and range**: Every **15–30 seconds**, there is a **40%** chance to [嘲讽] creatures **within 20 units** (about 3/5 of a screen).
-- **Additional spawn**: Each check also has a **10%** chance to spawn [潜伏恐惧] near Mangem.
+- **Frequency and chance**: A check occurs every **15–30 seconds**; while insane there is a **40%** chance to [嘲讽], otherwise **20%**.
+- **Range**: Creatures **within 20 units** (about 3/5 of a screen). Learning [幽灵体质] reduces this to **8 units**; it is halved during [分头行动].
+- **Spawn check on the same tick**: The same check also rolls separately for [潜伏恐惧]; see [Spawn Conditions](/en/mechanics/enemies#terror-spawn-conditions) for the chance and conditions.
 
 #### Darkness Stress {#黑暗压力}
 
@@ -517,7 +518,7 @@ The following grant immunity:
 <div class="ghost-fire-section">
 <div class="ghost-fire-copy">
 
-**Firing conditions and cost**: While unarmed and outside [捕猎姿态], spend **3 [灵魂值]** to fire **1 Ghost Fire** at a target.
+**Firing conditions and cost**: While unarmed and outside [捕猎姿态], spend **5 [灵魂值]** (adjustable in [Mod Settings](/en/mechanics/settings#灵魂与刻印)) to fire **1 Ghost Fire** at a target.
 
 Ghost Fire is a homing projectile that deals **10 damage**. Most Ghost Fires in the mod use this shared damage value.
 

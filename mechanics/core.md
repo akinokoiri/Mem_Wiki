@@ -107,12 +107,13 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 
 #### [#嘲讽]低理智嘲讽
 
-<p class="archive-rule-summary"><span>理智 &lt; <strong>50%</strong></span><span>每 <strong>15～30 秒</strong>判定</span><span><strong>40%</strong> 嘲讽 <strong>20 码</strong>内生物</span><span><strong>10%</strong> 生成潜伏恐惧</span></p>
+<p class="archive-rule-summary"><span>理智 &lt; <strong>50%</strong></span><span>每 <strong>15～30 秒</strong>判定</span><span>疯狂时 <strong>40%</strong>，否则 <strong>20%</strong></span><span>嘲讽 <strong>20 码</strong>内生物</span></p>
 
 **`理智值`低于 50%** 时，触发“恐惧具象”判定：
 
-- **频率与范围**：每隔 **15～30 秒**，有 **40%** 概率[嘲讽] **20 码内**（约 3/5 个屏幕）的生物。
-- **额外生成**：每次判定还有 **10%** 概率在芒伊木附近生成[潜伏恐惧]。
+- **频率与概率**：每隔 **15～30 秒**判定一次；处于疯狂状态时有 **40%** 概率[嘲讽]，否则为 **20%**。
+- **范围**：**20 码内**（约 3/5 个屏幕）的生物。学习[幽灵体质]后缩小至 **8 码**；[分头行动]期间范围减半。
+- **同时判定生成**：同一次判定还会独立检查[潜伏恐惧]能否生成，概率与条件见[生成条件](/mechanics/enemies#terror-spawn-conditions)。
 
 #### 黑暗压力
 
@@ -516,7 +517,7 @@ $$\text{实际消耗资源} = \text{溢出伤害} \times \left( 0.40 + \frac{48}
 <div class="ghost-fire-section">
 <div class="ghost-fire-copy">
 
-**发射条件与消耗**：空手且不在[捕猎姿态]下，可以消耗 **3 点[灵魂值]**，朝目标发射 **1 颗鬼火**。
+**发射条件与消耗**：空手且不在[捕猎姿态]下，可以消耗 **5 点[灵魂值]**（可在[模组设置](/mechanics/settings#灵魂与刻印)中调整），朝目标发射 **1 颗鬼火**。
 
 鬼火是具有追踪能力的投掷物／飞行物，造成 **10 点伤害**；模组内出现的鬼火大部分均使用这一统一伤害。
 
