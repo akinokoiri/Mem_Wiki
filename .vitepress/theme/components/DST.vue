@@ -3,13 +3,13 @@
     :is="targetLink ? 'a' : 'span'"
     :href="targetLink ? withBase(localizeLink(targetLink)) : undefined"
     class="dst-noun" 
-    :class="{ 'has-link': targetLink }"
+    :class="{ 'has-link': targetLink, 'is-repeat': repeat }"
     :style="themeStyle" 
     :title="preview ? undefined : hoverTitle"
     :data-term-preview="preview?.term"
     :tabindex="preview && !targetLink ? 0 : undefined"
   >
-    <img v-if="!hideIcon" :src="withBase(iconSrc)" class="noun-icon" alt="" @error="handleImageError" />
+    <img v-if="!hideIcon && !repeat" :src="withBase(iconSrc)" class="noun-icon" alt="" @error="handleImageError" />
     <template v-if="translatedLabel !== slotText">{{ translatedLabel }}</template>
     <slot v-else></slot>
   </component>
@@ -28,6 +28,8 @@ const props = defineProps({
   term: String,
   icon: String, // health, sanity, hunger, soul, beast, ghost, collar, etc.
   hideIcon: Boolean,
+  // A later mention in the same section: no icon, quiet link (see archive.css).
+  repeat: Boolean,
 })
 
 const slots = useSlots()

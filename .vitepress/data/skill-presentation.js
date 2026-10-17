@@ -68,3 +68,11 @@ export function canRefundSkill(id, learned) {
   // threshold routes that the decorative connecting lines don't all depict.
   return [...remaining].every(skill => meetsSkillRequirements(skill, remaining))
 }
+
+// Skills with no prerequisite, grouped by branch, for the simulator's empty state.
+export function startingSkills() {
+  return ['灵魂技艺', '生存本能', '躯体强化'].map(category => ({
+    category,
+    skills: Object.values(SKILL_NODES).filter(node => node.root && !node.isLock && skillPresentation(node.id).category === category).map(node => node.id),
+  })).filter(branch => branch.skills.length)
+}

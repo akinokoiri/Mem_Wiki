@@ -7,7 +7,7 @@ Once the skill is active, specific equipment can change how resurrected follower
 | [友善的芒伊月] | Enlightened Crown | Ranged attacks become three overlapping Gestalt Fields; melee uses only leaping slashes, with improved performance during infusion and weakness |
 | [友善的荒尹沐] | Sage's Masque | The body and shadows switch from a work crew to a combat squad, the summon limit increases by +2, Shadow Overload no longer increases, and effects such as a masked-creature disguise are granted |
 
-The follower's **current follow target** must have learned this skill. See [Mangelune's Tactical Gear](/en/mechanics/enemies.html#-2) and [Mangmire's Tactical Gear](/en/mechanics/enemies.html#-3) for detailed moves, equipment durability, and unequipping rules.
+The follower's **current follow target** must have learned this skill. See [Mangelune's Tactical Gear](/en/mechanics/followers.html#-2) and [Mangmire's Tactical Gear](/en/mechanics/followers.html#-3) for detailed moves, equipment durability, and unequipping rules.
 
 ### Corpse Embalming Core {#尸体防腐核心}
 
@@ -28,7 +28,7 @@ Giving Salt or Brightshade Husks to [友善的芒伊月], or Salt or Dreadstone 
 
 The core also improves ongoing healing: Mangelune's infused Brightshade Sword healing rises from **3** to **4.5 Health** every 5 seconds; Mangmire's mask healing rises from **2** to **3 Health** every 5 seconds. The latter consumes mask durability.
 
-See [Mangelune's Healing & Repairs](/en/mechanics/enemies.html#yue-pet-care) and [Mangmire's Healing & Repairs](/en/mechanics/enemies.html#shadow-pet-care) for the specific conditions.
+See [Mangelune's Healing & Repairs](/en/mechanics/followers.html#yue-pet-care) and [Mangmire's Healing & Repairs](/en/mechanics/followers.html#shadow-pet-care) for the specific conditions.
 
 ### Upgrade Inheritance {#升级的继承}
 

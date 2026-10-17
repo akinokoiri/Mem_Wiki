@@ -9,7 +9,7 @@ prev:
 next: false
 ---
 
-<div class="archive-eyebrow">模组设置 <span>06 / 自定义与平衡</span></div>
+<div class="archive-eyebrow">模组设置 <span>自定义与平衡</span></div>
 
 # 模组设置 {#五、-模组设置}
 
@@ -214,7 +214,7 @@ next: false
 
 位面封锁期间，潜伏恐惧的生成概率与随机位面强化也会受到影响，详见[位面封锁]。
 
-### 芒伊月<DSTIcon icon="yue" /> {#芒伊月}
+### <DSTIcon icon="yue" />芒伊月 {#芒伊月}
 
 <ComparisonTable label-id="芒伊月">
 
@@ -237,7 +237,7 @@ next: false
 
 提高概率后，[芒伊月]的激光支援可能额外触发[启迪陷阱空袭]。参与战斗的玩家人数影响增援数量，濒死末期的终结激光不触发。
 
-触发条件、人数计算和例外见[芒伊月：轨道投送](/mechanics/enemies#moon-order-66)。
+触发条件、人数计算和例外见[芒伊月：轨道投送](/mechanics/yue#moon-order-66)。
 
 </ShowcaseBlock>
 
@@ -247,7 +247,7 @@ next: false
 
 开启后扩大[芒伊月]的多人攻击能力，包括虚影侵蚀区与激光的多目标锁定、近战范围攻击，以及月光龙鳞甲的碎片强化。
 
-各类攻击的目标上限、命中规则和装备变化见[芒伊月：全面战争](/mechanics/enemies#moon-total-war)。
+各类攻击的目标上限、命中规则和装备变化见[芒伊月：全面战争](/mechanics/yue#moon-total-war)。
 
 </ShowcaseBlock>
 
@@ -257,11 +257,11 @@ next: false
 
 开启后，[芒伊月]的[天基激光]会留下持续伤害与催眠区域，**激光扫过后原路径仍有危险**。扫射方向的预警箭头也会关闭。
 
-玩家召唤的激光不产生灼烧地块，但同样受到关闭预警箭头的影响。残留时间与影响对象见[芒伊月：月夷焦土](/mechanics/enemies#moon-scorched-earth)。
+玩家召唤的激光不产生灼烧地块，但同样受到关闭预警箭头的影响。残留时间与影响对象见[芒伊月：月夷焦土](/mechanics/yue#moon-scorched-earth)。
 
 </ShowcaseBlock>
 
-### 荒尹沐<DSTIcon icon="shadowmem" /> {#荒尹沐}
+### <DSTIcon icon="shadowmem" />荒尹沐 {#荒尹沐}
 
 <ComparisonTable label-id="荒尹沐">
 
@@ -278,7 +278,7 @@ next: false
 
 </ComparisonTable>
 
-提高本体或影子的生命上限，会增大其可损失的生命值；这些单位作为引爆者时，[魂魄刻印]会按**引爆者已损失生命值**计算基础伤害。因此血量调整也可能改变攻击威胁。具体联动见[荒尹沐：灵魂驾驭](/mechanics/enemies#特殊机制-灵魂驾驭)。
+提高本体或影子的生命上限，会增大其可损失的生命值；这些单位作为引爆者时，[魂魄刻印]会按**引爆者已损失生命值**计算基础伤害。因此血量调整也可能改变攻击威胁。具体联动见[荒尹沐：灵魂驾驭](/mechanics/shadowmem#特殊机制-灵魂驾驭)。
 
 恢复倍率为 1 时，P1 脱战后每 5 秒恢复最大生命值的 **5%**，P2 每秒恢复 **5 点生命值**，编织梦魇每次自毁治疗 **50 点生命值**；三者都随恢复倍率变化。
 
@@ -288,7 +288,7 @@ next: false
 
 [荒尹沐]一方的鬼火命中玩家等敌方目标时，有设定概率在目标附近生成 **1 只[沐尹荒]**。它可以自主行动，不受常规阵型指挥。
 
-鬼火命中荒尹沐一方的友军并被吸收时，不触发该效果。追踪与远程反制的命中规则见[荒尹沐：灵魂回声](/mechanics/enemies#shadow-soul-echo)。
+鬼火命中荒尹沐一方的友军并被吸收时，不触发该效果。追踪与远程反制的命中规则见[荒尹沐：灵魂回声](/mechanics/shadowmem#shadow-soul-echo)。
 
 </ShowcaseBlock>
 
@@ -298,7 +298,7 @@ next: false
 
 [荒尹沐]本体、P2 头部、身体或 P2 影子受到符合条件的攻击时，有设定概率向可接收鬼火的友军额外发射[鬼火]。
 
-与“灵魂回声”同时启用时，受击增加的鬼火若又命中玩家，可能再生成影子；**增加鬼火和生成影子仍分别需要满足各自条件**。伤害门槛、冷却与例外见[荒尹沐：战斗设置](/mechanics/enemies#shadow-settings)。
+与“灵魂回声”同时启用时，受击增加的鬼火若又命中玩家，可能再生成影子；**增加鬼火和生成影子仍分别需要满足各自条件**。伤害门槛、冷却与例外见[荒尹沐：战斗设置](/mechanics/shadowmem#shadow-settings)。
 
 </ShowcaseBlock>
 
@@ -318,7 +318,7 @@ next: false
 
 开启后，[荒尹沐]在 P2 头身分离时，身体仍可驱使 **2 只额外影子**复刻招式。这些影子不自主行动，区别于头部召来的合围影子。
 
-躲避身体招式时，需要同时留意复刻影子的位置。阶段分工与影子规则见[荒尹沐：战斗设置](/mechanics/enemies#shadow-settings)。
+躲避身体招式时，需要同时留意复刻影子的位置。阶段分工与影子规则见[荒尹沐：战斗设置](/mechanics/shadowmem#shadow-settings)。
 
 </ShowcaseBlock>
 

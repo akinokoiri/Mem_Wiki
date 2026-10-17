@@ -7,7 +7,7 @@
 | [友善的芒伊月] | 启迪之冠 | 远程改为三个交叠的虚影侵蚀区；近战只使用跳劈，并改善注能与虚弱时的表现 |
 | [友善的荒尹沐] | 贤者面具 | 身体与影子从工作队转为战斗队，召唤上限 +2，不再增加暗影负载，并获得面具生物伪装等效果 |
 
-需要随从**当前跟随的目标**学习此技能。详细招式、装备耐久与卸装规则见[芒伊月的战术装备](/mechanics/enemies.html#-2)和[荒尹沐的战术装备](/mechanics/enemies.html#-3)。
+需要随从**当前跟随的目标**学习此技能。详细招式、装备耐久与卸装规则见[芒伊月的战术装备](/mechanics/followers.html#-2)和[荒尹沐的战术装备](/mechanics/followers.html#-3)。
 
 ### 尸体防腐核心
 
@@ -28,7 +28,7 @@
 
 核心也增强持续治疗：芒伊月的注能亮茄剑回血由每 5 秒 **3 点**提高至 **4.5 点**；荒尹沐的面具回血由每 5 秒 **2 点**提高至 **3 点**。后者需消耗面具耐久。
 
-具体条件见[芒伊月的治疗与维修](/mechanics/enemies.html#yue-pet-care)、[荒尹沐的治疗与维修](/mechanics/enemies.html#shadow-pet-care)。
+具体条件见[芒伊月的治疗与维修](/mechanics/followers.html#yue-pet-care)、[荒尹沐的治疗与维修](/mechanics/followers.html#shadow-pet-care)。
 
 ### 升级的继承
 

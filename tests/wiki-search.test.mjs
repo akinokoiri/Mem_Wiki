@@ -47,7 +47,7 @@ test('skill detail results open the matching skill and section in the unified tr
   const index = makeSearch([
     { id: `/mechanics/skills_desc/${id}.html#${id}`, title: '四象离魂 · 路径锁', text: '' },
     { id: `/mechanics/skills_desc/${id}.html#灵魂池峰值`, title: '灵魂池峰值', titles: ['四象离魂 · 路径锁'], text: '需要灵魂池达到 150 点。' },
-    { id: '/mechanics/enemies.html#shadow-soul-echo', title: '灵魂回声', text: '鬼火生成影子。' },
+    { id: '/mechanics/shadowmem.html#shadow-soul-echo', title: '灵魂回声', text: '鬼火生成影子。' },
   ])
   const result = index.search('峰值').at(0)
   assert.equal(result.id, `/mechanics/skilltree.html#${id}--灵魂池峰值`)
@@ -55,5 +55,5 @@ test('skill detail results open the matching skill and section in the unified tr
     id, anchor: `${id}--灵魂池峰值`,
   })
   assert.equal(index.search('四象离魂').some(result => result.id === `/mechanics/skilltree.html#${id}`), true)
-  assert.equal(index.search('回声').at(0).id, '/mechanics/enemies.html#shadow-soul-echo')
+  assert.equal(index.search('回声').at(0).id, '/mechanics/shadowmem.html#shadow-soul-echo')
 })

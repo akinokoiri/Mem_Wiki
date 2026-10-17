@@ -5,7 +5,7 @@ description: Mangem's base stats, Soul resources, death and resurrection costs, 
 outline: [2, 4]
 prev:
   text: Quick Start
-  link: /en/mechanics/lite_draft
+  link: /en/mechanics/quick-start
 next:
   text: Items and Food
   link: /en/mechanics/items
@@ -18,7 +18,7 @@ import GhostFireDemo from '../../.vitepress/theme/components/GhostFireDemo.vue'
 
 <header class="archive-profile-heading">
 
-<div class="archive-eyebrow">Character Dossier <span>01 / Core Mechanics</span></div>
+<div class="archive-eyebrow">Character Dossier <span>Core Mechanics</span></div>
 <span id="一、-基础属性与常驻机制" class="dst-anchor"></span>
 
 # Mangem {#芒伊木}
@@ -53,9 +53,25 @@ In vanilla or vanilla-like environments (such as Uncompromising Mode), Mangem is
 </nav>
 
 ## Base Stat Systems {#基础数值系统}
+
+<div class="section-lead">
+
+Beyond the three basic stats, Mangem has [灵魂值]: it is replenished by excess healing, skills, and food, and can be turned back into Health out of combat; she also has innate Shadow Affinity, and at low Sanity she will [嘲讽] nearby creatures.
+
+</div>
+
 ### [#灵魂值系统]Soul System {#灵魂值系统}
 
 A stat unique to Mangem, restored through food, skills, or excess healing. [休养死息] affects the conversion rates for excess healing, out-of-combat healing, and remaining Health at death alike.
+
+<div class="flow-strip" aria-label="Soul resource flow">
+
+1. Excess healing
+2. [灵魂池]
+3. [灵魂值]
+4. Out-of-combat healing
+
+</div>
 
 #### Soul Pool and Soul {#灵魂池与灵魂值}
 
@@ -91,6 +107,8 @@ Innate `Shadow Affinity` lets her see the true names of creatures such as Ink Bl
 
 #### [#嘲讽]Low-Sanity Taunt {#低理智嘲讽}
 
+<p class="archive-rule-summary"><span>Sanity &lt; <strong>50%</strong></span><span>Check every <strong>15–30 seconds</strong></span><span><strong>40%</strong> taunt within <strong>20 units</strong></span><span><strong>10%</strong> spawns Lurking Terror</span></p>
+
 When **`Sanity` falls below 50%**, a “fear made manifest” check occurs:
 
 - **Frequency and range**: Every **15–30 seconds**, there is a **40%** chance to [嘲讽] creatures **within 20 units** (about 3/5 of a screen).
@@ -105,9 +123,17 @@ Stress continuously increases **at night or in caves**. Once it reaches a certai
 
 ## Already Dead: Death and Resurrection {#已死之人-死亡与复活}
 
+<div class="section-lead">
+
 Instead of leaving a skeleton when she dies, Mangem leaves [芒芒的尸体]. You can haunt this corpse to resurrect at any time.
 
+</div>
+
 ### Ghost Traits and Mechanics {#鬼魂特质与机制}
+
+<div class="media-float-section">
+
+<MediaCard position="right" manual src="/mechanics/ghost-map-right-click.png" caption="Open the map as a ghost and right-click to teleport" width="280px" :intrinsic-width="412" :intrinsic-height="252" />
 
 #### Resources and Changes at Death {#死亡时的资源与变化}
 
@@ -115,10 +141,6 @@ Instead of leaving a skeleton when she dies, Mangem leaves [芒芒的尸体]. Yo
 - **Death butterfly**: Ordinary death has a **20%** chance to release a butterfly from her body; [灵魂出窍] does not trigger this.
 
 #### Ghost Movement and Teleportation {#鬼魂移动与传送}
-
-<div class="media-float-section">
-
-<MediaCard position="right" manual src="/mechanics/ghost-map-right-click.png" caption="Open the map as a ghost and right-click to teleport" width="280px" :intrinsic-width="412" :intrinsic-height="252" />
 
 As a ghost, gain **+200% movement speed** and reveal unexplored areas of the map.
 
@@ -191,7 +213,11 @@ Resurrecting with [死亡回归] grants [再一次的机会], providing movement
 
 ## The Three Forms {#三重形态研究}
 
+<div class="section-lead">
+
 Mangem has three forms: normally **human**; press <kbd>V</kbd> to enter [兽化]; remove [封印项圈] to enter [怨灵]. **Beast Form and Wraith Mode can coexist**; see [Form Interactions and Shared Abilities](#形态联动与通用能力).
+
+</div>
 
 ### 1. Human Form {#_1-人类形态}
 
@@ -199,7 +225,7 @@ Mangem has three forms: normally **human**; press <kbd>V</kbd> to enter [兽化]
 
 <section class="beast-guide" aria-label="Beast Form">
 
-### [#兽化]2. Beast Form (Fox)<DSTIcon icon="beast" /> {#_2-兽化形态-狐狸}
+### [#兽化]<DSTIcon icon="beast" />2. Beast Form (Fox) {#_2-兽化形态-狐狸}
 
 Press <kbd>V</kbd> to turn Mangem into a fox. Beast Form excels at movement, unarmed combat, and gathering, but has strict equipment restrictions and higher food consumption.
 
@@ -225,6 +251,10 @@ Press <kbd>V</kbd> to turn Mangem into a fox. Beast Form excels at movement, una
 | Movement speed | **+35%** |
 | Damage reduction | **+65%** |
 
+- **Environmental adaptation**: Waterproofing **+50%**, insulation **+120** (becomes **−120 summer insulation** in summer), and wetness reduction rate **−90%**.
+- **Ongoing drain and recovery**: Natural Hunger drain **+100%**, meaning double consumption; recover **3 Sanity per minute**, a [理智值修正].
+- **Creature reactions**: Neutral creatures such as Pigs regard her as a monster. [隐藏本能] can change this; see [Skill Bonuses](#beast-talents) below.
+
 #### Unarmed Attack Timing {#beast-combat}
 
 “[Beast Form] Combat Mode” in [Mod Settings](/en/mechanics/settings#基础设置) defaults to **Classic**. Reload the world after changing it. It affects only unarmed attacks in Beast Form.
@@ -238,9 +268,6 @@ These theoretical rates are calculated at **30 frames per second** from the acti
 
 Unarmed work has a separate fixed interval unaffected by combat mode; see [Beastly Instinct's work effects](/en/mechanics/skilltree#mem_skill_instinct_beastly).
 
-- **Environmental adaptation**: Waterproofing **+50%**, insulation **+120** (becomes **−120 summer insulation** in summer), and wetness reduction rate **−90%**.
-- **Ongoing drain and recovery**: Natural Hunger drain **+100%**, meaning double consumption; recover **3 Sanity per minute**, a [理智值修正].
-- **Creature reactions**: Neutral creatures such as Pigs regard her as a monster. [隐藏本能] can change this; see [Skill Bonuses](#beast-talents) below.
 
 <span id="兽化局限与代价"></span>
 
@@ -367,7 +394,7 @@ These changes apply after learning the corresponding skills; changes to jump spe
 
 </section>
 
-### [#怨灵]3. Wraith Mode<DSTIcon icon="ghost" /> {#_3-怨灵形态}
+### [#怨灵]<DSTIcon icon="ghost" />3. Wraith Mode {#_3-怨灵形态}
 
 Remove [封印项圈] to enter Wraith Mode. At low Sanity, this form offers devastating burst damage and adaptive combat recovery, but incoming damage also rises sharply.
 

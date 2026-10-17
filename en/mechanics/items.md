@@ -11,7 +11,7 @@ next:
   link: /en/mechanics/enemies
 ---
 
-<div class="archive-eyebrow">Item Dossier <span>02 / Crafting and Use</span></div>
+<div class="archive-eyebrow">Item Dossier <span>Crafting and Use</span></div>
 
 # Items and Food {#二、-建筑、物品、装备与料理}
 
@@ -27,9 +27,15 @@ This chapter mainly covers structures, items, equipment, and food **not obtained
 
 </nav>
 
-## 1. Structures {#_1-建筑}
+## Structures {#_1-建筑}
 
-### [#狐狸的凶宅]Fox's Murder House <DSTIcon icon="hlxz" /> {#狐狸的凶宅}
+<div class="section-lead">
+
+[狐狸的凶宅], [芒芒的尸体], and [芒芒的坟墓] can all serve as ghost teleport destinations and resurrection points; the blueprint and [归途之花] are temporary support structures.
+
+</div>
+
+### [#狐狸的凶宅]<DSTIcon icon="hlxz" />Fox's Murder House {#狐狸的凶宅}
 
 <div class="archive-illustrated">
 
@@ -55,7 +61,7 @@ Cannot be crafted normally. **Haunt** a `Tent` as a ghost to convert it into [�
 </div>
 </div>
 
-### [#芒芒的尸体]Mangem's Corpse <DSTIcon icon="corpse" /> {#芒芒的尸体}
+### [#芒芒的尸体]<DSTIcon icon="corpse" />Mangem's Corpse {#芒芒的尸体}
 
 <ItemSummary
   title="Mangem's Corpse"
@@ -91,7 +97,7 @@ Cannot be crafted normally. **Haunt** a `Tent` as a ghost to convert it into [�
 </div>
 </div>
 
-### [#芒芒的坟墓]Mangem's Tombstone / Mangem's Grave <DSTIcon icon="mb" /> {#芒芒的墓碑-芒芒的坟墓}
+### [#芒芒的坟墓]<DSTIcon icon="mb" />Mangem's Tombstone / Mangem's Grave {#芒芒的墓碑-芒芒的坟墓}
 
 <ItemSummary
   title="Mangem's Tombstone"
@@ -125,7 +131,7 @@ Mangem can haunt a grave to resurrect. After a successful resurrection, **the gr
 - **Resurrection effects**: Counts as resurrecting during [死亡回归], without affecting Death Return's cooldown. It also increases the proportion of pre-death Hunger and Sanity retained, and grants **+25%** post-resurrection [最低三维比例].
 - **Map teleportation**: As a ghost, open the map to teleport to the grave; no skill is required.
 
-### [#魂墙(物品)]Soul Wall <DSTIcon icon="soul_wall" /> {#魂墙}
+### [#魂墙(物品)]<DSTIcon icon="soul_wall" />Soul Wall {#魂墙}
 
 <ItemSummary
   title="Soul Wall (Item)"
@@ -141,7 +147,7 @@ Unlocked after learning and activating [魂墙(技能)].
 - Durability is only 1 `Health`.
 - Faster to craft.
 
-### [#芒芒尸体的设计图]Mangem's Corpse Blueprint <DSTIcon icon="mem_corpse_site" /> {#芒芒尸体的设计图}
+### [#芒芒尸体的设计图]<DSTIcon icon="mem_corpse_site" />Mangem's Corpse Blueprint {#芒芒尸体的设计图}
 
 - A free structure with no collision volume.
 - Add **[芒芒的肢体]** one at a time to assemble [芒芒的尸体] with **random freshness** and the default skin.
@@ -149,15 +155,21 @@ Unlocked after learning and activating [魂墙(技能)].
   - High [暗影位面寄生] chance produces a **black plan**; high [月亮位面寄生] chance produces a **blue plan**; **no planar parasitism** chance produces a **white plan**.
 - Destroys itself 60 seconds after spawning.
 
-### [#归途之花]Homeward Bloom <DSTIcon icon="mod" /> {#归途之花}
+### [#归途之花]<DSTIcon icon="mod" />Homeward Bloom {#归途之花}
 
 - With [落叶归根] learned, spawns at a valid location near the corpse when resurrecting from [芒芒的尸体]. It does not spawn if no valid nearby landing point exists.
 - A **one-use anchor** for ghost map teleportation; it withers after you teleport to it once.
 - Spawning it places the player on a **1-day cooldown**. Further corpse resurrections during the cooldown do not create another flower.
 
-## 2. Items {#_2-物品}
+## Items {#_2-物品}
 
-### [#芒式修补工具]Mangem Technique: Repair <DSTIcon icon="mem_repair" /> {#芒式修补工具}
+<div class="section-lead">
+
+[芒式修补工具] can repair most items with durability, with a success rate that depends on the chosen mechanism; [尸体防腐核心] upgrades graves, corpses, Mangem herself, and followers.
+
+</div>
+
+### [#芒式修补工具]<DSTIcon icon="mem_repair" />Mangem Technique: Repair {#芒式修补工具}
 
 <ItemSummary
   title="Mangem Technique: Repair"
@@ -206,7 +218,7 @@ Unlocked after learning and activating [魂墙(技能)].
 </div>
 </div>
 
-### [#尸体防腐核心]Corpse Embalming Core<DSTIcon icon="tomb-upgrader" /> {#尸体防腐核心}
+### [#尸体防腐核心]<DSTIcon icon="tomb-upgrader" />Corpse Embalming Core {#尸体防腐核心}
 
 <ItemSummary
   title="Corpse Embalming Core"
@@ -247,9 +259,15 @@ Hold [尸体防腐核心] on the cursor and use it on the following targets to u
 - **Follower and corpse**: [友善随从] and corpses inherit the upgrade when transforming into one another.
 - **Follower dormancy / resurrection**: The upgrade is retained.
 
-## 3. Equipment {#_3-装备}
+## Equipment {#_3-装备}
 
-### [#封印项圈]Seal Collar<DSTIcon icon="collar" /> {#封印项圈}
+<div class="section-lead">
+
+[封印项圈] determines the cost of switching forms and splits into Shadow and Lunar branches at Lv4; [电锯惊魂] is both a dismantling tool and a weapon, takes three stackable upgrades, and enables [分头行动].
+
+</div>
+
+### [#封印项圈]<DSTIcon icon="collar" />Seal Collar {#封印项圈}
 
 <div class="archive-illustrated">
 
@@ -300,23 +318,24 @@ Every collar has **1 inventory slot**, accepting only head equipment.
 </div>
 </div>
 
-#### [#暗项圈]Seal Collar Lv4 - Shadow<DSTIcon icon="collar-lv4-an" /> {#封印项圈-lv4·暗}
-- Suppresses 100% of the `Health` penalty from removing the collar and 50% of the `Sanity` loss from leaving [兽化].
-- +10 planar defense, -10% damage from the <DSTIcon icon="shadowaligned"/>**Shadow faction**.
-- A `Shadow item` with 3 [暗影等级] (`Greater Gestalts` actively attack while it is worn).
-- If durability is not full, applies a <DST icon="sanity">-20/60</DST> `Sanity aura` to repair itself (lower `Sanity` means faster repair, up to 1.5 durability/s).
-- If [灵魂值] is not full, applies a <DST icon="sanity">-20/60</DST> `Sanity aura` to restore [灵魂值] (lower `Sanity` means faster restoration, up to <DST icon="soul">0.65/s</DST>).
-- While worn, increases received [灵魂值] restoration (stronger at lower `Sanity`, up to +50%).
+#### [#暗项圈][#月项圈]Lv4: Shadow and Lunar Collars {#lv4-暗项圈与月项圈}
 
-#### [#月项圈]Seal Collar Lv4 - Lunar<DSTIcon icon="collar-lv4-yue" /> {#封印项圈-lv4·月}
-- Suppresses 100% of the `Sanity` loss from leaving [兽化] and 50% of the `Health` penalty from removing the collar.
-- +10 planar defense, -10% damage from the <DSTIcon icon="moonaligned"/>**Lunar faction**.
-- A `Gestalt item` (naturally spawned Gestalts do not actively attack while it is worn).
-- Has an innate <DST icon="sanity">+3.3/60</DST> `Sanity aura` (stacks with equipment inside the collar's inventory slot).
-- Emits light over a large area at <DST icon="soul">-0.2/s</DST> (does not glow if [灵魂值] is too low).
-- While worn, increases received `Sanity` restoration (stronger at lower [灵魂值], up to +50%).
+The two branches mirror each other: the Shadow Collar fully suppresses the Health penalty from removing the collar, and the Lunar Collar fully suppresses the Sanity loss from leaving Beast Form.
 
-### [#电锯惊魂]Dreadsaw<DSTIcon icon="dj" /> {#电锯惊魂}
+<div class="archive-stack-table">
+
+| Comparison | <DSTIcon icon="collar-lv4-an" />Seal Collar Lv4 - Shadow | <DSTIcon icon="collar-lv4-yue" />Seal Collar Lv4 - Lunar |
+| :--- | :--- | :--- |
+| Form penalties | Suppresses 100% of the `Health` penalty from removing the collar and 50% of the `Sanity` loss from leaving [兽化] | Suppresses 100% of the `Sanity` loss from leaving [兽化] and 50% of the `Health` penalty from removing the collar |
+| Defense and faction | +10 planar defense, -10% damage from the <DSTIcon icon="shadowaligned"/>**Shadow faction** | +10 planar defense, -10% damage from the <DSTIcon icon="moonaligned"/>**Lunar faction** |
+| Item type | A `Shadow item` with 3 [暗影等级] (`Greater Gestalts` actively attack while it is worn) | A `Gestalt item` (naturally spawned Gestalts do not actively attack while it is worn) |
+| Sanity aura | If durability is not full, applies a <DST icon="sanity">-20/60</DST> `Sanity aura` to repair itself (lower `Sanity` means faster repair, up to 1.5 durability/s) | Has an innate <DST icon="sanity">+3.3/60</DST> `Sanity aura` (stacks with equipment inside the collar's inventory slot) |
+| Soul and light | If [灵魂值] is not full, applies a <DST icon="sanity">-20/60</DST> `Sanity aura` to restore [灵魂值] (lower `Sanity` means faster restoration, up to <DST icon="soul">0.65/s</DST>) | Emits light over a large area at <DST icon="soul">-0.2/s</DST> (does not glow if [灵魂值] is too low) |
+| Restoration bonus | While worn, increases received [灵魂值] restoration (stronger at lower `Sanity`, up to +50%) | While worn, increases received `Sanity` restoration (stronger at lower [灵魂值], up to +50%) |
+
+</div>
+
+### [#电锯惊魂]<DSTIcon icon="dj" />Dreadsaw {#电锯惊魂}
 
 <ItemSummary
   title="Dreadsaw"
@@ -333,7 +352,10 @@ Every collar has **1 inventory slot**, accepting only head equipment.
   - Dismantling [芒芒的尸体] costs 10 durability and yields 1 [芒头], 2 [芒手], 1 [芒身], and 2 [芒腿].
   - Further dismantling [芒芒的肢体] costs 1 durability and yields a `Morsel`.
   - Dismantling raw meat / cooked meat / jerky costs 2/1/3 durability (large cuts become their corresponding small cuts).
-  > Dismantling `Monster Meat` requires the `Uncompromising Mode` mod. Without it, dismantled `Monster Meat` produces no `Monster Morsel`, only **thin air**.
+
+::: tip Dismantling Monster Meat
+Dismantling `Monster Meat` requires the `Uncompromising Mode` mod. Without it, dismantled `Monster Meat` produces no `Monster Morsel`, only **thin air**.
+:::
 
 #### Chainsaw Upgrades {#电锯升级}
 Give it the specified items to obtain three upgrades, which can stack with one another:
@@ -361,7 +383,7 @@ Give it the specified items to obtain three upgrades, which can stack with one a
 Give Pure Horror to the chainsaw to activate [电锯轰鸣]: consecutive hits stack damage, while pausing attacks or taking hits loses combo stacks. [闪耀刻印] can preserve the combo. See [Revved Up details](/en/mechanics/statuses#def-电锯轰鸣) for duration, decay, and upgrade rules.
 
 
-#### [#分头行动]Head Out<DSTIcon icon="ftxd" /> {#分头行动}
+#### [#分头行动]<DSTIcon icon="ftxd" />Head Out {#分头行动}
 
 After separation, **the player controls the head, while the body acts as a follower**. Both display Ghost Fire visual effects.
 
@@ -385,43 +407,59 @@ After separation, **the player controls the head, while the body acts as a follo
 
 ##### Body: Combat and Equipment {#身体-战斗与装备}
 
+<div class="archive-illustrated">
+
+<MediaCard position="inline" manual
+  src="/videos/ftxd_web.webm"
+  caption="The body attacks a Beefalo herd with a Dreadsaw\nthat has every upgrade,\nwith Mark Mode and Revved Up active" :intrinsic-width="320" :intrinsic-height="240" />
+
+<div class="archive-copy">
+
 - **Equipment**: Inherits the player's hand and body equipment; the player cannot equip either slot while separated.
 - **Stats and attacks**: Inherits Mangem's [兽化] and [怨灵] stats, but its **attack multiplier is halved**, and it deals **splash damage** instead.
 - **Unarmed Beast Form attacks**: Automatic body attacks occur every **8 frames** in Classic mode (**3.75 attacks/sec**) or every **12 frames** in Modern mode (**2.5 attacks/sec**), with ranges of **2.5 / 2**, respectively. See [unarmed attack timing](/en/mechanics/core#beast-combat).
 - **Incoming damage**: Does not lose actual Health; damage received is **converted in full into [灵魂值] loss**.
 - **Aggro and targets**: No unit targets it while it is out of combat. It actively attacks the head's target. If either the head or body enters combat, both count as in combat.
 
+</div>
+</div>
+
 ##### Skill Bonuses {#技能加成}
 
-<div class="archive-rules">
-
-- **[野兽体质]** In [兽化], command the body to perform most work, including chopping, digging, hammering, mining, gathering, and picking up items.
-- **Body work timing**: Chopping, mining, and hammering have a fixed **7-frame** interval (about **4.29 actions/sec**) and perform work on frame **3**, unaffected by combat mode. Digging, gathering, and picking up items use their own actions. See [work details](/en/mechanics/skilltree#mem_skill_instinct_beastly).
-- **[幽灵体质]** During separation, the player's detection radius is further reduced to **5 units**.
-- **[魂魄逸散]** For **1 second** after the body is hit, subsequent incoming damage is **−80%**.
-
-</div>
-
-</div>
-
-<div class="archive-media-pair">
-
-<MediaCard position="inline" manual
-  src="/videos/ftxd_web.webm"
-  caption="The body attacks a Beefalo herd with a Dreadsaw\nthat has every upgrade,\nwith Mark Mode and Revved Up active" :intrinsic-width="320" :intrinsic-height="240" />
+<div class="archive-illustrated">
 
 <MediaCard position="inline" manual
   src="/videos/ftxdgz_web.webm"
   caption="Commanding the body to work during Head Out after learning the skills"
   width="320px" :intrinsic-width="569" :intrinsic-height="320" />
 
+<div class="archive-copy">
+
+<div class="archive-rules">
+
+- **[野兽体质]** In [兽化], command the body to perform most work, including chopping, digging, hammering, mining, gathering, and picking up items.
+- **Body work timing** Chopping, mining, and hammering have a fixed **7-frame** interval (about **4.29 actions/sec**) and perform work on frame **3**, unaffected by combat mode. Digging, gathering, and picking up items use their own actions. See [work details](/en/mechanics/skilltree#mem_skill_instinct_beastly).
+- **[幽灵体质]** During separation, the player's detection radius is further reduced to **5 units**.
+- **[魂魄逸散]** For **1 second** after the body is hit, subsequent incoming damage is **−80%**.
+
 </div>
 
-## [#食物]4. Food and Cooking {#_4-食物与料理}
+</div>
+</div>
+
+</div>
+
+## [#食物]Food and Cooking {#_4-食物与料理}
+
+<div class="section-lead">
+
+[芒芒的肢体] can be eaten directly or cooked into five exclusive dishes; the last table lists items Mangem eats differently.
+
+</div>
 
 Table stats are ordered Hunger, Sanity, Health, and Soul. On narrow screens, scroll horizontally while the name column stays visible.
 
-### [#芒芒的肢体]Mangem's Body Parts<DSTIcon icon="corpse" /> {#芒芒的肢体}
+### [#芒芒的肢体]<DSTIcon icon="corpse" />Mangem's Body Parts {#芒芒的肢体}
 
 <MediaCard position="inline" loading="lazy"
   src="/box_6.webp"

@@ -41,3 +41,14 @@ test('English heading accessibility labels omit canonical IDs and Vue markup', (
   assert.match(result, /aria-label="Permalink to &quot;Ghost Fire&quot;"/)
   assert.doesNotMatch(result, /aria-label="[^\"]*鬼火/)
 })
+
+test('a term is fully marked at its first mention per section; later mentions are quiet, tables always full', () => {
+  const html = md.render([
+    '## 一', '[灵魂值] 与 [灵魂值]', '',
+    '| a |', '| - |', '| [灵魂值] |', '',
+    '### 二', '[灵魂值]',
+  ].join('\n'), { relativePath: 'mechanics/core.md' })
+  const tags = [...html.matchAll(/<DST term="灵魂值"[^>]*>/g)].map(match => match[0])
+  assert.equal(tags.length, 4)
+  assert.deepEqual(tags.map(tag => tag.includes(' repeat')), [false, true, false, false])
+})

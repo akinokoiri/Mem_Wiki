@@ -11,3 +11,21 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# The quick start guide moved from a draft-named URL.
+[[redirects]]
+  from = "/mechanics/lite_draft"
+  to = "/mechanics/quick-start"
+  status = 301
+[[redirects]]
+  from = "/mechanics/lite_draft.html"
+  to = "/mechanics/quick-start"
+  status = 301
+[[redirects]]
+  from = "/en/mechanics/lite_draft"
+  to = "/en/mechanics/quick-start"
+  status = 301
+[[redirects]]
+  from = "/en/mechanics/lite_draft.html"
+  to = "/en/mechanics/quick-start"
+  status = 301

@@ -3,12 +3,14 @@ import LanguageSwitch from './components/LanguageSwitch.vue'
 import './term-preview-events.js'
 import './language-switch-events.js'
 import '@fontsource-variable/noto-sans-sc'
+import '@fontsource/zcool-qingke-huangyou/400.css'
 import './custom.css'
 import './archive.css'
 import './items.css'
 import './enemies.css'
 import './statuses.css'
 import './settings.css'
+import './home.css'
 import CreatureDossier from './components/CreatureDossier.vue'
 import CharacterDossier from './components/CharacterDossier.vue'
 import ComparisonTable from './components/ComparisonTable.vue'
@@ -26,7 +28,10 @@ import HighlightCard from './components/HighlightCard.vue'
 import InteractiveTimeline from './components/InteractiveTimeline.vue'
 import BossCard from './components/BossCard.vue'
 import RepairCalculator from './components/RepairCalculator.vue'
+import PhaseRail from './components/PhaseRail.vue'
+import GestaltZoneDiagram from './components/GestaltZoneDiagram.vue'
 
+import { enemiesMovedAnchors } from '../data/moved-anchors.js'
 import { h, nextTick } from 'vue'
 import { getScrollOffset } from 'vitepress'
 
@@ -34,7 +39,6 @@ export default {
   extends: DefaultTheme,
   Layout() {
     return h(DefaultTheme.Layout, null, {
-      'layout-top': () => h(LanguageSwitch, { homeOnly: true }),
       'nav-bar-content-after': () => h(LanguageSwitch),
       'layout-bottom': () => [h(ReturnCapsule), h(TermPreview)]
     })
@@ -55,6 +59,8 @@ export default {
     app.component('InteractiveTimeline', InteractiveTimeline)
     app.component('BossCard', BossCard)
     app.component('RepairCalculator', RepairCalculator)
+    app.component('PhaseRail', PhaseRail)
+    app.component('GestaltZoneDiagram', GestaltZoneDiagram)
 
     if (typeof window !== 'undefined') {
       let currentActiveUrl = location.href
@@ -103,9 +109,23 @@ export default {
         return pathname.replace(/\.html$/, '').replace(/\/$/, '')
       }
 
-      window.addEventListener('hashchange', triggerHighlight)
+      // The creature chapter was split into entity pages. A deep link to an
+      // anchor that now lives on one of them is forwarded there.
+      const forwardMovedAnchor = () => {
+        const match = location.pathname.match(/^(.*\/mechanics\/)enemies(\.html)?$/)
+        if (!match || !location.hash) return false
+        let anchor
+        try { anchor = decodeURIComponent(location.hash.slice(1)) } catch { return false }
+        const page = enemiesMovedAnchors[anchor]
+        if (!page || document.getElementById(anchor)) return false
+        router.go(`${match[1]}${page}${match[2] || ''}${location.hash}`)
+        return true
+      }
+
+      window.addEventListener('hashchange', () => { if (!forwardMovedAnchor()) triggerHighlight() })
       router.onAfterRouteChanged = () => {
         currentActiveUrl = location.href
+        if (forwardMovedAnchor()) return
         triggerHighlight()
       }
 
@@ -192,7 +212,7 @@ export default {
       })
 
       // trigger on initial load
-      setTimeout(triggerHighlight, 500)
+      setTimeout(() => { if (!forwardMovedAnchor()) triggerHighlight() }, 500)
     }
   }
 }

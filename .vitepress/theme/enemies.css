@@ -25,15 +25,17 @@
 .archive-enemies .vp-doc .energy-table :is(th, td):last-child { width: 136px; }
 .archive-enemies .vp-doc .energy-exclusion { display: block; margin-top: 4px; color: var(--ink-secondary); font-size: 13px; line-height: 1.6; }
 .archive-enemies .vp-doc h5 { margin: 24px 0 12px; font-size: 17px; line-height: 1.5; color: var(--ink-text); }
-/* Creature, phase or usage section, behavior category, then ordinary prose. */
-.archive-enemies .vp-doc :is(.yue-combat, .shadow-combat, .pet-guide, .terror-guide) > h3 { font-size: 28px; }
-.archive-enemies .vp-doc :is(.yue-combat, .shadow-combat, .pet-guide, .terror-guide) > h4 { clear: both; margin: 44px 0 18px; padding-top: 20px; border-top: 1px solid var(--ink-rule); font-size: 24px; }
-.archive-enemies .vp-doc :is(.yue-combat, .shadow-combat, .pet-guide, .terror-guide) h5 { margin: 30px 0 14px; font-size: 20px; line-height: 1.45; font-weight: 700; }
+/* Lurking Terror keeps its nested entry headings on the overview page;
+   the boss and follower pages use the standard archive heading levels. */
+.archive-enemies .vp-doc .terror-guide > h3 { font-size: 28px; }
+.archive-enemies .vp-doc .terror-guide > h4 { clear: both; margin: 44px 0 18px; padding-top: 20px; border-top: 1px solid var(--ink-rule); font-size: 24px; }
+.archive-enemies .vp-doc .terror-guide h5 { margin: 30px 0 14px; font-size: 20px; line-height: 1.45; font-weight: 700; }
 .archive-enemies .vp-doc .shadow-role-table table { min-width: 580px; }
 .archive-enemies .vp-doc .moon-count-table table { min-width: 0; table-layout: fixed; }
 .archive-enemies .vp-doc .moon-count-table :is(th, td) { min-width: 0; white-space: normal; }
-.archive-enemies .vp-doc .shadow-combat .archive-illustrated + h5 { clear: both; }
-.archive-enemies .vp-doc :is(.pet-guide, .terror-guide) .archive-illustrated + h5 { clear: both; }
+.archive-enemies .vp-doc .shadow-combat .archive-illustrated + h3 { clear: both; }
+.archive-enemies .vp-doc .pet-guide .archive-illustrated + h4,
+.archive-enemies .vp-doc .terror-guide .archive-illustrated + h5 { clear: both; }
 .archive-enemies .vp-doc .creature-entry { display: flow-root; }
 .archive-enemies .vp-doc .status-reference { margin: 20px 0; padding: 16px 20px; border: 1px solid var(--ink-line); border-left: 3px solid var(--ink-stroke); background: var(--ink-soft); border-radius: 3px; }
 .archive-enemies .vp-doc .status-reference > :first-child { margin-top: 0; }
@@ -68,9 +70,9 @@
   .creature-traits { grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr); }
 }
 @media (max-width: 639px) {
-  .archive-enemies .vp-doc :is(.yue-combat, .shadow-combat, .pet-guide, .terror-guide) > h3 { font-size: 24px; }
-  .archive-enemies .vp-doc :is(.yue-combat, .shadow-combat, .pet-guide, .terror-guide) > h4 { margin-top: 36px; font-size: 22px; }
-  .archive-enemies .vp-doc :is(.yue-combat, .shadow-combat, .pet-guide, .terror-guide) h5 { font-size: 19px; }
+  .archive-enemies .vp-doc .terror-guide > h3 { font-size: 24px; }
+  .archive-enemies .vp-doc .terror-guide > h4 { margin-top: 36px; font-size: 22px; }
+  .archive-enemies .vp-doc .terror-guide h5 { font-size: 19px; }
   .archive-enemies .vp-doc .creature-dossier { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 16px; }
   .creature-portrait > img { width: 100px; height: 128px; }
   .creature-stats > div { grid-template-columns: 96px minmax(0, 1fr); }
@@ -78,4 +80,52 @@
   .imprint-facts { gap: 12px; padding: 12px; }
   .imprint-facts small { display: block; margin-left: 0; }
   .imprint-links > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+
+/* Overview directory: each dossier page with its portrait. */
+.archive-enemies .vp-doc .creature-directory { margin: 24px 0 8px; }
+.archive-enemies .vp-doc .creature-directory ul { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.archive-enemies .vp-doc .creature-directory li { position: relative; margin: 0; padding: 14px 16px 14px 92px; min-height: 104px; border: 1px solid var(--ink-line); border-radius: 4px; background: var(--ink-surface); color: var(--ink-secondary); font-size: 14px; line-height: 1.6; }
+.archive-enemies .vp-doc .creature-directory li:hover { border-color: var(--ink-stroke); }
+.archive-enemies .vp-doc .creature-directory img { position: absolute; left: 14px; top: 14px; width: 64px; height: 72px; object-fit: contain; }
+.archive-enemies .vp-doc .creature-directory a { display: block; margin-bottom: 4px; color: var(--ink-text); font-size: 20px; font-weight: 800; line-height: 1.3; text-decoration: none; }
+.archive-enemies .vp-doc .creature-directory a::after { content: ""; position: absolute; inset: 0; }
+.archive-enemies .vp-doc .creature-directory a:focus-visible { outline: none; }
+.archive-enemies .vp-doc .creature-directory li:has(a:focus-visible) { outline: 2px solid var(--ink-link); outline-offset: 2px; }
+
+/* Boss phase rail (PhaseRail.vue): health-proportional segments that link to
+   each phase and light up while it is being read. */
+.archive-enemies .vp-doc .phase-rail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin: 24px 0 8px; padding: 14px 0 12px; border-block: 1px solid var(--ink-line); background: var(--ink-paper); }
+.archive-enemies .vp-doc .phase-rail ol,
+.archive-enemies .vp-doc .phase-rail ul { list-style: none; margin: 0; padding: 0; max-width: none; }
+.archive-enemies .vp-doc .phase-rail li { margin: 0; }
+.archive-enemies .vp-doc .phase-rail-phases { flex: 1 1 480px; display: flex; gap: 6px; min-width: 0; }
+.archive-enemies .vp-doc .phase-rail-phases > li { --tone: var(--ink-stroke); flex-basis: 0; min-width: 116px; }
+.archive-enemies .vp-doc .phase-rail-phases > li[data-tone="p1"] { --tone: var(--ink-link); }
+.archive-enemies .vp-doc .phase-rail-phases > li[data-tone="p2"] { --tone: var(--ink-warning); }
+.archive-enemies .vp-doc .phase-rail-phases > li[data-tone="end"] { --tone: var(--ink-danger); }
+.archive-enemies .vp-doc .phase-rail-phases a { display: flex; flex-direction: column; gap: 2px; color: var(--ink-secondary); text-decoration: none; }
+.archive-enemies .vp-doc .phase-rail-bar { display: block; height: 6px; margin-bottom: 7px; border-radius: 3px; background: var(--tone); opacity: .3; transition: opacity .2s; }
+.archive-enemies .vp-doc .phase-rail-label { font-size: 14px; font-weight: 600; line-height: 1.4; }
+.archive-enemies .vp-doc .phase-rail-note { font-size: 12px; line-height: 1.45; color: var(--ink-muted); }
+.archive-enemies .vp-doc .phase-rail-phases a:hover .phase-rail-bar { opacity: .6; }
+.archive-enemies .vp-doc .phase-rail-phases li.is-current .phase-rail-bar { opacity: 1; }
+.archive-enemies .vp-doc .phase-rail-phases li.is-current .phase-rail-label { color: var(--ink-text); font-weight: 700; }
+.archive-enemies .vp-doc .phase-rail-links { flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+.archive-enemies .vp-doc .phase-rail-links a { color: var(--ink-secondary); text-decoration: none; }
+.archive-enemies .vp-doc .phase-rail-links a:hover,
+.archive-enemies .vp-doc .phase-rail-links a.is-current { color: var(--ink-link); text-decoration: underline; text-underline-offset: 3px; }
+.archive-enemies .vp-doc .phase-rail a:focus-visible { outline: 2px solid var(--ink-link); outline-offset: 3px; }
+@media (min-width: 1280px) {
+  .archive-enemies .vp-doc .phase-rail { position: sticky; top: var(--vp-nav-height); z-index: 10; }
+  .archive-enemies .vp-doc .phase-rail.is-stuck { padding: 10px 0 8px; box-shadow: 0 8px 12px -10px rgb(40 30 18 / .25); }
+  .archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-note { display: none; }
+  .archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-bar { margin-bottom: 4px; }
+}
+@media (max-width: 639px) {
+  .archive-enemies .vp-doc .phase-rail-phases { flex-wrap: wrap; }
+  .archive-enemies .vp-doc .phase-rail-phases > li { flex-basis: 100%; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .archive-enemies .vp-doc .phase-rail-bar { transition: none; }
 }

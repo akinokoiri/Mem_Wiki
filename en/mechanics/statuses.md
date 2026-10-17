@@ -11,7 +11,7 @@ next:
   link: /en/mechanics/skilltree
 ---
 
-<div class="archive-eyebrow">Status Dossier <span>04 / Effects and Interactions</span></div>
+<div class="archive-eyebrow">Status Dossier <span>Effects and Interactions</span></div>
 
 # Statuses and Mechanics {#状态与机制}
 
@@ -30,6 +30,12 @@ This page records status effects, durations, stacking, and removal rules. Follow
 
 ## Combat Statuses {#战斗状态}
 
+<div class="section-lead">
+
+[月光灼烧] and [位面实体降格] mostly come from Mangelune's attacks; [魂魄刻印] is detonated by [鬼火], and detonation can yield [闪耀刻印] and recovery; [电锯轰鸣] is the chainsaw's timed combo.
+
+</div>
+
 <section class="status-entry">
 
 ### [#月光灼烧]Lunar Burn {#月光灼烧}
@@ -43,7 +49,7 @@ Lasts **3 seconds**, with a base damage rate of **10 points/second**, applied at
 - **Sanity restoration**: Targets with a Sanity stat recover **3 Sanity every 0.2 seconds**.
 - **Reapplication**: Recalculates damage and refreshes the duration to **3 seconds**, without adding separate burn stacks.
 
-Sources include [芒伊月]'s [虚影侵蚀区], [月能激光], certain melee attacks, and [敌意虚影·启迪]. See [Mangelune Combat](/en/mechanics/enemies#def-芒伊月) for each move's triggering area and chance.
+Sources include [芒伊月]'s [虚影侵蚀区], [月能激光], certain melee attacks, and [敌意虚影·启迪]. See [Mangelune Combat](/en/mechanics/yue#def-芒伊月) for each move's triggering area and chance.
 
 </section>
 
@@ -59,7 +65,7 @@ Lasts **12 seconds**, or **18 seconds** if the target's own planar defense plus 
 - **Without planar-entity resistance**: Incoming combat damage **+20%**.
 - **Non-player creatures**: Applies **3 seconds** of panic / shadow panic.
 - **Additional effects on Mangelune**: Disables damage reflection from Bramble Husk, Brightshade Armor, and Brambleshade Armor; disables charging on W.A.R.B.I.S. Armor and Glassmail; halves received restoration.
-- **Planar Entity Ripple**: When Mangelune or its friendly follower hits another target, it can remove its own downgrade and spread it to surrounding targets. See [Enemies and Followers](/en/mechanics/enemies#位面实体涟漪) for each one's eligible spread targets.
+- **Planar Entity Ripple**: When Mangelune or its friendly follower hits another target, it can remove its own downgrade and spread it to surrounding targets. See [Enemies and Followers](/en/mechanics/followers#位面实体涟漪) for each one's eligible spread targets.
 
 Sources include [天基激光] and [敌意虚影·启迪].
 
@@ -256,6 +262,12 @@ See [Chainsaw Upgrades](/en/mechanics/items#电锯升级) for activation, crafti
 
 ## Death and Resurrection {#死亡与复活}
 
+<div class="section-lead">
+
+Resurrection leaves two penalties: [灵魂震荡] lowers the three stat caps and recovers over time; [灵魂裂痕] lowers the Soul cap and is repaired by the [灵魂池]. Out-of-combat projection leaves only a small rift; resurrecting during [死亡回归] avoids the shock.
+
+</div>
+
 <section class="status-entry">
 
 ### [#灵魂震荡]Soul Shock {#灵魂震荡}
@@ -315,6 +327,12 @@ See [Death Return](/en/mechanics/core#def-死亡回归) for activation and resur
 
 ## Food and Factions {#食物与阵营}
 
+<div class="section-lead">
+
+Eating raw in [兽化] can cause [食物中毒]; the rest are timed buffs from exclusive dishes or special foods, mostly lasting half a day to a day, and eating again refreshes the duration.
+
+</div>
+
 <section class="status-entry">
 
 ### [#食物中毒]Food Poisoning {#食物中毒}
@@ -340,15 +358,23 @@ Randomly applies one of the following for **10 seconds**: <DST icon="hunger">Hun
 
 </section>
 
-<section class="status-entry">
+### Food Buffs at a Glance {#食物增益一览}
 
-### [#体温恒定]Constant Body Temp {#体温恒定}
+<div class="archive-stack-table">
 
-Gained from [热心肠血冻] for **300 seconds**. Body temperature is restricted to **20–50 degrees** while active; the original temperature range returns afterward.
+| Status | Source | Duration | Effect |
+| :--- | :--- | :--- | :--- |
+| [#体温恒定][体温恒定] | Eat [热心肠血冻] | **300 seconds** | Body temperature is restricted to **20–50 degrees** |
+| [暗影臣民] | Eat [凉拌脑花] | **300 seconds** | Related shadow creatures stay neutral; immunity to [暗影观察者]; continuous Sanity drain |
+| [#强壮搬运][强壮搬运] | Eat [星期四特惠套餐] | **480 seconds (1 day)** | Removes movement penalties caused by carrying heavy objects |
+| [#工作高效][工作高效] | Eat [红烧芒肘] | **240 seconds (half a day)** | Vanilla work buff: chopping, mining, and hammering efficiency becomes **2 times** normal |
+| [暗影协同] | Eat Dreadstone after learning [本源协调] | **480 seconds (1 day)** | Grants Shadow alignment; mutually exclusive with [虚影协同] |
+| [虚影协同] | Eat Pure Brilliance after learning [本源协调] | **480 seconds (1 day)** | Grants Lunar alignment; mutually exclusive with [暗影协同] |
+| [三个灵魂] | Eat [被侵蚀的虚影] | **480 seconds (1 day)** | Grants both Lunar and Shadow faction tags; related bosses and creatures stay neutral |
 
-Eating it again refreshes the duration to **300 seconds**. The status-panel countdown may end early; the actual effect lasts 300 seconds.
+</div>
 
-</section>
+Eating any of them again refreshes the duration; afterward the original temperature range, heavy-object slowdown, or work efficiency returns. The status-panel countdown may not match the actual effect: Constant Body Temp and Shadow Subjects may end early, and High Efficiency may last longer. Use the durations in the table as the reference. See [Food Recipes](/en/mechanics/items#料理配方) for recipes and stat restoration on eating; statuses with detailed entries follow below.
 
 <section class="status-entry">
 
@@ -361,26 +387,6 @@ Gained from [凉拌脑花] for **300 seconds**.
 - Eating it again refreshes the duration. On expiry, the associated tag and Sanity modifier are removed.
 
 The status-panel countdown may end early; the actual effect lasts **300 seconds**.
-
-</section>
-
-<section class="status-entry">
-
-### [#强壮搬运]Strong Porter {#强壮搬运}
-
-Gained from [星期四特惠套餐] for **480 seconds (1 day)**. Removes movement penalties caused by carrying heavy objects. Eating it again refreshes the duration; normal heavy-object slowdown returns afterward.
-
-</section>
-
-<section class="status-entry">
-
-### [#工作高效]High Efficiency {#工作高效}
-
-The vanilla work buff gained from [红烧芒肘], lasting **240 seconds (half a day)**. Chopping, mining, and hammering efficiency becomes **2 times** normal. Gaining it again refreshes the duration; original work efficiency returns afterward.
-
-The status-panel countdown may last longer than the actual effect. Use the 240-second effect duration as the reference.
-
-See [Food Recipes](/en/mechanics/items#料理配方) for recipes and stat restoration on eating.
 
 </section>
 
@@ -423,23 +429,18 @@ See [Items and Food](/en/mechanics/items#芒伊木特殊可食用物品) for spe
 
 ## Forms and Followers {#形态与随从}
 
-<section class="status-entry">
+<div class="section-lead">
 
-### [#兽化身躯]Beast Form {#兽化身躯}
+These statuses are only status-panel indicators, showing whether a form is active and how much time a follower has left; the detailed rules live on their own pages.
 
-Persists after pressing V to enter [兽化], ending when you leave the form or die.
-
-See [Beast Form](/en/mechanics/core#def-兽化) for detailed effects.
-
-</section>
+</div>
 
 <section class="status-entry">
 
-### [#怨灵身躯]Wraith Mode {#怨灵身躯}
+### Beast Form · Wraith Mode {#兽化身躯}
 
-Persists after removing [封印项圈] to enter [怨灵]. Put the collar back on to exit.
-
-See [Wraith Mode](/en/mechanics/core#def-怨灵) for detailed effects.
+- [#兽化身躯]**Beast Form**: Persists after pressing V to enter [兽化], ending when you leave the form or die. See [Beast Form](/en/mechanics/core#def-兽化) for detailed effects.
+- [#怨灵身躯]**Wraith Mode**: Persists after removing [封印项圈] to enter [怨灵]. Put the collar back on to exit. See [Wraith Mode](/en/mechanics/core#def-怨灵) for detailed effects.
 
 </section>
 
@@ -468,7 +469,7 @@ The status panel shows the remaining melee duration of the [友善的芒伊月] 
 - Uses triple strikes and jumping slashes during this time. The weapon is not lost from durability depletion and cannot be disarmed by roars.
 - **The weapon is destroyed when the infusion ends**, and the follower returns to ranged mode. Replacing or losing the linked bond item updates the status display to match the bond.
 
-See [Follower Attack Modes](/en/mechanics/enemies#yue-pet-combat) for infusion, Enlightened Crown changes, and melee behavior.
+See [Follower Attack Modes](/en/mechanics/followers#yue-pet-combat) for infusion, Enlightened Crown changes, and melee behavior.
 
 </section>
 
@@ -478,27 +479,27 @@ See [Follower Attack Modes](/en/mechanics/enemies#yue-pet-combat) for infusion, 
 
 The temporary equipment status [友善的芒伊月] gains from an Enlightened Supply Drop Pod. Equipment lasts **240 seconds**. The status panel shows the bound follower's remaining equipment duration; temporary equipment is removed on expiry. Equipment side effects may also draw Lunar Lasers.
 
-See [Orbital Reinforcement Command](/en/mechanics/enemies#yue-pet-supply) for summon costs, pod activation, and equipment risks.
+See [Orbital Reinforcement Command](/en/mechanics/followers#yue-pet-supply) for summon costs, pod activation, and equipment risks.
 
 </section>
 
 ## Cooldowns and Lockdown {#冷却与封锁}
 
-<section class="status-entry">
+<div class="section-lead">
 
-### [#死亡回归冷却]Death Return Cooldown {#死亡回归冷却}
+[死亡回归冷却] and [花期未至] are personal cooldowns, while [位面封锁] is a parasitism cooldown for the whole world.
 
-Begins after activating [死亡回归]. Defaults to **3360 seconds (7 days)**, adjustable in [Mod Settings](/en/mechanics/settings#模组设置补充). Cannot activate again until the cooldown ends. Press X in normal or Wraith Mode to check the remaining time.
+</div>
 
-</section>
+<div class="archive-stack-table">
 
-<section class="status-entry">
+| Cooldown | Trigger | Default duration | Scope | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| [#死亡回归冷却][死亡回归冷却] | Activating [死亡回归] | **3360 seconds (7 days)**, adjustable in [Mod Settings](/en/mechanics/settings#模组设置补充) | Personal | Cannot activate again until the cooldown ends; press X in normal or Wraith Mode to check the remaining time |
+| [#花期未至][花期未至] | [落叶归根] successfully creates [归途之花] | **480 seconds (1 day)** | Personal | No cooldown is consumed if no valid landing point exists nearby or spawning fails |
+| [位面封锁] | A [位面寄生] boss spawns | **10 days**, adjustable in mod settings | Current world | Forest and cave worlds have independent timers; see below |
 
-### [#花期未至]Awaiting Bloom {#花期未至}
-
-A **480-second (1-day)** cooldown after [落叶归根] successfully creates [归途之花]. No cooldown is consumed if no valid landing point exists nearby or spawning fails.
-
-</section>
+</div>
 
 <section class="status-entry">
 
@@ -517,6 +518,12 @@ See [Planar Parasitism](/en/mechanics/enemies#def-位面寄生) for parasitism c
 <span id="伤害与催眠机制" class="dst-anchor"></span>
 
 ## Vanilla Mechanics {#原版机制}
+
+<div class="section-lead">
+
+These mechanics already exist in the base game, and this mod layers effects on top of them; understanding them first shows what the related statuses are actually worth.
+
+</div>
 
 <section class="status-entry">
 
@@ -559,7 +566,16 @@ Vanilla creatures usually check targets on their own **target-search cycle**: se
 - **Checked whenever selected**: The chance neither shortens nor extends the search cycle, nor guarantees that the enemy will continue ignoring you on later checks.
 - **Existing aggro remains**: This mod's chance-based ignoring only applies if you are not the enemy's current target. It cannot automatically make an enemy already targeting you stop pursuit. Attacking, hit-induced aggro, or other target-assignment methods may still cause combat.
 
-This mod's [捕猎姿态] gives ordinary enemies a **40%** chance to ignore you. [隐藏本能] Level I / II raises this to **50% / 60%**. Bosses and epic creatures are unaffected by this chance. Reducing **detection radius** is a separate check: candidates outside the concealment radius are excluded outright, without relying on this random roll.
+Ignore chances provided by this mod:
+
+| Condition | Ordinary enemies' ignore chance |
+| :--- | :--- |
+| [捕猎姿态] | **40%** |
+| [隐藏本能] Level I | **50%** |
+| [隐藏本能] Level II | **60%** |
+| Bosses and epic creatures | Unaffected by this chance |
+
+Reducing **detection radius** is a separate check: candidates outside the concealment radius are excluded outright, without relying on this random roll.
 
 See [Hunt](/en/mechanics/core#beast-hunt) for Hunting Stance and skill bonuses.
 
@@ -595,7 +611,7 @@ When Maxwell is near a Duelist or its attack target, his total equipment Shadow 
 
 #### This Mod: Friendly Mangmire {#本模组-友善的荒尹沐}
 
-Shadow Level also affects the durability costs of [友善的荒尹沐]'s summons and infusions, and grants damage reduction to summoned shadows and bodies. See [Durability Costs and Shadow Level](/en/mechanics/enemies#人偶武装·收集) and the [Shadow Dossier](/en/mechanics/enemies#shadow-pet-minion-behavior) for the rules.
+Shadow Level also affects the durability costs of [友善的荒尹沐]'s summons and infusions, and grants damage reduction to summoned shadows and bodies. See [Durability Costs and Shadow Level](/en/mechanics/followers#人偶武装·收集) and the [Shadow Dossier](/en/mechanics/followers#shadow-pet-minion-behavior) for the rules.
 
 For more on Maxwell's Duelists, see the [English Wiki](https://dontstarve.wiki.gg/wiki/Shadow_Puppet/DST#Shadow_Duelist) or [Chinese Wiki](https://dontstarve.huijiwiki.com/wiki/暗影傀儡).
 

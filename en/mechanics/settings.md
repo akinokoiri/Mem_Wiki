@@ -9,7 +9,7 @@ prev:
 next: false
 ---
 
-<div class="archive-eyebrow">Mod Settings <span>06 / Customization & Balance</span></div>
+<div class="archive-eyebrow">Mod Settings <span>Customization & Balance</span></div>
 
 # Mod Settings {#五、-模组设置}
 
@@ -214,7 +214,7 @@ These settings adjust Bosses created by [位面寄生]. Special enhancements can
 
 During Planar Lockdown, Lurking Terror spawn chance and random planar enhancements are also affected. See [位面封锁].
 
-### Mangelune<DSTIcon icon="yue" /> {#芒伊月}
+### <DSTIcon icon="yue" />Mangelune {#芒伊月}
 
 <ComparisonTable label-id="芒伊月">
 
@@ -237,7 +237,7 @@ At the default healing multiplier, the hand-rubbing cooldown restores **10 Healt
 
 Raising the probability allows [芒伊月]'s laser support to additionally trigger [启迪陷阱空袭]. The number of players participating in combat affects reinforcement numbers. The finishing laser at the end of the near-death phase does not trigger it.
 
-See [Mangelune: Orbital Deployment](/en/mechanics/enemies#moon-order-66) for triggers, player counting, and exceptions.
+See [Mangelune: Orbital Deployment](/en/mechanics/yue#moon-order-66) for triggers, player counting, and exceptions.
 
 </ShowcaseBlock>
 
@@ -247,7 +247,7 @@ See [Mangelune: Orbital Deployment](/en/mechanics/enemies#moon-order-66) for tri
 
 Enhances [芒伊月]'s multi-player attacks, including multi-target Gestalt Fields and laser targeting, melee area attacks, and enhanced Glassmail fragments.
 
-See [Mangelune: Total War](/en/mechanics/enemies#moon-total-war) for target caps, hit rules, and equipment changes for each attack.
+See [Mangelune: Total War](/en/mechanics/yue#moon-total-war) for target caps, hit rules, and equipment changes for each attack.
 
 </ShowcaseBlock>
 
@@ -257,11 +257,11 @@ See [Mangelune: Total War](/en/mechanics/enemies#moon-total-war) for target caps
 
 When enabled, [芒伊月]'s [天基激光] leaves damage-over-time and sleep zones. **The original path remains dangerous after the laser has passed.** The warning arrows showing the sweep direction are also disabled.
 
-Player-summoned lasers do not leave scorched tiles, but their warning arrows are also disabled. See [Mangelune: Moonscorched Earth](/en/mechanics/enemies#moon-scorched-earth) for duration and affected targets.
+Player-summoned lasers do not leave scorched tiles, but their warning arrows are also disabled. See [Mangelune: Moonscorched Earth](/en/mechanics/yue#moon-scorched-earth) for duration and affected targets.
 
 </ShowcaseBlock>
 
-### Mangmire<DSTIcon icon="shadowmem" /> {#荒尹沐}
+### <DSTIcon icon="shadowmem" />Mangmire {#荒尹沐}
 
 <ComparisonTable label-id="荒尹沐">
 
@@ -278,7 +278,7 @@ Player-summoned lasers do not leave scorched tiles, but their warning arrows are
 
 </ComparisonTable>
 
-Increasing the main body's or shadows' maximum Health increases the amount of Health they can lose. When these units detonate [魂魄刻印], its base damage uses the **detonator's missing Health**. Health adjustments may therefore also change their offensive threat. See [Mangmire: Soul Mastery](/en/mechanics/enemies#特殊机制-灵魂驾驭) for these interactions.
+Increasing the main body's or shadows' maximum Health increases the amount of Health they can lose. When these units detonate [魂魄刻印], its base damage uses the **detonator's missing Health**. Health adjustments may therefore also change their offensive threat. See [Mangmire: Soul Mastery](/en/mechanics/shadowmem#特殊机制-灵魂驾驭) for these interactions.
 
 At a healing multiplier of 1, P1 restores **5%** of maximum Health every 5 seconds out of combat, P2 restores **5 Health per second**, and each Woven Nightmare self-destruction heals **50 Health**. All three scale with the healing multiplier.
 
@@ -288,7 +288,7 @@ At a healing multiplier of 1, P1 restores **5%** of maximum Health every 5 secon
 
 When Ghost Fire from [荒尹沐]'s side hits an enemy target such as a player, it has the configured chance to spawn **1 [沐尹荒]** near the target. This shadow acts independently of normal formation commands.
 
-The effect does not trigger when Ghost Fire hits and is absorbed by an ally on Mangmire's side. See [Mangmire: Soul Echo](/en/mechanics/enemies#shadow-soul-echo) for tracking and ranged-counter hit rules.
+The effect does not trigger when Ghost Fire hits and is absorbed by an ally on Mangmire's side. See [Mangmire: Soul Echo](/en/mechanics/shadowmem#shadow-soul-echo) for tracking and ranged-counter hit rules.
 
 </ShowcaseBlock>
 
@@ -298,7 +298,7 @@ The effect does not trigger when Ghost Fire hits and is absorbed by an ally on M
 
 When [荒尹沐]'s main form, P2 head, body, or P2 shadows take a qualifying hit, they have the configured chance to fire extra [鬼火] toward allies that can receive it.
 
-With “Soul Echo” also enabled, extra Ghost Fire from incoming hits may create further shadows if it then hits a player. **Extra Ghost Fire and shadow spawning must still satisfy their own conditions separately.** See [Mangmire: Combat Settings](/en/mechanics/enemies#shadow-settings) for damage thresholds, cooldowns, and exceptions.
+With “Soul Echo” also enabled, extra Ghost Fire from incoming hits may create further shadows if it then hits a player. **Extra Ghost Fire and shadow spawning must still satisfy their own conditions separately.** See [Mangmire: Combat Settings](/en/mechanics/shadowmem#shadow-settings) for damage thresholds, cooldowns, and exceptions.
 
 </ShowcaseBlock>
 
@@ -318,7 +318,7 @@ See [沐尹荒] for shadow invulnerability and targeting rules in each phase, an
 
 When enabled, after [荒尹沐]'s head and body separate in P2, the body can still command **2 additional shadows** to replicate its moves. These shadows do not act independently and differ from the encircling shadows summoned by the head.
 
-While dodging the body's moves, you must also watch the positions of the replicating shadows. See [Mangmire: Combat Settings](/en/mechanics/enemies#shadow-settings) for phase roles and shadow rules.
+While dodging the body's moves, you must also watch the positions of the replicating shadows. See [Mangmire: Combat Settings](/en/mechanics/shadowmem#shadow-settings) for phase roles and shadow rules.
 
 </ShowcaseBlock>
 

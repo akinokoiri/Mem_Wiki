@@ -61,5 +61,5 @@ test('registered mod nouns have summaries instead of falling back to a native ti
   assert.match(getTermPreview('凉拌脑花').description, /暗影臣民/)
   assert.equal(getTermPreview('凉拌脑花').href, '/mechanics/items.html#def-凉拌脑花')
   assert.match(getTermPreview('芒伊月').description, /月亮位面寄生/)
-  assert.equal(getTermPreview('芒伊月').href, '/mechanics/enemies.html#def-芒伊月')
+  assert.equal(getTermPreview('芒伊月').href, '/mechanics/yue.html#def-芒伊月')
 })

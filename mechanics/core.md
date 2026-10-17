@@ -5,7 +5,7 @@ description: 芒伊木的基础属性、灵魂资源、死亡复活代价与三�
 outline: [2, 4]
 prev:
   text: 极速上手
-  link: /mechanics/lite_draft
+  link: /mechanics/quick-start
 next:
   text: 物品与料理
   link: /mechanics/items
@@ -18,7 +18,7 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 
 <header class="archive-profile-heading">
 
-<div class="archive-eyebrow">角色档案 <span>01 / 基础机制</span></div>
+<div class="archive-eyebrow">角色档案 <span>基础机制</span></div>
 <span id="一、-基础属性与常驻机制" class="dst-anchor"></span>
 
 # 芒伊木
@@ -53,9 +53,25 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 </nav>
 
 ## 基础数值系统
+
+<div class="section-lead">
+
+芒伊木在三维之外多了[灵魂值]：它由溢出治疗、技能和料理补充，脱战时能换回生命；她还自带暗影亲和，低理智时会[嘲讽]周围生物。
+
+</div>
+
 ### [#灵魂值系统]灵魂值系统
 
 芒伊木独有的一种属性，可以通过料理、技能或溢出的治疗恢复。[休养死息]统一影响溢出治疗、脱战回血和死亡时剩余生命的转换比例。
+
+<div class="flow-strip" aria-label="灵魂资源流向">
+
+1. 溢出治疗
+2. [灵魂池]
+3. [灵魂值]
+4. 脱战回血
+
+</div>
 
 #### 灵魂池与灵魂值
 
@@ -91,6 +107,8 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 
 #### [#嘲讽]低理智嘲讽
 
+<p class="archive-rule-summary"><span>理智 &lt; <strong>50%</strong></span><span>每 <strong>15～30 秒</strong>判定</span><span><strong>40%</strong> 嘲讽 <strong>20 码</strong>内生物</span><span><strong>10%</strong> 生成潜伏恐惧</span></p>
+
 **`理智值`低于 50%** 时，触发“恐惧具象”判定：
 
 - **频率与范围**：每隔 **15～30 秒**，有 **40%** 概率[嘲讽] **20 码内**（约 3/5 个屏幕）的生物。
@@ -105,9 +123,17 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 
 ## 已死之人：死亡与复活
 
+<div class="section-lead">
+
 芒伊木死亡后不会变成白骨，而是留下 [芒芒的尸体]。你可以随时作祟该尸体复活。
 
+</div>
+
 ### 鬼魂特质与机制
+
+<div class="media-float-section">
+
+<MediaCard position="right" manual src="/mechanics/ghost-map-right-click.png" caption="在鬼魂状态打开地图后右键传送" width="280px" :intrinsic-width="412" :intrinsic-height="252" />
 
 #### 死亡时的资源与变化
 
@@ -115,10 +141,6 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 - **死亡蝴蝶**：普通死亡时有 **20%** 概率从身上出现一只蝴蝶；[灵魂出窍]不触发。
 
 #### 鬼魂移动与传送
-
-<div class="media-float-section">
-
-<MediaCard position="right" manual src="/mechanics/ghost-map-right-click.png" caption="在鬼魂状态打开地图后右键传送" width="280px" :intrinsic-width="412" :intrinsic-height="252" />
 
 鬼魂状态下获得 **+200% 移动速度**，且可以探开未查明的地图区域。
 
@@ -191,7 +213,11 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 
 ## 三重形态研究
 
+<div class="section-lead">
+
 芒伊木拥有三重身份形态：常态为**人类**；按 <kbd>V</kbd> 进入[兽化]；脱下[封印项圈]进入[怨灵]。**兽化与怨灵状态可共存**，见[形态联动与通用能力](#形态联动与通用能力)。
+
+</div>
 
 ### 1. 人类形态
 
@@ -199,7 +225,7 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 
 <section class="beast-guide" aria-label="兽化形态">
 
-### [#兽化]2. 兽化形态 (狐狸)<DSTIcon icon="beast" />
+### [#兽化]<DSTIcon icon="beast" />2. 兽化形态 (狐狸)
 
 芒伊木按 <kbd>V</kbd> 变身为狐狸。兽化擅长移动、空手作战与采集，但有严格的装备限制，食物消耗也更高。
 
@@ -225,6 +251,10 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 | 移动速度 | **+35%** |
 | 减伤 | **+65%** |
 
+- **环境适应**：防水 **+50%**，保暖 **+120**（夏天变为 **−120 隔热**），潮湿度下降速率 **−90%**。
+- **持续消耗与恢复**：自然饱食度流失 **+100%**，即双倍消耗；理智每分钟恢复 **3 点**，属于[理智值修正]。
+- **生物态度**：会被猪人等中立生物视为怪物。[隐藏本能]可改变此效果，见下方[技能加成](#beast-talents)。
+
 #### 空手攻击节奏 {#beast-combat}
 
 [模组设置](/mechanics/settings#基础设置)中的“[兽化状态]战斗模式”默认选用**经典**；修改后需重新加载世界生效。它只影响兽化空手攻击。
@@ -237,10 +267,6 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 以上按每秒 **30 帧**换算，表示动作间隔对应的理论频率。攻击在起手后第 **3 帧**命中；命中后走动可以取消后摇，但仍需等待 **7 帧**攻击冷却。[意识转移]由玩家操控身体，使用表中的玩家节奏。持武器时不使用这套空手节奏。
 
 空手工作另有固定节奏，不随战斗模式切换，见[野兽体质的工作效果](/mechanics/skilltree#mem_skill_instinct_beastly)。
-
-- **环境适应**：防水 **+50%**，保暖 **+120**（夏天变为 **−120 隔热**），潮湿度下降速率 **−90%**。
-- **持续消耗与恢复**：自然饱食度流失 **+100%**，即双倍消耗；理智每分钟恢复 **3 点**，属于[理智值修正]。
-- **生物态度**：会被猪人等中立生物视为怪物。[隐藏本能]可改变此效果，见下方[技能加成](#beast-talents)。
 
 <span id="兽化局限与代价"></span>
 
@@ -367,7 +393,7 @@ $$\text{实际空中飞行速度} = \frac{\text{实际跳跃距离}}{\text{最�
 
 </section>
 
-### [#怨灵]3. 怨灵形态<DSTIcon icon="ghost" />
+### [#怨灵]<DSTIcon icon="ghost" />3. 怨灵形态
 
 脱下 [封印项圈] 即可进入怨灵形态。该形态在低理智下拥有毁灭性的攻击爆发力与自适应战斗恢复，但承受伤害同样剧增。
 

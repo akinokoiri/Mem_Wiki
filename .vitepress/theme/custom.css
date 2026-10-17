@@ -1,86 +1,26 @@
-:root {
-  --vp-font-family-base: "Noto Sans SC Variable", system-ui, sans-serif;
-  /* DST 风格配色 (核心保留) */
-  --vp-c-brand: #b19cd9;
-  --vp-c-brand-light: #c8b9e6;
-  --vp-c-brand-lighter: #dfd6f2;
-  --vp-c-brand-dark: #8e7cc3;
-  --vp-c-brand-darker: #674ea7;
+/* Colour, type and layout tokens live in archive.css. This file keeps the
+   shared VitePress overrides and older components that every page loads. */
 
-  /* 自定义主题变量 (Light Mode - 羊皮纸风格) */
-  --mem-bg: #fdfaf5;
-  --mem-bg-soft: #f4eee1;
-  --mem-bg-mute: #ebe2d0;
-  
-  --mem-text-1: #3d2e2e;
-  --mem-text-2: #5c4a4a;
-  
-  --mem-heading: #5c3a21;
-  --mem-heading-sub: #7d5a44;
-  
-  --mem-border: #dcd1ba;
-  --mem-dot: #dcd1ba;
-  
-  --mem-quote-bg: rgba(220, 209, 186, 0.2);
-  --mem-table-shadow: rgba(92, 58, 33, 0.05);
-  --mem-table-th-text: #fff;
-  
-  --mem-nav-bg: rgba(253, 250, 245, 0.9);
-  
-  --mem-capsule-bg: rgba(92, 58, 33, 0.85);
-  --mem-capsule-bg-hover: rgba(92, 58, 33, 0.95);
-
-  /* 覆盖 VitePress 的基础变量，让它的内置组件也变色 */
-  --vp-c-bg: var(--mem-bg);
-  --vp-c-bg-soft: var(--mem-bg-soft);
-  --vp-c-bg-mute: var(--mem-bg-mute);
-  --vp-c-text-1: var(--mem-text-1);
-  --vp-c-text-2: var(--mem-text-2);
-
-  /* 密度调整核心变量 */
-  --vp-font-size-base: 14px; 
-  --vp-nav-height: 56px;           /* 导航栏高度 */
-
-  /* 布局核心变量 */
-  --vp-sidebar-width: 260px;
-  --vp-layout-max-width: 1560px;
-  --vp-sidebar-item-padding: 8px 12px;
-}
-
-.dark {
-  /* Dark Mode - 暗影/暗黑风格 */
-  --mem-bg: #121212;
-  --mem-bg-soft: #1e1e1e;
-  --mem-bg-mute: #2a2a2a;
-  
-  --mem-text-1: #e4e4e7;
-  --mem-text-2: #a1a1aa; 
-  
-  --mem-heading: #c8b9e6; /* 灵魂紫发光标题 */
-  --mem-heading-sub: #b19cd9;
-  
-  --mem-border: #333333; 
-  --mem-dot: #2a2a2a;    
-  
-  --mem-quote-bg: rgba(177, 156, 217, 0.1); 
-  --mem-table-shadow: rgba(0, 0, 0, 0.5);
-  --mem-table-th-text: #121212;
-  
-  --mem-nav-bg: rgba(18, 18, 18, 0.9);
-  
-  --mem-capsule-bg: rgba(30, 30, 30, 0.85);
-  --mem-capsule-bg-hover: rgba(45, 45, 45, 0.95);
-}
-
-/* ============================================================
-   整体基础样式
-   ============================================================ */
-
+/* Paper grain: a faint, fixed noise layer so large fields of colour read as
+   paper rather than flat fill. It never sits over text contrast decisions. */
 body {
-  background-color: var(--mem-bg);
-  background-image: radial-gradient(var(--mem-dot) 0.5px, transparent 0.5px);
-  background-size: 20px 20px;
+  background-color: var(--ink-paper);
 }
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: var(--ink-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.13 0 0 0 0 0.1 0 0 0 0 0.07 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark body::after {
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.95 0 0 0 0 0.88 0 0 0 0 0.75 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media print { body::after { display: none; } }
 
 /* 自定义滚动条 */
 ::-webkit-scrollbar {
@@ -134,8 +74,6 @@ body {
 
 .vp-doc h1, .vp-doc h2, .vp-doc h3, .vp-doc h4 {
   color: var(--mem-heading);
-  font-family: "Georgia", serif;
-  letter-spacing: 0.02em;
   overflow: hidden;
   display: block;
   clear: none !important;
@@ -360,7 +298,6 @@ body {
 }
 
 .sub-card-title {
-  font-family: "Georgia", serif;
   font-size: 15px;
   font-weight: bold;
   color: var(--mem-heading-sub);
@@ -495,37 +432,9 @@ body {
   visibility: hidden;
 }
 
-/* 高亮流光呼吸特效 (强化版) */
-@keyframes dst-highlight-pulse {
-  0% {
-    background-color: transparent;
-    box-shadow: 0 0 0 rgba(177, 156, 217, 0);
-    outline: 2px solid transparent;
-  }
-  10% {
-    background-color: rgba(177, 156, 217, 0.4);
-    box-shadow: 0 0 30px rgba(177, 156, 217, 0.8);
-    outline: 2px solid #b19cd9;
-    outline-offset: 4px;
-    border-radius: 4px;
-  }
-  70% {
-    background-color: rgba(177, 156, 217, 0.2);
-    box-shadow: 0 0 20px rgba(177, 156, 217, 0.5);
-    outline: 2px solid rgba(177, 156, 217, 0.5);
-    outline-offset: 4px;
-    border-radius: 4px;
-  }
-  100% {
-    background-color: transparent;
-    box-shadow: 0 0 0 rgba(177, 156, 217, 0);
-    outline: 2px solid transparent;
-    outline-offset: 4px;
-  }
-}
-
+/* Target highlight: one calm fade on the focus colour (see archive.css). */
 .dst-highlight-pulse {
-  animation: dst-highlight-pulse 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: ink-target 2.5s ease-out forwards;
   position: relative;
 }
 

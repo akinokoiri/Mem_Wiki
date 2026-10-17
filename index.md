@@ -1,255 +1,72 @@
 ---
 layout: page
 sidebar: false
+pageClass: ink-archive mem-home-page
+title: 芒伊木 Wiki
+description: "《饥荒：联机版》芒伊木模组资料库：形态与灵魂机制、物品与料理、专属 Boss 与随从、全部模组设置。"
 ---
 
 <script setup>
-import { onMounted, onUnmounted } from 'vue'
-
-onMounted(() => {
-  document.documentElement.classList.add('is-home')
-})
-
-onUnmounted(() => {
-  document.documentElement.classList.remove('is-home')
-})
+// The hero field opens the same local search as the nav button.
+const openSearch = () => document.querySelector('#local-search button, .VPNavBarSearch button')?.click()
 </script>
 
-<div class="mem-custom-home">
-  <div class="mem-hero-center">
-    <img src="/names_mem.webp" alt="芒伊木" class="mem-logo" />
-    <p class="mem-home-intro">饥荒：联机版 · 芒伊木模组资料库</p>
-    <div class="mem-links">
-      <!-- 进入 Wiki 的入口 -->
-      <a href="/mechanics/lite_draft" title="极速上手：玩法与开局建议" class="mem-text-link primary">
-        极速上手
-      </a>
-      <a href="/mechanics/core" title="完整详细 WIKI 词条" class="mem-text-link secondary">
-        角色机制
-      </a>
-      <div class="mem-divider-vertical"></div>
-      <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3734900216" target="_blank" title="Steam 创意工坊" class="mem-icon-link">
-        <img src="/steam.svg" alt="Steam" />
-      </a>
-      <a href="https://space.bilibili.com/415674" target="_blank" title="Bilibili" class="mem-icon-link">
-        <img src="/bilibili.svg" alt="Bilibili" />
-      </a>
-    </div>
+<div class="mem-home">
+
+<section class="mem-home-hero" aria-labelledby="mem-home-title">
+  <div class="mem-home-masthead">
+    <h1 id="mem-home-title" class="mem-home-title">芒伊木 Wiki</h1>
+    <p class="mem-home-tagline">《饥荒：联机版》芒伊木模组资料库。兽化与灵魂出窍、死后作祟复活、两只专属 Boss 和它们的随从形态，以及每一项可调设置。</p>
+    <button type="button" class="mem-home-search" aria-label="搜索 Wiki" @click="openSearch">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+      <span>搜索机制、物品、技能、Boss 招式</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <p class="mem-home-start">第一次玩？先读 <a href="/mechanics/quick-start">极速上手</a>，再到 <a href="/mechanics/skilltree">技能树模拟器</a> 试着加点。</p>
   </div>
-  <div class="mem-easter-egg">
-    这是一个首页，并没有什么实质性内容。如果你看到了这个说明，说明你是大笨蛋。
-  </div>
-  <a href="https://www.netlify.com" target="_blank" rel="noopener" class="mem-netlify-badge" title="Deploys by Netlify">
-    <img src="https://www.netlify.com/img/global/badges/netlify-color-accent.svg" alt="Deploys by Netlify" />
-  </a>
+  <img class="mem-home-portrait" src="/mem_card.webp" alt="芒伊木立绘" width="403" height="592" />
+</section>
+
+<nav class="mem-home-index" aria-label="目录">
+  <section>
+    <h2>入门</h2>
+    <ul>
+      <li><a href="/mechanics/quick-start">极速上手</a><span>开局习惯、形态切换与第一次出窍</span></li>
+      <li><a href="/mechanics/skilltree">技能树模拟器</a><span>28 个技能、7 个路径锁，可直接试加点</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>角色与物品</h2>
+    <ul>
+      <li><a href="/mechanics/core">角色机制</a><span>灵魂值、死亡复活与三种形态</span></li>
+      <li><a href="/mechanics/items">物品与料理</a><span>凶宅、尸体、封印项圈与专属料理</span></li>
+      <li><a href="/mechanics/statuses">状态与机制</a><span>灼烧、刻印、震荡与相关原版规则</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>生物</h2>
+    <ul>
+      <li><a href="/mechanics/enemies">敌人与随从</a><span>位面寄生与潜伏恐惧</span></li>
+      <li><a href="/mechanics/yue">芒伊月</a><span>月亮位面 Boss：虚影封路，激光终结</span></li>
+      <li><a href="/mechanics/shadowmem">荒尹沐</a><span>暗影位面 Boss：影子协同，头身分离</span></li>
+      <li><a href="/mechanics/followers">友善随从</a><span>信物指令、工作模式与技能继承</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>设置与常查</h2>
+    <ul>
+      <li><a href="/mechanics/settings">模组设置</a><span>难度预设与全部可调选项</span></li>
+      <li class="mem-home-lookups"><a href="/mechanics/yue#不死暗影">芒伊月的濒死与击杀</a><a href="/mechanics/items#料理配方">料理配方</a><a href="/mechanics/settings#难度预设">难度预设对比</a></li>
+    </ul>
+  </section>
+</nav>
+
+<footer class="mem-home-foot">
+  <span class="mem-home-social">
+    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3734900216" target="_blank" rel="noopener" aria-label="Steam 创意工坊" title="Steam 创意工坊"><img src="/steam.svg" alt="" /></a>
+    <a href="https://space.bilibili.com/415674" target="_blank" rel="noopener" aria-label="作者的 Bilibili 主页" title="作者的 Bilibili 主页"><img src="/bilibili.svg" alt="" /></a>
+  </span>
+  <span class="mem-easter-egg">这是一个首页，并没有什么实质性内容。如果你看到了这个说明，说明你是大笨蛋。</span>
+</footer>
+
 </div>
-
-<style>
-/* 仅在首页挂载时（html 标签带有 .is-home 类）才全局隐藏侧边栏和顶栏，避免 SPA 路由污染 */
-.is-home .VPNav,
-.is-home .VPSidebar,
-.is-home .VPLocalNav {
-  display: none !important;
-}
-
-/* 仅在首页覆盖 VitePress 默认的内容区 padding，实现真正的全屏 */
-.is-home .VPDoc {
-  padding: 0 !important;
-}
-
-.is-home .vp-doc {
-  margin: 0 !important;
-  max-width: none !important;
-}
-
-.is-home .vp-doc > div {
-  margin: 0 !important;
-}
-</style>
-
-<style scoped>
-.mem-custom-home {
-  position: relative;
-  height: 100dvh;
-  min-height: 100svh;
-  padding: 64px 24px 96px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background: radial-gradient(circle at center, #2a2a2a 0%, #151515 60%, #050505 100%);
-  color: #e0e0e0;
-  overflow-y: auto;
-  font-family: "Noto Sans SC Variable", system-ui, sans-serif;
-  width: 100vw;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9999;
-}
-
-.mem-hero-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: min(100%, 760px);
-  gap: 2rem;
-  z-index: 2;
-  animation: float 6s ease-in-out infinite;
-}
-
-.mem-home-intro {
-  margin: 0;
-  color: #c2b9a9;
-  font-size: 14px;
-  letter-spacing: .08em;
-  text-align: center;
-}
-
-.mem-logo {
-  max-width: 85%;
-  width: 480px;
-  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.05)) drop-shadow(0 0 30px rgba(0, 0, 0, 0.9));
-  user-select: none;
-  pointer-events: none;
-}
-
-.mem-links {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.mem-links:hover {
-  opacity: 1;
-}
-
-.mem-text-link {
-  font-size: 0.95rem;
-  font-weight: bold;
-  text-decoration: none;
-  padding: 0.5rem 1.25rem;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  letter-spacing: 1px;
-  font-family: inherit;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-
-.mem-text-link.primary {
-  color: #9dd3c8;
-  border-color: #6fb8ae80;
-  background: #6fb8ae14;
-}
-
-.mem-text-link.primary:hover {
-  color: #fff;
-  border-color: #9dd3c8;
-  background: #6fb8ae30;
-  box-shadow: 0 0 20px #6fb8ae25;
-}
-
-.mem-text-link.secondary {
-  color: #d7cfc1;
-  border-color: rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.02);
-}
-
-.mem-text-link.secondary:hover {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.6);
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
-}
-
-.mem-divider-vertical {
-  width: 1px;
-  height: 22px;
-  background-color: rgba(255, 255, 255, 0.12);
-  margin: 0 0.5rem;
-}
-
-.mem-icon-link {
-  display: inline-block;
-  width: 44px;
-  height: 44px;
-  padding: 6px;
-  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.2s;
-  filter: brightness(0) invert(.8);
-}
-
-.mem-icon-link:hover {
-  transform: scale(1.15) translateY(-2px);
-  filter: brightness(0) invert(1) drop-shadow(0 5px 10px rgba(0,0,0,0.5));
-}
-
-.mem-links a:focus-visible { outline: 2px solid #9dd3c8; outline-offset: 5px; }
-
-.mem-icon-link img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.mem-easter-egg {
-  position: absolute;
-  right: 24px;
-  bottom: 24px;
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.08);
-  font-family: sans-serif;
-  user-select: none;
-  transition: color 0.4s;
-  cursor: help;
-  z-index: 10;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.8);
-}
-
-.mem-easter-egg:hover {
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.mem-netlify-badge {
-  position: absolute;
-  left: 24px;
-  bottom: 24px;
-  opacity: 0.5;
-  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-  z-index: 10;
-  filter: grayscale(100%) brightness(0.8);
-}
-
-.mem-netlify-badge:hover {
-  opacity: 1;
-  transform: translateY(-2px);
-  filter: grayscale(0%) brightness(1) drop-shadow(0 5px 10px rgba(0,0,0,0.5));
-}
-
-.mem-netlify-badge img {
-  height: 32px;
-}
-
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-  100% { transform: translateY(0px); }
-}
-
-@media (max-width: 480px) {
-  .mem-hero-center { gap: 24px; }
-  .mem-links { gap: 12px; max-width: 280px; }
-  .mem-divider-vertical { display: none; }
-  .mem-text-link { justify-content: center; flex: 1 1 110px; }
-  .mem-easter-egg { left: 24px; bottom: 12px; text-align: right; }
-  .mem-netlify-badge { bottom: 44px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mem-hero-center { animation: none; }
-  .mem-custom-home * { transition: none; }
-}
-</style>

@@ -42,12 +42,12 @@
 
         <div v-if="mode === 'new'" class="details-section">
           <div class="detail-card success-card">
-            <div class="card-title text-success">{{ t("👍 修补成功奖励") }}</div>
+            <div class="card-title text-success">{{ t("修补成功奖励") }}</div>
             <div>{{ t("灵魂值:") }} <span class="text-soul">+{{ rewardSoul }}</span></div>
             <div class="card-desc">{{ t("(满溢出时转换为理智值与生命值)") }}</div>
           </div>
           <div class="detail-card failure-card">
-            <div class="card-title text-danger">{{ t("👎 修补失败代价") }}</div>
+            <div class="card-title text-danger">{{ t("修补失败代价") }}</div>
             <div>{{ t("扣除灵魂:") }} <span class="text-danger">-{{ penaltySoul }}</span></div>
             <div class="card-desc">{{ t("灵魂不足扣双倍理智，理智不足扣生命") }}</div>
           </div>
@@ -55,11 +55,11 @@
 
         <div v-else class="details-section">
           <div class="detail-card success-card">
-            <div class="card-title text-success">{{ t("👍 修补成功奖励") }}</div>
+            <div class="card-title text-success">{{ t("修补成功奖励") }}</div>
             <div class="card-desc">{{ t("无属性改变，目标直接恢复 100% 耐久。") }}</div>
           </div>
           <div class="detail-card failure-card">
-            <div class="card-title text-danger">{{ t("👎 修补失败代价") }}</div>
+            <div class="card-title text-danger">{{ t("修补失败代价") }}</div>
             <div>{{ t("扣除理智:") }} <span class="text-danger">-30</span></div>
             <div class="card-desc">{{ t("概率在身边召唤无掉落的恶梦生物") }}</div>
           </div>

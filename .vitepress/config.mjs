@@ -9,11 +9,15 @@ import { termTranslations } from './data/terms-en.js'
 import { wikiFonts } from '../scripts/wiki-fonts.mjs'
 
 const archiveSidebar = [
-  { text: '开始', items: [{ text: '极速上手', link: '/mechanics/lite_draft' }] },
+  { text: '开始', items: [{ text: '极速上手', link: '/mechanics/quick-start' }] },
   { text: '资料', items: [
     { text: '角色机制', link: '/mechanics/core' },
     { text: '物品与料理', link: '/mechanics/items' },
-    { text: '敌人与随从', link: '/mechanics/enemies' },
+    { text: '敌人与随从', link: '/mechanics/enemies', items: [
+      { text: '芒伊月', link: '/mechanics/yue' },
+      { text: '荒尹沐', link: '/mechanics/shadowmem' },
+      { text: '友善随从', link: '/mechanics/followers' }
+    ] },
     { text: '状态与机制', link: '/mechanics/statuses' }
   ] },
   { text: '工具与设置', items: [
@@ -36,7 +40,7 @@ export default defineConfig({
       themeConfig: {
         nav: [
           { text: 'Home', link: '/en/' },
-          { text: 'Quick Start', link: '/en/mechanics/lite_draft' },
+          { text: 'Quick Start', link: '/en/mechanics/quick-start' },
           { text: 'Reference', items: [
             { text: 'Character Mechanics', link: '/en/mechanics/core' },
             { text: 'Items & Food', link: '/en/mechanics/items' },
@@ -46,11 +50,15 @@ export default defineConfig({
           { text: 'Skill Tree', link: '/en/mechanics/skilltree' }
         ],
         sidebar: [
-          { text: 'Start Here', items: [{ text: 'Quick Start', link: '/en/mechanics/lite_draft' }] },
+          { text: 'Start Here', items: [{ text: 'Quick Start', link: '/en/mechanics/quick-start' }] },
           { text: 'Reference', items: [
             { text: 'Character Mechanics', link: '/en/mechanics/core' },
             { text: 'Items & Food', link: '/en/mechanics/items' },
-            { text: 'Enemies & Followers', link: '/en/mechanics/enemies' },
+            { text: 'Enemies & Followers', link: '/en/mechanics/enemies', items: [
+              { text: 'Mangelune', link: '/en/mechanics/yue' },
+              { text: 'Mangmire', link: '/en/mechanics/shadowmem' },
+              { text: 'Friendly Followers', link: '/en/mechanics/followers' }
+            ] },
             { text: 'Statuses & Systems', link: '/en/mechanics/statuses' }
           ] },
           { text: 'Tools & Settings', items: [
@@ -84,7 +92,7 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
-      { text: '极速上手', link: '/mechanics/lite_draft' },
+      { text: '极速上手', link: '/mechanics/quick-start' },
       { text: '资料', items: [
         { text: '角色机制', link: '/mechanics/core' },
         { text: '物品与料理', link: '/mechanics/items' },
@@ -187,6 +195,28 @@ export default defineConfig({
           }
         }
       })
+      // Each Markdown table cell carries its column heading, so `.archive-stack-table`
+      // can label stacked rows on phones without client-side work.
+      md.core.ruler.after('inline', 'wiki-table-cell-labels', state => {
+        const english = (state.env.relativePath || '').startsWith('en/')
+        const label = source => source
+          .replace(/\[#([^\]]+)\]/g, '')
+          .replace(/<[^>]*>/g, '')
+          .replace(/\[([^\]]+)\]/g, (_, term) => english ? (termTranslations[term] || term) : (termDisplayNamesZh[term] || term))
+          .replace(/[*_`]/g, '').trim()
+        let headings = []
+        let column = 0
+        for (let i = 0; i < state.tokens.length; i++) {
+          const token = state.tokens[i]
+          if (token.type === 'thead_open') headings = []
+          else if (token.type === 'th_open') headings.push(label(state.tokens[i + 1]?.content || ''))
+          else if (token.type === 'tr_open') column = 0
+          else if (token.type === 'td_open') {
+            if (headings[column]) token.attrSet('data-label', headings[column])
+            column++
+          }
+        }
+      })
       // 注册黑幕 ||文字|| 行内语法插件
       md.inline.ruler.before('emphasis', 'heimu', (state, silent) => {
         const start = state.pos;
@@ -248,7 +278,20 @@ export default defineConfig({
         // 核心正则：匹配 [名词]、[**名词**]、**[名词]**
         const regexNoun = /(?:\*\*)?\[(\*?\*?)([^\]]+?)\1\](?:\*\*)?/g;
 
+        // A term gets its icon and link styling at its first mention in each
+        // h2/h3 section; later mentions stay readable text that still links and
+        // previews. Tables and headings always show the full label.
+        let seenTerms = new Set()
+        let tableDepth = 0
+        let inHeading = false
         state.tokens.forEach(token => {
+          if (token.type === 'heading_open') {
+            inHeading = true
+            if (/^h[1-3]$/.test(token.tag)) seenTerms = new Set()
+          }
+          if (token.type === 'heading_close') inHeading = false
+          if (token.type === 'table_open') tableDepth++
+          if (token.type === 'table_close') tableDepth--
           if (token.type === 'inline') {
             let newChildren = [];
             let inLink = false;
@@ -293,7 +336,9 @@ export default defineConfig({
                     const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
                     const english = (state.env.relativePath || '').startsWith('en/');
                     const label = english ? (termTranslations[noun] || noun) : (termDisplayNamesZh[noun] || noun);
-                    htmlToken.content = `<DST term="${escape(noun)}" icon="${key}">${escape(label)}</DST>`;
+                    const repeat = !inHeading && tableDepth === 0 && seenTerms.has(noun)
+                    if (!inHeading && tableDepth === 0) seenTerms.add(noun)
+                    htmlToken.content = `<DST term="${escape(noun)}" icon="${key}"${repeat ? ' repeat' : ''}>${escape(label)}</DST>`;
                     newChildren.push(htmlToken);
                     
                     lastIndex = endIndex;

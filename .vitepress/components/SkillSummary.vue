@@ -4,7 +4,7 @@ const { t, isEnglish } = useWikiLocale()
 import { computed } from 'vue'
 import { withBase } from 'vitepress'
 import { nounMap } from '../theme/components/icons.js'
-import { skillPresentation, skillTitle, skillIcon, evaluateSkillLock } from '../data/skill-presentation.js'
+import { skillPresentation, skillTitle, skillIcon, evaluateSkillLock, startingSkills } from '../data/skill-presentation.js'
 
 const props = defineProps({
   node: Object, points: Number, learned: Boolean,
@@ -29,6 +29,9 @@ const guide = {
     ['退点', '右键已学节点，或点击“退还此点”；需要保留后续技能的前置。'],
   ],
 }
+
+// Empty state: the skills that need no prerequisite, grouped by branch.
+const startingBranches = startingSkills()
 
 const groupLabel = group => group.skills.length === 1 ? '需要学习'
   : group.min === group.skills.length ? '需要全部学习'
@@ -97,6 +100,17 @@ const groupLabel = group => group.skills.length === 1 ? '需要学习'
       <p class="skill-summary-kicker">{{ t("28 个技能 · 7 个路径锁") }}</p>
       <h2 id="skill-summary-title">{{ t(guide.title) }}</h2>
       <p>{{ t(guide.description) }}</p>
+      <div class="skill-starts">
+        <h3>{{ t("起点技能") }} <span>{{ t("无需前置，可直接学习") }}</span></h3>
+        <div v-for="branch in startingBranches" :key="branch.category" class="skill-start-branch">
+          <p class="skill-group-label">{{ t(branch.category) }}</p>
+          <ul>
+            <li v-for="id in branch.skills" :key="id">
+              <button type="button" class="skill-prerequisite" @click="emit('select', id)"><img :src="withBase(skillIcon(id))" alt="" />{{ t(skillTitle(id)) }}</button>
+            </li>
+          </ul>
+        </div>
+      </div>
       <details class="skill-next">
         <summary>{{ t("鼠标快捷操作") }}</summary>
         <ol class="skill-guide"><li v-for="[action, text] in guide.steps" :key="action"><strong>{{ t(action) }}</strong>{{ isEnglish ? ': ' : '：' }}{{ t(text) }}</li></ol>
@@ -137,7 +151,13 @@ const groupLabel = group => group.skills.length === 1 ? '需要学习'
 .vp-doc .skill-read-more { margin-top: 18px; color: var(--ink-link); font-size: 14px; font-weight: 600; }
 .vp-doc .skill-read-more span { margin-left: 8px; }
 
-.vp-doc .skill-summary > h2 { margin: 0 0 20px; border: 0; padding: 0; font-size: 28px; }
+.vp-doc .skill-summary > h2 { margin: 0 0 14px; border: 0; padding: 0; font-size: 32px; }
+.vp-doc .skill-starts { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--ink-line); }
+.vp-doc .skill-starts h3 { margin: 0 0 6px; padding: 0; border: 0; font-size: 16px; line-height: 1.6; }
+.vp-doc .skill-starts h3 span { margin-left: 8px; color: var(--ink-muted); font-size: 13px; font-weight: 400; }
+.vp-doc .skill-start-branch { margin-top: 10px; }
+.vp-doc .skill-start-branch ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px 12px; padding: 0; margin: 4px 0 0; max-width: none; }
+.vp-doc .skill-start-branch li { margin: 0; }
 .vp-doc .skill-summary > h2::before { display: none; }
 .vp-doc .skill-summary-heading > img { flex-shrink: 0; }
 .dark .vp-doc .skill-summary-heading > img,
