@@ -44,21 +44,21 @@ defineProps({
 <style scoped>
 .boss-strategy-card {
   /* 统一为羊皮纸生存美学配色 */
-  --bc-bg: var(--mem-bg-soft, #fdf6e3);
-  --bc-border: var(--mem-border, #e6dbcc);
-  --bc-text-title: var(--mem-heading, #5c3a21);
-  --bc-text-sub: var(--mem-heading-sub, #7d5a44);
-  --bc-text-main: var(--mem-text-1, #3d2e2e);
-  --bc-panel-bg: rgba(255, 255, 255, 0.45);
-  --bc-shadow: rgba(0, 0, 0, 0.05);
+  --bc-bg: var(--ink-soft);
+  --bc-border: var(--ink-line);
+  --bc-text-title: var(--ink-text);
+  --bc-text-sub: var(--ink-secondary);
+  --bc-text-main: var(--ink-text);
+  --bc-panel-bg: var(--ink-surface);
+  --bc-shadow: var(--ink-shadow);
 
   /* 主题特有配色 (月亮/天体) */
-  --bc-moon-accent: #2980b9;
-  --bc-moon-bg: rgba(52, 152, 219, 0.1);
+  --bc-moon-accent: var(--ink-link);
+  --bc-moon-bg: var(--ink-focus-bg);
   
   /* 主题特有配色 (暗影) */
-  --bc-shadow-accent: #8e44ad;
-  --bc-shadow-bg: rgba(142, 68, 173, 0.1);
+  --bc-shadow-accent: var(--ink-secondary);
+  --bc-shadow-bg: var(--ink-soft);
 
   background: var(--bc-panel-bg);
   border: 1px solid var(--bc-border);
@@ -75,30 +75,9 @@ defineProps({
   transition: transform 0.3s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.3s ease;
 }
 
-.dark .boss-strategy-card {
-  --bc-bg: #1a1a1c;
-  --bc-border: #2a2a2c;
-  --bc-text-title: #e0d4c5;
-  --bc-text-sub: #9e9389;
-  --bc-text-main: #c4bbb0;
-  --bc-panel-bg: rgba(255, 255, 255, 0.02);
-  --bc-shadow: rgba(0, 0, 0, 0.3);
-
-  --bc-moon-accent: #5ab4e6;
-  --bc-moon-bg: rgba(90, 180, 230, 0.15);
-
-  --bc-shadow-accent: #c084fc;
-  --bc-shadow-bg: rgba(192, 132, 252, 0.15);
-}
-
 .boss-strategy-card:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.65);
   box-shadow: 0 8px 20px var(--bc-shadow);
-}
-
-.dark .boss-strategy-card:hover {
-  background: rgba(255, 255, 255, 0.04);
 }
 
 /* 顶部主题细条，进行柔和化改造 */
@@ -162,13 +141,13 @@ defineProps({
 .moon-theme .boss-key-action {
   color: var(--bc-moon-accent);
   background: var(--bc-moon-bg);
-  border-color: rgba(52, 152, 219, 0.2);
+  border-color: color-mix(in srgb, var(--bc-moon-accent) 25%, transparent);
 }
 
 .shadow-theme .boss-key-action {
   color: var(--bc-shadow-accent);
   background: var(--bc-shadow-bg);
-  border-color: rgba(142, 68, 173, 0.2);
+  border-color: color-mix(in srgb, var(--bc-shadow-accent) 25%, transparent);
 }
 
 .boss-guide-content {
@@ -227,7 +206,7 @@ defineProps({
 
 .boss-alert-tucao :deep(code) {
   font-size: 0.85em;
-  background-color: rgba(128, 128, 128, 0.15);
+  background-color: color-mix(in srgb, var(--ink-stroke) 15%, transparent);
   padding: 2px 4px;
   border-radius: 4px;
 }

@@ -87,6 +87,7 @@ defineExpose({
 </script>
 
 <style scoped>
+/* The board keeps the dark in-game skill tree palette in both themes; only the page around it follows the tokens. */
 .skilltree-root { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); align-items: start; gap: 32px; width: 100%; }
 .skill-tree-stage { width: 100%; min-width: 0; border-top: 2px solid var(--ink-stroke); padding-top: 18px; }
 .skill-tree-board { width: 100%; min-width: 0; padding: 18px; border: 1px solid #6b5c47; border-radius: 5px; background: radial-gradient(ellipse at 45% 0%, #514536, #322c25 85%); box-shadow: inset 0 0 0 1px #d4b98914, 0 6px 16px #241d1414; }

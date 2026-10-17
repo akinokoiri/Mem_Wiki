@@ -71,21 +71,21 @@ const props = defineProps({
 /* ================== 变量定义 (适配浅色与暗黑模式) ================== */
 .mechanic-card-wrapper {
   /* 默认与全局主题绑定的羊皮纸生存美学配色 */
-  --mc-bg: var(--mem-bg-soft, #fdf6e3);
-  --mc-border: var(--mem-border, #e6dbcc);
-  --mc-text-title: var(--mem-heading, #5c3a21);
-  --mc-text-sub: var(--mem-heading-sub, #8b7355);
-  --mc-text-main: var(--mem-text-1, #4a3e35);
-  --mc-panel-bg: rgba(255, 255, 255, 0.6);
-  --mc-shadow: rgba(0, 0, 0, 0.08);
+  --mc-bg: var(--ink-soft);
+  --mc-border: var(--ink-line);
+  --mc-text-title: var(--ink-text);
+  --mc-text-sub: var(--ink-secondary);
+  --mc-text-main: var(--ink-text);
+  --mc-panel-bg: var(--ink-surface);
+  --mc-shadow: var(--ink-shadow);
   
-  --mc-pro-accent: #388e3c;
-  --mc-pro-bg: #e8f5e9;
-  --mc-pro-border: #c8e6c9;
+  --mc-pro-accent: var(--ink-tip);
+  --mc-pro-bg: var(--ink-tip-bg);
+  --mc-pro-border: color-mix(in srgb, var(--ink-tip) 25%, transparent);
   
-  --mc-con-accent: #d32f2f;
-  --mc-con-bg: #ffebee;
-  --mc-con-border: #ffcdd2;
+  --mc-con-accent: var(--ink-danger);
+  --mc-con-bg: var(--ink-danger-bg);
+  --mc-con-border: color-mix(in srgb, var(--ink-danger) 25%, transparent);
 
   margin: 35px 0;
   padding: 28px;
@@ -96,20 +96,6 @@ const props = defineProps({
   box-shadow: 0 4px 20px var(--mc-shadow);
   border: 1px solid var(--mc-border);
   transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-}
-
-/* 深色模式适配 (VitePress 默认会在 html 标签上加 .dark) */
-.dark .mechanic-card-wrapper {
-  --mc-panel-bg: rgba(255, 255, 255, 0.02);
-  --mc-shadow: rgba(0, 0, 0, 0.4);
-  
-  --mc-pro-accent: #81c784;
-  --mc-pro-bg: rgba(76, 175, 80, 0.1);
-  --mc-pro-border: rgba(76, 175, 80, 0.2);
-  
-  --mc-con-accent: #e57373;
-  --mc-con-bg: rgba(244, 67, 54, 0.1);
-  --mc-con-border: rgba(244, 67, 54, 0.2);
 }
 
 /* ================== 交互与排版 ================== */
@@ -206,7 +192,7 @@ const props = defineProps({
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 2px var(--mc-shadow);
 }
 
 .badge-pro { 
@@ -264,7 +250,7 @@ const props = defineProps({
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 2px var(--mc-shadow);
   line-height: 1.2;
 }
 
@@ -282,12 +268,12 @@ const props = defineProps({
 
 /* Fix for nested markdown code blocks (e.g., <code>R</code>) */
 :deep(code) {
-  background-color: rgba(128, 128, 128, 0.15);
+  background-color: color-mix(in srgb, var(--ink-stroke) 15%, transparent);
   padding: 2px 6px;
   border-radius: 4px;
   font-family: var(--vp-font-family-mono, monospace);
   font-size: 0.85em;
-  color: var(--vp-c-brand-1, #3498db);
+  color: var(--ink-link);
 }
 :deep(strong), :deep(b) {
   font-weight: 700;

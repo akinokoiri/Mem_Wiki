@@ -18,6 +18,8 @@
   --ink-danger: #9a3226;
   --ink-danger-bg: #f1ddd5;
   --ink-tip: #3e6a35;
+  --ink-tip-bg: #e2e8d3;
+  --ink-shadow: rgb(60 45 25 / .12);
   --ink-font: "Noto Sans SC Variable", system-ui, "Microsoft YaHei", sans-serif;
   /* The cut-paper face is reserved for the site name; headings use the body family. */
   --ink-display: "ZCOOL QingKe HuangYou", "Noto Sans SC Variable", system-ui, sans-serif;
@@ -78,6 +80,8 @@
   --ink-danger: #e0806a;
   --ink-danger-bg: #381e17;
   --ink-tip: #9cc08a;
+  --ink-tip-bg: #222c1b;
+  --ink-shadow: rgb(0 0 0 / .45);
   --ink-grain-opacity: .07;
 }
 
@@ -192,6 +196,8 @@ body:has(.ink-archive) { background: var(--ink-paper); }
   cursor: inherit;
   vertical-align: baseline;
 }
+/* The legacy chip hover (hue gradient, glow, lift) does not apply in running text. */
+.ink-archive .vp-doc .dst-noun:hover { background: none; box-shadow: none; transform: none; }
 .ink-archive .vp-doc .dst-noun.has-link { color: var(--ink-reading-link) !important; font-weight: 400; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink-reading-link) 40%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .ink-archive .vp-doc .dst-noun.has-link:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 .ink-archive .vp-doc .dst-noun:not(.has-link) { font-weight: 600; white-space: nowrap; }
@@ -200,8 +206,8 @@ body:has(.ink-archive) { background: var(--ink-paper); }
 .ink-archive .vp-doc .dst-noun.has-link.is-repeat { color: inherit !important; text-decoration-style: dotted; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
 .ink-archive .vp-doc .dst-noun.has-link.is-repeat:is(:hover, :focus-visible) { color: var(--ink-reading-link) !important; text-decoration-style: solid; text-decoration-color: currentColor; }
 .ink-archive .vp-doc .dst-noun .noun-icon { display: inline-block; width: 1em; height: 1em; margin-inline: .15em; vertical-align: -.15em; transform: none; }
-.dark .ink-archive .vp-doc .noun-icon { filter: drop-shadow(0 0 1px rgb(233 226 211 / .6)); }
-/* A dark backing preserves the white lunar beam's detail at inline icon size. */
+.dark .ink-archive .vp-doc .noun-icon { filter: drop-shadow(0 0 1px color-mix(in srgb, var(--ink-text) 60%, transparent)); }
+/* A fixed dark backing preserves the white lunar beam's detail at inline icon size. */
 .ink-archive .vp-doc :is(.noun-icon, .dst-inline-icon)[src$="/icon_yuebeam.webp"] { background: #52696e; border-radius: 50%; filter: none; }
 .dark .ink-archive .vp-doc :is(.noun-icon, .dst-inline-icon)[src$="/icon_yuebeam.webp"] { background: transparent; filter: none; }
 
@@ -264,6 +270,7 @@ body:has(.ink-archive) { background: var(--ink-paper); }
 .dossier-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
 .dossier-stats > div { --stat-accent: var(--ink-stroke); min-width: 0; padding: 11px 12px 13px; border: 1px solid color-mix(in srgb, var(--ink-line) 78%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--ink-paper) 78%, transparent); transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease; }
 .dossier-stats > div::before { content: ""; display: block; width: 24px; height: 2px; margin-bottom: 9px; border-radius: 2px; background: var(--stat-accent); }
+/* Fixed stat hues echo the in-game health, hunger, sanity and soul meters in both themes. */
 .dossier-stats > div:nth-child(1) { --stat-accent: #a84d48; }
 .dossier-stats > div:nth-child(2) { --stat-accent: #b57b3d; }
 .dossier-stats > div:nth-child(3) { --stat-accent: #b39a42; }
@@ -391,8 +398,7 @@ body:has(.ink-archive) { background: var(--ink-paper); }
 .ink-archive .vp-doc .archive-table-scroll th { background: var(--ink-soft); color: var(--ink-secondary); font-weight: 600; }
 .ink-archive .vp-doc .archive-table-scroll tr:last-child td { border-bottom: 0; }
 .ink-archive .vp-doc .archive-table-scroll :is(th, td):first-child { position: sticky; left: 0; z-index: 1; text-align: left; border-right: 1px solid var(--ink-line); }
-.archive-table.is-scrolled :is(th, td):first-child { box-shadow: 8px 0 8px -8px rgb(0 0 0 / .3); }
-.dark .archive-table.is-scrolled :is(th, td):first-child { box-shadow: 8px 0 8px -8px rgb(0 0 0 / .6); }
+.archive-table.is-scrolled :is(th, td):first-child { box-shadow: 8px 0 8px -8px var(--ink-shadow); }
 .ink-archive .vp-doc .archive-table-note { font-size: 13px; color: var(--ink-secondary); margin-top: 8px; }
 
 /* Headings receive focus after anchor navigation. A slim marker keeps that
@@ -403,7 +409,7 @@ body:has(.ink-archive) { background: var(--ink-paper); }
 }
 .ink-archive .dst-highlight-pulse { animation-name: ink-target; }
 @keyframes ink-target { 0%, 65% { background: var(--ink-focus-bg); } 100% { background: transparent; } }
-.ink-archive .return-capsule { color: var(--ink-text); background: var(--ink-surface); border: 1px solid var(--ink-line); box-shadow: 0 3px 12px #0002; bottom: max(24px, env(safe-area-inset-bottom)); right: 24px; }
+.ink-archive .return-capsule { color: var(--ink-text); background: var(--ink-surface); border: 1px solid var(--ink-line); box-shadow: 0 3px 12px var(--ink-shadow); bottom: max(24px, env(safe-area-inset-bottom)); right: 24px; }
 .ink-archive .return-capsule-main, .ink-archive .return-capsule-close { min-height: 44px; color: inherit; }
 .ink-archive .return-capsule-divider { background: var(--ink-line); }
 .ink-archive:has(.VPSidebar.open) .return-capsule { display: none; }

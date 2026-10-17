@@ -200,6 +200,7 @@ onBeforeUnmount(() => {
 .caster-head, .caster-body { fill: var(--ink-secondary); }
 .caster-label { fill: var(--ink-secondary); font-size: 23px; }
 .actor-disc { fill: var(--ink-soft); stroke: var(--ink-secondary); stroke-width: 2; }
+/* Ally/enemy mid-tones stay legible on either ground; the ghost fire keeps its in-game green. */
 .actor-ally .actor-disc { fill: color-mix(in srgb, #568ba8 12%, var(--ink-paper)); stroke: #568ba8; }
 .actor-enemy .actor-disc { fill: color-mix(in srgb, #b47951 12%, var(--ink-paper)); stroke: #b47951; }
 .actor-letter { fill: var(--ink-text); font-size: 28px; font-weight: 650; }

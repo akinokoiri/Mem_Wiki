@@ -49,35 +49,35 @@ defineProps({
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 2px var(--ink-shadow);
 }
 
 .badge-pro { 
-  background: var(--mc-pro-bg, #e8f5e9); 
-  color: var(--mc-pro-accent, #388e3c); 
-  border: 1px solid var(--mc-pro-border, #c8e6c9); 
+  background: var(--mc-pro-bg, var(--ink-tip-bg)); 
+  color: var(--mc-pro-accent, var(--ink-tip)); 
+  border: 1px solid var(--mc-pro-border, var(--ink-line)); 
   margin-right: 12px;
 }
 
 .badge-con { 
-  background: var(--mc-con-bg, #ffebee); 
-  color: var(--mc-con-accent, #d32f2f); 
-  border: 1px solid var(--mc-con-border, #ffcdd2); 
+  background: var(--mc-con-bg, var(--ink-danger-bg)); 
+  color: var(--mc-con-accent, var(--ink-danger)); 
+  border: 1px solid var(--mc-con-border, var(--ink-line)); 
   margin-right: 12px;
 }
 
 .detail-text {
-  color: var(--mc-text-main, #4a3e35);
+  color: var(--mc-text-main, var(--ink-text));
   flex: 1;
 }
 
 :deep(code) {
-  background-color: rgba(128, 128, 128, 0.15);
+  background-color: color-mix(in srgb, var(--ink-stroke) 15%, transparent);
   padding: 2px 6px;
   border-radius: 4px;
   font-family: var(--vp-font-family-mono, monospace);
   font-size: 0.85em;
-  color: var(--vp-c-brand-1, #3498db);
+  color: var(--ink-link);
 }
 :deep(strong), :deep(b) {
   font-weight: 700;

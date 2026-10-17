@@ -84,8 +84,8 @@ const successChance = computed(() => {
 
 // 成功率的颜色标识
 const successColor = computed(() => {
-  if (mode.value === 'new') return '#4caf50'
-  return successChance.value > 50 ? '#4caf50' : '#f44336'
+  if (mode.value === 'new') return 'var(--ink-tip)'
+  return successChance.value > 50 ? 'var(--ink-tip)' : 'var(--ink-danger)'
 })
 
 // 工具耐久消耗
@@ -129,7 +129,7 @@ const penaltySoul = computed(() => {
 
 .repair-calc:hover {
   border-color: var(--mem-heading-sub);
-  box-shadow: 0 6px 16px rgba(92, 58, 33, 0.08);
+  box-shadow: 0 6px 16px var(--ink-shadow);
 }
 
 .calc-header {
@@ -194,7 +194,7 @@ const penaltySoul = computed(() => {
   width: 100%;
   cursor: pointer;
   margin: 4px 0;
-  accent-color: var(--vp-c-brand, #8e7cc3);
+  accent-color: var(--ink-link);
 }
 
 .slider-labels {
@@ -256,13 +256,13 @@ const penaltySoul = computed(() => {
 }
 
 .success-card {
-  background: rgba(76, 175, 80, 0.06);
-  border-left: 3px solid #4caf50;
+  background: var(--ink-tip-bg);
+  border-left: 3px solid var(--ink-tip);
 }
 
 .failure-card {
-  background: rgba(244, 67, 54, 0.06);
-  border-left: 3px solid #f44336;
+  background: var(--ink-danger-bg);
+  border-left: 3px solid var(--ink-danger);
 }
 
 .card-title {
@@ -271,16 +271,16 @@ const penaltySoul = computed(() => {
 }
 
 .text-success {
-  color: #388e3c;
+  color: var(--ink-tip);
 }
 
 .text-danger {
-  color: #d32f2f;
+  color: var(--ink-danger);
 }
 
 .text-soul {
   font-weight: bold;
-  color: var(--vp-c-brand, #8e7cc3);
+  color: var(--ink-link);
 }
 
 .card-desc {
