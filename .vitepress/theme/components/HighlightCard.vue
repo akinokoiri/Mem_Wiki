@@ -42,16 +42,16 @@ const { t } = useWikiLocale()
 <style scoped>
 .highlight-card-wrapper {
   /* 基础配色，完美契合 custom.css 变量 */
-  --hl-bg: var(--mem-bg-soft, #fdf6e3);
-  --hl-border: var(--mem-border, #e6dbcc);
-  --hl-text-title: var(--mem-heading, #5c3a21);
-  --hl-text-sub: var(--mem-heading-sub, #8b7355);
-  --hl-text-main: var(--mem-text-1, #4a3e35);
-  --hl-panel-bg: rgba(255, 255, 255, 0.4);
-  --hl-shadow: rgba(0, 0, 0, 0.05);
+  --hl-bg: var(--ink-soft);
+  --hl-border: var(--ink-line);
+  --hl-text-title: var(--ink-text);
+  --hl-text-sub: var(--ink-secondary);
+  --hl-text-main: var(--ink-text);
+  --hl-panel-bg: var(--ink-surface);
+  --hl-shadow: var(--ink-shadow);
   
-  --hl-pro-accent: #388e3c;
-  --hl-con-accent: #d32f2f;
+  --hl-pro-accent: var(--ink-tip);
+  --hl-con-accent: var(--ink-danger);
 
   margin: 35px 0;
   padding: 28px;
@@ -62,13 +62,6 @@ const { t } = useWikiLocale()
   box-shadow: 0 4px 20px var(--hl-shadow);
   border: 1px solid var(--hl-border);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.dark .highlight-card-wrapper {
-  --hl-panel-bg: rgba(255, 255, 255, 0.02);
-  --hl-shadow: rgba(0, 0, 0, 0.3);
-  --hl-pro-accent: #81c784;
-  --hl-con-accent: #e57373;
 }
 
 .highlight-card-wrapper:hover {
@@ -197,11 +190,11 @@ const { t } = useWikiLocale()
 }
 
 :deep(code) {
-  background-color: rgba(128, 128, 128, 0.15);
+  background-color: color-mix(in srgb, var(--ink-stroke) 15%, transparent);
   padding: 2px 6px;
   border-radius: 4px;
   font-family: var(--vp-font-family-mono, monospace);
   font-size: 0.85em;
-  color: var(--vp-c-brand-1, #3498db);
+  color: var(--ink-link);
 }
 </style>

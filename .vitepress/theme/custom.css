@@ -208,7 +208,7 @@ body::after {
 
 .vp-doc .item-card:hover {
   border-color: var(--mem-heading-sub);
-  box-shadow: 0 6px 16px rgba(92, 58, 33, 0.08);
+  box-shadow: 0 6px 16px var(--ink-shadow);
 }
 
 /* 按正文实际宽度排版，避免左右导航挤占空间后仍强制双栏。 */
@@ -287,7 +287,7 @@ body::after {
 
 .vp-doc .sub-card:hover {
   border-color: var(--mem-heading-sub);
-  box-shadow: 0 4px 12px rgba(92, 58, 33, 0.04);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--ink-shadow) 50%, transparent);
 }
 
 .vp-doc .sub-card > *:first-child {
@@ -450,14 +450,14 @@ body::after {
   z-index: 1000;
   display: flex;
   align-items: center;
-  background-color: var(--mem-capsule-bg);
+  background-color: var(--ink-surface);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: #fff;
+  color: var(--ink-text);
   border-radius: 30px;
   font-size: 14px;
   font-weight: 500;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px var(--ink-shadow), 0 0 0 1px var(--ink-line);
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   user-select: none;
   overflow: hidden;
@@ -465,8 +465,8 @@ body::after {
 
 .return-capsule:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.2);
-  background-color: var(--mem-capsule-bg-hover);
+  box-shadow: 0 6px 24px var(--ink-shadow), 0 0 0 1px var(--ink-stroke);
+  background-color: var(--ink-soft);
 }
 
 .return-capsule:active {
@@ -483,7 +483,7 @@ body::after {
 }
 
 .return-capsule-main:hover {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: color-mix(in srgb, currentColor 6%, transparent);
 }
 
 .return-capsule-icon {
@@ -501,7 +501,7 @@ body::after {
 .return-capsule-divider {
   width: 1px;
   height: 20px;
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--ink-line);
 }
 
 .return-capsule-close {
@@ -515,7 +515,7 @@ body::after {
 
 .return-capsule-close:hover {
   opacity: 1;
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
 }
 
 @media (max-width: 768px) {
@@ -568,7 +568,7 @@ body::after {
   opacity: 1;
   filter: none;
   border-color: var(--mem-heading-sub);
-  box-shadow: 0 4px 12px rgba(92, 58, 33, 0.04);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--ink-shadow) 50%, transparent);
 }
 
 .vp-doc .sub-card.muted-card .sub-card-title {

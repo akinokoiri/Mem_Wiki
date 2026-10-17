@@ -12,6 +12,7 @@ const feedbackKey = ref(0)
 const applyBerserk = ref(true)
 const numbLevel = ref(0)
 const attackOptions = ref({ customDamage: 100, reductionPercent: 0 })
+// Meter colours match the in-game soul, sanity and health badges.
 const stats = [
   { id: 'soul', label: '灵魂值', max: 150, colour: '#689ca7' },
   { id: 'sanity', label: '理智值', max: 200, colour: '#e87b0f' },

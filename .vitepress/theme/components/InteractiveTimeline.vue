@@ -47,31 +47,19 @@ const steps = [
 <style scoped>
 .timeline-container {
   /* 统一为羊皮纸生存美学配色 */
-  --tl-bg: var(--mem-bg-soft, #fdf6e3);
-  --tl-border: var(--mem-border, #e6dbcc);
-  --tl-text-title: var(--mem-heading, #5c3a21);
-  --tl-text-sub: var(--mem-heading-sub, #7d5a44);
-  --tl-text-main: var(--mem-text-1, #3d2e2e);
-  --tl-panel-bg: rgba(255, 255, 255, 0.45);
-  --tl-shadow: rgba(0, 0, 0, 0.05);
-  --tl-active-bg: rgba(92, 58, 33, 0.08); /* 稍微深一点的木色背景 */
-  --tl-active-border: var(--mem-heading, #5c3a21);
-  --tl-brand: var(--vp-c-brand-1, #b19cd9);
+  --tl-bg: var(--ink-soft);
+  --tl-border: var(--ink-line);
+  --tl-text-title: var(--ink-text);
+  --tl-text-sub: var(--ink-secondary);
+  --tl-text-main: var(--ink-text);
+  --tl-panel-bg: var(--ink-surface);
+  --tl-shadow: var(--ink-shadow);
+  --tl-active-bg: color-mix(in srgb, var(--ink-stroke) 12%, transparent); /* 稍微深一点的木色背景 */
+  --tl-active-border: var(--ink-link);
+  --tl-brand: var(--ink-link);
 
   margin: 30px 0;
   width: 100%;
-}
-
-.dark .timeline-container {
-  --tl-bg: #1a1a1c;
-  --tl-border: #2a2a2c;
-  --tl-text-title: #e0d4c5;
-  --tl-text-sub: #9e9389;
-  --tl-text-main: #c4bbb0;
-  --tl-panel-bg: rgba(255, 255, 255, 0.02);
-  --tl-shadow: rgba(0, 0, 0, 0.3);
-  --tl-active-bg: rgba(177, 156, 217, 0.1);
-  --tl-active-border: var(--vp-c-brand-1, #b19cd9);
 }
 
 .interactive-layout {
@@ -155,7 +143,7 @@ const steps = [
 .timeline-nav-item.active::before {
   background: var(--tl-active-border);
   border-color: var(--tl-bg);
-  box-shadow: 0 0 0 3px rgba(177, 156, 217, 0.3);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tl-active-border) 30%, transparent);
   width: 14px;
   height: 14px;
 }
@@ -250,12 +238,12 @@ const steps = [
 }
 
 .display-card :deep(code) {
-  background-color: rgba(128, 128, 128, 0.15);
+  background-color: color-mix(in srgb, var(--ink-stroke) 15%, transparent);
   padding: 2px 6px;
   border-radius: 4px;
   font-family: var(--vp-font-family-mono, monospace);
   font-size: 0.85em;
-  color: var(--vp-c-brand-1, #3498db);
+  color: var(--ink-link);
 }
 
 /* Vue 过渡动画 */

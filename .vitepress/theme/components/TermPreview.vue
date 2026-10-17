@@ -179,7 +179,7 @@ onUnmounted(() => {
   border-radius: 4px;
   background: var(--ink-paper, var(--vp-c-bg));
   color: var(--ink-text, var(--vp-c-text-1));
-  box-shadow: 0 8px 28px rgb(0 0 0 / .16);
+  box-shadow: 0 8px 28px var(--ink-shadow);
   font: 14px / 1.65 var(--ink-font, var(--vp-font-family-base));
 }
 .term-preview-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
