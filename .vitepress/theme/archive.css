@@ -284,6 +284,15 @@ body:has(.ink-archive) { background: var(--ink-paper); }
 @container dossier-data (min-width: 550px) {
   .dossier-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+/* Beast Form stat tiles reuse the dossier tiles outside the dossier card. */
+.beast-stats { container: beast-stats / inline-size; margin: 16px 0 12px; }
+.ink-archive .vp-doc .beast-stats .dossier-stats { margin: 0 0 10px; }
+.ink-archive .vp-doc .beast-stats .dossier-stats dd { margin: 8px 0 0; }
+.ink-archive .vp-doc .beast-stats .dossier-facts { border-top: 0; padding-top: 0; }
+.beast-stats .dossier-facts > div { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+@container beast-stats (min-width: 550px) {
+  .beast-stats .dossier-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .dossier-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; border-top: 1px solid var(--ink-line); padding-top: 12px; }
 .dossier-facts > div { display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 8px 11px; border: 1px solid color-mix(in srgb, var(--ink-line) 80%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--ink-paper) 72%, transparent); font-size: 13px; }
 .dossier-facts dt { flex: 0 0 auto; color: var(--ink-secondary); }

@@ -236,36 +236,41 @@ Press <kbd>V</kbd> to turn Mangem into a fox. Beast Form excels at movement, una
 
 </nav>
 
-**Entering Beast Form** immediately deducts <DST icon="hunger">20% Hunger</DST>; **leaving Beast Form** immediately deducts <DST icon="sanity">20% Sanity</DST>.
-[封印项圈] can suppress the Sanity loss on leaving: Lv2, Lv3, and [暗项圈] suppress **50%**, while [月项圈] suppresses **100%**.
+Changing in both directions has a cost: entering takes Hunger, leaving takes Sanity, and a [封印项圈] can reduce the Sanity loss on leaving.
+
+<BeastShiftCost />
 
 <span id="兽化数值强化"></span>
 
 #### Stats and Passive Changes {#beast-attributes}
 
-| Stat | Value in Beast Form |
-| :--- | :--- |
-| Attack multiplier | **1.0** |
-| Unarmed damage | **30** |
-| Unarmed attack range | Classic: **2.5**; Modern: **2** |
-| Unarmed attack speed | Depends on combat mode and who controls the body; see below |
-| Movement speed | **+35%** |
-| Damage reduction | **+65%** |
+<div class="beast-stats">
+<dl class="dossier-stats">
+<div><dt>Unarmed damage</dt><dd><img src="/icons/icon_damage.webp" alt="" width="28" height="28" />30</dd></div>
+<div><dt>Hunger drain</dt><dd><img src="/icons/icon_hunger.webp" alt="" width="28" height="28" />×2</dd></div>
+<div><dt>Movement speed</dt><dd>+35%</dd></div>
+<div><dt>Damage reduction</dt><dd>+65%</dd></div>
+</dl>
+<dl class="dossier-facts">
+<div><dt>Attack multiplier</dt><dd>1.0</dd></div>
+<div><dt>Unarmed attack range</dt><dd>Classic 2.5 / Modern 2</dd></div>
+<div><dt>Unarmed attack speed</dt><dd>See attack timing below</dd></div>
+</dl>
+</div>
+
+Unarmed damage, damage reduction, and the Hunger drain multiplier are defaults and can be changed in [Mod Settings](/en/mechanics/settings#基础设置).
 
 - **Environmental adaptation**: Waterproofing **+50%**, insulation **+120** (becomes **−120 summer insulation** in summer), and wetness reduction rate **−90%**.
-- **Ongoing drain and recovery**: Natural Hunger drain **+100%**, meaning double consumption; recover **3 Sanity per minute**, a [理智值修正].
+- **Sanity recovery**: Recover **3 Sanity per minute**, a [理智值修正].
 - **Creature reactions**: Neutral creatures such as Pigs regard her as a monster. [隐藏本能] can change this; see [Skill Bonuses](#beast-talents) below.
 
 #### Unarmed Attack Timing {#beast-combat}
 
 “[Beast Form] Combat Mode” in [Mod Settings](/en/mechanics/settings#基础设置) defaults to **Classic**. Reload the world after changing it. It affects only unarmed attacks in Beast Form.
 
-| Combat mode | Unarmed attack range | Player holding F | Automatic body attacks during ordinary Head Out | Player recovery cancels |
-| :--- | :--- | :--- | :--- | :--- |
-| Classic (default) | 2.5 | Every 12 frames; 2.5 attacks/sec | Every 8 frames; 3.75 attacks/sec | At best every 7 frames; about 4.29 attacks/sec |
-| Modern | 2 | Every 9 frames; about 3.33 attacks/sec | Every 12 frames; 2.5 attacks/sec | At best every 7 frames; about 4.29 attacks/sec |
+<BeastAttackRhythm />
 
-These theoretical rates are calculated at **30 frames per second** from the action intervals. Attacks hit on frame **3** after starting. Moving after the hit cancels recovery, but the **7-frame** attack cooldown still applies. During [意识转移], the player controls the body and uses the player timing in the table. Equipped weapons do not use this unarmed timing.
+Attacks hit on frame **3** after starting. Moving after the hit cancels recovery, but the **7-frame** attack cooldown still applies. During [意识转移], the player controls the body and uses the player timing in the chart above. Equipped weapons do not use this unarmed timing.
 
 Unarmed work has a separate fixed interval unaffected by combat mode; see [Beastly Instinct's work effects](/en/mechanics/skilltree#mem_skill_instinct_beastly).
 
@@ -274,7 +279,9 @@ Unarmed work has a separate fixed interval unaffected by combat mode; see [Beast
 
 #### Equipment Restrictions {#beast-equipment}
 
-Cannot use **hand equipment** or most **body / head equipment that covers the ears**. Backpacks, shirts, and open hats such as Straw Hats and Garlands can still be worn.
+Nothing can be equipped in the hand slot; the body and head slots accept only the items below. On transforming, anything else is moved back to the inventory.
+
+<BeastEquipSlots />
 
 Being wearable does not mean every effect works:
 

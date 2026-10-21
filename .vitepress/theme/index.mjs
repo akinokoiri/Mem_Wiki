@@ -30,6 +30,9 @@ import BossCard from './components/BossCard.vue'
 import RepairCalculator from './components/RepairCalculator.vue'
 import PhaseRail from './components/PhaseRail.vue'
 import GestaltZoneDiagram from './components/GestaltZoneDiagram.vue'
+import BeastShiftCost from './components/BeastShiftCost.vue'
+import BeastAttackRhythm from './components/BeastAttackRhythm.vue'
+import BeastEquipSlots from './components/BeastEquipSlots.vue'
 
 import { enemiesMovedAnchors } from '../data/moved-anchors.js'
 import { h, nextTick } from 'vue'
@@ -61,6 +64,9 @@ export default {
     app.component('RepairCalculator', RepairCalculator)
     app.component('PhaseRail', PhaseRail)
     app.component('GestaltZoneDiagram', GestaltZoneDiagram)
+    app.component('BeastShiftCost', BeastShiftCost)
+    app.component('BeastAttackRhythm', BeastAttackRhythm)
+    app.component('BeastEquipSlots', BeastEquipSlots)
 
     if (typeof window !== 'undefined') {
       let currentActiveUrl = location.href
