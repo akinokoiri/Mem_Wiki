@@ -148,7 +148,8 @@ onUnmounted(() => window.removeEventListener('hashchange', syncHash))
 .skill-details { min-width: 0; border-top: 2px solid var(--ink-stroke); }
 .skill-detail-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 24px 0; }
 .ink-archive .vp-doc .skill-detail-heading h2 { margin: 0; padding: 0; border: 0; font-size: 30px; }
-.ink-archive .vp-doc .skill-detail-heading h2::before { display: none; }
+.ink-archive .vp-doc .skill-detail-heading h2::before,
+.ink-archive .vp-doc .skill-detail-heading h2::after { display: none; }
 .skill-detail-heading button, .skill-return { color: var(--ink-link); font-size: 14px; }
 .skill-details .rich-text { margin-top: 0; }
 .ink-archive .vp-doc .skill-details h3 { font-size: 24px; margin: 36px 0 16px; }

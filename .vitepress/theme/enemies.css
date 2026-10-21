@@ -117,7 +117,7 @@
 .archive-enemies .vp-doc .phase-rail-links a.is-current { color: var(--ink-link); text-decoration: underline; text-underline-offset: 3px; }
 .archive-enemies .vp-doc .phase-rail a:focus-visible { outline: 2px solid var(--ink-link); outline-offset: 3px; }
 @media (min-width: 1280px) {
-  .archive-enemies .vp-doc .phase-rail { position: sticky; top: var(--vp-nav-height); z-index: 10; }
+  .archive-enemies .vp-doc .phase-rail { position: sticky; top: var(--vp-nav-height); z-index: 20; }
   .archive-enemies .vp-doc .phase-rail.is-stuck { padding: 10px 0 8px; box-shadow: 0 8px 12px -10px var(--ink-shadow); }
   .archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-note { display: none; }
   .archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-bar { margin-bottom: 4px; }

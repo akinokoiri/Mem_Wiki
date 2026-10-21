@@ -78,7 +78,7 @@ const formattedCaption = computed(() => {
   border-radius: 8px;
   padding: 6px;
   box-shadow: 4px 4px 0px var(--mem-table-shadow);
-  z-index: 10;
+  z-index: 2;
   transition: transform 0.2s ease;
   box-sizing: border-box;
 }

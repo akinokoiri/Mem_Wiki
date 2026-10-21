@@ -34,6 +34,8 @@ export const termTranslations = {
   "芒芒的坟墓": "Mangem's Grave",
   "芒芒的墓碑": "Mangem's Tombstone",
   "归途之花": "Homeward Bloom",
+  "return_flower": "Homeward Bloom",
+  "charlierose": "Homeward Bloom",
   "灵魂振荡": "Soul Shock",
   "灵魂实体专精一级": "Soul Entity Mastery I",
   "掺点防腐剂": "Add Preservatives",

@@ -1,5 +1,6 @@
 <template>
   <div class="skilltree-root">
+    <div class="skilltree-divider" aria-hidden="true"></div>
     <div class="skill-tree-stage">
       <slot name="tree-header" />
       <div class="skill-tree-board">
@@ -89,7 +90,10 @@ defineExpose({
 <style scoped>
 /* The board keeps the dark in-game skill tree palette in both themes; only the page around it follows the tokens. */
 .skilltree-root { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); align-items: start; gap: 32px; width: 100%; }
-.skill-tree-stage { width: 100%; min-width: 0; border-top: 2px solid var(--ink-stroke); padding-top: 18px; }
+.skilltree-divider { grid-column: 1 / -1; position: relative; height: 20px; margin: 10px 0 18px; }
+.skilltree-divider::before { content: ""; position: absolute; top: 7px; left: 28px; right: 0; height: 6px; background: var(--ink-rule); -webkit-mask: url(/ui/ink-rule.svg) center / 100% 100% no-repeat; mask: url(/ui/ink-rule.svg) center / 100% 100% no-repeat; }
+.skilltree-divider::after { content: ""; position: absolute; top: 0; left: 2px; width: 16px; height: 20px; background: var(--ink-stroke); -webkit-mask: url(/ui/soul-flame.svg) center / contain no-repeat; mask: url(/ui/soul-flame.svg) center / contain no-repeat; }
+.skill-tree-stage { width: 100%; min-width: 0; }
 .skill-tree-board { width: 100%; min-width: 0; padding: 18px; border: 1px solid #6b5c47; border-radius: 5px; background: radial-gradient(ellipse at 45% 0%, #514536, #322c25 85%); box-shadow: inset 0 0 0 1px #d4b98914, 0 6px 16px #241d1414; }
 .simulator-scaler { position: relative; width: 100%; aspect-ratio: 521 / 320; margin-top: 16px; }
 .simulator-canvas, .content-layer, .skilltree-container { position: absolute; inset: 0; width: 100%; height: 100%; }

@@ -149,13 +149,22 @@ next:
 
 ### [#芒芒尸体的设计图]<DSTIcon icon="mem_corpse_site" />芒芒尸体的设计图
 
+<div class="archive-illustrated">
+
+<MediaCard position="inline" src="/mechanics/corpse-blueprint-colors.webp" caption="设计图的三种颜色：黑图（暗影寄生概率高）、蓝图（月亮寄生概率高）、白图（无位面寄生）" width="520px" :intrinsic-width="808" :intrinsic-height="220" loading="lazy" />
+
+<div class="archive-copy">
+
 - 无消耗建筑，也不具有碰撞体积。
 - 可依次放入 **[芒芒的肢体]**，拼凑出一个 **随机新鲜度** 默认皮肤的[芒芒的尸体]。
 - 放下时，检测当前位置的 **[位面寄生]** 概率。根据概率不同，变化自身的颜色和台词。
   - [暗影位面寄生]概率高则为 **黑图**，[月亮位面寄生]概率高则为 **蓝图**，**无位面寄生** 概率则为 **白图**
 - 生成 60 秒后自行摧毁。
 
-### [#归途之花]<DSTIcon icon="mod" />归途之花
+</div>
+</div>
+
+### [#归途之花]<DSTIcon icon="return_flower" />归途之花
 
 - 学习[落叶归根]后，从[芒芒的尸体]复活时，在尸体附近的可用位置生成；附近没有可用落点时不会生成。
 - 作为鬼魂地图传送的 **一次性锚点**；传送到这朵花一次后便会枯萎。

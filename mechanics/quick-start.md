@@ -147,7 +147,7 @@ next:
 
 <div class="archive-illustrated">
 
-<MediaCard position="inline" src="/videos/ghost-return-demo.webm" caption="灵魂出窍以及死亡回归" width="220px" :manual="true" :intrinsic-width="480" :intrinsic-height="660" />
+<MediaCard position="inline" src="/videos/ghost-map-teleport.webm" caption="灵魂出窍后地图右键传送" width="280px" :manual="true" :intrinsic-width="640" :intrinsic-height="360" />
 
 <div class="archive-copy">
 

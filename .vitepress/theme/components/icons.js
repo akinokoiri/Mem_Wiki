@@ -30,7 +30,7 @@ export const nounMap = {
   '狐狸的凶宅': 'hlxz',
   '芒芒的坟墓': 'mb',
   '芒芒的墓碑': 'mb',
-  '归途之花': 'mod',
+  '归途之花': 'return_flower',
   '灵魂振荡': 'state',
   '灵魂实体专精一级': 'mem_skill_soul_fire_1',
   '掺点防腐剂': 'mem_skill_body_preservative',
@@ -207,6 +207,8 @@ export const iconMap = {
   shadowmem_pet_body: '/shadowmem_pet_body.webp',
   mem_ruinsnightmare: '/mem_ruinsnightmare.webp',
   spoil: '/icons/icon_spoil.webp',
+  mem_skill_soul_fire_1: '/skills/mem_skill_soul_fire_1.webp',
+  mem_skill_soul_fire_2: '/skills/mem_skill_soul_fire_2.webp',
   mem_skill_soul_fire_3: '/skills/mem_skill_soul_fire_3.webp',
   mem_corpse_mastery: '/skills/mem_corpse_mastery.webp',
   mem_skill_soul_light: '/skills/mem_skill_soul_light.webp',
@@ -233,12 +235,16 @@ export const iconMap = {
 
 
 
+  return_flower: '/icons/icon_return_flower.webp',
+  charlierose: '/icons/icon_return_flower.webp',
   mod: '/icons/icon_mod.webp',
   original: '/icons/icon_original.webp',
 }
 
 // HSL 颜色配置：h (色相), s (饱和度%), l (亮度%)
 export const colorMap = {
+  return_flower: { h: 348, s: 70, l: 56 },
+  charlierose: { h: 348, s: 70, l: 56 },
   health: { h: 0, s: 100, l: 65 },
   shadow_heart: { h: 0, s: 100, l: 65 },
   sanity: { h: 48, s: 100, l: 60 },
@@ -294,6 +300,8 @@ export const colorMap = {
   command: { h: 240, s: 67, l: 72 },
   shadowmem_pet_body: { h: 0, s: 1, l: 36 },
   mem_ruinsnightmare: { h: 358, s: 53, l: 22 },
+  mem_skill_soul_fire_1: { h: 258, s: 55, l: 45 },
+  mem_skill_soul_fire_2: { h: 258, s: 55, l: 45 },
   mem_skill_soul_fire_3: { h: 258, s: 55, l: 45 },
   mem_corpse_mastery: { h: 258, s: 55, l: 45 },
   mem_skill_soul_light: { h: 258, s: 55, l: 45 },

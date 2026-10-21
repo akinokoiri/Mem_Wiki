@@ -149,13 +149,22 @@ Unlocked after learning and activating [魂墙(技能)].
 
 ### [#芒芒尸体的设计图]<DSTIcon icon="mem_corpse_site" />Mangem's Corpse Blueprint {#芒芒尸体的设计图}
 
+<div class="archive-illustrated">
+
+<MediaCard position="inline" src="/mechanics/corpse-blueprint-colors-en.webp" caption="The three blueprint colors: Black (High Shadow Chance), Blue (High Lunar Chance), and White (No Planar Parasitism)" width="520px" :intrinsic-width="808" :intrinsic-height="220" loading="lazy" />
+
+<div class="archive-copy">
+
 - A free structure with no collision volume.
 - Add **[芒芒的肢体]** one at a time to assemble [芒芒的尸体] with **random freshness** and the default skin.
 - When placed, checks the **[位面寄生]** chance at that location. Its color and dialogue change according to the probabilities.
   - High [暗影位面寄生] chance produces a **black plan**; high [月亮位面寄生] chance produces a **blue plan**; **no planar parasitism** chance produces a **white plan**.
 - Destroys itself 60 seconds after spawning.
 
-### [#归途之花]<DSTIcon icon="mod" />Homeward Bloom {#归途之花}
+</div>
+</div>
+
+### [#归途之花]<DSTIcon icon="return_flower" />Homeward Bloom {#归途之花}
 
 - With [落叶归根] learned, spawns at a valid location near the corpse when resurrecting from [芒芒的尸体]. It does not spawn if no valid nearby landing point exists.
 - A **one-use anchor** for ghost map teleportation; it withers after you teleport to it once.

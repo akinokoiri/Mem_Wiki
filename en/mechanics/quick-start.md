@@ -147,7 +147,7 @@ Once settled, scout routes with [灵魂出窍] first, then upgrade the collar an
 
 <div class="archive-illustrated">
 
-<MediaCard position="inline" src="/videos/ghost-return-demo.webm" caption="Out of Body Experience and Death Return" width="220px" :manual="true" :intrinsic-width="480" :intrinsic-height="660" />
+<MediaCard position="inline" src="/videos/ghost-map-teleport.webm" caption="Map teleportation after out-of-body projection" width="280px" :manual="true" :intrinsic-width="640" :intrinsic-height="360" />
 
 <div class="archive-copy">
 
