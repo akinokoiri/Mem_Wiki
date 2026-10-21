@@ -64,20 +64,13 @@ Beyond the three basic stats, Mangem has [灵魂值]: it is replenished by exces
 
 A stat unique to Mangem, restored through food, skills, or excess healing. [休养死息] affects the conversion rates for excess healing, out-of-combat healing, and remaining Health at death alike.
 
-<div class="flow-strip" aria-label="Soul resource flow">
-
-1. Excess healing
-2. [灵魂池]
-3. [灵魂值]
-4. Out-of-combat healing
-
-</div>
+<SoulCycleDiagram />
 
 #### Soul Pool and Soul {#灵魂池与灵魂值}
 
 [#灵魂池]The **Soul Pool** stores excess healing: when `Health` is full, excess healing enters the pool at the base conversion rate in the [conversion table](#conversion-label).
 
-[#灵魂值]Resources in the pool gradually restore actual [灵魂值]. The more it holds, the faster recovery becomes; with **30–40 points** stored, recovery is approximately **1 point/second**.
+[#灵魂值]Resources in the pool gradually restore actual [灵魂值]. It releases **0.1 + 3% of its contents** per second, so the more it holds, the faster recovery becomes; with **30–40 points** stored, recovery is approximately **1 point/second**.
 
 #### Life Support and Conversion at Death {#生命维持与死亡转换}
 
