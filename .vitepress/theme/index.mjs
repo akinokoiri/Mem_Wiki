@@ -34,6 +34,7 @@ import BeastAttackRhythm from './components/BeastAttackRhythm.vue'
 import BeastEquipSlots from './components/BeastEquipSlots.vue'
 import BeastAttackWindow from './components/BeastAttackWindow.vue'
 import SoulCycleDiagram from './components/SoulCycleDiagram.vue'
+import MoonP2MeleeDiagram from './components/MoonP2MeleeDiagram.vue'
 
 import { enemiesMovedAnchors } from '../data/moved-anchors.js'
 import { h, nextTick } from 'vue'
@@ -69,6 +70,7 @@ export default {
     app.component('BeastEquipSlots', BeastEquipSlots)
     app.component('BeastAttackWindow', BeastAttackWindow)
     app.component('SoulCycleDiagram', SoulCycleDiagram)
+    app.component('MoonP2MeleeDiagram', MoonP2MeleeDiagram)
 
     if (typeof window !== 'undefined') {
       let currentActiveUrl = location.href

@@ -143,9 +143,11 @@ As its faction changes, lunar forces launch an indiscriminate Greater Gestalt as
 Outside its weakened state, Mangelune has **super armor**, preventing hit stun, and uses these two melee attacks:
 
 - [#三连击]**[三连击] (base chance 70%)**: Each strike lunges slightly forward and causes a small knockback on hit. The final strike has a **30%** chance to apply [月光灼烧]; the full combo is followed by **10 seconds of weakness**.
-- [#跳劈]**[跳劈] (base chance 30%)**: Invincible from takeoff through the slide. Landing deals area damage within **3.5 units** and also applies [月光灼烧] within the central **2 units**.<span class="heimu" title="Behind the scenes">The implementation draws on the **Wathom** character from Uncompromising Mode</span>
+- [#跳劈]**[跳劈] (base chance 30%)**: Invincible from takeoff through the slide. During the **0.43-second** wind-up it dashes toward the target at **10 units/s**; at takeoff it locks onto **where the target is at that moment** and does not track during the flight, and the jump covers the takeoff distance, at least **6 units** and at most **24 units**. The flight lasts only **0.4 seconds**, so starting to run after takeoff at normal speed usually does not get you out of the damage range. Landing deals area damage within **3.5 units** and also applies [月光灼烧] within the central **2 units**.<span class="heimu" title="Tip">Stay within 2.5 units at takeoff and it jumps over your head, landing outside the damage range (worked out from the code)</span><span class="heimu" title="Behind the scenes">The implementation draws on the **Wathom** character from Uncompromising Mode</span>
 
-**Attack selection**: Repeated Triple Strikes increase the chance of the next attack being Leaping Cleave (pseudorandom selection). The first attack after switching targets is always Leaping Cleave (Head-on Strike).
+**Attack selection**: Each pick has a **30%** chance to be Leaping Cleave; after **3** picks in a row that are not, the next is always Leaping Cleave. The first attack after switching targets is always Leaping Cleave (Head-on Strike).
+
+<MoonP2MeleeDiagram />
 
 ### Special Attack: Orbital Laser {#moon-p2-1}
 

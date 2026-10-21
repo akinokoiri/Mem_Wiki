@@ -1,0 +1,320 @@
+<script setup>
+// Boss Mangelune's P2 melee as frame-driven animations (30 fps), from
+// stategraphs/SGmem_yue.lua and the animation lengths in the anim packs
+// (player_attack_leap.zip: atk_leap_pre 13 frames, atk_leap 35 frames;
+// werewilba_actions.zip: combo swings 19 frames).
+// Leap: attack_leap_pre dashes toward the target at 10 units/s for its 13
+// frames (stopped by body contact, approximated as 1 unit apart). At takeoff
+// it locks the target's position; speed = distance / 0.4 s clamped to 15–60,
+// so the jump covers the takeoff distance clamped to 6–24 units. Frame 12:
+// damage within 3.5, Lunar Burn within 2. Frame 15: slides on at 15 units/s;
+// busy ends on frame 22. The leap starts at attack range 10.
+// Combo: each swing dashes 5 units/s for 5 frames and hits on frame 9; busy
+// ends on frame 13, when the next swing can start. Hits reach 3 units plus
+// the target's body; Total War makes each a 180° arc of radius 3.
+import { ref, computed, onBeforeUnmount } from 'vue'
+import { withBase } from 'vitepress'
+import { useWikiLocale } from '../../data/locale.js'
+const { t, isEnglish } = useWikiLocale()
+
+const FPS = 30
+const tab = ref('leap')
+const fmt = n => (Math.round(n * 10) / 10).toString()
+
+// ---------- leap ----------
+const S = 26, BX = 60, BY = 240
+const px = u => BX + u * S
+const py = w => BY - w * S
+const PRE = 13, LAND = 12, SLIDE_AT = 15, FREE = 22
+const PRE_SPEED = 10, SLIDE_SPEED = 15, CONTACT = 1
+const OUTER = 3.5, INNER = 2
+
+const start = ref(9)
+const move = ref('still')       // still | side | away
+const when = ref('pre')         // pre | takeoff
+const speed = ref(6)
+
+// player position at frame f (f from -PRE)
+const runFrom = computed(() => when.value === 'pre' ? -PRE : 0)
+const player = f => {
+  const run = move.value === 'still' ? 0 : Math.max(0, f - runFrom.value) / FPS * speed.value
+  return move.value === 'side' ? { u: start.value, w: run } : { u: start.value + run, w: 0 }
+}
+// boss pre-dash along +u toward the starting position, stopped by contact
+const preDash = f => {
+  let u = 0
+  for (let k = -PRE; k < Math.min(f, 0); k++) {
+    const p = player(k + 1)
+    const next = u + PRE_SPEED / FPS
+    if (Math.hypot(p.u - next, p.w) < CONTACT) break
+    u = next
+  }
+  return u
+}
+const takeoff = computed(() => ({ u: preDash(0), w: 0 }))
+const lock = computed(() => player(0))
+const dir = computed(() => {
+  const dx = lock.value.u - takeoff.value.u, dw = lock.value.w - takeoff.value.w
+  const d = Math.hypot(dx, dw) || 1
+  return { u: dx / d, w: dw / d, d }
+})
+const jump = computed(() => Math.min(24, Math.max(6, dir.value.d)))
+const landing = computed(() => ({ u: takeoff.value.u + dir.value.u * jump.value, w: takeoff.value.w + dir.value.w * jump.value }))
+const boss = f => {
+  if (f <= 0) return { u: preDash(f), w: 0, air: false }
+  if (f < LAND) {
+    const k = f / LAND
+    return { u: takeoff.value.u + (landing.value.u - takeoff.value.u) * k, w: takeoff.value.w + (landing.value.w - takeoff.value.w) * k, air: true, lift: Math.sin(Math.PI * k) }
+  }
+  const slide = Math.max(0, Math.min(f, FREE) - SLIDE_AT) / FPS * SLIDE_SPEED
+  return { u: landing.value.u + dir.value.u * slide, w: landing.value.w + dir.value.w * slide, air: false }
+}
+const gapAtLanding = computed(() => {
+  const p = player(LAND)
+  return Math.hypot(p.u - landing.value.u, p.w - landing.value.w)
+})
+const outcome = computed(() => gapAtLanding.value <= INNER ? 'burn' : gapAtLanding.value <= OUTER ? 'hit' : 'safe')
+
+const END = FREE + 4
+const frame = ref(END)
+const playing = ref(false)
+let raf = 0
+const SLOW = 3
+function play() {
+  cancelAnimationFrame(raf)
+  if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) { frame.value = END; return }
+  playing.value = true
+  const t0 = performance.now()
+  const tick = now => {
+    const f = -PRE - 6 + (now - t0) / 1000 * FPS / SLOW
+    if (f >= END) { frame.value = END; playing.value = false; return }
+    frame.value = f
+    raf = requestAnimationFrame(tick)
+  }
+  raf = requestAnimationFrame(tick)
+}
+onBeforeUnmount(() => cancelAnimationFrame(raf))
+
+const f = computed(() => frame.value)
+const B = computed(() => boss(Math.max(-PRE, f.value)))
+const P = computed(() => player(Math.max(-PRE, f.value)))
+const landed = computed(() => f.value >= LAND)
+const phase = computed(() => {
+  const v = f.value
+  if (v < -PRE) return isEnglish.value ? 'Ready' : '准备'
+  if (v < 0) return isEnglish.value ? 'Wind-up: dashes toward you' : '前摇：朝你冲刺'
+  if (v < LAND) return isEnglish.value ? 'In the air: landing spot is locked' : '起跳：落点已锁定'
+  if (v < SLIDE_AT) return isEnglish.value ? 'Landing check' : '落地判定'
+  return isEnglish.value ? 'Slides on (no damage)' : '前滑（无伤害）'
+})
+const frameText = computed(() => {
+  const v = Math.round(Math.max(-PRE, Math.min(f.value, FREE)))
+  return isEnglish.value ? `frame ${v}` : `第 ${v} 帧`
+})
+const outcomeText = computed(() => {
+  const g = fmt(gapAtLanding.value)
+  if (outcome.value === 'safe') return isEnglish.value ? `${g} units from the landing spot: dodged` : `落地时离落点 ${g} 码：躲开`
+  if (outcome.value === 'burn') return isEnglish.value ? `${g} units from the landing spot: hit and burned` : `落地时离落点 ${g} 码：被击中并灼烧`
+  return isEnglish.value ? `${g} units from the landing spot: hit` : `落地时离落点 ${g} 码：被击中`
+})
+// timeline strip
+const TL0 = -PRE, TL1 = FREE
+const tlx = v => ((v - TL0) / (TL1 - TL0)) * 100
+
+// ---------- combo ----------
+const CS = 40, CX = 60, CY = 120
+const cx = u => CX + u * CS
+const DASH_SPEED = 5, DASH_FRAMES = 5, HIT = 9, CHAIN = 13, REACH = 3, BODY = 0.5
+const TARGET_U = 3
+const COMBO_CONTACT = 1.2
+const totalWar = ref(false)
+const comboEnd = CHAIN * 2 + 19
+const cframe = ref(comboEnd)
+const cplaying = ref(false)
+let craf = 0
+function playCombo() {
+  cancelAnimationFrame(craf)
+  if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) { cframe.value = comboEnd; return }
+  cplaying.value = true
+  const t0 = performance.now()
+  const tick = now => {
+    const v = -6 + (now - t0) / 1000 * FPS / SLOW
+    if (v >= comboEnd + 10) { cframe.value = comboEnd; cplaying.value = false; return }
+    cframe.value = Math.min(v, comboEnd)
+    craf = requestAnimationFrame(tick)
+  }
+  craf = requestAnimationFrame(tick)
+}
+onBeforeUnmount(() => cancelAnimationFrame(craf))
+const comboBoss = v => {
+  let u = 0
+  for (let k = 0; k < 3; k++) {
+    const local = v - k * CHAIN
+    u += Math.max(0, Math.min(local, DASH_FRAMES)) / FPS * DASH_SPEED
+  }
+  return Math.min(u, TARGET_U - COMBO_CONTACT)
+}
+const swings = computed(() => [0, 1, 2].map(k => {
+  const at = k * CHAIN + HIT
+  const bu = comboBoss(at)
+  return { k, at, bu, done: cframe.value >= at, flash: cframe.value >= at && cframe.value < at + 5, reaches: TARGET_U - bu <= REACH + BODY }
+}))
+const cBoss = computed(() => comboBoss(Math.max(0, cframe.value)))
+const comboPhase = computed(() => {
+  const v = cframe.value
+  if (v < 0) return isEnglish.value ? 'Ready' : '准备'
+  const k = Math.min(2, Math.floor(v / CHAIN))
+  if (v >= CHAIN * 2 + 19) return isEnglish.value ? 'Combo over: 10 s of weakness' : '连击结束：进入 10 秒虚弱'
+  return isEnglish.value ? `Swing ${k + 1}` : `第 ${k + 1} 击`
+})
+</script>
+
+<template>
+  <figure class="mechanic-diagram moon-melee">
+    <div class="moon-melee-tabs" role="group" :aria-label="t('P2 近战招式')">
+      <button type="button" :aria-pressed="tab === 'leap'" :disabled="playing || cplaying" @click="tab = 'leap'">{{ t('跳劈') }}</button>
+      <button type="button" :aria-pressed="tab === 'combo'" :disabled="playing || cplaying" @click="tab = 'combo'">{{ t('三连击') }}</button>
+    </div>
+
+    <template v-if="tab === 'leap'">
+      <svg viewBox="0 0 640 340" role="img" :aria-label="t('跳劈动画：前摇 13 帧朝目标冲刺，起跳时锁定目标位置，第 12 帧落地，3.5 码内造成伤害、2 码内附加月光灼烧。')">
+        <defs>
+          <pattern id="moon-leap-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="md-hatch" /></pattern>
+          <marker id="moon-leap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="md-ink-fill" /></marker>
+        </defs>
+        <line :x1="px(0)" :y1="BY" :x2="px(21)" :y2="BY" class="md-guide" />
+
+        <!-- landing zone: dashed outline once locked, filled when it lands -->
+        <g v-if="f >= 0" class="ml-zone" :class="{ 'is-live': landed }">
+          <circle :cx="px(landing.u)" :cy="py(landing.w)" :r="OUTER * S" class="ml-outer" />
+          <circle :cx="px(landing.u)" :cy="py(landing.w)" :r="INNER * S" class="ml-inner" />
+        </g>
+        <g v-if="f >= 0">
+          <circle :cx="px(lock.u)" :cy="py(lock.w)" r="12" class="ml-lock" />
+          <text :x="px(lock.u)" :y="py(lock.w) + 28" text-anchor="middle" class="md-note ml-halo">{{ t('锁定点') }}</text>
+          <path :d="`M${px(takeoff.u)} ${py(takeoff.w)}L${px(landing.u)} ${py(landing.w)}`" class="ml-flight" />
+        </g>
+
+        <!-- player -->
+        <g class="ml-player" :class="landed ? `is-${outcome}` : ''" :transform="`translate(${px(P.u)} ${py(P.w)})`">
+          <circle r="9" />
+          <text y="-15" text-anchor="middle" class="md-label ml-halo">{{ t('你') }}</text>
+        </g>
+
+        <!-- boss -->
+        <g :transform="`translate(${px(B.u)} ${py(B.w) - (B.air ? B.lift * 26 : 0)})`">
+          <ellipse v-if="B.air" cx="0" :cy="B.lift * 26" rx="16" ry="5" class="ml-shadow" />
+          <image :href="withBase('/icons/icon_mem_yue.webp')" x="-24" y="-24" width="48" height="48" />
+        </g>
+        <text :x="px(0)" :y="BY + 44" text-anchor="middle" class="md-note">{{ t('芒伊月起点') }}</text>
+
+        <text x="16" y="24" class="md-label">{{ phase }}</text>
+        <text x="624" y="24" text-anchor="end" class="md-note">{{ frameText }}</text>
+        <text v-if="landed" x="16" y="48" class="md-label ml-result" :class="`is-${outcome}`">{{ outcomeText }}</text>
+        <text v-if="f >= 0" x="624" y="48" text-anchor="end" class="md-note">{{ isEnglish ? `Takeoff distance ${fmt(dir.d)} → jump ${fmt(jump)} units` : `起跳距离 ${fmt(dir.d)} 码 → 跳跃 ${fmt(jump)} 码` }}</text>
+      </svg>
+
+      <div class="ml-timeline" aria-hidden="true">
+        <span class="ml-tl-pre" :style="{ left: `${tlx(-PRE)}%`, width: `${tlx(0) - tlx(-PRE)}%` }">{{ t('前摇 13 帧') }}</span>
+        <span class="ml-tl-air" :style="{ left: `${tlx(0)}%`, width: `${tlx(LAND) - tlx(0)}%` }">{{ t('飞行 12 帧') }}</span>
+        <span class="ml-tl-slide" :style="{ left: `${tlx(SLIDE_AT)}%`, width: `${tlx(FREE) - tlx(SLIDE_AT)}%` }">{{ t('前滑') }}</span>
+        <i class="ml-tl-head" :style="{ left: `${tlx(Math.max(TL0, Math.min(f, TL1)))}%` }" />
+      </div>
+
+      <div class="moon-melee-controls">
+        <label class="ml-range">
+          <span>{{ isEnglish ? `Distance when she starts: ${fmt(start)} units` : `出招时你离她 ${fmt(start)} 码` }}</span>
+          <input v-model.number="start" type="range" min="7" max="10" step="0.5" :disabled="playing" />
+        </label>
+        <div class="ml-choice" role="group" :aria-label="t('你的走位')">
+          <button v-for="m in [['still', '站着不动'], ['side', '横着跑'], ['away', '往外跑']]" :key="m[0]" type="button" :aria-pressed="move === m[0]" :disabled="playing" @click="move = m[0]">{{ t(m[1]) }}</button>
+        </div>
+        <div v-if="move !== 'still'" class="ml-choice" role="group" :aria-label="t('开始跑的时机')">
+          <button type="button" :aria-pressed="when === 'pre'" :disabled="playing" @click="when = 'pre'">{{ t('看到前摇就跑') }}</button>
+          <button type="button" :aria-pressed="when === 'takeoff'" :disabled="playing" @click="when = 'takeoff'">{{ t('起跳后才跑') }}</button>
+          <button type="button" :aria-pressed="speed === 6" :disabled="playing" @click="speed = 6">{{ t('常规 6 码/秒') }}</button>
+          <button type="button" :aria-pressed="speed === 8.1" :disabled="playing" @click="speed = 8.1">{{ t('兽化 8.1 码/秒') }}</button>
+        </div>
+        <button type="button" class="ml-play" :disabled="playing" @click="play">{{ playing ? t('演示中…') : t('播放') }}</button>
+      </div>
+      <figcaption>{{ t('按源码帧数放慢 3 倍播放。前摇里的冲刺会被身体挡住；起跳后落点不再变化，飞行只有 0.4 秒，常规跑速在这段时间只能跑 2.4 码。') }}</figcaption>
+    </template>
+
+    <template v-else>
+      <svg viewBox="0 0 640 250" role="img" :aria-label="t('三连击动画：每击向前冲约 0.8 码，第 9 帧命中，最快每 13 帧接下一击；开启全面战争后每击为前方 180°、半径 3 码的范围攻击。')">
+        <defs>
+          <pattern id="moon-combo-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="md-hatch" /></pattern>
+        </defs>
+        <line :x1="CX" :y1="CY" :x2="cx(13)" :y2="CY" class="md-guide" />
+        <g v-for="s in swings" :key="s.k">
+          <path v-if="totalWar && s.done" :d="`M${cx(s.bu)} ${CY - REACH * CS}A${REACH * CS} ${REACH * CS} 0 0 1 ${cx(s.bu)} ${CY + REACH * CS}Z`" class="ml-arc" :class="{ 'is-flash': s.flash }" />
+          <line v-if="!totalWar && s.done" :x1="cx(s.bu) + 22" :y1="CY" :x2="cx(TARGET_U) - 10" :y2="CY" class="ml-strike" :class="{ 'is-flash': s.flash }" />
+        </g>
+        <g class="ml-player" :class="{ 'is-hit': swings.some(s => s.flash) }" :transform="`translate(${cx(TARGET_U)} ${CY})`">
+          <circle r="9" />
+          <text y="-16" text-anchor="middle" class="md-label ml-halo">{{ t('你') }}</text>
+        </g>
+        <g :transform="`translate(${cx(cBoss)} ${CY})`">
+          <image :href="withBase('/icons/icon_mem_yue.webp')" x="-24" y="-24" width="48" height="48" />
+        </g>
+        <g v-for="s in swings" :key="'m' + s.k">
+          <circle v-if="s.done" :cx="cx(s.bu)" :cy="CY + 34" r="4" class="ml-step" />
+          <text v-if="s.done" :x="cx(s.bu)" :y="CY + 52" text-anchor="middle" class="md-note">{{ s.k + 1 }}</text>
+        </g>
+        <text x="16" y="24" class="md-label">{{ comboPhase }}</text>
+        <text x="16" y="240" class="md-note ml-halo">{{ t('三击共前冲约 2.5 码，会被身体挡住；第三击有 30% 概率附加月光灼烧') }}</text>
+        <text v-if="totalWar" x="624" y="240" text-anchor="end" class="md-note ml-danger ml-halo">{{ t('全面战争：前方 180° · 半径 3 码') }}</text>
+      </svg>
+      <div class="moon-melee-controls">
+        <label class="moon-melee-check"><input v-model="totalWar" type="checkbox" :disabled="cplaying" />{{ t('开启全面战争') }}</label>
+        <button type="button" class="ml-play" :disabled="cplaying" @click="playCombo">{{ cplaying ? t('演示中…') : t('播放') }}</button>
+      </div>
+      <figcaption>{{ t('按源码帧数放慢 3 倍播放。每击先向前冲 5 帧，第 9 帧命中，第 13 帧起可接下一击；默认只打锁定目标，攻击距离 3 码并计入目标体积。整套结束后进入 10 秒虚弱。') }}</figcaption>
+    </template>
+  </figure>
+</template>
+
+<style scoped>
+.moon-melee-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.ink-archive .vp-doc .mechanic-diagram .moon-melee-tabs button[aria-pressed="true"],
+.ink-archive .vp-doc .mechanic-diagram .ml-choice button[aria-pressed="true"] { border-color: var(--ink-link); background: var(--ink-paper); }
+.ml-zone { opacity: .55; }
+.ml-zone.is-live { opacity: 1; }
+.ml-outer { fill: none; stroke: var(--ink-danger); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.ml-inner { fill: none; stroke: var(--ink-danger); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.is-live .ml-outer { fill: url(#moon-leap-hatch); stroke-dasharray: none; }
+.is-live .ml-inner { fill: color-mix(in srgb, var(--ink-danger) 20%, transparent); }
+.ml-lock { fill: none; stroke: var(--ink-link); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.ml-flight { stroke: var(--ink-text); stroke-width: 1.2; stroke-dasharray: 2 5; opacity: .5; }
+.ml-shadow { fill: var(--ink-text); opacity: .18; }
+.ml-player circle { fill: var(--ink-link); }
+.ml-player.is-hit circle, .ml-player.is-burn circle { fill: var(--ink-danger); }
+.ml-player.is-safe circle { fill: var(--ink-tip); }
+.ml-halo { paint-order: stroke; stroke: var(--ink-surface); stroke-width: 4px; stroke-linejoin: round; }
+.ml-result { paint-order: stroke; stroke: var(--ink-surface); stroke-width: 4px; }
+.ml-result.is-hit, .ml-result.is-burn { fill: var(--ink-danger); }
+.ml-result.is-safe { fill: var(--ink-tip); }
+.ml-danger { fill: var(--ink-danger); }
+.ml-arc { fill: url(#moon-combo-hatch); stroke: var(--ink-danger); stroke-width: 1.2; opacity: .35; transition: opacity .2s; }
+.ml-arc.is-flash { opacity: 1; }
+.ml-strike { stroke: var(--ink-danger); stroke-width: 3; stroke-linecap: round; opacity: .25; }
+.ml-strike.is-flash { opacity: 1; }
+.ml-step { fill: var(--ink-surface); stroke: var(--ink-stroke); stroke-width: 1.5; }
+.ml-timeline { position: relative; height: 22px; margin: 6px 0 0; border-radius: 3px; background: var(--ink-soft); font-size: 11px; }
+.ml-timeline span { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; color: var(--ink-text); }
+.ml-tl-pre { background: color-mix(in srgb, var(--ink-warning) 22%, transparent); }
+.ml-tl-air { background: color-mix(in srgb, var(--ink-danger) 22%, transparent); }
+.ml-tl-slide { background: color-mix(in srgb, var(--ink-muted) 22%, transparent); }
+.ml-tl-head { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink-link); }
+.moon-melee-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; color: var(--ink-secondary); font-size: 13px; }
+.ml-range { display: flex; flex: 1 1 100%; align-items: center; gap: 12px; }
+.ml-range input { flex: 1; accent-color: var(--ink-link); }
+.ml-choice { display: flex; flex-wrap: wrap; gap: 6px; }
+.ink-archive .vp-doc .mechanic-diagram .ml-choice button { min-height: 32px; padding: 0 10px; font-size: 12px; }
+.ink-archive .vp-doc .mechanic-diagram .ml-play { margin-left: auto; }
+.moon-melee-check { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.moon-melee-check input { accent-color: var(--ink-link); }
+@media (prefers-reduced-motion: reduce) {
+  .ml-arc { transition: none; }
+}
+</style>
