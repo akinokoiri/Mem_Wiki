@@ -186,6 +186,10 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 
 ### 死亡与复活相关技能
 
+<div class="media-float-section">
+
+<MediaCard position="right" manual src="/videos/ghost-return-demo.webm" caption="灵魂出窍以及死亡回归" width="220px" :intrinsic-width="480" :intrinsic-height="660" />
+
 #### [#灵魂出窍]灵魂出窍
 
 活着时按 <kbd>C</kbd> 主动死亡，物品**不会掉落**。以此方式死亡后再复活，**不新增[灵魂震荡]**；[灵魂裂痕]为脱战 **5%**、战斗中 **25%**。
@@ -193,10 +197,6 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 处于[分头行动]期间，<kbd>C</kbd> 改为**接头**动作。
 
 #### [#死亡回归]死亡回归
-
-<div class="media-float-section">
-
-<MediaCard position="right" manual src="/videos/ghost-return-demo.webm" caption="灵魂出窍以及死亡回归" width="220px" :intrinsic-width="480" :intrinsic-height="660" />
 
 鬼魂状态按 <kbd>X</kbd> 进入 **10 秒**的死亡回归状态，默认冷却 **7 天**。期间通过任何手段复活，都会：
 
@@ -236,9 +236,14 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 
 </nav>
 
-变身和变回都有代价：进入时扣饱食度，退出时扣理智值；退出的理智损耗可被[封印项圈]减免。
+变身和变回都有代价，按对应上限的比例立即扣除：
 
-<BeastShiftCost />
+| 时机 | 扣除 | 减免 |
+| :--- | :--- | :--- |
+| 进入兽化 | <DST icon="hunger">饱食度</DST>上限的 **20%** | 无 |
+| 退出兽化 | <DST icon="sanity">理智值</DST>上限的 **20%** | 佩戴[封印项圈]时：Lv2、Lv3、[暗项圈]减半为 **10%**，[月项圈]**完全免除** |
+
+分头行动时，身体戴着的项圈同样有效。扣除比例默认 20%，可在[模组设置](/mechanics/settings#兽化与项圈)中调整，难度预设为 0%～30%。
 
 <span id="兽化数值强化"></span>
 
@@ -247,7 +252,7 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 <div class="beast-stats">
 <dl class="dossier-stats">
 <div><dt>空手伤害</dt><dd><img src="/icons/icon_damage.webp" alt="" width="28" height="28" />30</dd></div>
-<div><dt>饱食度流失</dt><dd><img src="/icons/icon_hunger.webp" alt="" width="28" height="28" />×2</dd></div>
+<div><dt>饱食度流失</dt><dd><img src="/icons/icon_hunger.webp" alt="" width="28" height="28" />+100%</dd></div>
 <div><dt>移动速度</dt><dd>+35%</dd></div>
 <div><dt>减伤</dt><dd>+65%</dd></div>
 </dl>
@@ -269,6 +274,10 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 [模组设置](/mechanics/settings#基础设置)中的“[兽化状态]战斗模式”默认选用**经典**；修改后需重新加载世界生效。它只影响兽化空手攻击。
 
 <BeastAttackRhythm />
+
+攻速的价值要放进 Boss 的攻击间隙里看：每轮能打几下要向下取整，所以攻速提升不是平滑增加，而是到某个点突然多出一刀。下图拖动窗口长度，可以看到同一个间隙里各种打法能塞下几下。
+
+<BeastAttackWindow />
 
 攻击在起手后第 **3 帧**命中；命中后走动可以取消后摇，但仍需等待 **7 帧**攻击冷却。[意识转移]由玩家操控身体，使用上图中的玩家节奏。持武器时不使用这套空手节奏。
 

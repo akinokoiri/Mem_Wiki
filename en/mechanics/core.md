@@ -186,6 +186,10 @@ See [Statuses and Mechanics](/en/mechanics/statuses#死亡与复活) for full pe
 
 ### Death and Resurrection Skills {#死亡与复活相关技能}
 
+<div class="media-float-section">
+
+<MediaCard position="right" manual src="/videos/ghost-return-demo.webm" caption="Out of Body Experience and Death Return" width="220px" :intrinsic-width="480" :intrinsic-height="660" />
+
 #### [#灵魂出窍]Out of Body Experience {#灵魂出窍}
 
 Press <kbd>C</kbd> while alive to die voluntarily. Items **do not drop**. Resurrecting after this kind of death **does not add [灵魂震荡]**; [灵魂裂痕] is **5%** out of combat or **25%** in combat.
@@ -193,10 +197,6 @@ Press <kbd>C</kbd> while alive to die voluntarily. Items **do not drop**. Resurr
 During [分头行动], <kbd>C</kbd> instead performs **Reattach**.
 
 #### [#死亡回归]Death Return {#死亡回归}
-
-<div class="media-float-section">
-
-<MediaCard position="right" manual src="/videos/ghost-return-demo.webm" caption="Out of Body Experience and Death Return" width="220px" :intrinsic-width="480" :intrinsic-height="660" />
 
 Press <kbd>X</kbd> as a ghost to enter Death Return for **10 seconds**, with a default cooldown of **7 days**. Resurrecting by any means during this window will:
 
@@ -236,9 +236,14 @@ Press <kbd>V</kbd> to turn Mangem into a fox. Beast Form excels at movement, una
 
 </nav>
 
-Changing in both directions has a cost: entering takes Hunger, leaving takes Sanity, and a [封印项圈] can reduce the Sanity loss on leaving.
+Changing in both directions has a cost, taken at once as a share of the stat's maximum:
 
-<BeastShiftCost />
+| When | Cost | Reduction |
+| :--- | :--- | :--- |
+| Entering Beast Form | **20%** of max <DST icon="hunger">Hunger</DST> | None |
+| Leaving Beast Form | **20%** of max <DST icon="sanity">Sanity</DST> | While wearing a [封印项圈]: Lv2, Lv3, and [暗项圈] halve it to **10%**; [月项圈] removes it **entirely** |
+
+During Head Out, a collar worn by the body also counts. The 20% default can be changed in [Mod Settings](/en/mechanics/settings#兽化与项圈); difficulty presets range from 0% to 30%.
 
 <span id="兽化数值强化"></span>
 
@@ -247,7 +252,7 @@ Changing in both directions has a cost: entering takes Hunger, leaving takes San
 <div class="beast-stats">
 <dl class="dossier-stats">
 <div><dt>Unarmed damage</dt><dd><img src="/icons/icon_damage.webp" alt="" width="28" height="28" />30</dd></div>
-<div><dt>Hunger drain</dt><dd><img src="/icons/icon_hunger.webp" alt="" width="28" height="28" />×2</dd></div>
+<div><dt>Hunger drain</dt><dd><img src="/icons/icon_hunger.webp" alt="" width="28" height="28" />+100%</dd></div>
 <div><dt>Movement speed</dt><dd>+35%</dd></div>
 <div><dt>Damage reduction</dt><dd>+65%</dd></div>
 </dl>
@@ -269,6 +274,10 @@ Unarmed damage, damage reduction, and the Hunger drain multiplier are defaults a
 “[Beast Form] Combat Mode” in [Mod Settings](/en/mechanics/settings#基础设置) defaults to **Classic**. Reload the world after changing it. It affects only unarmed attacks in Beast Form.
 
 <BeastAttackRhythm />
+
+Attack speed matters most inside the gaps between boss attacks. The hits that fit in each gap are rounded down, so faster attacks do not add damage smoothly: at some point another whole hit suddenly fits. Drag the window length below to see how many hits each way of attacking fits into the same gap.
+
+<BeastAttackWindow />
 
 Attacks hit on frame **3** after starting. Moving after the hit cancels recovery, but the **7-frame** attack cooldown still applies. During [意识转移], the player controls the body and uses the player timing in the chart above. Equipped weapons do not use this unarmed timing.
 
