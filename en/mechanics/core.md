@@ -169,7 +169,7 @@ This mechanic was added purely for so-called “game balance.” In terms of the
 - **[灵魂裂痕]**: Death reduces maximum Soul, which the [灵魂池] repairs first. Using [灵魂出窍] out of combat incurs a smaller loss.
 - **[死亡回归]**: Resurrecting during it prevents new shock and removes existing shock; [魂墙(技能)] speeds up shock recovery and grants immunity to rifts.
 
-See [Statuses and Mechanics](/en/mechanics/statuses#死亡与复活) for full penalty percentages, accumulation rules, and removal methods.
+See [Status Effects](/en/mechanics/statuses#死亡与复活) for full penalty percentages, accumulation rules, and removal methods.
 
 <span id="def-复生虚弱" class="dst-anchor"></span><span id="def-澎湃心核" class="dst-anchor"></span><span id="def-永恒心核" class="dst-anchor"></span>
 

@@ -169,7 +169,7 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 - **[灵魂裂痕]**：死亡留下灵魂值上限损失，[灵魂池]优先修补。脱战[灵魂出窍]的损失较小。
 - **[死亡回归]**：期间复活可免除本次并清除历史震荡；[魂墙(技能)]加快震荡恢复并免疫裂痕。
 
-完整的惩罚比例、累计规则与解除方式见[状态与机制](/mechanics/statuses#死亡与复活)。
+完整的惩罚比例、累计规则与解除方式见[状态效果](/mechanics/statuses#死亡与复活)。
 
 <span id="def-复生虚弱" class="dst-anchor"></span><span id="def-澎湃心核" class="dst-anchor"></span><span id="def-永恒心核" class="dst-anchor"></span>
 

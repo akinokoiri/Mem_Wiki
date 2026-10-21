@@ -1,6 +1,6 @@
 ---
 pageClass: ink-archive archive-statuses
-title: 状态与机制
+title: 状态效果
 description: 月光灼烧、魂魄刻印、闪耀刻印、复活惩罚、食物增益与状态栏模式的完整说明。
 outline: [2, 3]
 prev:
@@ -13,7 +13,7 @@ next:
 
 <div class="archive-eyebrow">状态档案 <span>效果与联动</span></div>
 
-# 状态与机制
+# 状态效果 {#状态与机制}
 
 这里收录状态的效果、持续时间、叠加与解除规则。触发它们的攻击、食物、装备和操作，可从各条目的来源链接查看。正文中的词条支持悬停预览；手机点按词条可先阅读摘要，再选择查看详情。
 
@@ -341,17 +341,16 @@ next:
 
 <div class="archive-illustrated archive-status">
 
-<MediaCard src="/videos/swzd_web.webm" caption="食物中毒：天旋地转滤镜（其中一种表现）" width="280px" :manual="true" :intrinsic-width="757" :intrinsic-height="426" />
+<MediaCard src="/videos/food-poisoning-filter.webm" caption="食物中毒的视野滤镜（三种之一）" width="280px" :manual="true" :intrinsic-width="640" :intrinsic-height="360" />
 
 <div class="archive-copy">
 
-
-
-随机触发以下一种效果，持续 **10 秒**：<DST icon="hunger">饱食度 −2/s</DST>、<DST icon="sanity">理智值 −2/s</DST> 或 <DST icon="health">生命值 −1/s</DST>。
+随机触发以下一种效果，持续 **10 秒**：<DST icon="hunger">饱食度 −1/s</DST>、<DST icon="sanity">理智值 −1/s</DST> 或 <DST icon="health">生命值 −0.5/s</DST>（真实伤害）。
 
 - **再次触发**：刷新当前状态的倒计时。
-- **催眠**：持续期间施加[极限催眠]；状态结束后清空催眠值。
-- **其他表现**：触发时有 **40%** 概率出现天旋地转的视野滤镜；若触发的是饱食度效果，结束时有 **40%** 概率在原地留下一坨便便。
+- **催眠**：触发和刷新时都会施加[极限催眠]。
+- **视野滤镜**：每次中毒必定出现一种，从三种中随机：与症状对应的滤镜、反胃晃动或眩晕重影。
+- **便便**：饱食度效果结束时有 **20%** 概率在原地留下一坨便便，其中 **40%** 会在 1 秒后消失。
 
 </div>
 </div>

@@ -40,7 +40,7 @@ const openSearch = () => document.querySelector('#local-search button, .VPNavBar
     <ul>
       <li><a href="/en/mechanics/core">Character Mechanics</a><span>Soul, death and revival, and the three forms</span></li>
       <li><a href="/en/mechanics/items">Items and Cooking</a><span>Fox's Murder House, corpses, the Seal Collar, and exclusive dishes</span></li>
-      <li><a href="/en/mechanics/statuses">Statuses and Mechanics</a><span>Burns, marks, shocks, and the related base-game rules</span></li>
+      <li><a href="/en/mechanics/statuses">Status Effects</a><span>Burns, marks, shocks, and the related base-game rules</span></li>
     </ul>
   </section>
   <section>
@@ -56,7 +56,7 @@ const openSearch = () => document.querySelector('#local-search button, .VPNavBar
     <h2>Settings and lookups</h2>
     <ul>
       <li><a href="/en/mechanics/settings">Mod Settings</a><span>Difficulty presets and every adjustable option</span></li>
-      <li class="mem-home-lookups"><a href="/en/mechanics/yue#不死暗影">Finishing Mangelune</a><a href="/en/mechanics/items#料理配方">Recipes</a><a href="/en/mechanics/settings#难度预设">Comparing difficulty presets</a></li>
+      <li class="mem-home-lookups"><a href="/en/mechanics/items#封印项圈">Seal Collar upgrades</a><a href="/en/mechanics/items#料理配方">Recipes</a><a href="/en/mechanics/core#死亡复活惩罚">Death and resurrection penalties</a><a href="/en/mechanics/yue#不死暗影">Finishing Mangelune</a><a href="/en/mechanics/settings#难度预设">Comparing difficulty presets</a></li>
     </ul>
   </section>
 </nav>

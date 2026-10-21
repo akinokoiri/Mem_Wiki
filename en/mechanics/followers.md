@@ -7,7 +7,7 @@ prev:
   text: Mangmire
   link: /en/mechanics/shadowmem
 next:
-  text: Statuses and Mechanics
+  text: Status Effects
   link: /en/mechanics/statuses
 ---
 
@@ -37,7 +37,7 @@ Each follower occupies one [芒芒的坟墓] and is resurrected by giving the ma
 
 Revival health depends on the **corpse's current freshness**. Each [芒芒的坟墓] supports one follower. If there are too few graves, a newly revived follower immediately begins hibernating and returns the revival item.
 
-**Hibernation returns the key summoning material; death does not**: Selecting hibernation through the token turns the follower back into [芒芒的尸体], returns the appropriate [被囚禁的虚影] or [被侵蚀的虚影], and preserves [尸体防腐核心] and [易燃易爆] upgrades. A ghost haunting the token can also induce hibernation. Death only produces the drops listed in each entry, **returns neither Gestalt**, and destroys the bound token. [友善的芒伊月] also has a temporary [收回] command, which is different from hibernation.
+**Hibernation returns the key summoning material; death does not**: Selecting hibernation through the token turns the follower back into [芒芒的尸体], returns the appropriate [被囚禁的虚影] or [被侵蚀的虚影], and preserves [尸体防腐核心] and [易燃易爆] upgrades. A ghost haunting the token can also induce hibernation. Death only produces the drops listed in each entry, returns neither Gestalt, and destroys the bound token. [友善的芒伊月] also has a temporary [收回] command, which is different from hibernation.
 
 <section class="pet-guide">
 
@@ -105,12 +105,12 @@ Give [月亮装备], `Brightshade Repair Kits`, or `Brightshade Husks` to the to
 
 | Command | Purpose | Cost / Cooldown |
 | :--- | :--- | :--- |
-| **Recall Servant / Summon Servant** | [#收回]Temporarily puts the follower away, immediately ending melee. Use again to summon it at a chosen location | 60-second cooldown after summoning |
-| **Fight** | [#战斗]Sets a guard location and actively targets most creatures. Immediately gains aggro on targets within 1.5 units of the center and displays the guard area | — |
-| **Broadcast Coordinates** | Summons Orbital Laser; flares change its position or direction. See [Strike Rules](#yue-pet-orbital) | 30 Soul / 60 seconds |
-| **Orbital Reinforcement** | Summons a supply pod that teleports the follower and provides temporary equipment. See [Reinforcement Rules](#yue-pet-supply) | 40 Soul / 240 seconds |
-| **Status Info** | Reports detailed status for the bound follower | — |
-| **Hibernate** | Reverts to [芒芒的尸体] and returns [被囚禁的虚影]. See [Shared Rules](#follower-lifecycle) | — |
+| Recall Servant / Summon Servant | [#收回]Temporarily puts the follower away, immediately ending melee. Use again to summon it at a chosen location | 60-second cooldown after summoning |
+| Fight | [#战斗]Sets a guard location and actively targets most creatures. Immediately gains aggro on targets within 1.5 units of the center and displays the guard area | — |
+| Broadcast Coordinates | Summons Orbital Laser; flares change its position or direction. See [Strike Rules](#yue-pet-orbital) | 30 Soul / 60 seconds |
+| Orbital Reinforcement | Summons a supply pod that teleports the follower and provides temporary equipment. See [Reinforcement Rules](#yue-pet-supply) | 40 Soul / 240 seconds |
+| Status Info | Reports detailed status for the bound follower | — |
+| Hibernate | Reverts to [芒芒的尸体] and returns [被囚禁的虚影]. See [Shared Rules](#follower-lifecycle) | — |
 
 </ComparisonTable>
 
@@ -138,7 +138,7 @@ If carrying both flare types, Hostile Flares are consumed first. For strikes pos
 
 #### Orbital Reinforcement: Temporary Equipment and Airstrike Risk {#yue-pet-supply}
 
-Costs **40 Soul** to summon [启迪陷阱空投仓], with a **240-second** cooldown. The pod can be activated within **120 seconds**, teleporting the follower to it and randomly equipping `Brambleshade Armor`, [W.A.R.B.I.S.盔甲·启迪], or [月光龙鳞甲·启迪]. The equipment lasts **240 seconds**.
+Costs **40 Soul** to summon [启迪陷阱空投仓], with a 240-second cooldown. The pod can be activated within 120 seconds, teleporting the follower to it and randomly equipping `Brambleshade Armor`, [W.A.R.B.I.S.盔甲·启迪], or [月光龙鳞甲·启迪]. The equipment lasts 240 seconds.
 
 There is a **5%** chance that signal disguise fails, triggering [启迪陷阱空袭] instead.
 
@@ -163,11 +163,11 @@ Each attack repeats its firing animation three times, launching **1 special homi
 
 After receiving a `Glass Cutter` or `Brightshade Sword`, the follower is first struck by [月能激光], then enters melee when the strike ends.
 
-- **Charge duration**: A Glass Cutter lasts **480 seconds (1 day)**; a Brightshade Sword lasts **960 seconds (2 days)**. The weapon is not lost when durability reaches zero or knocked out of its hands by roars. **The weapon is destroyed when the charge expires**.
+- **Charge duration**: A Glass Cutter lasts 480 seconds (1 day); a Brightshade Sword lasts 960 seconds (2 days). The weapon is not lost when durability reaches zero or knocked out of its hands by roars. The weapon is destroyed when the charge expires.
 - **Regular moves**: Uses [三连击] (70%) or [跳劈] (30%), with the same attack patterns as Mangelune. Has super armor outside the weakened state, preventing hit stun.
-- **Cooldown behavior**: Weakened for **8 seconds** after Triple Strike, with **80%** lower movement speed. Does not pant and continually retreats. After Leaping Cleave, gains **50% movement speed for 2 seconds** (Chained Pursuit).
+- **Cooldown behavior**: Weakened for 8 seconds after Triple Strike, with 80% lower movement speed. Does not pant and continually retreats. After Leaping Cleave, gains 50% movement speed for 2 seconds (Chained Pursuit).
 
-**Target switching and kill follow-ups**: If at least **8 seconds** have passed since the last target switch, the first attack after another switch is always Leaping Cleave. A kill also sets the next attack to Leaping Cleave: a kill during Triple Strike waits until the next attack cycle; a direct Leaping Cleave kill immediately chains another Leaping Cleave. Kills from [月光灼烧] do not count as follower kills and do not refresh Leaping Cleave.
+**Target switching and kill follow-ups**: If at least 8 seconds have passed since the last target switch, the first attack after another switch is always Leaping Cleave. A kill also sets the next attack to Leaping Cleave: a kill during Triple Strike waits until the next attack cycle; a direct Leaping Cleave kill immediately chains another Leaping Cleave. Kills from [月光灼烧] do not count as follower kills and do not refresh Leaping Cleave.
 
 </div>
 </div>
@@ -178,7 +178,7 @@ The player currently being followed must have learned [死体精通]. When [友�
 
 - **Ranged**: Each attack instead summons three overlapping [虚影侵蚀区].
 - **Melee transition**: Avoids the Lunar Laser strike during charging.
-- **Melee moves and cooldown**: Only uses Leaping Cleave. If it does not kill the target, immediately becomes weakened, but the weakness slowdown decreases from **80%** to **40%**.
+- **Melee moves and cooldown**: Only uses Leaping Cleave. If it does not kill the target, immediately becomes weakened, but the weakness slowdown decreases from 80% to 40%.
 
 #### Status Spread: Planar Entity Ripple {#位面实体涟漪}
 
@@ -285,9 +285,9 @@ By default, only follows [先驱意志], without actively working, attacking, co
 
 | Unit | At Work | In Combat |
 | :--- | :--- | :--- |
-| **Main unit / separated head** | Moves to the chosen location as the coordination center; receives collected items in a 9-slot inventory | The intact main unit does not fight directly in melee; after Head Out, the head prepares and fires Ghost Fire |
-| **[友善的沐尹荒] (shadows)** | Carry out work commands around the main unit | Usually keep away from the target, then teleport in to attack on command; melee hits apply Soul Mark |
-| **[身体(友善的荒尹沐)]** | Carries out work commands around the main unit | Independently fights in melee with Sweep, Dash, and Slash; melee hits apply Soul Mark |
+| Main unit / separated head | Moves to the chosen location as the coordination center; receives collected items in a 9-slot inventory | The intact main unit does not fight directly in melee; after Head Out, the head prepares and fires Ghost Fire |
+| [友善的沐尹荒] (shadows) | Carry out work commands around the main unit | Usually keep away from the target, then teleport in to attack on command; melee hits apply Soul Mark |
+| [身体(友善的荒尹沐)] | Carries out work commands around the main unit | Independently fights in melee with Sweep, Dash, and Slash; melee hits apply Soul Mark |
 
 </ComparisonTable>
 
@@ -318,14 +318,14 @@ Give equipment with **[暗影等级]** (including masks), or `Dreadstone` used t
 
 | Command | Purpose | Base Cost |
 | :--- | :--- | :--- |
-| **Summon / Dismiss** | Spawns one shadow beside the main unit. At the cap, instead dismisses all shadows, refunding spent Soul according to the number dismissed | 25 Soul each |
-| **Head Out / Regroup** | Separates or recalls the body; see [Summoning Rules](#shadow-pet-summon) | 50 Soul + weapon durability |
-| **Dismiss** | Removes living shadows within 3 units of the selected point and refunds Soul | — |
-| **Work Commands** | Chooses a location and switches to [Work Mode](#随从工作模式) | — |
-| **Fight** | Chooses a location and switches to [Combat Mode](#shadow-pet-combat) | — |
-| **Shadow Enhancement** | Changes subsequently summoned units. Weapon damage bonuses require extra durability; see [Empowerment Rules](#shadow-pet-empower) | Weapon damage empowerment costs additional durability |
-| **Status Info** | Reports detailed status for the bound follower | — |
-| **Hibernate** | Reverts to [芒芒的尸体] and returns [被侵蚀的虚影]; see [Shared Rules](#follower-lifecycle) | — |
+| Summon / Dismiss | Spawns one shadow beside the main unit. At the cap, instead dismisses all shadows, refunding spent Soul according to the number dismissed | 25 Soul each |
+| Head Out / Regroup | Separates or recalls the body; see [Summoning Rules](#shadow-pet-summon) | 50 Soul + weapon durability |
+| Dismiss | Removes living shadows within 3 units of the selected point and refunds Soul | — |
+| Work Commands | Chooses a location and switches to [Work Mode](#随从工作模式) | — |
+| Fight | Chooses a location and switches to [Combat Mode](#shadow-pet-combat) | — |
+| Shadow Enhancement | Changes subsequently summoned units. Weapon damage bonuses require extra durability; see [Empowerment Rules](#shadow-pet-empower) | Weapon damage empowerment costs additional durability |
+| Status Info | Reports detailed status for the bound follower | — |
+| Hibernate | Reverts to [芒芒的尸体] and returns [被侵蚀的虚影]; see [Shared Rules](#follower-lifecycle) | — |
 
 </ComparisonTable>
 
@@ -339,23 +339,23 @@ Click ongoing commands again to cancel them. Most commands are unavailable witho
 
 Summoning one shadow costs **25 Soul**, with a default cap of **1**. [#解散]Manual dismissal refunds Soul only for living shadows. Shadows killed by attacks normally give no refund; the [Sage's Masque](#-3) changes this.
 
-**Head Out** costs **50 Soul and weapon durability**, requires a usable weapon with a Shadow Level, and separates the main unit into a head and body. The head gains terrain-ignoring movement; while the body exists, the shadow cap gains **+1**. Use [汇合行动(解散)] to remove the body and refund Soul, also removing shadows above the new cap and refunding Soul for survivors.
+**Head Out** costs 50 Soul and weapon durability, requires a usable weapon with a Shadow Level, and separates the main unit into a head and body. The head gains terrain-ignoring movement; while the body exists, the shadow cap gains +1. Use [汇合行动(解散)] to remove the body and refund Soul, also removing shadows above the new cap and refunding Soul for survivors.
 
 Check weapon durability before splitting: the current implementation deducts Soul before checking the weapon. If that check fails and no body is created, the spent Soul is not automatically refunded.
 
 #### Ongoing Burden and Damage Feedback {#shadow-pet-feedback}
 
-[#暗影负载]**Shadow Overload**: For each following shadow or body, the main unit **loses 1 Health every 2 seconds**. Wearing a Sage's Masque removes this summoning burden.
+[#暗影负载]**Shadow Overload**: For each following shadow or body, the main unit loses 1 Health every 2 seconds. Wearing a Sage's Masque removes this summoning burden.
 
-**Damage feedback (One Heart, One Body)**: Shadows pass on **100%** of damage taken; the body passes on **50%** and loses no health itself. The main unit then multiplies this by its **current health percentage (minimum 25%)**, capped at **250 damage** per instance. Multiple feedback events in the same frame only use the highest value. For example, at half health, 100 damage to a shadow feeds back 50 damage, while the same hit on the body feeds back 25. See [Shadows](#def-友善的沐尹荒) and [Body](#def-身体(友善的荒尹沐)) for their separate stats.
+**Damage feedback (One Heart, One Body)**: Shadows pass on 100% of damage taken; the body passes on 50% and loses no health itself. The main unit then multiplies this by its current health percentage (minimum 25%), capped at 250 damage per instance. Multiple feedback events in the same frame only use the highest value. For example, at half health, 100 damage to a shadow feeds back 50 damage, while the same hit on the body feeds back 25. See [Shadows](#def-友善的沐尹荒) and [Body](#def-身体(友善的荒尹沐)) for their separate stats.
 
 #### Durability Costs and Shadow Level {#人偶武装·收集}
 
 [#注能消耗]Summoning the body requires paying the **Infusion Cost** once. Granting weapon damage to a shadow or body requires another payment of the same weapon durability cost.
 
-- **Use-count weapons**: **10%** of maximum uses, rounded up, with a base minimum of **1 use** and maximum of **10 uses**.
-- **Timed / perishable weapons**: **10%** of total duration or freshness.
-- **Discounts and multipliers**: Each Shadow Level reduces durability cost by **5%**, up to **100%**. Summoning costs are also multiplied by the world's "Summon Cost" setting, with use-count costs rounded up at the end.
+- **Use-count weapons**: 10% of maximum uses, rounded up, with a base minimum of 1 use and maximum of 10 uses.
+- **Timed / perishable weapons**: 10% of total duration or freshness.
+- **Discounts and multipliers**: Each Shadow Level reduces durability cost by 5%, up to 100%. Summoning costs are also multiplied by the world's "Summon Cost" setting, with use-count costs rounded up at the end.
 
 Eligible weapons without a durability component cost no durability, but also grant no weapon damage bonus.
 
@@ -393,7 +393,7 @@ Collected items enter the main unit's **9-slot inventory**. Even with no empty s
 
 Melee hits from shadows and the body apply **1 stack of [魂魄刻印]**. If their own planar damage is not 0, the mark receives the planar upgrade.
 
-During [分头行动(友善的荒尹沐)], the head prepares a [鬼火] every **6 seconds** while in combat, firing **1 second after it is ready**, with **5 bounces** by default. See [魂魄刻印] and [闪耀刻印] for shared Ghost Fire and mark rules, and [Skill Inheritance](#同源继承-1) for follower-specific skill changes.
+During [分头行动(友善的荒尹沐)], the head prepares a [鬼火] every **6 seconds** while in combat, firing 1 second after it is ready, with 5 bounces by default. See [魂魄刻印] and [闪耀刻印] for shared Ghost Fire and mark rules, and [Skill Inheritance](#同源继承-1) for follower-specific skill changes.
 
 Shadows make intermittent assaults on the main unit's command, while the body can fight independently. Their specific moves, assault intervals, and damage feedback are retained in their individual entries below.
 
@@ -413,7 +413,7 @@ Can wear or equip items with a **Shadow Level**, except [暗项圈], and additio
 
 Giving `Salt Crystals` or `Dreadstone` heals **20% of maximum health**, or **40%** with the [尸体防腐核心] upgrade.
 
-<span id="面具生物" class="dst-anchor"></span>While wearing a `Halfwit's Masque` or `Toady's Masque` below full health, consumes **5 mask durability** every **5 seconds** to heal **2 health**, or **3** with the Corpse Embalming Core upgrade. Each mask counts as **Shadow Level 2**.
+<span id="面具生物" class="dst-anchor"></span>While wearing a `Halfwit's Masque` or `Toady's Masque` below full health, consumes **5 mask durability** every 5 seconds to heal 2 health, or 3 with the Corpse Embalming Core upgrade. Each mask counts as Shadow Level 2.
 
 #### Sage's Masque: From Work Crew to Combat Team {#-3}
 
@@ -426,10 +426,10 @@ Giving `Salt Crystals` or `Dreadstone` heals **20% of maximum health**, or **40%
 
 The player currently being followed must have learned [死体精通]. When [友善的荒尹沐] wears a `Sage's Masque`:
 
-- **Team changes**: Shadow cap **+2**. The body and shadows lose their ability to work, but no longer add Shadow Overload.
-- **Soul refund**: Shadows killed by attacks can also refund Soul, costing a base **25 mask durability**, with Shadow Level durability discounts applied.
+- **Team changes**: Shadow cap +2. The body and shadows lose their ability to work, but no longer add Shadow Overload.
+- **Soul refund**: Shadows killed by attacks can also refund Soul, costing a base 25 mask durability, with Shadow Level durability discounts applied.
 - **Disguise**: Without aggro, the main unit and its associated units count as masked creatures and are not attacked by them (Herald of Tenebrau Disguise).
-- **Care and level**: Provides the health regeneration of the Halfwit's Masque and Toady's Masque, and counts as **Shadow Level 3**.
+- **Care and level**: Provides the health regeneration of the Halfwit's Masque and Toady's Masque, and counts as Shadow Level 3.
 - **When removed**: Dismisses shadows above the summon cap.
 
 </div>
@@ -499,11 +499,11 @@ A shadow summoned through Pioneer Will and commanded by Friendly Mangmire. See [
 
 ### Combat Behavior and Damage Feedback {#shadow-pet-minion-behavior}
 
-**Assault rhythm (1000% Synchronization)**: Continually keeps away from its target during combat, then is ordered to teleport beside it every **8 seconds** to use [横扫] or [冲刺]. More shadows shorten the command interval, **multiplying it by 50%** per shadow. If the main unit is below **50%** health, it shortens a further **25%**; below **25%** health, that extra reduction becomes **50%**.
+**Assault rhythm (1000% Synchronization)**: Continually keeps away from its target during combat, then is ordered to teleport beside it every 8 seconds to use [横扫] or [冲刺]. More shadows shorten the command interval, multiplying it by 50% per shadow. If the main unit is below 50% health, it shortens a further 25%; below 25% health, that extra reduction becomes 50%.
 
-**Attacks and protection**: Melee hits apply **1 stack of [魂魄刻印]**, gaining the planar upgrade if the shadow's own planar damage is not 0 (Soul Control: Suppression). On spawning, each Shadow Level of the main unit grants **5% direct damage reduction**, capped at **50%** (Shadow Empowerment).
+**Attacks and protection**: Melee hits apply 1 stack of [魂魄刻印], gaining the planar upgrade if the shadow's own planar damage is not 0 (Soul Control: Suppression). On spawning, each Shadow Level of the main unit grants 5% direct damage reduction, capped at 50% (Shadow Empowerment).
 
-**Damage feedback (One Heart, One Body)**: Passes incoming damage to the main unit, multiplied by its current health percentage (minimum **25%**), capped at **250** per instance. Multiple feedback events in the same frame only use the highest value. See [Damage Feedback](#shadow-pet-feedback) for examples.
+**Damage feedback (One Heart, One Body)**: Passes incoming damage to the main unit, multiplied by its current health percentage (minimum 25%), capped at 250 per instance. Multiple feedback events in the same frame only use the highest value. See [Damage Feedback](#shadow-pet-feedback) for examples.
 
 Shadows act only on commands from the main unit and token (Puppet), and belong to Mangmire. See [Work Mode](#随从工作模式) and [Empowerment](#shadow-pet-empower) for work and upgrade rules.
 
@@ -549,7 +549,7 @@ A body created through Head Out, capable of independent melee and following work
 
 **Independent combat**: Uses [横扫], [冲刺], and [劈砍] with the same mechanics as [荒尹沐]. At work, follows the main unit and token's commands, working faster when empowered.
 
-**Damage transfer (One Heart, One Body: Transfer)**: Takes no actual damage and does not suffer hit stun. Feeds **50%** of incoming damage back to the main unit; all remaining feedback rules match the shadows'.
+**Damage transfer (One Heart, One Body: Transfer)**: Takes no actual damage and does not suffer hit stun. Feeds 50% of incoming damage back to the main unit; all remaining feedback rules match the shadows'.
 
 The body also shares the shadows' **Puppet, Soul Control: Suppression, and Shadow Empowerment** traits: melee attacks stack marks, and spawning grants direct damage reduction based on the main unit's Shadow Level. See the [Shadow Entry](#shadow-pet-minion-behavior).
 

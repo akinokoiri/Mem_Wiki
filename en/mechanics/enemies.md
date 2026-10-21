@@ -133,9 +133,9 @@ Once [位面寄生] is confirmed, that [芒芒的尸体] can no longer be **igni
 
 <p class="archive-rule-summary"><span>Sanity &lt; <strong>50%</strong></span><span>Check every <strong>15–30 seconds</strong></span><span>Base <strong>40%</strong></span><span>Within <strong>15 units</strong> of the player</span><span>At most <strong>1</strong> at a time</span></p>
 
-While Mangem is alive and below **50%** maximum sanity, a spawn check occurs every **15–30 seconds**. Each Mangem can maintain at most **1 Lurking Terror that has not begun dissipating** at a time. On a successful roll, it tries to spawn on passable ground within **15 units** of the player.
+While Mangem is alive and below **50%** maximum sanity, a spawn check occurs every 15–30 seconds. Each Mangem can maintain at most 1 Lurking Terror that has not begun dissipating at a time. On a successful roll, it tries to spawn on passable ground within 15 units of the player.
 
-The base spawn chance is **40%**, modified by local [位面能量]: it is higher when [暗影能量] exceeds [月亮能量] (up to **2.5 times**), and lower in the reverse case (down to **0.2 times**); the final chance is clamped to **5%–95%**. If there is no valid location, nothing spawns on that check.
+The base spawn chance is **40%**, modified by local [位面能量]: it is higher when [暗影能量] exceeds [月亮能量] (up to 2.5 times), and lower in the reverse case (down to 0.2 times); the final chance is clamped to 5%–95%. If there is no valid location, nothing spawns on that check.
 
 ##### Visibility and Enlightenment Zones {#terror-visibility}
 
@@ -159,7 +159,7 @@ Outside combat, it wanders near its target rather than always keeping its distan
 ##### When It Attacks {#terror-aggro}
 
 - **Insanity**: Actively searches for and pursues insane players.
-- **Close contact**: Players entering within **3 units** may be targeted even if not insane.
+- **Close contact**: Players entering within 3 units may be targeted even if not insane.
 - **Being attacked**: Gains aggro on the attacker and can share that target with nearby nightmare creatures.
 
 The Shadow Lord's control effect still influences its willingness to attack.
@@ -184,11 +184,11 @@ Once sanity recovers to **50% or above**, the spawning component requests existi
 Lurking Terror can gain planar empowerment in two ways:
 
 - **Shadow Rift empowerment**: Gains planar empowerment while an open `Shadow Rift` exists in the current world. When the rift closes, individuals not innately empowered return to normal.
-- **Random empowerment at spawn**: Innately empowered individuals can spawn even without a Shadow Rift. The base chance is **10%**, also modified by shadow and lunar energy at the spawn location, up to **30%**. Innate empowerment does not disappear when a rift closes.
+- **Random empowerment at spawn**: Innately empowered individuals can spawn even without a Shadow Rift. The base chance is 10%, also modified by shadow and lunar energy at the spawn location, up to 30%. Innate empowerment does not disappear when a rift closes.
 
-Empowerment grants **25 planar damage** and **Planar Entity resistance**, increases movement speed from **5 to 6.5**, adds a melee lunge, and changes drops and sanity rewards for killing it.
+Empowerment grants **25 planar damage** and Planar Entity resistance, increases movement speed from 5 to 6.5, adds a melee lunge, and changes drops and sanity rewards for killing it.
 
-**During [位面封锁]**: Spawn chance falls to **20%** of its normal value, and random empowerment chance at spawn becomes zero. This restriction applies to random empowerment; empowerment from an existing Shadow Rift still depends on the rift's state.
+**During [位面封锁]**: Spawn chance falls to 20% of its normal value, and random empowerment chance at spawn becomes zero. This restriction applies to random empowerment; empowerment from an existing Shadow Rift still depends on the rift's state.
 
 #### Drops and Sanity Recovery {#terror-loot}
 

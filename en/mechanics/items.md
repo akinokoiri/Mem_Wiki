@@ -23,7 +23,7 @@ This chapter mainly covers structures, items, equipment, and food **not obtained
 - [Items](#_2-物品) Repair tools and embalming upgrades
 - [Equipment](#_3-装备) Collar levels, chainsaw upgrades, and Head Out
 - [Food Recipes](#料理配方) Ingredients, stats, and special effects
-- [Statuses and Mechanics](/en/mechanics/statuses#def-魂魄刻印) Stacking, detonation, and on-kill recovery
+- [Status Effects](/en/mechanics/statuses#def-魂魄刻印) Stacking, detonation, and on-kill recovery
 
 </nav>
 
@@ -149,19 +149,16 @@ Unlocked after learning and activating [魂墙(技能)].
 
 ### [#芒芒尸体的设计图]<DSTIcon icon="mem_corpse_site" />Mangem's Corpse Blueprint {#芒芒尸体的设计图}
 
-<div class="archive-illustrated">
-
-<MediaCard position="inline" src="/mechanics/corpse-blueprint-colors-en.webp" caption="The three blueprint colors: Black (High Shadow Chance), Blue (High Lunar Chance), and White (No Planar Parasitism)" width="520px" :intrinsic-width="808" :intrinsic-height="220" loading="lazy" />
-
-<div class="archive-copy">
-
 - A free structure with no collision volume.
 - Add **[芒芒的肢体]** one at a time to assemble [芒芒的尸体] with **random freshness** and the default skin.
 - When placed, checks the **[位面寄生]** chance at that location. Its color and dialogue change according to the probabilities.
   - High [暗影位面寄生] chance produces a **black plan**; high [月亮位面寄生] chance produces a **blue plan**; **no planar parasitism** chance produces a **white plan**.
 - Destroys itself 60 seconds after spawning.
 
-</div>
+<div class="blueprint-colors">
+<figure class="is-black"><img src="/mechanics/corpse-blueprint-black.webp" alt="Black Mangem's Corpse Blueprint" width="300" height="200" loading="lazy" /><figcaption><strong>Black plan</strong>High Shadow parasitism chance</figcaption></figure>
+<figure class="is-blue"><img src="/mechanics/corpse-blueprint-blue.webp" alt="Blue Mangem's Corpse Blueprint" width="300" height="200" loading="lazy" /><figcaption><strong>Blue plan</strong>High Lunar parasitism chance</figcaption></figure>
+<figure class="is-white"><img src="/mechanics/corpse-blueprint-white.webp" alt="White Mangem's Corpse Blueprint" width="300" height="200" loading="lazy" /><figcaption><strong>White plan</strong>No planar parasitism</figcaption></figure>
 </div>
 
 ### [#归途之花]<DSTIcon icon="return_flower" />Homeward Bloom {#归途之花}

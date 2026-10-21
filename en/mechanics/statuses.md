@@ -1,6 +1,6 @@
 ---
 pageClass: ink-archive archive-statuses
-title: Statuses and Mechanics
+title: Status Effects
 description: Complete explanations of Lunar Burn, Soul Mark, Shining Mark, resurrection penalties, food buffs, and status-panel modes.
 outline: [2, 3]
 prev:
@@ -13,7 +13,7 @@ next:
 
 <div class="archive-eyebrow">Status Dossier <span>Effects and Interactions</span></div>
 
-# Statuses and Mechanics {#状态与机制}
+# Status Effects {#状态与机制}
 
 This page records status effects, durations, stacking, and removal rules. Follow each entry's source links for the attacks, food, equipment, and actions that trigger it. Terms in the text support hover previews; on mobile, tap a term to read its summary before choosing to view the full details.
 
@@ -341,17 +341,16 @@ In [兽化], food with negative effects on the three basic stats has a **10%** p
 
 <div class="archive-illustrated archive-status">
 
-<MediaCard src="/videos/swzd_web.webm" caption="Food Poisoning: a spinning-screen filter (one possible symptom)" width="280px" :manual="true" :intrinsic-width="757" :intrinsic-height="426" />
+<MediaCard src="/videos/food-poisoning-filter.webm" caption="Food Poisoning: one of three screen filters" width="280px" :manual="true" :intrinsic-width="640" :intrinsic-height="360" />
 
 <div class="archive-copy">
 
-
-
-Randomly applies one of the following for **10 seconds**: <DST icon="hunger">Hunger −2/s</DST>, <DST icon="sanity">Sanity −2/s</DST>, or <DST icon="health">Health −1/s</DST>.
+Randomly applies one of the following for **10 seconds**: <DST icon="hunger">Hunger −1/s</DST>, <DST icon="sanity">Sanity −1/s</DST>, or <DST icon="health">Health −0.5/s</DST> (true damage).
 
 - **Triggered again**: Refreshes the current status's countdown.
-- **Drowsiness**: Applies [极限催眠] while active; clears drowsiness when the status ends.
-- **Other symptoms**: On activation, a **40%** chance to show a spinning-screen filter. If the Hunger effect was selected, there is a **40%** chance to leave a pile of Manure at your position when it ends.
+- **Drowsiness**: Applies [极限催眠] when triggered and when refreshed.
+- **Screen filter**: Every poisoning shows one filter, picked at random from three: one matching the symptom, a nausea sway, or dizzy double vision.
+- **Manure**: When the Hunger effect ends, there is a **20%** chance to leave a pile of Manure at your position; **40%** of those vanish after 1 second.
 
 </div>
 </div>

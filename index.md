@@ -40,7 +40,7 @@ const openSearch = () => document.querySelector('#local-search button, .VPNavBar
     <ul>
       <li><a href="/mechanics/core">角色机制</a><span>灵魂值、死亡复活与三种形态</span></li>
       <li><a href="/mechanics/items">物品与料理</a><span>凶宅、尸体、封印项圈与专属料理</span></li>
-      <li><a href="/mechanics/statuses">状态与机制</a><span>灼烧、刻印、震荡与相关原版规则</span></li>
+      <li><a href="/mechanics/statuses">状态效果</a><span>灼烧、刻印、震荡与相关原版规则</span></li>
     </ul>
   </section>
   <section>
@@ -56,7 +56,7 @@ const openSearch = () => document.querySelector('#local-search button, .VPNavBar
     <h2>设置与常查</h2>
     <ul>
       <li><a href="/mechanics/settings">模组设置</a><span>难度预设与全部可调选项</span></li>
-      <li class="mem-home-lookups"><a href="/mechanics/yue#不死暗影">芒伊月的濒死与击杀</a><a href="/mechanics/items#料理配方">料理配方</a><a href="/mechanics/settings#难度预设">难度预设对比</a></li>
+      <li class="mem-home-lookups"><a href="/mechanics/items#封印项圈">封印项圈升级</a><a href="/mechanics/items#料理配方">料理配方</a><a href="/mechanics/core#死亡复活惩罚">死亡复活惩罚</a><a href="/mechanics/yue#不死暗影">芒伊月的濒死与击杀</a><a href="/mechanics/settings#难度预设">难度预设对比</a></li>
     </ul>
   </section>
 </nav>

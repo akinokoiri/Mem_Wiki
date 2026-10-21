@@ -284,6 +284,19 @@ body:has(.ink-archive) { background: var(--ink-paper); }
 @container dossier-data (min-width: 550px) {
   .dossier-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+/* Corpse Blueprint colours: three same-scale crops with theme-aware captions. */
+.ink-archive .vp-doc .blueprint-colors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 640px; margin: 16px 0 24px; }
+.ink-archive .vp-doc .blueprint-colors figure { --bp: var(--ink-stroke); margin: 0; overflow: hidden; border: 1px solid var(--ink-line); border-top: 3px solid var(--bp); border-radius: 8px; background: var(--ink-surface); }
+.ink-archive .vp-doc .blueprint-colors .is-black { --bp: #7a5fb0; }
+.ink-archive .vp-doc .blueprint-colors .is-blue { --bp: #548598; }
+.ink-archive .vp-doc .blueprint-colors .is-white { --bp: #c9a96a; }
+.ink-archive .vp-doc .blueprint-colors img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.ink-archive .vp-doc .blueprint-colors figcaption { display: grid; gap: 2px; padding: 8px 10px 10px; color: var(--ink-secondary); font-size: 12px; line-height: 1.5; }
+.ink-archive .vp-doc .blueprint-colors figcaption strong { color: var(--ink-text); font-size: 14px; }
+@container wiki-content (max-width: 420px) {
+  .ink-archive .vp-doc .blueprint-colors { gap: 8px; }
+  .ink-archive .vp-doc .blueprint-colors figcaption { padding: 6px 8px 8px; font-size: 11px; }
+}
 /* Beast Form stat tiles reuse the dossier tiles outside the dossier card. */
 .beast-stats { container: beast-stats / inline-size; margin: 16px 0 12px; }
 .ink-archive .vp-doc .beast-stats .dossier-stats { margin: 0 0 10px; }

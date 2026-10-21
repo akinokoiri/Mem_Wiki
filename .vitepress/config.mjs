@@ -18,7 +18,7 @@ const archiveSidebar = [
       { text: '荒尹沐', link: '/mechanics/shadowmem' },
       { text: '友善随从', link: '/mechanics/followers' }
     ] },
-    { text: '状态与机制', link: '/mechanics/statuses' }
+    { text: '状态效果', link: '/mechanics/statuses' }
   ] },
   { text: '工具与设置', items: [
     { text: '技能树', link: '/mechanics/skilltree' },
@@ -45,7 +45,7 @@ export default defineConfig({
             { text: 'Character Mechanics', link: '/en/mechanics/core' },
             { text: 'Items & Food', link: '/en/mechanics/items' },
             { text: 'Enemies & Followers', link: '/en/mechanics/enemies' },
-            { text: 'Statuses & Systems', link: '/en/mechanics/statuses' }
+            { text: 'Status Effects', link: '/en/mechanics/statuses' }
           ] },
           { text: 'Skill Tree', link: '/en/mechanics/skilltree' }
         ],
@@ -59,7 +59,7 @@ export default defineConfig({
               { text: 'Mangmire', link: '/en/mechanics/shadowmem' },
               { text: 'Friendly Followers', link: '/en/mechanics/followers' }
             ] },
-            { text: 'Statuses & Systems', link: '/en/mechanics/statuses' }
+            { text: 'Status Effects', link: '/en/mechanics/statuses' }
           ] },
           { text: 'Tools & Settings', items: [
             { text: 'Skill Tree', link: '/en/mechanics/skilltree' },
@@ -97,7 +97,7 @@ export default defineConfig({
         { text: '角色机制', link: '/mechanics/core' },
         { text: '物品与料理', link: '/mechanics/items' },
         { text: '敌人与随从', link: '/mechanics/enemies' },
-        { text: '状态与机制', link: '/mechanics/statuses' }
+        { text: '状态效果', link: '/mechanics/statuses' }
       ] },
       { text: '技能树', link: '/mechanics/skilltree' }
     ],
