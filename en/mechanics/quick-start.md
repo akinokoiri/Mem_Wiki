@@ -27,11 +27,11 @@ This guide is for players who already know Don't Starve and are trying Mangem fo
 
 ## What Changes from Vanilla Characters? {#playstyle}
 
-**Hunt while traveling and try a new rhythm for the early game.** Entering [兽化] increases movement speed by 35%, lets you eat raw meat, jump over obstacles, and strike enemies in rapid combos. With [野兽体质], you can also chop trees and mine unarmed. By linking exploration, hunting, and resupply, you can try sustaining your surface exploration through combat. However, [兽化] drains Hunger faster, prevents hand equipment use, and costs stats to enter and leave. Plan your pace around food reserves and your route.
+**[兽化] is fast and fights bare-handed.** Movement speed rises by 35%, and you can eat raw meat, jump over obstacles, and land quick unarmed combos; with [野兽体质] you can also chop trees and mine unarmed. While exploring you can hunt and eat as you go instead of returning home to resupply. The cost: Hunger drains twice as fast, hand equipment is unusable, and entering and leaving [兽化] takes Hunger and Sanity.
 
-**Leave your body behind and scout the road ahead.** [灵魂出窍] lets you voluntarily become a ghost, explore unknown areas at higher speed, then teleport back to your [尸体] and resurrect. It adds another option when finding the Lunar Island or scouting branches of the Ruins: establish your destination and route first, then travel there alive to gather resources.
+**[灵魂出窍] lets a ghost scout ahead.** As a ghost you move faster; when you are done, teleport back to your [尸体] and resurrect. For long trips such as finding the Lunar Island or exploring the Ruins, you can confirm the destination and route first, then bring your body there to gather resources.
 
-**Challenge exclusive bosses, then put their moves to work for you.** Defeat the corresponding boss and use its drops to resurrect a matching [友善随从], which you can command to support combat or work. Turn the lasers and shadows that once chased you against your enemies, and give them a taste of their own medicine.
+**Defeat an exclusive boss, then bring it back as a follower.** Use the boss's drops to resurrect the matching [友善随从] to fight or work for you; Mangelune's lasers and Mangmire's shadows then turn against your enemies.
 
 ::: tip Suggested settings for a first playthrough
 Start with the **Normal** preset: it eases some transformation penalties, disables low-Sanity [嘲讽], and keeps [技能觉醒] and [潜伏恐惧]. To learn the abilities with less extra pressure, choose **Casual** instead. It also disables [技能觉醒] and [潜伏恐惧], and improves followers' survivability and endurance.
@@ -72,7 +72,7 @@ Entering [兽化] costs [饱食度], and leaving costs [理智值], each calcula
 
 Natural Hunger drain in [兽化] is **2 times** normal. As you explore, look for renewable food sources along the way and use your mobility to “borrow” some meat from passing Frogs or Pigs. After learning [Hiding Instinct II](/en/mechanics/skilltree#mem_skill_instinct_hide_2), you can also use [捕猎姿态] to catch small animals and pounce on birds. Monster Meat from Spiders can be eaten directly in [兽化] as a traveling supply.
 
-[兽化] removes food's direct negative effects on the three basic stats, but food can still separately trigger [食物中毒], causing an ongoing loss of one stat and a slowdown for a short time. Mushrooms have a higher poisoning chance. Immunity to the food's original penalties and poisoning are separate mechanics; eating raw food is not entirely free of consequences.
+[兽化] removes food's direct negative effects on the three basic stats, but food can still separately trigger [食物中毒], causing an ongoing loss of one stat and a slowdown for a short time. Mushrooms have a higher poisoning chance. So eating raw is not entirely free.
 
 For surplus food, **hold it on the cursor and right-click the ground** to [藏食物], gaining Salt Box-level preservation. Holes last only **1 day** by default, or **2 days** with [野兽体质], and drop their contents when they expire. They suit supplies you will return to retrieve soon.
 
@@ -88,11 +88,11 @@ When you are only crafting or organizing items at home, or temporarily lack enou
 
 **[兽化] cannot hold a Torch or a Lantern.**
 
-Early on, prepare a Campfire and fuel before dark. Use the night to cook meat hunted during the day, recover, and craft the tools and equipment you will need next. Unlocking recipes also restores [理智值]. If basic materials lie within the light, gather those too.
+Early on, set up a Campfire and fuel before dark, then use the night to cook the meat you hunted, recover, and craft the tools and equipment you will need next. Unlocking new recipes also restores a little [理智值].
 
 Take care when changing headgear: **removing [封印项圈] activates [怨灵]**. Although [封印项圈] has a slot for head equipment, items in that slot provide no stats during [兽化] if they do not meet Beast Form's wearable-equipment rules. Even in normal form, putting a Miner Hat or Moggles in the slot does not inherit extra effects such as light emission or night vision.
 
-**If you are willing to test yourself against Charlie, [彼世的光芒] can be an early skill goal.** Learn its prerequisite [融魂术] first, then unlock it. With [技能觉醒] enabled, you must also accumulate **10 [Courage](/en/mechanics/skilltree#mem_skill_soul_light)** before it takes effect.
+**To move around at night without a light source, learn [彼世的光芒] early.** Learn its prerequisite [融魂术] first, then unlock it. With [技能觉醒] enabled, you must also accumulate **10 [Courage](/en/mechanics/skilltree#mem_skill_soul_light)** before it takes effect.
 
 ::: tip Building Courage
 Prepare a Torch in human form, enter darkness, listen for the night-attack warning, then equip the Torch and return to light before the attack lands. The longer you stay after the warning, the more Courage you gain upon safely returning to light. Being hit before reaching the goal multiplies current total progress by **0.05**, retaining **5%** and losing **95%**. Learn the warning and switching timing first; there is no need to push the limit immediately. The Casual preset disables awakening, so the skill works as soon as its prerequisite is met and it is learned.
@@ -107,9 +107,9 @@ Later, combine [彼世的光芒] with [四象离魂] for mobile lighting over a 
 
 ### Sanity: Spend It Carefully Early On {#理智和受伤-规划好每一步}
 
-Early ways to restore [理智值] are limited. Get comfortable with [兽化] first, and consider [怨灵] in the mid-to-late game.
+Early ways to restore [理智值] are few, so rely on [兽化] at first; [怨灵] drains Sanity every second, so save it for the mid-to-late game.
 
-Once you know shadow creatures' attack rhythms, use [兽化] mobility to handle small numbers of them, or add [怨灵] for more damage. [幽灵体质] also increases the [理智值] gained from killing terror-type shadow creatures. Killing [潜伏恐惧] restores a substantial amount of [理智值] too, but do not confuse it with ordinary shadow creatures. Constantly fighting shadows takes time away from gathering and exploration; early on, picking flowers along the way and making the most of every new recipe's Sanity restoration are often better choices.
+Once you know shadow creatures' attack rhythms, use [兽化] mobility to handle small numbers of them, or add [怨灵] for more damage. [幽灵体质] also increases the [理智值] gained from killing terror-type shadow creatures. Killing [潜伏恐惧] also restores a lot of [理智值], but with 850 Health it is far tougher than ordinary shadow creatures. Farming shadows takes time from gathering and exploring; early on, Sanity mostly comes from picking flowers on the way and unlocking new recipes.
 
 [嘲讽], enabled by default, intermittently draws nearby creatures' aggro when **Sanity is below 50%**. At low Sanity, avoid dense groups such as Beefalo herds and the Pig King village. [兽化] itself is also treated as a monster by Pigs and similar creatures. The Normal preset disables [嘲讽], but you must still handle shadow creatures and [潜伏恐惧].
 
@@ -256,7 +256,7 @@ After removing [封印项圈], lower [理智值] raises both outgoing and incomi
 
 [电锯惊魂]: Combos and Marks
 
-It can be upgraded and supports combat built around consecutive attacks and mark detonations. After crafting it, learn its costs and repair methods, then gradually find upgrade materials. Treat it as a long-term equipment path.
+A hand weapon with 49 damage that does not break when its durability runs out; repair it with Nightmare Fuel. It can also break down corpses and large meat. Later, a `Shadow Atrium` and the gestalts dropped by the two bosses stack three upgrades that add durability and planar damage and unlock [刻印形态].
 
 See [Chainsaw Upgrades](/en/mechanics/items#电锯升级) for materials.
 

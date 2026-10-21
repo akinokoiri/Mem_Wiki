@@ -295,7 +295,7 @@ Multiplayer targeting only counts living players; P2's existing additional spira
 
 **Off** by default. When enabled, Orbital Lasers leave burning zones along their paths and lose their directional warning arrows. **The original path remains dangerous after the laser passes.** Straight sweeps, spiral patterns, and the finishing near-death sweep are all affected.
 
-Targets in these zones continually take [月能灼烧伤害] and receive [极限催眠]. A sweep's damaging zone lasts up to **45 seconds**, while the ground effect can remain for **60 seconds**. The residual texture alone therefore cannot tell you whether damage has ended.
+Targets in these zones continually take [月能灼烧伤害] and receive [极限催眠]. The burning zones last **45 seconds**, counted from the start of that laser round; tiles laid later in the sweep disappear at the same moment. The ground effect ends together with the damage, so any visible residue is still dangerous.
 
 Burning zones exclude epic creatures and Gestalt-type targets. P1's tracking Lunar Laser does not create these tiles; player-summoned Orbital Lasers do not either, but this global setting still disables their warning arrows.
 
