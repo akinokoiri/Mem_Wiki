@@ -74,7 +74,7 @@ In the stats below, **A → B** indicates the change from **P1 → P2**.
 
 ### Regular Attack: Gestalt Field {#moon-p1-1}
 
-Mangelune raises a hand toward the target, then creates three flashing markers about **0.8 seconds** apart, forming **3 [虚影侵蚀区]**[#虚影侵蚀区] in sequence. The first appears between Mangelune and the target. The next two use the target's updated position and movement to intercept sideways movement.
+Mangelune raises a hand toward the target, then creates three flashing markers about **0.8 seconds** apart, forming **3 [虚影侵蚀区]**[#虚影侵蚀区] in sequence. The first lands on the line between Mangelune and the target, about **60%** of the way from her. The other two aim at the target's position and velocity **at the moment they land**: each predicts where the target will be **0.5 s** / **0.8 s** later, then shifts **2.5 units** / **4.0 units** toward the side the target is moving; without sideways movement they shift to a fixed side. Each field has a **3.5-unit** radius.
 
 <GestaltZoneDiagram />
 
