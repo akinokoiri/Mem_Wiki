@@ -305,7 +305,7 @@ Shadows and the body follow commands from the main unit and token. They are Mang
 
 <div class="archive-copy">
 
-[先驱意志] is a token bound to the follower, similar to the Eye Bone. **Right-click to open the radial menu** to change modes, summon units, or dismiss them. Inspecting the token gives a brief summary; "Status Info" reports equipment durability, Shadow Level, and other details.
+[先驱意志] is a token bound to the follower, similar to the Eye Bone. **Right-click to open the radial menu** to change modes, summon units, or dismiss them. Inspecting the token gives a brief summary; "Status Info" reports health, Shadow Level, equipment inheritance rate, and derivative-unit stats.
 
 Give equipment with **[暗影等级]** (including masks), or `Dreadstone` used to heal the follower, to the token as if giving them directly to the follower. The token does not accept `Salt Crystals`. Replaced equipment warps back into the player's inventory. See [Healing and Mask Recovery](#尸骸修复-1) for healing effects.
 
@@ -319,11 +319,10 @@ Give equipment with **[暗影等级]** (including masks), or `Dreadstone` used t
 | Command | Purpose | Base Cost |
 | :--- | :--- | :--- |
 | Summon / Dismiss | Spawns one shadow beside the main unit. At the cap, instead dismisses all shadows, refunding spent Soul according to the number dismissed | 25 Soul each |
-| Head Out / Regroup | Separates or recalls the body; see [Summoning Rules](#shadow-pet-summon) | 50 Soul + weapon durability |
+| Head Out / Regroup | Separates or recalls the body; see [Summoning Rules](#shadow-pet-summon) | 50 Soul; requires a usable shadow hand item, without durability cost |
 | Dismiss | Removes living shadows within 3 units of the selected point and refunds Soul | — |
 | Work Commands | Chooses a location and switches to [Work Mode](#随从工作模式) | — |
 | Fight | Chooses a location and switches to [Combat Mode](#shadow-pet-combat) | — |
-| Shadow Enhancement | Changes subsequently summoned units. Weapon damage bonuses require extra durability; see [Empowerment Rules](#shadow-pet-empower) | Weapon damage empowerment costs additional durability |
 | Status Info | Reports detailed status for the bound follower | — |
 | Hibernate | Reverts to [芒芒的尸体] and returns [被侵蚀的虚影]; see [Shared Rules](#follower-lifecycle) | — |
 
@@ -331,35 +330,42 @@ Give equipment with **[暗影等级]** (including masks), or `Dreadstone` used t
 
 Click ongoing commands again to cancel them. Most commands are unavailable without a binding. The targeting circle's visual radius is close to the actual effective range.
 
-**Dropping or handing over the token preserves the team**: Work and combat commands and their designated locations no longer reset when the holder changes, and the body and shadows are not dismissed. Reconnecting or reloading the same world restores saved commands, the body and shadows, and the empowerment they received when summoned.
+**Dropping or handing over the token preserves the team**: Work and combat commands and their designated locations no longer reset when the holder changes, and the body and shadows are not dismissed. Reconnecting or reloading the same world restores saved commands, the body and shadows, while inherited stats are recalculated from the main unit’s current equipment. Old empowerment, work-efficiency, and damage snapshots are discarded.
 
 ### Summon Limits, Costs, and Damage Feedback {#shadow-pet-costs}
 
 #### Summoning and Head Out {#shadow-pet-summon}
 
-Summoning one shadow costs **25 Soul**, with a default cap of **1**. [#解散]Manual dismissal refunds Soul only for living shadows. Shadows killed by attacks normally give no refund; the [Sage's Masque](#-3) changes this.
+Summoning one shadow costs **25 Soul**, with a default cap of **2**. [#解散]Manual dismissal refunds Soul only for living shadows. Shadows killed by attacks normally give no refund; the [Sage's Masque](#-3) changes this.
 
-**Head Out** costs 50 Soul and weapon durability, requires a usable weapon with a Shadow Level, and separates the main unit into a head and body. The head gains terrain-ignoring movement; while the body exists, the shadow cap gains +1. Use [汇合行动(解散)] to remove the body and refund Soul, also removing shadows above the new cap and refunding Soul for survivors.
+**Head Out** costs 50 Soul, requires a usable shadow hand item without consuming its durability, and separates the main unit into a head and body. The head gains terrain-ignoring movement; while the body exists, the shadow cap increases by 2, to a maximum of 4. Use [汇合行动(解散)] to remove the body and refund Soul, also removing shadows above the new cap and refunding Soul for survivors.
 
-Check weapon durability before splitting: the current implementation deducts Soul before checking the weapon. If that check fails and no body is created, the spent Soul is not automatically refunded.
+The hand item must remain usable: any positive durability is enough, and qualifying items without a durability component also work. Failed validation or body creation does not consume Soul. If the item breaks after deployment, inherited stats decrease without automatically recalling the body.
 
 #### Ongoing Burden and Damage Feedback {#shadow-pet-feedback}
 
-[#暗影负载]**Shadow Overload**: For each following shadow or body, the main unit loses 1 Health every 2 seconds. Wearing a Sage's Masque removes this summoning burden.
+[#暗影负载]**Shadow Overload**: For each following shadow or body, the main unit loses 1 Health every 3 seconds. Wearing a Sage's Masque removes this summoning burden.
 
 **Damage feedback (One Heart, One Body)**: Shadows pass on 100% of damage taken; the body passes on 50% and loses no health itself. The main unit then multiplies this by its current health percentage (minimum 25%), capped at 250 damage per instance. Multiple feedback events in the same frame only use the highest value. For example, at half health, 100 damage to a shadow feeds back 50 damage, while the same hit on the body feeds back 25. See [Shadows](#def-友善的沐尹荒) and [Body](#def-身体(友善的荒尹沐)) for their separate stats.
 
-#### Durability Costs and Shadow Level {#人偶武装·收集}
+#### Equipment Inheritance and Shadow Level {#人偶武装·收集}
 
-[#注能消耗]Summoning the body requires paying the **Infusion Cost** once. Granting weapon damage to a shadow or body requires another payment of the same weapon durability cost.
+<span id="def-注能消耗" class="dst-anchor"></span>
+The ordinary mode no longer has a Shadow Enhancement toggle. The body and shadows automatically inherit the main unit’s current equipment stats. **Inheritance rate = total Shadow Level × 5%, capped at 100%.**
 
-- **Use-count weapons**: 10% of maximum uses, rounded up, with a base minimum of 1 use and maximum of 10 uses.
-- **Timed / perishable weapons**: 10% of total duration or freshness.
-- **Discounts and multipliers**: Each Shadow Level reduces durability cost by 5%, up to 100%. Summoning costs are also multiplied by the world's "Summon Cost" setting, with use-count costs rounded up at the end.
+| Stat | Inheritance rule |
+| :--- | :--- |
+| Physical damage | Weapon physical damage × inheritance rate, with a minimum of 20 |
+| Planar damage | Weapon base planar damage × inheritance rate |
+| Physical damage reduction | Highest armor absorption among the main unit’s usable equipment × inheritance rate; helmet and body armor percentages are not added |
+| Planar defense | Total planar defense from usable equipment × inheritance rate, plus the base defense granted by world settings |
 
-Eligible weapons without a durability component cost no durability, but also grant no weapon damage bonus.
+The separate reduction of 5% per Shadow Level, capped at 50%, is removed. Inherited armor has no additional 50% cap. At Shadow Level 12, the rate is 60%: 80% armor supplies 48% physical reduction, and equipment totaling 20 planar defense supplies 12 inherited planar defense.
 
-While shadows and the body actually work or fight, they **do not continue consuming durability from tools or weapons held by the main unit**. Durability is spent during the relevant command or empowerment step.
+- **Follows equipment changes**: Replacing, removing, or breaking equipment and changes to its stats affect existing units. The hand item sealed during Head Out still counts, exactly once.
+- **Stats only**: Life steal, special attacks, set triggers, and other equipment abilities are not copied. Without a usable weapon, damage is 20 physical and 0 planar; without usable armor, no inherited protection is granted.
+- **No command durability cost**: Summoning shadows, splitting, and inheriting equipment do not consume hand-item durability. Work and attacks do not deduct durability from the main unit’s weapon either. Natural fuel use and spoilage retain their existing rules.
+- **Protection before feedback**: Derivative armor and planar defense apply before the existing damage-feedback rules. This does not wear down the main unit’s armor; direct hits on the main unit still do.
 
 ### Work Mode: Location, Execution, and Collection {#随从工作模式}
 
@@ -381,11 +387,11 @@ While shadows and the body actually work or fight, they **do not continue consum
 
 **Active collection and incidental pickup**: Incidental pickup during other work skips equippable items, furniture decorations, vase decorations, small animals, and birds. The Collect command can still actively pick up eligible items in these categories. Both exclude Backpacks, WOBOT, heavy objects, bundled items, traps, and other blacklisted items, as well as targets that cannot be picked up. The current code does not exclude all non-stackable items as a category.
 
-**Empowered harvesting**: When empowered bodies or shadows harvest a Bee Box or Sea Weed (Barnacles), that harvest does not trigger bees to emerge and attack or the Sea Weed's harvest aggro. This does not grant lasting immunity to their attacks. Empowerment applies only to units summoned after it is enabled; see [Empowerment Rules](#shadow-pet-empower).
+**Harvest protection**: Ordinary bodies and shadows do not trigger the Bee Box or Sea Weed harvest aggro during that harvest. This is not ongoing immunity to those creatures. Protection is always available; work amount and gathering animations use normal efficiency, without the former 1.5× work amount or faster gathering.
 
 Collected items enter the main unit's **9-slot inventory**. Even with no empty slots, items can still be collected into matching incomplete stacks. Multiple items from one harvest are transferred individually, subject to actual capacity; items that cannot be accepted remain on or drop to the ground. Right-click it to retrieve everything. If no collected items are stored, right-click instead removes equipment.
 
-### Combat Mode: Marks, Ghost Fire, and Empowerment {#shadow-pet-combat}
+### Combat Mode: Marks, Ghost Fire, and Teleporting {#shadow-pet-combat}
 
 [#战斗(友善的荒尹沐)]After a combat location is selected through the token, the main unit enters combat mode, actively targeting Lunar-aligned creatures and targets attacked by the player. Body and shadow aggro synchronize; issuing the command immediately gains aggro on targets in the aiming circle.
 
@@ -397,17 +403,17 @@ During [分头行动(友善的荒尹沐)], the head prepares a [鬼火] every **
 
 Shadows make intermittent assaults on the main unit's command, while the body can fight independently. Their specific moves, assault intervals, and damage feedback are retained in their individual entries below.
 
-#### Empowerment: Weapon Damage and Teleportation {#shadow-pet-empower}
+#### Work Convenience and Teleporting {#shadow-pet-empower}
 
-Enabling "Shadow Enhancement" on the token grants **subsequently summoned** shadows and bodies faster work and the ability to teleport toward targets. If the additional weapon durability cost is successfully paid, they also gain the weapon's **listed physical and planar damage**. Without enough extra durability, they still receive movement and work improvements, but not that damage bonus.
+The body and shadows always have **work teleporting**, with a 3-second cooldown. The body also has combat teleporting on a 6-second cooldown. Distance and other conditions still apply; busy units do not teleport, and combat teleporting resets attack cooldown. Shadows retain their existing commanded teleport strikes.
 
-Teleport cooldown is **3 seconds** while working and **6 seconds** in combat. Target distance and other conditions must be met; it does not trigger while busy, and teleporting resets attack cooldown. Already empowered summons retain their empowerment; turning the enhancement toggle off does not remove it.
+Work no longer requires an enhancement toggle, and no longer gains extra work amount or faster gathering. Combat stats come from [equipment inheritance](#人偶武装·收集), without additional payment or resummoning.
 
 **Body landing protection**: Teleports check the destination and look for a nearby passable point if the target's position is impassable. If none is suitable, they try to return near the main unit on passable ground, or stay in place if that is unavailable. If the body is already on impassable ocean or void terrain and is not on a boat, entering idle also attempts to return it to the main unit; this fallback requires the main unit itself to be on passable ground.
 
 ### Equipment, Healing, and Repairs {#shadow-pet-care}
 
-Can wear or equip items with a **Shadow Level**, except [暗项圈], and additionally accepts the `Halfwit's Masque` and `Toady's Masque`. The main unit wears equipment but does not directly perform actions with tools or weapons. Equipment also supplies Shadow Level, charging, and summon empowerment.
+Can wear or equip items with a **Shadow Level**, except [暗项圈], and additionally accepts the `Halfwit's Masque` and `Toady's Masque`. The main unit wears equipment but does not directly perform actions with tools or weapons. Shadow Level determines the inheritance rate; weapon and armor stats determine derivative damage and protection.
 
 #### Healing and Mask Recovery {#尸骸修复-1}
 
@@ -457,7 +463,7 @@ The values above are defaults. World settings can change these parameters:
 | :--- | :--- | :--- |
 | Shadow Ally: Max Health | 1000 | Main unit's maximum health |
 | Shadow Minion: Max Health | 250 | Shadow's maximum health |
-| Shadow Ally: Summon Cost | 1× | Multiplier for summoning Soul and durability costs; Soul refunds also follow the multiplier |
+| Shadow Ally: Summon Cost | 1× | Multiplier for summoning Soul costs and refunds; hand-item durability is no longer charged |
 | Shadow Ally: Planar Resist | No Bonus | Choose +10 planar defense, Planar Entity resistance, or both; applies to the main unit and associated units |
 
 </ComparisonTable>
@@ -481,10 +487,10 @@ A shadow summoned through Pioneer Will and commanded by Friendly Mangmire. See [
   image="/shadowmem_minion_pet.webp"
   :stats="[
     { label: 'Health', value: '250 (depends on mod settings)', icon: '/icons/icon_health.webp' },
-    { label: 'Physical Damage', value: '20 / Depends on main unit weapon (empowered only)'},
-    { label: 'Physical Defense', value: '0' },
-    { label: 'Planar Damage', value: '0 / Depends on main unit weapon (empowered only)' },
-    { label: 'Planar Defense', value: '(depends on mod settings)' },
+    { label: 'Physical Damage', value: 'At least 20; weapon stats × inheritance rate'},
+    { label: 'Physical Defense', value: 'Highest main-unit armor absorption × inheritance rate' },
+    { label: 'Planar Damage', value: 'Weapon base planar damage × inheritance rate' },
+    { label: 'Planar Defense', value: 'Equipment planar defense × inheritance rate + setting bonus' },
     { label: 'Movement Speed', value: '4' },
     { label: 'Attack Range', value: '3' },
     { label: 'Attack Interval', value: '4' },
@@ -501,11 +507,11 @@ A shadow summoned through Pioneer Will and commanded by Friendly Mangmire. See [
 
 **Assault rhythm (1000% Synchronization)**: Continually keeps away from its target during combat, then is ordered to teleport beside it every 8 seconds to use [横扫] or [冲刺]. More shadows shorten the command interval, multiplying it by 50% per shadow. If the main unit is below 50% health, it shortens a further 25%; below 25% health, that extra reduction becomes 50%.
 
-**Attacks and protection**: Melee hits apply 1 stack of [魂魄刻印], gaining the planar upgrade if the shadow's own planar damage is not 0 (Soul Control: Suppression). On spawning, each Shadow Level of the main unit grants 5% direct damage reduction, capped at 50% (Shadow Empowerment).
+**Attacks and protection**: Melee hits apply 1 stack of [魂魄刻印], gaining the planar upgrade if the shadow's own planar damage is not 0 (Soul Control: Suppression). Protection is inherited from the main unit’s current equipment; Shadow Level no longer grants separate direct damage reduction.
 
 **Damage feedback (One Heart, One Body)**: Passes incoming damage to the main unit, multiplied by its current health percentage (minimum 25%), capped at 250 per instance. Multiple feedback events in the same frame only use the highest value. See [Damage Feedback](#shadow-pet-feedback) for examples.
 
-Shadows act only on commands from the main unit and token (Puppet), and belong to Mangmire. See [Work Mode](#随从工作模式) and [Empowerment](#shadow-pet-empower) for work and upgrade rules.
+Shadows act only on commands from the main unit and token (Puppet), and belong to Mangmire. See [Work Mode](#随从工作模式) and [Equipment Inheritance](#人偶武装·收集).
 
 </section>
 
@@ -513,17 +519,17 @@ Shadows act only on commands from the main unit and token (Puppet), and belong t
 
 ## Friendly Mangmire's Body<DSTIcon icon="shadowmem_pet_body" />[#身体(友善的荒尹沐)] {#身体-友善的荒尹沐}
 
-A body created through Head Out, capable of independent melee and following work commands. While it exists, the shadow cap increases by one; see [Head Out and Regroup](#shadow-pet-summon) for recalling it.
+A body created through Head Out, capable of independent melee and following work commands. While it exists, the shadow cap increases from 2 to 4; see [Head Out and Regroup](#shadow-pet-summon) for recalling it.
 
 <CreatureDossier
   title="Friendly Mangmire's Body"
   image="/shadowmem_pet_body.webp"
   :stats="[
     { label: 'Health', value: '1000 (depends on mod settings)', icon: '/icons/icon_health.webp' },
-    { label: 'Physical Damage', value: '20 / Depends on main unit weapon (empowered only)'},
-    { label: 'Physical Defense', value: '0' },
-    { label: 'Planar Damage', value: '0 / Depends on main unit weapon (empowered only)' },
-    { label: 'Planar Defense', value: '(depends on mod settings)' },
+    { label: 'Physical Damage', value: 'At least 20; weapon stats × inheritance rate'},
+    { label: 'Physical Defense', value: 'Highest main-unit armor absorption × inheritance rate' },
+    { label: 'Planar Damage', value: 'Weapon base planar damage × inheritance rate' },
+    { label: 'Planar Defense', value: 'Equipment planar defense × inheritance rate + setting bonus' },
     { label: 'Movement Speed', value: '4' },
     { label: 'Attack Range', value: '3' },
     { label: 'Attack Interval', value: '3' },
@@ -542,16 +548,16 @@ A body created through Head Out, capable of independent melee and following work
 
 <MediaCard position="inline" manual
   src="/videos/gd_web.webm"
-  caption="An empowered body and Friendly Erimgnam carrying out the Till command"
+  caption="The body and Friendly Erimgnam carrying out the Till command (older footage)"
   width="320px" :intrinsic-width="640" :intrinsic-height="360" />
 
 <div class="archive-copy">
 
-**Independent combat**: Uses [横扫], [冲刺], and [劈砍] with the same mechanics as [荒尹沐]. At work, follows the main unit and token's commands, working faster when empowered.
+**Independent combat**: Uses [横扫], [冲刺], and [劈砍] with the same mechanics as [荒尹沐]. At work, follows the main unit and token’s commands with work teleporting and harvest protection, at normal work efficiency.
 
 **Damage transfer (One Heart, One Body: Transfer)**: Takes no actual damage and does not suffer hit stun. Feeds 50% of incoming damage back to the main unit; all remaining feedback rules match the shadows'.
 
-The body also shares the shadows' **Puppet, Soul Control: Suppression, and Shadow Empowerment** traits: melee attacks stack marks, and spawning grants direct damage reduction based on the main unit's Shadow Level. See the [Shadow Entry](#shadow-pet-minion-behavior).
+The body also shares the shadows' **Puppet, Soul Control: Suppression, and Equipment Inheritance** traits: melee attacks stack marks, while current equipment and Shadow Level determine inherited damage and protection. See the [Shadow Entry](#shadow-pet-minion-behavior).
 
 </div>
 </div>

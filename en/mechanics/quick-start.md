@@ -90,15 +90,15 @@ When you are only crafting or organizing items at home, or temporarily lack enou
 
 Early on, set up a Campfire and fuel before dark, then use the night to cook the meat you hunted, recover, and craft the tools and equipment you will need next. Unlocking new recipes also restores a little [理智值].
 
-Take care when changing headgear: **removing [封印项圈] activates [怨灵]**. Although [封印项圈] has a slot for head equipment, items in that slot provide no stats during [兽化] if they do not meet Beast Form's wearable-equipment rules. Even in normal form, putting a Miner Hat or Moggles in the slot does not inherit extra effects such as light emission or night vision.
+The collar occupies its own slot. Hats equip independently, including their native light and night vision; changing hats does not require removing the collar. **Removing [封印项圈] still activates [怨灵]**, and [兽化] retains its equipment whitelist.
 
-**To move around at night without a light source, learn [彼世的光芒] early.** Learn its prerequisite [融魂术] first, then unlock it. With [技能觉醒] enabled, you must also accumulate **10 [Courage](/en/mechanics/skilltree#mem_skill_soul_light)** before it takes effect.
+**Learn [彼世的光芒] for emergency protection in darkness; prepare lighting for prolonged exploration.** Learn its prerequisite [融魂术] first, then unlock it. With [技能觉醒] enabled, you must also accumulate **10 [Courage](/en/mechanics/skilltree#mem_skill_soul_light)** before it takes effect.
 
 ::: tip Building Courage
 Prepare a Torch in human form, enter darkness, listen for the night-attack warning, then equip the Torch and return to light before the attack lands. The longer you stay after the warning, the more Courage you gain upon safely returning to light. Being hit before reaching the goal multiplies current total progress by **0.05**, retaining **5%** and losing **95%**. Learn the warning and switching timing first; there is no need to push the limit immediately. The Casual preset disables awakening, so the skill works as soon as its prerequisite is met and it is learned.
 :::
 
-Once active, the skill **completely dodges Charlie's night attacks**. Each successful dodge also grants **1 stack of [闪耀刻印]**, making the attached [鬼火] glow. If you also learn [Soul Entity Mastery III](/en/mechanics/skilltree#mem_skill_soul_fire_3), marks restore [灵魂值] when they expire naturally or exceed the stack limit. This effect is specific to Charlie's night attacks and does not remove other dangers in darkness.
+Once active, the skill **blocks one Charlie attack every 40 seconds**. A successful skill block starts the cooldown and grants **1 stack of [闪耀刻印]**, making the attached [鬼火] glow. If you also learn [Soul Entity Mastery III](/en/mechanics/skilltree#mem_skill_soul_fire_3), marks restore [灵魂值] when they expire naturally or exceed the stack limit. This effect is specific to Charlie's night attacks and does not remove other dangers in darkness.
 
 Later, combine [彼世的光芒] with [四象离魂] for mobile lighting over a larger area. [四象离魂] costs **0.5 [灵魂值] per second** by default, and each [鬼火] collision hit costs another **0.5 points**. Both are adjustable in [Mod Settings](/en/mechanics/settings#灵魂与刻印).
 
@@ -157,7 +157,7 @@ When looking for islands or checking cave branches, scout ahead as a ghost first
 2. When finished scouting, open the map and **right-click a valid [尸体] anchor to teleport back**. Ghost map teleportation needs no skill, although map teleportation restrictions still apply.
 3. **Haunt the [尸体] to resurrect.** Once you know the route, bring supplies and return for gathering or combat.
 
-Out-of-combat projection creates a [灵魂裂痕] worth **5% of maximum Soul**, gradually repaired by the [灵魂池]. In-combat projection and other deaths cost more. You can try an out-of-body trip right at the start to find key locations such as Worm Holes, the Eye Bone, the Pig King village, and Junk Piles. If you know how to find islands, continue looking for the Lunar Island and Moon Quay (Monkey Island).
+Projection and other deaths create a [灵魂裂痕] worth **25% of maximum Soul**, whether in or out of combat, gradually repaired by the [灵魂池]. [魂墙(技能)] grants immunity to death-induced rifts. You can try an out-of-body trip right at the start to find key locations such as Worm Holes, the Eye Bone, the Pig King village, and Junk Piles. If you know how to find islands, continue looking for the Lunar Island and Moon Quay (Monkey Island).
 
 </div>
 </div>
@@ -183,9 +183,9 @@ If you frequently switch between [兽化] and human form, make **Lv2 [封印项�
 
 | Crafting | Materials | Effect |
 | --- | --- | --- |
-| Near a Science Machine | Lv1 collar, 3 Pig Skins, 2 Moon Rocks, 1 Stinger, 1 Petal | **Halves the Sanity loss from leaving Beast Form** |
+| Near a Science Machine | Lv1 collar, 2 Beefalo Wool, 2 Silk, 1 Bunny Puff | **Halves both reverting Sanity loss and collar-removal Health loss** |
 
-Lv3 also reduces the Health loss when removing the collar. See [封印项圈] for recipes and defense values.
+Lv3 branches into Lunar / Shadow for Sanity / Soul management. Collars no longer provide defense or durability; see [封印项圈] for the full rules.
 
 ### After Building a Base {#建家后}
 

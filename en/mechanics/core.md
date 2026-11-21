@@ -166,7 +166,7 @@ This mechanic was added purely for so-called “game balance.” In terms of the
 <span id="def-灵魂震荡" class="dst-anchor"></span><span id="def-灵魂裂痕" class="dst-anchor"></span>
 
 - **[灵魂震荡]**: Resurrecting after an ordinary death, rather than an out-of-body death, adds penalties to three stat caps and reduces movement, attack, and work efficiency. These penalties recover gradually; some foods remove them immediately.
-- **[灵魂裂痕]**: Death reduces maximum Soul, which the [灵魂池] repairs first. Using [灵魂出窍] out of combat incurs a smaller loss.
+- **[灵魂裂痕]**: Death reduces maximum Soul, which the [灵魂池] repairs first. Every death adds a 25% maximum-Soul penalty, up to 75% in total; [魂墙(技能)] grants immunity to death-induced rifts.
 - **[死亡回归]**: Resurrecting during it prevents new shock and removes existing shock; [魂墙(技能)] speeds up shock recovery and grants immunity to rifts.
 
 See [Status Effects](/en/mechanics/statuses#死亡与复活) for full penalty percentages, accumulation rules, and removal methods.
@@ -185,7 +185,7 @@ See [Status Effects](/en/mechanics/statuses#死亡与复活) for full penalty pe
 
 #### [#灵魂出窍]Out of Body Experience {#灵魂出窍}
 
-Press <kbd>C</kbd> while alive to die voluntarily. Items **do not drop**. Resurrecting after this kind of death **does not add [灵魂震荡]**; [灵魂裂痕] is **5%** out of combat or **25%** in combat.
+Press <kbd>C</kbd> while alive to die voluntarily. Items **do not drop**. Resurrecting after this kind of death **does not add [灵魂震荡]**; [灵魂裂痕] increases by **25%** whether in or out of combat, unless [魂墙(技能)] grants immunity.
 
 During [分头行动], <kbd>C</kbd> instead performs **Reattach**.
 
@@ -234,7 +234,7 @@ Changing in both directions has a cost, taken at once as a share of the stat's m
 | When | Cost | Reduction |
 | :--- | :--- | :--- |
 | Entering Beast Form | **20%** of max <DST icon="hunger">Hunger</DST> | None |
-| Leaving Beast Form | **20%** of max <DST icon="sanity">Sanity</DST> | While wearing a [封印项圈]: Lv2, Lv3, and [暗项圈] halve it to **10%**; [月项圈] removes it **entirely** |
+| Leaving Beast Form | **20%** of max <DST icon="sanity">Sanity</DST> | While wearing a [封印项圈]: Lv2 and [暗项圈] halve it to **10%**; [月项圈] removes it **entirely** |
 
 During Head Out, a collar worn by the body also counts. The 20% default can be changed in [Mod Settings](/en/mechanics/settings#兽化与项圈); difficulty presets range from 0% to 30%.
 
@@ -414,7 +414,7 @@ Remove [封印项圈] to enter Wraith Mode. At low Sanity, this form offers deva
 
 </nav>
 
-**Transformation cost**: Removing the collar immediately deducts <DST icon="health">20% Health</DST>; **this cannot kill you**. Lv3 and [月项圈] suppress **50%** of this penalty; [暗项圈] suppresses **100%**.
+**Transformation cost**: Removing the collar immediately deducts <DST icon="health">20% Health</DST>; **this cannot kill you**. Lv2 and [月项圈] suppress **50%** of this penalty; [暗项圈] suppresses **100%**.
 
 #### Wraith Stats and Passive Changes {#怨灵数值与被动变化}
 

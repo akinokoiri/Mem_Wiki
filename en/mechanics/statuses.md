@@ -296,12 +296,11 @@ Resurrection leaves two penalties: [灵魂震荡] lowers the three stat caps and
 
 ### [#灵魂裂痕]Soul Rift {#灵魂裂痕}
 
-<p class="archive-rule-summary"><span>Maximum Soul</span><span>Out-of-combat projection <strong>5%</strong></span><span>Other deaths <strong>25%</strong></span><span>Maximum total <strong>75%</strong> (at least <strong>25%</strong> retained)</span></p>
+<p class="archive-rule-summary"><span>Maximum Soul</span><span>Each death <strong>25%</strong></span><span>Maximum total <strong>75%</strong> (at least <strong>25%</strong> retained)</span></p>
 
 <div class="archive-rules">
 
-- **Out-of-combat projection** Using [灵魂出窍] after leaving combat incurs a **5%** maximum-[灵魂值] penalty for this death.
-- **Other deaths** Using [灵魂出窍] in combat, or dying by another means, incurs a **25%** penalty for this death.
+- **Death penalty** Every death adds a **25%** maximum-[灵魂值] penalty, whether in or out of combat and whether caused by [灵魂出窍] or another means.
 - **Accumulation cap** Reduces maximum [灵魂值] by at most **75%**, retaining at least **25%**. This is a loss of maximum capacity, not a direct deduction of the same amount of current Soul.
 - **Repair** The [灵魂池] prioritizes repairing rifts at a **1:1** ratio. Pool recovery is obstructed during [灵魂震荡].
 - **Skill immunity** Active [魂墙(技能)] grants immunity only to rifts caused by death and resurrection; crafting [芒芒的尸体] still reduces maximum [灵魂值]; [落叶归根] no longer provides this immunity.

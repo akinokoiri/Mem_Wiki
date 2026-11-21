@@ -35,7 +35,7 @@ Perform [意识转移] on yourself to separate your body and head. It shares man
 | --- | --- | --- |
 | Control & Movement | Controlled by the player | Remains in place, cannot move, and has no means of attacking |
 | Incoming Damage | Does not actually lose `Health`; damage instead deducts the player's [灵魂值], affected by the protection described above | All damage transfers to the player's `Health`; the head itself is not actually injured |
-| Head Equipment | Cannot wear it; items equipped in this slot are passed to the head | Wears head equipment. As long as it still wears [封印项圈], the player does not enter [怨灵] |
+| Hats & Collar | Each is passed to its corresponding equipment slot on the head | Wears the hat and collar independently. As long as it still wears [封印项圈], the player does not enter [怨灵] |
 | Equipment & Form Effects | Does not inherit stats or special effects from the head's [暗项圈], [月项圈], or other head equipment | Fully inherits Mangem's form effects, such as [兽化] damage reduction and the [怨灵] damage-taken multiplier that varies with the player's Sanity |
 | Eating & Speaking | Cannot speak or eat directly | Can accept food given by the player, which counts as the player eating and has no eating animation delay |
 

@@ -269,77 +269,59 @@ Hold [尸体防腐核心] on the cursor and use it on the following targets to u
 
 <div class="section-lead">
 
-[封印项圈] determines the cost of switching forms and splits into Shadow and Lunar branches at Lv4; [电锯惊魂] is both a dismantling tool and a weapon, takes three stackable upgrades, and enables [分头行动].
+[封印项圈] determines the cost of switching forms and splits into Shadow and Lunar branches at Lv3; [电锯惊魂] is both a dismantling tool and a weapon, takes three stackable upgrades, and enables [分头行动].
 
 </div>
 
 ### [#封印项圈]<DSTIcon icon="collar" />Seal Collar {#封印项圈}
 
-<div class="archive-illustrated">
+::: info Development version
+These three-tier collars and independent hat slots have not yet been released.
+:::
 
-<MediaCard position="inline" src="/mem_xq-0.webp" caption="Seal Collar" width="160px" loading="lazy" />
+The collar uses its own equipment slot and has **3 levels**, suppressing [怨灵], reducing form-change costs and managing Sanity / Soul. **It has no armor, planar defense, faction resistance or durability, and cannot be repaired.**
 
-<div class="archive-copy">
-
-Has **4 levels**. From Lv2 onward, it suppresses stat costs from changing forms. Lv4 branches into [暗项圈] and [月项圈].
-
-Head armor that **does not disappear at 0 durability**. Repair it with Nightmare Fuel / Pure Horror for **150 / 300 durability** per item respectively.
-
-- **Lv2**: Suppresses **50%** of the Sanity loss when leaving [兽化].
-- **Lv3**: Keeps Lv2's effect and also suppresses **50%** of the Health-loss penalty when removing the collar.
-
-</div>
-</div>
+- **Lv1**: Starting equipment; suppresses [怨灵] while worn.
+- **Lv2**: Reduces both the Sanity cost of leaving [兽化] and the Health penalty for removing the collar by **50%**.
+- **Lv3**: Choose [暗项圈] or [月项圈]; each fully removes one of those penalties.
 
 #### Levels and Crafting Recipes {#等级与制作配方}
 
-Upgrade in the order **Lv1 → Lv2 → Lv3**, then choose [暗项圈] or [月项圈]. Recipe difficulty for the Lunar / Shadow collars can be changed in [Mod Settings](/en/mechanics/settings).
+Progression: **Lv1 → Lv2 → Lv3 Lunar / Shadow**. Default recipes:
 
 <ComparisonTable label-id="等级与制作配方" class="collar-table">
 
-| Level | Defense | Maximum durability | Technology | Recipe |
-|---|---:|---:|---|---|
-| Lv1 | 50% | 500 | No technology | 6 Nightmare Fuel |
-| Lv2 | 65% | 800 | Science Machine | 1 Lv1 Collar + 3 Pig Skins + 2 Moon Rocks + 1 Stinger + 1 Petal |
-| Lv3 | 80% | 1000 | Alchemy Engine | 1 Lv2 Collar + 6 Silk + 1 Bunny Puff + 2 Beefalo Wool + 2 Nightmare Fuel |
-| [暗项圈] (Lv4) | 85% | 1250 | Mangem Technology | 1 Lv3 Collar + 5 Pure Horror + 5 Dreadstone + 1 Shadow Atrium + 3 Fossil Fragments |
-| [月项圈] (Lv4) | 85% | 1250 | Mangem Technology | 1 Lv3 Collar + 1 Iridescent Gem + 5 Moon Gleams + 10 Infused Moon Shards + 40 Moon Shards |
+| Level | Technology | Recipe |
+|---|---|---|
+| Lv1 | None | 3 Nightmare Fuel |
+| Lv2 | Science Machine | 1 Lv1 Collar + 2 Beefalo Wool + 2 Silk + 1 Bunny Puff |
+| [暗项圈] (Lv3) | Mangem Technology | 1 Lv2 Collar + 4 Thulecite + 6 Nightmare Fuel + 2 Living Logs |
+| [月项圈] (Lv3) | Mangem Technology | 1 Lv2 Collar + 10 Moon Shards + 2 Moon Moths + 4 Moon Rocks |
 
 </ComparisonTable>
 
-#### Inventory Slot and Equipment Inheritance {#物品栏与装备继承}
+Equipment Recipe Difficulty in [Mod Settings](/en/mechanics/settings) scales only **Lv3 supplementary materials**: half / standard / double. The prerequisite always costs 1 collar; Lv1 and Lv2 are unaffected. Hard no longer consumes a Bone Helm or Enlightened Crown.
 
-<div class="archive-illustrated">
+#### Independent Hats {#物品栏与装备继承}
 
-<MediaCard position="inline" src="/box_5.webp" caption="Equipment inside the collar also displays its appearance, but this does not pass on extra effects such as the Enlightened Crown's light." loading="lazy" />
+Hats equip separately and use their own effects, including Miner Hat light and Moggles night vision. The collar no longer proxies hat stats or shares their durability loss. [兽化] retains its equipment whitelist; [分头行动] retains head/body ownership rules for equipment effects.
 
-<div class="archive-copy">
+Old ordinary Lv3 collars become Lv2; old Lunar / Shadow collars display Lv3. Item counts and corresponding skins are preserved, and stored hats migrate to independent equipment. Broken collars become usable, durability-free collars; historical materials are not refunded.
 
-Every collar has **1 inventory slot**, accepting only head equipment.
-
-- **Inherited effects**: Winter insulation, summer insulation, Sanity aura, sandstorm protection, waterproofing, and electrical insulation.
-- **Equipment consumption**: Time-based equipment drains continuously; durability-based equipment loses durability alongside the collar when hit.
-- **Effects not inherited**: Additional effects such as Moggles' night vision or the Ice Cube's cooling source.
-
-</div>
-</div>
-
-#### [#暗项圈][#月项圈]Lv4: Shadow and Lunar Collars {#lv4-暗项圈与月项圈}
-
-The two branches mirror each other: the Shadow Collar fully suppresses the Health penalty from removing the collar, and the Lunar Collar fully suppresses the Sanity loss from leaving Beast Form.
+#### [#暗项圈][#月项圈]Lv3: Shadow and Lunar Collars {#lv4-暗项圈与月项圈}
 
 <div class="archive-stack-table">
 
-| Comparison | <DSTIcon icon="collar-lv4-an" />Seal Collar Lv4 - Shadow | <DSTIcon icon="collar-lv4-yue" />Seal Collar Lv4 - Lunar |
+| Comparison | <DSTIcon icon="collar-lv4-an" />Seal Collar Lv3 - Shadow | <DSTIcon icon="collar-lv4-yue" />Seal Collar Lv3 - Lunar |
 | :--- | :--- | :--- |
-| Form penalties | Suppresses 100% of the `Health` penalty from removing the collar and 50% of the `Sanity` loss from leaving [兽化] | Suppresses 100% of the `Sanity` loss from leaving [兽化] and 50% of the `Health` penalty from removing the collar |
-| Defense and faction | +10 planar defense, -10% damage from the <DSTIcon icon="shadowaligned"/>**Shadow faction** | +10 planar defense, -10% damage from the <DSTIcon icon="moonaligned"/>**Lunar faction** |
-| Item type | A `Shadow item` with 3 [暗影等级] (`Greater Gestalts` actively attack while it is worn) | A `Gestalt item` (naturally spawned Gestalts do not actively attack while it is worn) |
-| Sanity aura | If durability is not full, applies a <DST icon="sanity">-20/60</DST> `Sanity aura` to repair itself (lower `Sanity` means faster repair, up to 1.5 durability/s) | Has an innate <DST icon="sanity">+3.3/60</DST> `Sanity aura` (stacks with equipment inside the collar's inventory slot) |
-| Soul and light | If [灵魂值] is not full, applies a <DST icon="sanity">-20/60</DST> `Sanity aura` to restore [灵魂值] (lower `Sanity` means faster restoration, up to <DST icon="soul">0.65/s</DST>) | Emits light over a large area at <DST icon="soul">-0.2/s</DST> (does not glow if [灵魂值] is too low) |
-| Restoration bonus | While worn, increases received [灵魂值] restoration (stronger at lower `Sanity`, up to +50%) | While worn, increases received `Sanity` restoration (stronger at lower [灵魂值], up to +50%) |
+| Form penalties | Reduces the Health penalty for removal by 100% and the Sanity cost of leaving Beast Form by 50% | Reduces the Sanity cost of leaving Beast Form by 100% and the Health penalty for removal by 50% |
+| Item type | Shadow item with 3 [暗影等级]; Greater Gestalts actively attack its wearer | Gestalt item; naturally spawned Gestalts do not actively attack its wearer |
+| Continuous recovery | When Soul is below full, spends 20 Sanity/minute to restore Soul, up to a base 0.50/s at low Sanity; no repair channel or repair charge | Restores about 3.33 Sanity/minute, stacking with hats; no light or continuous Soul drain |
+| Recovery bonus | Lower Sanity increases positive Soul restoration, up to +50% | Lower Soul increases positive Sanity restoration, up to +50% |
 
 </div>
+
+Shadow recovery retains its low-Sanity tiers and hysteresis. Continuous Soul rates are combined before settlement, so the collar can offset the default upkeep of either [分头行动] or [四象离魂]. The Lunar bonus amplifies only a positive final Sanity change; it does not guarantee net recovery in every environment.
 
 ### [#电锯惊魂]<DSTIcon icon="dj" />Dreadsaw {#电锯惊魂}
 

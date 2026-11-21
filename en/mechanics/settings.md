@@ -65,10 +65,10 @@ Under **World Selection → Mod Settings**, you can adjust Mangem's mechanics, v
 
 | Preset | Beast Form Combat Mode | Main Differences |
 | :--- | :--- | :--- |
-| Casual | Modern | Reduces form-switching penalties and uses easier equipment recipes; disables in-game skill awakening, low-Sanity taunting, and Lurking Terror spawning, while improving follower survival and endurance. |
-| Normal | Modern | Reduces some penalties relative to Default and uses easier equipment recipes; retains in-game skill awakening and Lurking Terror spawning, but disables low-Sanity taunting. |
+| Casual | Modern | Reduces form-switching penalties and uses half supplementary collar materials; disables in-game skill awakening, low-Sanity taunting, and Lurking Terror spawning, while improving follower survival and endurance. |
+| Normal | Modern | Reduces some penalties relative to Default and uses half supplementary collar materials; retains in-game skill awakening and Lurking Terror spawning, but disables low-Sanity taunting. |
 | Default | Classic | Restores the base balance values for the options covered by the preset: retains in-game awakening, taunting, and Lurking Terror, and disables the Boss special enhancements covered by the preset. |
-| Hard | Classic | Increases some penalties, uses classic equipment recipes and strict skill awakening, and enables Anti-Rollback Penalty; raises some Boss parameters and enables Orbital Deployment (25%), Moonscorched Earth, Ghost Fire Overflow (50%), Cognitive Blockade, and In Lockstep. It does not enable every enhancement. |
+| Hard | Classic | Increases some penalties, uses double supplementary collar materials and strict skill awakening, and enables Anti-Rollback Penalty; raises some Boss parameters and enables Orbital Deployment (25%), Moonscorched Earth, Ghost Fire Overflow (50%), Cognitive Blockade, and In Lockstep. It does not enable every enhancement. |
 | Custom | Current individual setting | Indicates manually adjusted settings; it is not an additional fixed difficulty. |
 
 </ComparisonTable>
@@ -169,7 +169,7 @@ The relevant constant depends on the **detonator**, not the marked target. Units
 | Setting | Options or Input Range | Default | Effect & Notes |
 | :--- | :--- | :--- | :--- |
 | Death Return Cooldown | 0–99999 seconds, integer | 3360 seconds (7 days) | Cooldown after using [死亡回归]. |
-| Equipment Recipe Difficulty | Hard (Classic) / Default (Medium) / Easy (Casual) | Default (Medium) | Changes the crafting materials for level-four [暗项圈] and [月项圈]; see the respective items for recipes. |
+| Equipment Recipe Difficulty | Easy (half) / Default (standard) / Hard (double) | Default (standard) | Scales only supplementary exploration materials for third-tier [暗项圈] / [月项圈]; the prerequisite always costs 1 collar. Lv1 and Lv2 are unchanged. |
 | In-Game Skill Awakening | Off / On / Strict | On | Determines whether sealed skills require in-world challenges and when progress begins to accumulate. See [Awakening Modes](#技能局内觉醒). |
 | Taunt & Lurking Terror | Disabled / Nightmare Only / Both Enabled | Both Enabled | Separately controls low-Sanity [嘲讽] and [潜伏恐惧] spawning; see below. |
 | Anti-Rollback Penalty | Off / On | Off | Detects attempts to avoid death by rolling back; only affects Mangem. See [Triggers & Outcomes](#def-反回档惩罚). |
@@ -375,7 +375,7 @@ See [友善的芒伊月] for radial commands, attack modes, and maintenance.
 | Shadow Ally: Bond Name | Custom text | Pioneer Will | Changes the name of [先驱意志] globally. |
 | Shadow Ally: Max Health | 100–50000, integer | 1000 | Maximum Health of the follower's main form. |
 | Shadow Minion: Max Health | 10–10000, integer | 250 | Friendly shadow maximum Health. |
-| Shadow Ally: Summon Cost | 0.01–10 | ×1 | Multiplier for Soul and weapon durability spent summoning shadows/bodies, affecting both basic and empowered summons; refunded Soul also scales with it. |
+| Shadow Ally: Summon Cost | 0.01–10 | ×1 | Multiplier for Soul spent summoning shadows/bodies and Soul refunds. Summoning no longer consumes hand-item durability. |
 | Shadow Ally: Planar Resist | No Bonus / Planar Defense (+10) / Planar Entity / Both Bonuses | No Bonus | Grants [友善的荒尹沐] and its derived units planar defense, the planar-entity damage reduction formula, or both. |
 
 </ComparisonTable>
