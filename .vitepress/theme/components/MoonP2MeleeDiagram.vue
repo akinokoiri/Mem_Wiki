@@ -237,7 +237,7 @@ const comboPhase = computed(() => {
         </div>
         <button type="button" class="ml-play" :disabled="playing" @click="play">{{ playing ? t('演示中…') : t('播放') }}</button>
       </div>
-      <figcaption>{{ t('按源码帧数放慢 3 倍播放。前摇里的冲刺会被身体挡住；起跳后落点不再变化，飞行只有 0.4 秒，常规跑速在这段时间只能跑 2.4 码。') }}</figcaption>
+      <figcaption>{{ t('按游戏内节奏放慢 3 倍播放。前摇里的冲刺会被身体挡住；起跳后落点不再变化，飞行只有 0.4 秒，常规跑速在这段时间只能跑 2.4 码。') }}</figcaption>
     </template>
 
     <template v-else>
@@ -269,7 +269,7 @@ const comboPhase = computed(() => {
         <label class="moon-melee-check"><input v-model="totalWar" type="checkbox" :disabled="cplaying" />{{ t('开启全面战争') }}</label>
         <button type="button" class="ml-play" :disabled="cplaying" @click="playCombo">{{ cplaying ? t('演示中…') : t('播放') }}</button>
       </div>
-      <figcaption>{{ t('按源码帧数放慢 3 倍播放。每击先向前冲 5 帧，第 9 帧命中，第 13 帧起可接下一击；默认只打锁定目标，攻击距离 3 码并计入目标体积。整套结束后进入 10 秒虚弱。') }}</figcaption>
+      <figcaption>{{ t('按游戏内节奏放慢 3 倍播放。每击先向前冲 5 帧，第 9 帧命中，第 13 帧起可接下一击；默认只打锁定目标，攻击距离 3 码并计入目标体积。整套结束后进入 10 秒虚弱。') }}</figcaption>
     </template>
   </figure>
 </template>

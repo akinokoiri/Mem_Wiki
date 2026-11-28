@@ -1,31 +1,30 @@
 <div class="rich-text">
 
-[魂魄逸散] includes protection after taking a hit, a [鬼火] counterattack after losing Soul, and a special version of [分头行动]: [意识转移]. During Hands-On, **the player controls the body while the head becomes a stationary follower**; many combat and survival rules change accordingly.
+[魂魄逸散] provides hit protection, a [鬼火] counterattack after losing Soul, and a special [分头行动] — [身体力行]. During Hands-On, **the player controls the body while the head stays in place as a follower**; many combat, equipment, and range rules change accordingly.
 
 ### Protection after Taking a Hit {#受击保护}
 
-Once the skill is active, the body during [分头行动] and the player during [意识转移] gain a **1-second** protection window when first hit. **The first hit is not reduced**; subsequent damage during the window is reduced by **80%**.
+While this skill is active, the detached body in [分头行动] and the player in [身体力行] open a **1-second** protection window upon taking the first hit. **The first hit is not reduced**, while subsequent hits during the window take **80%** less damage.
 
-Hits within the window do not extend that second. After it ends, the next hit starts a new protection window. This effect applies to the calculation that converts damage to the body into [灵魂值] loss.
+Hits during the window do not extend that second; only a new hit after the window ends starts the next protection window. This effect applies to body damage converted into [灵魂值] loss.
 
 ### Ghost Fire Counterattack after Soul Loss {#损失灵魂后的鬼火反击}
 
-Once the skill is active, every actual [灵魂值] loss is added to a counter. When it reaches **30**, your next attack that hits the main target fires a [鬼火] at that target.
+While this skill is active, every actual point of [灵魂值] lost is accumulated. Once the total reaches **30 points**, your next attack hitting its primary target fires a [鬼火] at it.
 
-- Only **one** counterattack can be stored; further Soul loss does not bank multiple shots.
-- Firing resets the counter to zero, including any amount beyond 30.
-- Splash targets from the same area attack do not each trigger a separate Ghost Fire.
+- Only **one** counterattack is stored at a time; losing more Soul does not bank multiple shots.
+- Firing resets the accumulated total to zero, including any amount beyond 30.
+- Splash targets of the same area attack do not each trigger an extra Ghost Fire.
 
 ### Hands-On {#意识转移}
 
-Perform [意识转移] on yourself to separate your body and head. It shares many mechanics with ordinary [分头行动], but this time the player controls the **body**.
+Use [身体力行] on yourself to separate your body and head. It shares [闪萤] stack merging on reattach and disconnect safe-reattach mechanics with normal [分头行动], except you control the **body**.
 
 #### Activation & Ongoing Costs {#开启与持续消耗}
 
 - Activation immediately costs <DST icon="soul">10 Soul</DST> and <DST icon="hunger">5 Hunger</DST>.
-- The default drain is <DST icon="soul">0.5 Soul</DST> per second; customize it or set it to 0 in [Mod Settings](/en/mechanics/settings#机制结算设置). [灵魂值] recovery received during this state is halved.
-- The farther the body is from the head, the faster `Sanity` drains, up to 60 per minute.
-- You cannot ride other creatures during this state; both head and body produce Ghost Fire effects.
+- By default drains <DST icon="soul">0.5 Soul</DST> per second (adjustable in [Server Settings: Head Out Soul Drain](/en/mechanics/settings#灵魂与刻印); can be set to 0); also applies a **−60 Sanity/min (−1/s)** continuous modifier offset by a positive sanity aura from the grounded head within **10 units** (nearly lossless up close, approaching −60/min the farther away you move). All [灵魂值] recovery received during the state is halved.
+- You cannot mount creatures during Hands-On; [怨灵光轮] is automatically hidden while active.
 
 #### Head & Body Roles {#头部与身体的分工}
 
@@ -33,43 +32,48 @@ Perform [意识转移] on yourself to separate your body and head. It shares man
 
 | Aspect | Body (Player) | Head (Follower) |
 | --- | --- | --- |
-| Control & Movement | Controlled by the player | Remains in place, cannot move, and has no means of attacking |
-| Incoming Damage | Does not actually lose `Health`; damage instead deducts the player's [灵魂值], affected by the protection described above | All damage transfers to the player's `Health`; the head itself is not actually injured |
-| Hats & Collar | Each is passed to its corresponding equipment slot on the head | Wears the hat and collar independently. As long as it still wears [封印项圈], the player does not enter [怨灵] |
-| Equipment & Form Effects | Does not inherit stats or special effects from the head's [暗项圈], [月项圈], or other head equipment | Fully inherits Mangem's form effects, such as [兽化] damage reduction and the [怨灵] damage-taken multiplier that varies with the player's Sanity |
-| Eating & Speaking | Cannot speak or eat directly | Can accept food given by the player, which counts as the player eating and has no eating animation delay |
+| Control & movement | Controlled by the player | Stays in place; cannot move or attack |
+| Taking damage | Does not lose `Health` directly; damage deducts the player's [灵魂值] and benefits from the hit protection above | All damage transfers to the player's `Health`; the head itself takes no direct HP loss |
+| Headgear & collar | Native head-slot gear transfers to the head; the **collar slot stays locked in place**, with its slot button able to unequip remotely | Holds the player's native head-slot gear; as long as the collar remains equipped, the player does not enter [怨灵] |
+| Gear & form effects | Keeps hand and body gear; transferred gear returns to its original empty slot first on reattach or true death | Fully inherits Mangem's form effects, such as [兽化] damage reduction and [怨灵] incoming-damage multiplier |
+| Eating & speech | The headless body cannot eat directly | You can feed the grounded head directly, counting as the player eating with no eating animation lock |
 
 </ComparisonTable>
 
+#### Distance Thresholds & Shadow Watchers {#距离阈值与暗影观察者}
+
+- **Distance < 8 units**: no distance-based [暗影观察者] interference.
+- **Distance 8–20 units**: distance interference grows stronger with distance, peaking at 20–25 units; when active alongside Wraith heartbeat interference, the stronger effect is shown.
+- **Distance > 25 units**: **forced reattach** with a 10-point grogginess penalty.
+
 #### The Body's Combat Rules {#身体的战斗规则}
 
-- The body **does not stagger when hit**, and its attack multiplier is halved.
-- Unarmed Beast Form attacks use [player attack timing](/en/mechanics/core#beast-combat), which differs from automatic body attacks during ordinary Head Out. Unarmed work uses [Beastly Instinct's work timing](/en/mechanics/skilltree#mem_skill_instinct_beastly).
-- Attacks that hit produce splash damage within a **3-unit** radius; the main target must be hit before area damage occurs.
-- When multiple targets are hit, the number receiving additional special effects is limited by [Body: Effect Limit](/en/mechanics/settings.html#身体-特效上限). For example, under the default settings, hitting 5 units applies [魂魄刻印] to only 3 of them.
-- The range of [嘲讽] triggered by the body is halved.
+- The body **cannot be hit-stunned**, and its attack multiplier is halved.
+- Beast Form unarmed attacks use [the player's attack cadence](/en/mechanics/core#beast-combat) rather than the body's auto-attack cadence from normal Head Out; barehanded work uses [Beastly Constitution's work cadence](/en/mechanics/skilltree#mem_skill_instinct_beastly).
+- Landing a hit creates a **3-unit** splash radius; the primary target must be hit first for area damage to trigger.
+- When hitting multiple targets, the number receiving special effects is capped by [Body: Effect Target Cap](/en/mechanics/settings#灵魂与刻印) (default 1; for example, set to 3, hitting 5 targets applies [魂魄刻印] to only 3 of them).
+- The body's [嘲讽] range is halved.
 
 #### Detection Range & Vision {#察觉范围与视野}
 
-- The range at which enemies can notice the body is reduced to **8 units**, or **4.8 units** in [捕猎姿态]. For comparison, a `Clockwork Bishop` has an attack range of 12 units.
-- After learning [幽灵体质], the detached body's detection range becomes **5 units**, with [捕猎姿态] still able to reduce it further.
-- The head cannot be noticed by any unit while **out of combat**. If either the head or the body enters combat, both are considered in combat.
-- If the player is in [怨灵], [暗影观察者] continuously obscure vision. The degree of obstruction depends jointly on head-to-body distance and the player's current Sanity; at lower Sanity ratios, distance has a greater effect.
+- Enemy detection range against the body shrinks to **8 units**, and further to **4.8 units** in [捕猎姿态]. For comparison, a `Clockwork Bishop` attacks from 12 units away.
+- After learning [幽灵体质], the detached body's detection range shrinks to **5 units** and still stacks with [捕猎姿态].
+- While **out of combat**, the head is not detected by any creature. If either head or body enters combat, both count as in combat.
 
-#### Ending the Skill & Reattaching {#结束与接头}
+#### Ending & Reattaching {#结束与合体}
 
-Right-click the body to end [意识转移] and reattach it.
+Right-click the body or press the [灵魂出窍] key (default <kbd>C</kbd>) to end [身体力行] and reattach.
 
-- Voluntary reattachment costs <DST icon="soul">10 Soul</DST>; if the cost is paid successfully, nearby creatures are frightened.
-- If you cannot pay, you instead receive a penalty of **10 sleepiness**.
-- Moving the body too far from the head (about one screen), or running out of [灵魂值], forces reattachment; forced reattachment also incurs **10 sleepiness**.
+- Voluntary reattachment costs <DST icon="soul">10 Soul</DST>; when paid, it panics nearby creatures.
+- Failing to pay Soul, exceeding **25 units** of distance, or running out of [灵魂值] forces reattachment with a **10-point grogginess** penalty.
+- Remaining [闪萤] stacks on the duplicate merge back onto the main body on reattach; disconnecting or switching characters safely reattaches automatically.
 
 ### Calculating the Awakening Condition {#觉醒条件的计算}
 
-With [技能觉醒] enabled, you must lose Soul equal to your **current maximum Soul** within **5 seconds**.
+When [技能局内觉醒] is enabled, you must lose Soul equal to your **current maximum Soul** within **5 seconds**.
 
-Maximum Soul lost to effects such as [灵魂裂痕] or [灵魂震荡] lowers the actual amount required. For example, with a base maximum of 100 and the current maximum reduced by 25%, losing **75** within 5 seconds meets the condition.
+Max-Soul penalties such as [灵魂裂痕] or [灵魂震荡] lower the actual amount required. For example, with a base cap of 100 and a 25% reduction, losing **75 points** within 5 seconds satisfies the condition.
 
-Enter `/mem 魂魄逸散` or `/mem hpys` in the game to check challenge progress.
+Type `/mem 魂魄逸散` or `/mem hpys` in-game to check your challenge progress.
 
 </div>

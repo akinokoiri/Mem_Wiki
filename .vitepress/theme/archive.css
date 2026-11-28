@@ -1,29 +1,36 @@
-/* One token set for the whole site. Day is a parchment field journal; night is
-   the firelit dark the home page already uses. Component colours derive from these. */
+/* One token set for the whole site. Day is bone-vellum paper; night is deep
+   celestial ink-slate. Lunar, masque and brass accents serve semantic polarity. */
 :root {
-  --ink-paper: #f1ebde;
-  --ink-soft: #e9e1d0;
-  --ink-surface: #f8f4ea;
-  --ink-text: #2a231b;
-  --ink-secondary: #5c5144;
-  --ink-muted: #6f6355;
-  --ink-line: #dcd2bf;
+  --ink-paper: #f3efe6;
+  --ink-soft: #e7e1d4;
+  --ink-surface: #faf7f1;
+  --ink-text: #1e1d1b;
+  --ink-secondary: #524c44;
+  --ink-muted: #686056;
+  --ink-line: #d5cbb8;
   --ink-stroke: #8c7861;
-  --ink-link: #1b6766;
+  --ink-link: #1c6e75;
   --ink-reading-link: var(--ink-link);
-  --ink-rule: #c9bda6;
-  --ink-focus-bg: #d9e7df;
-  --ink-warning: #85560a;
-  --ink-warning-bg: #efe2c4;
-  --ink-danger: #9a3226;
-  --ink-danger-bg: #f1ddd5;
-  --ink-tip: #3e6a35;
-  --ink-tip-bg: #e2e8d3;
-  --ink-shadow: rgb(60 45 25 / .12);
+  --ink-rule: #b8aa91;
+  --ink-focus-bg: #ddeeed;
+  --ink-lunar: #1c6e75;
+  --ink-lunar-soft: #ddeeed;
+  --ink-masque: #9a3548;
+  --ink-masque-soft: #f5e2e5;
+  --ink-brass: #8d6014;
+  --ink-brass-soft: #f3ead5;
+  --ink-on-accent: #ffffff;
+  --ink-warning: #8d6014;
+  --ink-warning-bg: #f3ead5;
+  --ink-danger: #9a3548;
+  --ink-danger-bg: #f5e2e5;
+  --ink-tip: #2f6c47;
+  --ink-tip-bg: #dfece2;
+  --ink-shadow: rgb(42 35 24 / .09);
   --ink-font: "Noto Sans SC Variable", system-ui, "Microsoft YaHei", sans-serif;
   /* The cut-paper face is reserved for the site name; headings use the body family. */
   --ink-display: "ZCOOL QingKe HuangYou", "Noto Sans SC Variable", system-ui, sans-serif;
-  --ink-grain-opacity: .05;
+  --ink-grain-opacity: 0;
   --mem-bg: var(--ink-paper);
   --mem-bg-soft: var(--ink-soft);
   --mem-bg-mute: var(--ink-soft);
@@ -64,25 +71,32 @@
 }
 
 .dark {
-  --ink-paper: #15120e;
-  --ink-soft: #1d1914;
-  --ink-surface: #231e18;
-  --ink-text: #ece3d2;
-  --ink-secondary: #b9ad98;
-  --ink-muted: #a09482;
-  --ink-line: #3a3228;
-  --ink-stroke: #8a7a64;
-  --ink-link: #7cc4b9;
-  --ink-rule: #4d4335;
-  --ink-focus-bg: #22362f;
-  --ink-warning: #d9b060;
-  --ink-warning-bg: #2f2619;
-  --ink-danger: #e0806a;
-  --ink-danger-bg: #381e17;
-  --ink-tip: #9cc08a;
-  --ink-tip-bg: #222c1b;
-  --ink-shadow: rgb(0 0 0 / .45);
-  --ink-grain-opacity: .07;
+  --ink-paper: #111419;
+  --ink-soft: #141920;
+  --ink-surface: #191e26;
+  --ink-text: #ece9e1;
+  --ink-secondary: #b4b9c2;
+  --ink-muted: #8f96a3;
+  --ink-line: #2c3442;
+  --ink-stroke: #6f7c91;
+  --ink-link: #6fd0d4;
+  --ink-rule: #465268;
+  --ink-focus-bg: #1a3338;
+  --ink-lunar: #6fd0d4;
+  --ink-lunar-soft: #1a3338;
+  --ink-masque: #e37c8e;
+  --ink-masque-soft: #361d24;
+  --ink-brass: #e4b65e;
+  --ink-brass-soft: #312714;
+  --ink-on-accent: #0c1719;
+  --ink-warning: #e4b65e;
+  --ink-warning-bg: #312714;
+  --ink-danger: #e37c8e;
+  --ink-danger-bg: #361d24;
+  --ink-tip: #84c99b;
+  --ink-tip-bg: #1b2e22;
+  --ink-shadow: rgb(0 0 0 / .42);
+  --ink-grain-opacity: 0;
 }
 
 body:has(.ink-archive) { background: var(--ink-paper); }
@@ -175,7 +189,7 @@ body:has(.ink-archive) { background: var(--ink-paper); }
 .ink-archive .vp-doc mjx-container[display="true"] { padding-block: 4px; }
 .ink-archive .vp-doc mjx-container .archive-math-cjk { font-family: var(--ink-font); font-size: 1000px; font-weight: 400; letter-spacing: 0; }
 /* A scrollable inline box has no text baseline; align its centre to the text instead. */
-.ink-archive .vp-doc mjx-container:not([display="true"]) { padding: 0; vertical-align: middle; }
+.ink-archive .vp-doc mjx-container:not([display="true"]) { padding: 0.08em 0; vertical-align: middle; }
 .ink-archive .vp-doc > div > mjx-container[display="true"] { max-width: 100%; }
 .ink-archive .vp-doc kbd { display: inline-block; min-width: 1.5em; padding: 0 4px; border: 1px solid var(--ink-rule); border-bottom-width: 2px; border-radius: 3px; background: var(--ink-surface); font: 600 .88em / 1.4 var(--ink-font); text-align: center; vertical-align: .05em; }
 
@@ -205,11 +219,15 @@ body:has(.ink-archive) { background: var(--ink-paper); }
 .ink-archive .vp-doc .dst-noun.is-repeat { font-weight: inherit; white-space: normal; }
 .ink-archive .vp-doc .dst-noun.has-link.is-repeat { color: inherit !important; text-decoration-style: dotted; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
 .ink-archive .vp-doc .dst-noun.has-link.is-repeat:is(:hover, :focus-visible) { color: var(--ink-reading-link) !important; text-decoration-style: solid; text-decoration-color: currentColor; }
-.ink-archive .vp-doc .dst-noun .noun-icon { display: inline-block; width: 1em; height: 1em; margin-inline: .15em; vertical-align: -.15em; transform: none; }
-.dark .ink-archive .vp-doc .noun-icon { filter: drop-shadow(0 0 1px color-mix(in srgb, var(--ink-text) 60%, transparent)); }
-/* A fixed dark backing preserves the white lunar beam's detail at inline icon size. */
-.ink-archive .vp-doc :is(.noun-icon, .dst-inline-icon)[src$="/icon_yuebeam.webp"] { background: #52696e; border-radius: 50%; filter: none; }
+.ink-archive .vp-doc .dst-noun .noun-icon { display: inline-block; width: 1.05em; height: 1.05em; margin-inline: .15em; vertical-align: -.16em; transform: none; }
+.dark .ink-archive .vp-doc .noun-icon { filter: drop-shadow(0 0 1px rgb(236 233 225 / .75)) drop-shadow(0 0 2px rgb(236 233 225 / .3)); }
+/* Preserve pale lunar/ghost-fire icons on light paper without muddying dark mode. */
+.ink-archive .vp-doc :is(.noun-icon, .dst-inline-icon)[src$="/icon_yuebeam.webp"] { background: #3b5358; border-radius: 50%; filter: none; }
+.ink-archive .vp-doc :is(.noun-icon, .dst-inline-icon)[src$="/icon_ghost_fire.webp"],
+.ink-archive .vp-doc :is(.noun-icon, .dst-inline-icon)[src$="/icon_moonaligned.webp"] { filter: drop-shadow(0 0 1px rgb(22 36 40 / .6)); }
 .dark .ink-archive .vp-doc :is(.noun-icon, .dst-inline-icon)[src$="/icon_yuebeam.webp"] { background: transparent; filter: none; }
+.dark .ink-archive .vp-doc :is(.noun-icon, .dst-inline-icon)[src$="/icon_ghost_fire.webp"],
+.dark .ink-archive .vp-doc :is(.noun-icon, .dst-inline-icon)[src$="/icon_moonaligned.webp"] { filter: none; }
 
 /* Chapter helpers share ordinary Markdown flow; media stays next to its mechanism. */
 .ink-archive .vp-doc .beast-guide { margin-block: 40px; }
@@ -243,6 +261,11 @@ body:has(.ink-archive) { background: var(--ink-paper); }
    more room than stills, whatever width the page authored. */
 @container wiki-content (min-width: 760px) {
   .ink-archive .vp-doc :is(.archive-illustrated, .media-float-section) > .media-card:has(video) { width: min(44%, 420px); }
+}
+.ink-archive .vp-doc .archive-media-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin: 18px 0 24px; }
+.ink-archive .vp-doc .archive-media-pair > .media-card { float: none; clear: none; margin: 0; padding: 0; width: 100%; }
+@container wiki-content (min-width: 760px) {
+  .ink-archive .vp-doc .archive-media-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }
 /* End wrapping at a new subject; subsections can continue alongside the same image. */
 .ink-archive .vp-doc :is(h2, h3) { clear: both !important; }

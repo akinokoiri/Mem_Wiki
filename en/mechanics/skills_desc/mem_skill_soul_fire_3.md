@@ -1,13 +1,13 @@
-### Mark Resolution & Recovery {#刻印结算与恢复}
+### Glimmerflies Settlement & Recovery {#闪萤结算与恢复}
 
-When [闪耀刻印] **expires naturally** or **overflows its stack limit**, it refunds the [灵魂值] spent applying [魂魄刻印], based on the number of stacks resolved.
+When [闪萤] **expires naturally** or its **stacks overflow**, it refunds the [灵魂值] spent applying [魂魄刻印] based on the settled stack count.
 
-- Resolving **5 / 10 stacks** also restores **5% / 10%** of maximum [灵魂值].
-- Targets without a [灵魂值系统] instead recover a small amount of `Health`.
-- A clone's recovery is passed to the player; when the clone disappears, its remaining marks also transfer to the player.
+- Settling **5–9 / 10 stacks** additionally restores **5% / 10%** of maximum [灵魂值].
+- Targets without [灵魂值] recover a small amount of `Health` instead (reduced to **0.25×** for followers in Soul Chessmaster mode).
+- Recovery from a duplicate is passed back to the player; when reattaching or when a duplicate disappears, its remaining [闪萤] stacks also merge back onto the main body.
 
-See [闪耀刻印] for full stack, duration, and dodge rules.
+See [闪萤] for complete rules on stacks, duration, marking attackers on dodge, and evasion.
 
 ### Interaction with Highly Flammable and Explosive {#与易燃易爆的联动}
 
-This rank also increases [易燃易爆]'s meat-return chance per roll by **+5 percentage points**; all three ranks in the same branch count separately. See [易燃易爆] for the full corpse's six independent rolls, when the probability is recorded, and freshness.
+This level also adds **+5 percentage points** to each meat-return check of [易燃易爆]; all three levels in this group count separately. See [易燃易爆] for the six checks on a complete corpse, snapshot timing, and freshness.

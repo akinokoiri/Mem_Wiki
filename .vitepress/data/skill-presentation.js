@@ -14,13 +14,13 @@ export const LOCK_RULES = {
   ],
 }
 export const AWAKENING = {
-  mem_skill_soul_lock_1: '在黑暗的夜袭警报中积攒 10 点胆识。逃回光亮可保留进度；达成前被夜袭命中，当前总进度乘以 0.05，保留 5%，损失 95%。',
+  mem_skill_soul_lock_1: '在黑暗的夜袭警报中积攒 10 点胆识。逃回光亮可保留进度；达成前被夜袭命中，当前进度会损失 95%（仅保留 5%）。',
   mem_skill_soul_lock_2: '承受一次幅度至少为 126% 的灵魂震荡。',
   mem_skill_soul_lock_3: '让灵魂池在某一刻达到至少 150 点。',
   mem_skill_body_lock_spirit: '在 5 秒内失去相当于当前灵魂上限的灵魂值。',
   mem_skill_body_lock_exp: '因爆炸而死亡 1 次。',
   mem_skill_body_lock_medicine: '在本存档中累计让 10 种不同生物跟随过自己，无需同时跟随。',
-  mem_skill_body_lock_corpse: '制作 66 种不同的随身装备，或击杀 6 种符合条件的位面复生生物；两项挑战完成任一项即可。',
+  mem_skill_body_lock_corpse: '制作 66 种不同的随身装备，或击杀 6 种因位面能量复生的生物（月亮变异生物、友善随从或被暗影寄生后复活的生物）；两项挑战完成任一项即可。',
 }
 export function evaluateSkillLock(id, has) {
   return Boolean(LOCK_RULES[id]?.every(group => group.skills.filter(has).length >= group.min))
@@ -28,7 +28,7 @@ export function evaluateSkillLock(id, has) {
 export function skillTitle(id) {
   const node = SKILL_NODES[id]
   if (!node) return ''
-  return node.isLock ? `${SKILL_NODES[node.connects[0]].title} · 路径锁` : node.title
+  return node.isLock ? `${SKILL_NODES[node.connects[0]].title} · 觉醒条件` : node.title
 }
 export function skillIcon(id) {
   const node = SKILL_NODES[id]
@@ -50,7 +50,7 @@ export function skillPresentation(id) {
   ])]
   return {
     title: skillTitle(id), lockId, requirements, levels, following,
-    category: id.includes('_soul_') ? '灵魂技艺' : id.includes('_instinct_') ? '生存本能' : '躯体强化',
+    category: id.includes('_soul_') ? '灵魂脉络' : id.includes('_instinct_') ? '本能异化' : '躯体强化',
     awakening: AWAKENING[lockId],
   }
 }
@@ -71,7 +71,7 @@ export function canRefundSkill(id, learned) {
 
 // Skills with no prerequisite, grouped by branch, for the simulator's empty state.
 export function startingSkills() {
-  return ['灵魂技艺', '生存本能', '躯体强化'].map(category => ({
+  return ['灵魂脉络', '本能异化', '躯体强化'].map(category => ({
     category,
     skills: Object.values(SKILL_NODES).filter(node => node.root && !node.isLock && skillPresentation(node.id).category === category).map(node => node.id),
   })).filter(branch => branch.skills.length)

@@ -1,0 +1,364 @@
+// Second Person meta guidance data & real in-game lines (synced with mem_plus main/strings.lua & strings_en.lua, 2026-11-22).
+// Tone rules (Mem-Lore 设定/第二人与终局Boss.md, updated 2026-11-22):
+// - Relaxed "previous Mangem" voice: natural player phrasing and light deadpan humor, never pushy or melodramatic.
+// - Never lies about mechanics; selectively omits costs and never defends itself when caught.
+// - Display font: ZCOOL QingKe HuangYou (--ink-display), borderless, fade-in/out + warm-white shimmer only.
+
+export const SECOND_PERSON_META = {
+  storagePrefix: 'mem_wiki_sp_v1_',
+  cues: {
+    settings: {
+      storageKey: 'cue_settings',
+      zh: '留着开就好，不占地方。',
+      en: 'Best to leave it on. It stays out of the way.',
+    },
+    detach: {
+      storageKey: 'cue_detach',
+      zh: '比起真死，自己出窍省事得多，复活也没负面减益的。',
+      en: 'Detaching yourself is far less trouble than dying for real, with no revival debuffs either.',
+    },
+  },
+  table: {
+    storageKey: 'table_revealed',
+    summary: {
+      zh: '展开查看全部 16 条「第二人」引导台词与触发条件',
+      en: 'Expand all 16 Second Person guidance lines and triggers',
+    },
+    summaryNote: {
+      zh: '含完整文案剧透',
+      en: 'Contains full dialogue spoilers',
+    },
+    voiceConcealed: {
+      zh: '这些本来就是给你看的，剩下的剧透先替你收起来了。',
+      en: 'These were meant for you. I put the rest of the spoilers aside.',
+    },
+    voiceRevealed: {
+      zh: '想看就看吧。',
+      en: 'Look if you like.',
+    },
+    revealAll: {
+      zh: '显示被收起的细节',
+      en: 'Show what was put aside',
+    },
+    revealCellHint: {
+      zh: '已收起，点击查看',
+      en: 'Put aside — click to reveal',
+    },
+    replay: {
+      zh: '重演第二人提示',
+      en: 'Replay Second Person prompts',
+    },
+    headers: {
+      zh: ['触发时机与条件', '性质', '显示位置', '高亮与聊天留存', '中文引导提示', '未明说'],
+      en: ['Trigger Timing & Condition', 'Repeat', 'Position', 'Highlight & Chat Log', 'English Guidance Prompt', 'Left Unsaid'],
+    },
+    repeatLabel: {
+      once: { zh: '一次性', en: 'Once' },
+      repeatable: { zh: '可重复', en: 'Repeatable' },
+    },
+    noneLabel: '—',
+  },
+}
+
+export const SECOND_PERSON_NODES = [
+  {
+    id: 'ghost_confirm',
+    repeat: false,
+    trigger: {
+      zh: '按下灵魂出窍键进入 5 秒二次确认窗口',
+      en: 'Press Detach key, entering the 5-second confirmation window',
+    },
+    position: { zh: '按键栏上方', en: 'Above key bar' },
+    highlight: { zh: '高亮出窍键；入本地聊天', en: 'Highlights Detach key; logged to local chat' },
+    line: {
+      zh: '五秒内再按一次【出窍键】，第一次大家都会以为键坏了。',
+      en: "Press [Detach key] again within five seconds. Everyone thinks the key's broken the first time.",
+    },
+    unsaid: {
+      zh: '“大家”指的是谁。',
+      en: 'Who "everyone" refers to.',
+    },
+  },
+  {
+    id: 'first_ghost_detach',
+    repeat: false,
+    trigger: {
+      zh: '首次主动灵魂出窍化为鬼魂',
+      en: 'First voluntary Out of Body Experience',
+    },
+    position: { zh: '屏幕上中主位', en: 'Upper-center main' },
+    highlight: { zh: '高亮离体生成的尸体', en: 'Highlights newly left corpse' },
+    line: {
+      zh: '这次是死亡不掉落，去作祟尸体就能回来，而且复活不会有负面减益的。',
+      en: 'Keep-inventory death this time — haunt your corpse to come back, with no revival debuffs.',
+    },
+    unsaid: {
+      zh: '主动出窍仍会留下灵魂裂痕（默认 +25%，按难度预设）。',
+      en: 'Voluntary detachment still adds Soul Rift (+25% on default difficulty).',
+    },
+  },
+  {
+    id: 'first_ghost_normal',
+    repeat: false,
+    trigger: {
+      zh: '首次常规死亡变成鬼魂',
+      en: 'First normal death turning into a ghost',
+    },
+    position: { zh: '屏幕上中主位', en: 'Upper-center main' },
+    highlight: { zh: '鬼魂态限定', en: 'Ghost state only' },
+    line: {
+      zh: '找一具你的尸体，作祟它，你就能如闪电般归来。',
+      en: "Find one of your corpses and haunt it, and you'll be back in a flash.",
+    },
+    unsaid: {
+      zh: '常规死亡复活后会附带灵魂震荡与灵魂裂痕。',
+      en: 'Reviving from a normal death inflicts Soul Shock and Soul Rift.',
+    },
+  },
+  {
+    id: 'revive_offer',
+    repeat: false,
+    trigger: {
+      zh: '鬼魂态首次满足主动死亡回归条件',
+      en: 'First time eligible for Death Return as a ghost',
+    },
+    position: { zh: '按键栏上方', en: 'Above key bar' },
+    highlight: { zh: '高亮复活键；入本地聊天', en: 'Highlights Revive key; logged to local chat' },
+    line: {
+      zh: '复活前按【复活键】吧，按下后十秒内复活会有复活增益。',
+      en: 'Press [Revive key] before reviving — coming back within ten seconds gives you a revival buff.',
+    },
+    unsaid: {
+      zh: '触发后进入长冷却（默认 7 天）。',
+      en: 'Triggers a long cooldown (7 days by default).',
+    },
+  },
+  {
+    id: 'revive_started',
+    repeat: false,
+    trigger: {
+      zh: '按下复活键进入 10 秒选点／复活窗口',
+      en: 'Press Revive key, entering the 10-second revival window',
+    },
+    position: { zh: '按键栏上方', en: 'Above key bar' },
+    highlight: { zh: '高亮复活键；入本地聊天', en: 'Highlights Revive key; logged to local chat' },
+    line: {
+      zh: '就是现在，得快点找个机会复活！',
+      en: "Now's the time — find a way to revive fast!",
+    },
+    unsaid: null,
+  },
+  {
+    id: 'first_detach_later',
+    repeat: false,
+    trigger: {
+      zh: '常规死亡过且残留灵魂震荡已恢复后，首次主动灵魂出窍',
+      en: 'First voluntary detachment after a normal death with no lingering Soul Shock',
+    },
+    position: { zh: '屏幕上中主位', en: 'Upper-center main' },
+    highlight: { zh: '提示主动出窍收益', en: 'Hints at voluntary detachment upside' },
+    line: {
+      zh: '自己出窍是死亡不掉落，而且复活不会有负面减益的。',
+      en: "Detaching yourself keeps your inventory, and coming back won't leave any debuffs.",
+    },
+    unsaid: {
+      zh: '仍会增加灵魂裂痕；且始终不提裂痕可用灵魂池修补。',
+      en: 'Still adds Soul Rift, and never mentions that rifts can be mended via the Soul Pool.',
+    },
+  },
+  {
+    id: 'tent_haunt',
+    repeat: false,
+    trigger: {
+      zh: '第 2 次变鬼且尚未转化过狐狸的凶宅',
+      en: "2nd time as a ghost without having converted a Fox's Murder House yet",
+    },
+    position: { zh: '屏幕上中次位', en: 'Upper-center sub' },
+    highlight: { zh: '配合 40 码房舍微光', en: 'Pairs with 40-unit shelter shimmer' },
+    line: {
+      zh: '顺带一提，帐篷也能作祟，祟完就能当复活点了。',
+      en: 'By the way, tents can be haunted too. Once haunted, they work as a respawn point.',
+    },
+    unsaid: {
+      zh: '帐篷会变为狐狸的凶宅：在里面睡觉会持续掉理智，且对同服其他角色也有影响。',
+      en: "Converts the tent into a Fox's Murder House, draining sanity during sleep and affecting other players as well.",
+    },
+  },
+  {
+    id: 'corpse_butchered',
+    repeat: false,
+    trigger: {
+      zh: '首次拆解芒芒的尸体掉落尸块',
+      en: "First time dismantling Mangem's Corpse into body parts",
+    },
+    position: { zh: '屏幕上中主位', en: 'Upper-center main' },
+    highlight: { zh: '入本地聊天', en: 'Logged to local chat' },
+    line: {
+      zh: '电锯也能切别的肉。',
+      en: 'The Dreadsaw works on other meat, too.',
+    },
+    unsaid: {
+      zh: '切出来的是小肉（对芒芒肢体同样有效）。',
+      en: "Cuts them down into Morsels (including Mangem's body parts).",
+    },
+  },
+  {
+    id: 'parasite_confirmed',
+    repeat: true,
+    trigger: {
+      zh: '坟墓或地面尸体正式触发月亮／暗影位面寄生转化',
+      en: 'Corpse formally triggers Lunar/Shadow Planar Parasitism transformation',
+    },
+    position: { zh: '屏幕上中主位', en: 'Upper-center main' },
+    highlight: { zh: '高亮该尸体／边缘路标', en: 'Highlights corpse / edge arrow' },
+    line: {
+      zh: '尸体被寄生了。拆掉就可以，最好快一点。',
+      en: 'Your corpse is infested. Dismantling it will do. Sooner would be better.',
+    },
+    unsaid: {
+      zh: '不及时处理会转化出敌对 Boss；升级后的尸体防腐核心也能驱散寄生。',
+      en: 'Leaving it spawns a hostile boss; an upgraded Corpse Embalming Core can purge the infestation too.',
+    },
+  },
+  {
+    id: 'parasite_high_risk',
+    repeat: false,
+    trigger: {
+      zh: '放置尸体设计图或墓内尸体寄生风险 ≥ 35%',
+      en: 'Corpse parasitism risk ≥ 35%',
+    },
+    position: { zh: '屏幕上中次位', en: 'Upper-center sub' },
+    highlight: { zh: '高亮高危尸体／边缘路标', en: 'Highlights high-risk corpse / edge arrow' },
+    line: {
+      zh: '这地方风水不太好，尸体很容易被寄生。',
+      en: 'Bad feng shui here — a corpse is likely to get infested.',
+    },
+    unsaid: {
+      zh: '寄生后会从尸体中孕育出月亮或暗影 Boss。',
+      en: 'Infestation turns the corpse into a Lunar or Shadow boss.',
+    },
+  },
+  {
+    id: 'shade_pickup',
+    repeat: false,
+    trigger: {
+      zh: '首次拾取三种虚影／先驱材料之一',
+      en: 'First pickup of one of the three Gestalt/Herald materials',
+    },
+    position: { zh: '屏幕上中主位', en: 'Upper-center main' },
+    highlight: { zh: '按物品分 3 变体；入本地聊天', en: '3 item variants; logged to local chat' },
+    variants: {
+      zh: [
+        { label: '被侵蚀的虚影（旧档遗留）', text: '这个可以交给尸体。' },
+        { label: '被囚禁的虚影', text: '这个可以交给尸体，或者植物。' },
+        { label: '无主的先驱', text: '这个可以交给尸体，或者面具。' },
+      ],
+      en: [
+        { label: 'Corrupted Gestalt (legacy save)', text: 'You can give this to a corpse.' },
+        { label: 'Imprisoned Gestalt', text: 'You can give this to a corpse. Or a plant.' },
+        { label: 'Hostless Herald', text: 'You can give this to a corpse. Or a mask.' },
+      ],
+    },
+    unsaid: {
+      zh: '会复活出对应的 Boss 随从；它刻意不提这些材料也能用来升级电锯惊魂。',
+      en: 'Revives a boss follower; deliberately omits that these materials also upgrade the Dreadsaw.',
+    },
+  },
+  {
+    id: 'pet_slots_full',
+    repeat: false,
+    trigger: {
+      zh: '随从满编时继续给予复活材料被拒',
+      en: 'Giving revival material rejected at full follower cap',
+    },
+    position: { zh: '屏幕上中主位', en: 'Upper-center main' },
+    highlight: { zh: '入本地聊天', en: 'Logged to local chat' },
+    line: {
+      zh: '随从位满了，拿墓碑多埋一具尸体就能扩编。',
+      en: 'Follower slots are full. Bury another corpse under a tombstone to make room.',
+    },
+    unsaid: null,
+  },
+  {
+    id: 'grave_usage',
+    repeat: false,
+    trigger: {
+      zh: '首次埋出芒芒的坟墓',
+      en: "First time burying a Mangem's Grave",
+    },
+    position: { zh: '屏幕上中次位', en: 'Upper-center sub' },
+    highlight: { zh: '高亮坟墓；入本地聊天', en: 'Highlights grave; logged to local chat' },
+    line: {
+      zh: '一座坟顶一个随从位，变鬼了也能拿它当复活点。',
+      en: "Each grave adds a follower slot, and doubles as a respawn point when you're a ghost.",
+    },
+    unsaid: {
+      zh: '未点出落叶归根时，作祟坟墓复活会直接毁掉坟墓；也未提及地图传送。',
+      en: 'Without Fallen Leaves Return to Roots, haunting a grave to revive destroys it; map teleporting is also left unmentioned.',
+    },
+  },
+  {
+    id: 'understudy_pickup',
+    repeat: false,
+    trigger: {
+      zh: '首次获得替身面具',
+      en: "First time obtaining an Understudy's Masque",
+    },
+    position: { zh: '屏幕上中次位', en: 'Upper-center sub' },
+    highlight: { zh: '高亮替身面具格；入本地聊天', en: 'Highlights mask slot; logged to local chat' },
+    line: {
+      zh: '面具的力量可以平分于其他面具。',
+      en: "A mask's power can be shared evenly with other masks.",
+    },
+    unsaid: null,
+  },
+  {
+    id: 'understudy_full',
+    repeat: false,
+    trigger: {
+      zh: '替身生物已满 10 只时继续给予面具被拒',
+      en: 'Giving a mask rejected at 10 Understudy creatures',
+    },
+    position: { zh: '屏幕上中主位', en: 'Upper-center main' },
+    highlight: { zh: '入本地聊天', en: 'Logged to local chat' },
+    line: {
+      zh: '最多带十个替身，想换人的话，先从别人脸上摘一张下来。',
+      en: 'Ten understudies at most. To swap one out, peel a mask off someone first.',
+    },
+    unsaid: {
+      zh: '主动摘下面具会立刻杀死当前宿主并消耗 1 次耐久。',
+      en: 'Removing a mask immediately kills its current host and consumes 1 durability.',
+    },
+  },
+  {
+    id: 'understudy_overflow',
+    repeat: false,
+    trigger: {
+      zh: '已有替身生物归队、超出 10 只上限时被自动摘下面具并死亡',
+      en: 'Returning Understudy creature pushes total past the 10-creature cap and is unmasked and killed',
+    },
+    position: { zh: '屏幕上中主位', en: 'Upper-center main' },
+    highlight: { zh: '入本地聊天', en: 'Logged to local chat' },
+    line: {
+      zh: '替身超过十个了，后回来的留不下，面具和命一起丢。',
+      en: "Past ten understudies, the last ones back can't stay — they lose their mask and their life.",
+    },
+    unsaid: null,
+  },
+]
+
+// Collects every character rendered in the Second Person display face (--ink-display)
+// so production font subsetting (scripts/wiki-fonts.mjs) never drops a glyph.
+export function secondPersonDisplayText() {
+  const { cues, table } = SECOND_PERSON_META
+  return [
+    cues.settings.zh,
+    cues.settings.en,
+    cues.detach.zh,
+    cues.detach.en,
+    table.voiceConcealed.zh,
+    table.voiceConcealed.en,
+    table.voiceRevealed.zh,
+    table.voiceRevealed.en,
+  ].join('')
+}

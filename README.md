@@ -62,99 +62,85 @@ caching. HTML and unversioned `public/` media keep Netlify's revalidation policy
 do not apply the immutable rule to `/skills/*` or `/videos/*`.
 
 ### Dependency maintenance
-VitePress remains on stable 1.6.4. The `speech-rule-engine` override updates its
-pinned XML parser to the security-patched `@xmldom/xmldom` 0.9.12; re-evaluate the
-override when its parent dependency changes.
+The `speech-rule-engine` override in `package.json` replaces its pinned XML parser
+with a security-patched `@xmldom/xmldom`; re-evaluate the override when its parent
+dependency changes.
 
-As of 2026-10-04, `npm audit` still flags the VitePress / Vite 5 / esbuild chain.
-Resolving that chain requires a framework/toolchain compatibility change, so it
-is deferred rather than forced across the declared dependency ranges. These
-reports concern development/build tooling; the published site is static.
-Keep the development server local (the default), and assess these advisories
-before using `--host` to expose it to a network. Recheck with `npm audit` when
-updating dependencies.
+`npm audit` may flag the VitePress / Vite 5 / esbuild chain. Resolving that chain
+requires a framework/toolchain compatibility change, so it is deferred rather than
+forced across the declared dependency ranges. These reports concern development and
+build tooling; the published site is static. Keep the development server local (the
+default), and assess advisories before using `--host` to expose it to a network.
+Recheck with `npm audit` when updating dependencies.
 
 ### Layout maintenance
 
-Colour, type and spacing tokens are defined once at the top of
-`.vitepress/theme/archive.css` (`--ink-*`, light and `.dark`); older `--mem-*`
-names alias them. Structure stays low-contrast (rules, borders and dividers use
-`--ink-rule`/`--ink-stroke`); running text carries the darkest colour. All
-headings use Noto Sans SC. The cut-paper display face ZCOOL QingKe HuangYou
-(`--ink-display`) is reserved for the site name in the nav and on the home page.
-H2 dividers are a small soul-flame motif (`public/ui/soul-flame.svg`) followed by
-the hand-drawn line in `public/ui/ink-rule.svg`, both applied as masks so they
-follow the token colours.
+Colour, type and spacing tokens live at the top of `.vitepress/theme/archive.css`
+(`--ink-*`, light and `.dark`). Structure stays low-contrast while running text
+carries the darkest colour. Headings use Noto Sans SC; the display face ZCOOL
+QingKe HuangYou (`--ink-display`) is reserved for the site name in the nav and on
+the home page.
 
-Pacing: running text should not go much beyond a screen without a resting
-point (a table, a callout, media, a diagram or an icon-led subheading). Each
-page has one main visual (a dossier card, a demonstration clip or a diagram), and
-a major section opens with its conclusion (the `phase-condition` box on boss
-pages, `section-lead` elsewhere) before the detail. Short parallel options can
-sit in `archive-cards` (one term-led card each); a term-led table whose rows
-read on their own can be wrapped in `archive-stack-table` so rows stack on phones. Motion is started by the reader or plays once, and
-respects reduced-motion settings.
+Pacing: running text should not go much beyond a screen without a visual resting
+point—an image, demonstration video, diagram, interactive component or dossier card
+(pure reference-table pages such as `statuses` and `settings` are exempt). Plain
+tables, callouts or subheadings do not substitute for visual breaks. Each page has
+one main visual, and a major section opens with its conclusion (`phase-condition` on
+boss pages, `section-lead` elsewhere) before the detail. Short parallel options can
+sit in `archive-cards` (one term-led card each); a term-led table whose rows read on
+their own can wrap in `archive-stack-table` so rows stack on phones. Motion is
+started by the reader or plays once, and respects reduced-motion settings.
 
-Boss pages put a `<PhaseRail>` under the lead: segments sized by the share of
-health each phase covers, linked to the phase sections, highlighted while
-reading and pinned under the top bar on wide screens. Keep its notes in step
-with the phase-condition text. Mechanic diagrams (for example
-`<GestaltZoneDiagram>`) are static SVG schematics, drawn from token colours,
-for geometry or timing that text and recordings show poorly; a replay button
-may animate the order. Add one only where the text describes positions, ranges
-or timing, mark it as not to scale, and confirm it against the game.
+Boss pages put a `<PhaseRail>` under the lead; keep its notes in step with the
+`phase-condition` text. Add mechanic diagrams or animations (for example
+`<GestaltZoneDiagram>`) only when text and recordings convey geometry, timing or
+resource flow poorly. Draw their parameters from source code (note the source file
+path when a component hardcodes frame counts or values), use common in-game
+scenarios for presets and examples, mark schematics as not to scale when applicable,
+confirm them against the game, and avoid visual showcases where no distinct model
+exists. When an entity or item icon is missing, extract a clear frame from the
+corresponding prefab's real animation instead of reusing a similar existing icon.
 
-Keep the selected Noto Sans SC variable font. Production builds use
-`scripts/wiki-fonts.mjs` to subset the original Fontsource files against both
-language editions, async skill descriptions and shared component/data strings.
-The display face is subset only against the site titles in the config
-(`displayCharacters`); text set in it elsewhere needs a matching source added there.
-The full weight axis is retained. Generated fonts live in `.vitepress/cache/`
-and Vite emits hashed assets; development uses the original complete fonts.
-If adding a new content source outside those directories, extend the collector
-so its characters remain in the production font. No manual font export is needed.
+Production builds use `scripts/wiki-fonts.mjs` to subset Noto Sans SC across both
+language editions, async skill descriptions and shared component/data strings. The
+display face is subset only against `displayCharacters`; extend the collector if
+adding new display text or content directories. No manual font export is needed.
 
-The skill tree is server rendered; its 521 × 320 coordinate system is expressed
-as percentages and an aspect ratio, so it fits before JavaScript starts.
-Keep browser-only work in lifecycle hooks rather than wrapping the whole tree
-in `ClientOnly`.
-The base document layout lives in `.vitepress/theme/custom.css`. The archive
-pages share `archive.css`, with page-specific rules in `items.css` and
-`enemies.css`. Columns use the named `wiki-content` container and depend on
-available article width, not just browser width. Archive articles fill the
-space between navigation and the outline; do not reinstate a fixed 860px cap.
+The skill tree is server rendered using percentages and an aspect ratio so it fits
+before JavaScript starts; keep browser-only work in lifecycle hooks rather than
+wrapping the whole tree in `ClientOnly`. Columns use the named `wiki-content`
+container based on available article width rather than viewport width alone, filling
+the space between navigation and the outline; do not reinstate a fixed 860px cap.
 
-In an `.archive-illustrated` block, place inline media before `.archive-copy`.
-At an article width of at least 760px, media floats right and text returns to
-full width below it; narrower articles stack their content. Preserve the copy
-width constraints so long formulas cannot expand the page. Long formulas and
-comparison tables scroll within their own region. Repeated noun links retain
-their icons so readers can identify terms wherever they enter a long page.
+In an `.archive-illustrated` block, place inline media before `.archive-copy`. At
+an article width of at least 760px, media floats right and may run beside the next H4
+section while H2 and H3 clear it; narrower articles stack. Preserve copy width
+constraints so long formulas and comparison tables scroll within their own region
+(use `overflow-y: hidden` on inline math containers to avoid 1–2px vertical
+scrollbars). A `[term]` gets its icon and link colour at its first mention in each
+H2/H3 section; later mentions in the same section render as quiet text that still
+links and previews (`repeat` on `<DST>`). Headings and tables always show the full
+label.
 
-A `[term]` gets its icon and link colour at its first mention in each H2/H3
-section; later mentions in the same section render as quiet text that still
-links and previews (`repeat` on `<DST>`). Headings and tables always show the
-full label. Running text fills the article column
-(no separate measure cap), so it meets floated media and the right rail. Floated media may run beside the next H4 section;
-H2 and H3 still clear it.
+Each demonstration clip has a first-frame still in `public/videos/posters/` with the
+same base name, attached by `LazyVideo` shortly before scrolling into view
+(`ffmpeg -ss 0.3 -i public/videos/NAME.webm -frames:v 1 -c:v libwebp -quality 72 public/videos/posters/NAME.webp`).
 
-Each demonstration clip has a first-frame still in `public/videos/posters/`
-with the same base name. `LazyVideo` attaches it shortly before the clip scrolls
-into view. Regenerate one with
-`ffmpeg -ss 0.3 -i public/videos/NAME.webm -frames:v 1 -c:v libwebp -quality 72 public/videos/posters/NAME.webp`.
-
-Use lowercase native HTML tags in Markdown (for example, `<u>`). Uppercase `<U>`
-was interpreted differently during server rendering and browser hydration.
+Markdown and file gotchas:
+- Use lowercase native HTML tags in Markdown (for example, `<u>`; uppercase `<U>`
+  causes SSR/hydration mismatches).
+- CommonMark closing `**` adjacent to `]`, `）` or `` ` `` followed immediately by
+  CJK characters fails to parse; add a space or adjust the boundary.
+- Inside raw HTML blocks, `[#term]` may not expand; write an explicit
+  `<span id="def-..." class="dst-anchor"></span>` instead, and do not attach anchors
+  to `archive-stack-table` headers (which are hidden on narrow screens).
+- Preserve existing file CRLF/LF line endings when editing.
 
 ### Page structure
 
-Creatures are split into an overview (`mechanics/enemies.md`: Planar
-Parasitism and Lurking Terror) and entity pages `yue.md`, `shadowmem.md` and
-`followers.md`; the sidebar nests them under 敌人与随从. Anchors that used to
-live on the old single page are listed in `.vitepress/data/moved-anchors.js`,
-and the theme forwards old `/mechanics/enemies#…` deep links to their new page.
-The quick start lives at `/mechanics/quick-start`; `netlify.toml` redirects the
-former `lite_draft` URLs.
+`.vitepress/data/site-navigation.js` is the source of truth for pages and bilingual
+navigation. Record moved or renamed anchors in `.vitepress/data/moved-anchors.js`,
+and add legacy URL redirects in `netlify.toml`.
 
 ### Chinese and English editions
 
@@ -170,8 +156,12 @@ unambiguous even when two concepts share an English name. Plain translated
 headings keep explicit matching anchor IDs. Do not translate those IDs.
 
 Shared display strings live in `.vitepress/data/ui-en.js` and `terms-en.js`.
-The original skill graph, requirements and calculation modules remain the
-source of truth. Translate their presentation without changing their values.
+`ui-en.js` indexes translations by exact Chinese source strings, so editing Chinese
+copy in `skilltree.js` or `skill-presentation.js` requires updating its matching key
+in `ui-en.js` (otherwise English falls back silently to Chinese). Write readable key
+placeholders in frontend data instead of raw Lua `%s` format specifiers. The
+original skill graph, requirements and calculation modules remain the source of
+truth; translate their presentation without changing their values.
 
 After editing either edition, run:
 
@@ -195,9 +185,12 @@ space before loading. Verify both initial request deferral and playback after
 scrolling into view when changing this behavior.
 
 When cutting demonstration clips, bind each time range to its exact source
-recording; timestamps alone are ambiguous across recordings. Preserve the
-requested action and duration when reducing frame rate, dimensions or file size.
-Keep asset-specific export settings in the corresponding task handoff.
+recording; timestamps alone are ambiguous across recordings. Crop dead black margins
+and setup lead-in frames, export muted (prefer WebM), and preserve the requested
+action and duration when reducing frame rate, dimensions or file size. For
+multi-image comparisons, lay out shared raw images in HTML rather than baking text
+into composite images. Keep asset-specific export settings in the corresponding task
+handoff.
 
 Check embedded media on the actual target page, including the affected language
 edition. A valid source GIF does not prove that Steam displays the animation:

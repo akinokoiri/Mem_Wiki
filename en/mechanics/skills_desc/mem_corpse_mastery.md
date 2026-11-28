@@ -1,35 +1,33 @@
-### Tactical Gear {#战术装备}
+### Tactical Gear {#战术头冠权限}
 
-Once the skill is active, specific equipment can change how resurrected followers fight:
+This skill is required for corpse-revived followers to wear [战术装备]. The follower's **current leader** must have learned and activated this skill (if resetting skills or changing owners removes the skill, tactical gear is automatically unequipped and returned):
 
-| Follower | Tactical Gear | Main Changes |
+| Follower | Tactical Gear | Role Change |
 | --- | --- | --- |
-| [友善的芒伊月] | Enlightened Crown | Ranged attacks become three overlapping Gestalt Fields; melee uses only leaping slashes, with improved performance during infusion and weakness |
-| [友善的荒尹沐] | Sage's Masque | The body and shadows switch from a work crew to a combat squad, the summon limit increases by +2, Shadow Overload no longer increases, and effects such as a masked-creature disguise are granted |
+| [友善的芒伊月] | `Enlightened Crown` | Switches to Guiding Beacon: puts away ordinary weapons and uses the 8-slot Guiding Beacon tactical wheel, supporting two-tier flare empowerment and crafted-equipment scaling |
+| [友善的荒尹沐] | `Sage's Masque` | Switches to Soul Chessmaster mode: dismisses ordinary shadows and Head Out, switching to the tactical wheel commanding 4 shadows, supporting revenant-kill compendium scaling and delayed mark detonation |
 
-The follower's **current follow target** must have learned this skill. See [Mangelune's Tactical Gear](/en/mechanics/followers.html#-2) and [Mangmire's Tactical Gear](/en/mechanics/followers.html#-3) for detailed moves, equipment durability, and unequipping rules.
+See [Friendly Followers](/en/mechanics/followers) for full mechanics and values.
 
 ### Corpse Embalming Core {#尸体防腐核心}
 
-Learning and activating this skill unlocks [尸体防腐核心], crafted from **1 Blue Gem + 1 Salt + 1 Infused Moon Shard**. Hold the core on the cursor and use it on an eligible target to upgrade it.
+Learning and activating this skill unlocks [尸体防腐核心], crafted with **1 Blue Gem + 1 Salt Crystals + 1 Infused Moon Shard**. Hold the core on the cursor and use it on an eligible target to upgrade it (strictly limited to the targets below; does not work on ordinary chests):
 
 | Upgrade Target | Main Effect |
 | --- | --- |
-| [芒芒的坟墓] | Never spoils; revival by haunting grants an additional +25% [最低三维比例] |
-| [芒芒的尸体] | Improves preservation and prevents [位面寄生]; increases the inherited Hunger and Sanity proportions on revival and grants an additional +25% minimum three-stat ratio |
+| [芒芒的坟墓] | Never spoils; haunting to revive adds an extra +25% [最低三维比例] |
+| [芒芒的尸体] | Improves preservation and prevents [位面寄生]; reviving increases inherited Hunger and Sanity ratios and adds an extra +25% minimum revival stat ratio |
 | Mangem | Drying rate +50% |
-| [友善随从] | Increases received healing |
+| [友善随从] | Improves healing received |
 
-Corpse preservation depends on **world moisture**: decay is only slightly delayed during spring rain, while dry conditions can extend it greatly or even preserve the corpse indefinitely. See [尸体防腐核心] for the full rules.
+Corpse preservation depends on **world moisture**: during spring rain it only extends freshness slightly; in dry conditions it extends significantly or prevents spoilage entirely. See [尸体防腐核心] for full rules.
 
 ### Salt & Follower Healing {#盐与随从治疗}
 
-Giving Salt or Brightshade Husks to [友善的芒伊月], or Salt or Dreadstone to [友善的荒尹沐], normally restores **20% of maximum Health**; the core upgrade raises this to **40%**.
-
-The core also improves ongoing healing: Mangelune's infused Brightshade Sword healing rises from **3** to **4.5 Health** every 5 seconds; Mangmire's mask healing rises from **2** to **3 Health** every 5 seconds. The latter consumes mask durability.
-
-See [Mangelune's Healing & Repairs](/en/mechanics/followers.html#yue-pet-care) and [Mangmire's Healing & Repairs](/en/mechanics/followers.html#shadow-pet-care) for the specific conditions.
+- **Salting corpses for freshness**: feeding Salt Crystals to an un-upgraded [芒芒的尸体] restores **20%** freshness; after upgrading with [尸体防腐核心], this rises to **30%**.
+- **Feeding followers to heal**: giving [友善的芒伊月] Salt Crystals or Brightshade Husk, or giving [友善的荒尹沐] Salt Crystals or Dreadstone, normally restores **20% max Health**; after upgrading with [尸体防腐核心], this rises to **40%**.
+- **Follower regeneration**: the core also enhances ongoing regeneration (see each follower's dedicated page for details).
 
 ### Upgrade Inheritance {#升级的继承}
 
-The corpse left by a player on death inherits the embalming upgrade; a player who revives by haunting an upgraded corpse inherits it too. The upgrade is also preserved when corpses and [友善随从] transform into one another, and when followers become dormant or revive.
+A corpse left when the player dies inherits the embalming upgrade; haunting an upgraded corpse to revive passes the upgrade back to the player. Conversions between corpse and [友善随从], as well as follower hibernation and revival, also preserve the upgrade.

@@ -11,6 +11,17 @@ import './enemies.css'
 import './statuses.css'
 import './settings.css'
 import './home.css'
+import './reborn-components.css'
+import './second-person.css'
+import SectionRail from './components/SectionRail.vue'
+import SecondPersonCue from './components/SecondPersonCue.vue'
+import SecondPersonTable from './components/SecondPersonTable.vue'
+import CommandWheel from './components/CommandWheel.vue'
+import TierComparison from './components/TierComparison.vue'
+import BeaconGrowthCalc from './components/BeaconGrowthCalc.vue'
+import SageGrowthCalc from './components/SageGrowthCalc.vue'
+import ChainsawBuilder from './components/ChainsawBuilder.vue'
+import StatusFilterBar from './components/StatusFilterBar.vue'
 import CreatureDossier from './components/CreatureDossier.vue'
 import CharacterDossier from './components/CharacterDossier.vue'
 import ComparisonTable from './components/ComparisonTable.vue'
@@ -36,9 +47,13 @@ import BeastAttackWindow from './components/BeastAttackWindow.vue'
 import SoulCycleDiagram from './components/SoulCycleDiagram.vue'
 import MoonP2MeleeDiagram from './components/MoonP2MeleeDiagram.vue'
 
-import { enemiesMovedAnchors } from '../data/moved-anchors.js'
+import { resolveMovedAnchor } from '../data/moved-anchors.js'
 import { h, nextTick } from 'vue'
 import { getScrollOffset } from 'vitepress'
+
+const availableMechanicsPages = typeof __WIKI_MECHANICS_PAGES__ !== 'undefined'
+  ? new Set(__WIKI_MECHANICS_PAGES__)
+  : null
 
 export default {
   extends: DefaultTheme,
@@ -71,6 +86,15 @@ export default {
     app.component('BeastAttackWindow', BeastAttackWindow)
     app.component('SoulCycleDiagram', SoulCycleDiagram)
     app.component('MoonP2MeleeDiagram', MoonP2MeleeDiagram)
+    app.component('SectionRail', SectionRail)
+    app.component('CommandWheel', CommandWheel)
+    app.component('TierComparison', TierComparison)
+    app.component('BeaconGrowthCalc', BeaconGrowthCalc)
+    app.component('SageGrowthCalc', SageGrowthCalc)
+    app.component('ChainsawBuilder', ChainsawBuilder)
+    app.component('StatusFilterBar', StatusFilterBar)
+    app.component('SecondPersonCue', SecondPersonCue)
+    app.component('SecondPersonTable', SecondPersonTable)
 
     if (typeof window !== 'undefined') {
       let currentActiveUrl = location.href
@@ -119,16 +143,16 @@ export default {
         return pathname.replace(/\.html$/, '').replace(/\/$/, '')
       }
 
-      // The creature chapter was split into entity pages. A deep link to an
-      // anchor that now lives on one of them is forwarded there.
+      // Forward old deep links for any split mechanics page (both zh and /en/)
+      // and same-page renamed anchors (e.g. statuses#def-闪耀刻印 -> #def-闪萤).
       const forwardMovedAnchor = () => {
-        const match = location.pathname.match(/^(.*\/mechanics\/)enemies(\.html)?$/)
-        if (!match || !location.hash) return false
-        let anchor
-        try { anchor = decodeURIComponent(location.hash.slice(1)) } catch { return false }
-        const page = enemiesMovedAnchors[anchor]
-        if (!page || document.getElementById(anchor)) return false
-        router.go(`${match[1]}${page}${match[2] || ''}${location.hash}`)
+        if (!location.hash) return false
+        const target = resolveMovedAnchor(location.pathname, location.hash, {
+          hasElement: id => Boolean(document.getElementById(id)),
+          availablePages: availableMechanicsPages,
+        })
+        if (!target) return false
+        router.go(target)
         return true
       }
 

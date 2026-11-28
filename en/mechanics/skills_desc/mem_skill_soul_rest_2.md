@@ -8,4 +8,4 @@
 | Rank I | 50% | 20 | 9 |
 | Rank II | 70% | 20 | 12.6 |
 
-Crafting-menu exchanges work in both directions, with output equal to `20 × conversion rate × 90%`. See [灵魂值系统] for the conditions that enable passive healing and restrictions from [灵魂震荡].
+Crafting-menu exchanges work in both directions, with output equal to `20 × conversion rate × 90%`. See [灵魂值系统] for the conditions that enable out-of-combat healing and restrictions from [灵魂震荡].

@@ -1,273 +1,287 @@
 ---
 pageClass: ink-archive
 title: Quick Start
-description: From Beast Form exploration, early food and lighting to out-of-body scouting, exclusive bosses, and followers, learn how Mangem fits into your Don't Starve journey.
+description: "From Beast Form exploration, the dedicated Collar slot, and Second Person guidance to Out of Body Experience, exclusive bosses, and followers — get up to speed with Mangem Reborn: Gospel & Masque."
 outline: [2, 3]
 prev: false
 next:
-  text: Character Mechanics
-  link: /en/mechanics/core
+  text: What's New
+  link: /en/mechanics/whats-new
 ---
-
-<div class="archive-eyebrow">Play Guide <span>From the first day to exclusive challenges</span></div>
 
 # Quick Start {#极速上手}
 
-This guide is for players who already know Don't Starve and are trying Mangem for the first time. You can still explore, build a base, and fight bosses at your own pace. Below are the new options she brings, and the habits most worth adjusting early on.
+<SectionRail :items="[
+  { id: 'playstyle', label: 'Core Differences' },
+  { id: 'starting-out', label: 'Early Beast Form' },
+  { id: 'settling-in', label: 'Detach & Settle' },
+  { id: 'bosses-and-followers', label: 'Bosses & Followers' },
+  { id: 'more-to-try', label: 'Next Paths' }
+]" />
 
-<nav class="archive-index" aria-label="Reading route for this page">
+This guide is for players who already know vanilla Don't Starve Together and are trying Mangem for the first time. If you played an older version and only want to review rework changes, jump straight to [What's New](/en/mechanics/whats-new).
 
-- [What Changes](#playstyle) Beast Form, out-of-body scouting, and followers
-- [Starting Out](#starting-out) Forms, food, lighting, and recovery
-- [Exploring and Settling In](#settling-in) Ghost scouting, collars, and the Murder House
-- [Exclusive Challenges](#bosses-and-followers) Boss targets and follower roles
-- [More to Try](#more-to-try) Wraith Mode, the chainsaw, and Head Out
+## How Does She Differ from Vanilla Characters? {#playstyle}
 
-</nav>
+**[兽化] runs fast and fights barehanded.** Movement speed increases by 35%; you can eat raw meat, leap over obstacles, and land fast barehanded combos. Learning [野兽体质] also lets you chop trees and mine rocks barehanded. The trade-offs are faster hunger drain, no hand-slot gear, and Hunger/Sanity costs when entering or leaving [兽化].
 
-## What Changes from Vanilla Characters? {#playstyle}
+**[灵魂出窍] lets you scout as a ghost first.** Voluntarily turning into a ghost grants much higher movement speed without dropping items; once done scouting, teleport back to your [芒芒的尸体] via the map to revive. While voluntarily detached, the vanilla "everyone dead world reset" countdown freezes across both Forest and Caves.
 
-**[兽化] is fast and fights bare-handed.** Movement speed rises by 35%, and you can eat raw meat, jump over obstacles, and land quick unarmed combos; with [野兽体质] you can also chop trees and mine unarmed. While exploring you can hunt and eat as you go instead of returning home to resupply. The cost: Hunger drains twice as fast, hand equipment is unusable, and entering and leaving [兽化] takes Hunger and Sanity.
+**Defeating exclusive bosses lets you revive them as followers and open several late-game branches.** Revive [友善随从] from boss drops; equipping `Enlightened Crown` or `Sage's Masque` on them unlocks a new playstyle, and spare drops can also grow [共生亮茄] or craft [替身面具].
 
-**[灵魂出窍] lets a ghost scout ahead.** As a ghost you move faster; when you are done, teleport back to your [尸体] and resurrect. For long trips such as finding the Lunar Island or exploring the Ruins, you can confirm the destination and route first, then bring your body there to gather resources.
+**Built-in Second Person guidance and a persistent key-hint bar.** Enabled by default, the bar at the bottom of the screen above the top-left of your inventory dynamically shows your current skill keybinds for each form (and stays visible as a ghost), while important moments display short prompts that are also logged to chat for easy review. Customize keys, audio, and UI anytime under `ESC → Options → Mangem Mod Settings`; see [Interface, Keys & Guide](/en/mechanics/interface).
 
-**Defeat an exclusive boss, then bring it back as a follower.** Use the boss's drops to resurrect the matching [友善随从] to fight or work for you; Mangelune's lasers and Mangmire's shadows then turn against your enemies.
+::: tip Recommended settings for your first run
+When creating a world, start with the **Normal** preset: it uses Modern Beast combat cadence, softens form-switching and Soul Rift penalties, disables low-Sanity [嘲讽], and keeps [技能局内觉醒] and [潜伏恐惧]. For a relaxed learning run, pick **Casual**, which also disables awakening and Lurking Terror while boosting follower sustain.
 
-::: tip Suggested settings for a first playthrough
-Start with the **Normal** preset: it eases some transformation penalties, disables low-Sanity [嘲讽], and keeps [技能觉醒] and [潜伏恐惧]. To learn the abilities with less extra pressure, choose **Casual** instead. It also disables [技能觉醒] and [潜伏恐惧], and improves followers' survivability and endurance.
-
-The values below use the **Default configuration** as examples. “Normal” and “Default” are different presets. See [Mod Settings](/en/mechanics/settings#难度预设) for the exact differences.
+Numbers below use the **Default** preset; "Normal" and "Default" are separate presets. See [Server Settings: Difficulty Presets](/en/mechanics/settings#难度预设) for the full table.
 :::
 
-## Starting Out: Learn Beast Form {#starting-out}
+## Early Game: Getting Used to Beast Form {#starting-out}
 
 <div class="section-lead">
 
-Learn [兽化] with [封印项圈] on: it runs fast and fights unarmed, but cannot use hand equipment or a Torch, and gets hungry faster.
+Keep your [封印项圈] equipped while learning [兽化]: it uses a dedicated slot and never competes with hats, but Beast Form forbids hand tools and torches and doubles hunger drain.
 
 </div>
 
-Mangem's base caps are **75 Health, 150 Hunger, 200 Sanity, and 150 Soul**. She starts with [封印项圈] Lv1. Keep the collar on while learning to switch between human form and [兽化]; removing it also activates [怨灵], which you can leave for later.
+Mangem's default caps are **75 Health, 150 Hunger, 200 Sanity, and 150 Soul**, with a **14-slot** inventory and a dedicated [封印项圈] slot starting with a Lv.I collar. Keep the collar on early to get comfortable switching between human form and [兽化]; removing it enters high-risk [怨灵], best saved until you know her rhythm.
 
-### Try Beast Form Once {#先试一次兽化}
+### Try Beast Form First {#先试一次兽化}
 
 <div class="archive-illustrated">
 
-<MediaCard position="inline" src="/videos/combat-attack-rhythm.webm" caption="Different attack rhythms in Beast Form" width="280px" :manual="true" :intrinsic-width="660" :intrinsic-height="450" />
+<MediaCard position="inline" src="/videos/combat-attack-rhythm.webm" caption="Comparing Beast Form attack cadences" width="280px" :manual="true" :intrinsic-width="660" :intrinsic-height="450" />
 
 <div class="archive-copy">
 
-Press <kbd>V</kbd> to toggle [兽化], run a short distance, then press <kbd>R</kbd> to [跳跃] over nearby obstacles. With default controls, you jump in your movement direction while moving and toward the cursor while stationary. The distance you can cross is limited.
+Press <kbd>V</kbd> to toggle [兽化], then press <kbd>R</kbd> to [跳跃] across terrain or obstacles. Under the default "Split Idle/Move" habit, standing still leaps toward the cursor while moving leaps in your movement direction; Safe Jump defaults to "Strict" to prevent accidental jumps into ocean or void, and both can be adjusted in local settings.
 
-[兽化] supports unarmed combat and has innate damage reduction. Human form has only a **0.5** attack multiplier, so learning to kite ordinary early enemies such as Spiders in [兽化] with [封印项圈] equipped is a good start. Faster combos change the attack rhythm too. Against a Tallbird, for example, suitable spacing and execution may let you go from “hit once or twice, then dodge” to “hit four or five times, then dodge.” The actual number still depends on attack speed and positioning.
+[兽化] includes barehanded attacks and flat damage reduction, whereas human form has only a **0.5** attack multiplier. Early on, use [兽化] to practice kiting common enemies like Spiders. Faster swings shift standard kiting counts (for instance, sneaking extra hits on a Tallbird at safe spacing); if Classic hold-F feels slow, the host can switch to Modern Beast combat mode in [Server Settings](/en/mechanics/settings#stats-and-beast).
 
-**[兽化] cannot use hand equipment, and worn equipment does not provide ordinary defensive effects.** Although it has **65%** innate damage reduction, its low maximum Health still makes standing your ground and trading hits risky.
+**[兽化] cannot use hand equipment, and worn armor provides no ordinary protection.** Even with **65%** innate damage reduction, a 75 Health cap cannot tank hits casually.
 
-Entering [兽化] costs [饱食度], and leaving costs [理智值], each calculated as **20%** of its corresponding maximum by default. Grouping exploration, gathering, or combat into one period of [兽化] saves repeated transformation costs. Once back at your stopping point, prepare the next trip's tools, plan your route, and recover together.
+Entering [兽化] costs [饱食度] and leaving costs [理智值], each **20%** of maximum by default. Group exploring, gathering, and fighting into a single [兽化] stretch, then return to human form at a safe spot to organize and craft.
 
 </div>
 </div>
 
-### Food: Turn Hunting into Resupply {#食物-让打猎接上补给}
+### Food: Keep Hunting Ahead of Hunger {#食物-让打猎接上补给}
 
-Natural Hunger drain in [兽化] is **2 times** normal. As you explore, look for renewable food sources along the way and use your mobility to “borrow” some meat from passing Frogs or Pigs. After learning [Hiding Instinct II](/en/mechanics/skilltree#mem_skill_instinct_hide_2), you can also use [捕猎姿态] to catch small animals and pounce on birds. Monster Meat from Spiders can be eaten directly in [兽化] as a traveling supply.
+Natural hunger drain in [兽化] is **2×**. Clear Frogs, Spiders, or Pigs while exploring and eat raw meat directly; after learning [隐藏本能] II, pair [捕猎姿态] (<kbd>X</kbd>) to catch small animals and pounce birds barehanded.
 
-[兽化] removes food's direct negative effects on the three basic stats, but food can still separately trigger [食物中毒], causing an ongoing loss of one stat and a slowdown for a short time. Mushrooms have a higher poisoning chance. So eating raw is not entirely free.
+[兽化] ignores direct Health/Sanity penalties from eating raw or monster food, but can still trigger [食物中毒] (brief stat drain, slowing, and visual filters; mushrooms have a higher chance), so raw eating is not completely risk-free.
 
-For surplus food, **hold it on the cursor and right-click the ground** to [藏食物], gaining Salt Box-level preservation. Holes last only **1 day** by default, or **2 days** with [野兽体质], and drop their contents when they expire. They suit supplies you will return to retrieve soon.
+Hold spare food on the cursor and **right-click the ground** to [藏食物] in a private [坑洞] (accessible only to you) with Salt Box-grade preservation. Holes last **1 day** by default, or **2 days** with [野兽体质], then eject their contents. Return to human form while organizing camp or short on food to restore normal hunger drain.
 
-When you are only crafting or organizing items at home, or temporarily lack enough food, leave [兽化] to restore normal natural Hunger drain.
-
-### Lighting: Night Camp and a Test of Courage {#照明-夜晚扎营和试胆大会}
+### Light: Night Campfires and Building Courage {#照明-夜晚扎营和试胆大会}
 
 <div class="archive-illustrated">
 
-<MediaCard position="inline" src="/videos/soul-light-night-dodge.webm" caption="Light of the Otherworld, Soulfire Orbit, and dodging night attacks" width="280px" :manual="true" :intrinsic-width="640" :intrinsic-height="600" />
+<MediaCard position="inline" src="/videos/soul-light-night-dodge.webm" caption="Light of the Otherworld blocking Charlie's night attack" width="280px" :manual="true" :intrinsic-width="640" :intrinsic-height="540" />
 
 <div class="archive-copy">
 
-**[兽化] cannot hold a Torch or a Lantern.**
+**[兽化] cannot hold a Torch or Lantern.**
 
-Early on, set up a Campfire and fuel before dark, then use the night to cook the meat you hunted, recover, and craft the tools and equipment you will need next. Unlocking new recipes also restores a little [理智值].
+Prepare a Campfire or Fire Pit and fuel before dusk early on; use night to cook meat, recover stats, craft tools, and prototype recipes for extra [理智值].
 
-The collar occupies its own slot. Hats equip independently, including their native light and night vision; changing hats does not require removing the collar. **Removing [封印项圈] still activates [怨灵]**, and [兽化] retains its equipment whitelist.
+Because [封印项圈] uses its own dedicated slot, **lighting headgear like a Miner Hat or Moggles goes directly in the head slot without removing your collar**; removing the collar still enters [怨灵], and [兽化] still enforces its headgear whitelist.
 
-**Learn [彼世的光芒] for emergency protection in darkness; prepare lighting for prolonged exploration.** Learn its prerequisite [融魂术] first, then unlock it. With [技能觉醒] enabled, you must also accumulate **10 [Courage](/en/mechanics/skilltree#mem_skill_soul_light)** before it takes effect.
+**For an emergency safety net in the dark, pick up [彼世的光芒] early, though long night travel still needs proper lighting.** Learn its prerequisite [融魂术] first; with [技能局内觉醒] enabled, you must also earn **10 courage** before it activates.
 
 ::: tip Building Courage
-Prepare a Torch in human form, enter darkness, listen for the night-attack warning, then equip the Torch and return to light before the attack lands. The longer you stay after the warning, the more Courage you gain upon safely returning to light. Being hit before reaching the goal multiplies current total progress by **0.05**, retaining **5%** and losing **95%**. Learn the warning and switching timing first; there is no need to push the limit immediately. The Casual preset disables awakening, so the skill works as soon as its prerequisite is met and it is learned.
+In human form with a Torch ready, step into darkness, listen for Charlie's warning, and equip your Torch to step back into light before the strike lands. Waiting longer after the warning banks more courage; getting hit before reaching the goal loses **95%** of your current progress (keeping only 5%). Learn the warning rhythm before pushing close calls. The Casual preset disables awakening so the skill activates immediately.
 :::
 
-Once active, the skill **blocks one Charlie attack every 40 seconds**. A successful skill block starts the cooldown and grants **1 stack of [闪耀刻印]**, making the attached [鬼火] glow. If you also learn [Soul Entity Mastery III](/en/mechanics/skilltree#mem_skill_soul_fire_3), marks restore [灵魂值] when they expire naturally or exceed the stack limit. This effect is specific to Charlie's night attacks and does not remove other dangers in darkness.
-
-Later, combine [彼世的光芒] with [四象离魂] for mobile lighting over a larger area. [四象离魂] costs **0.5 [灵魂值] per second** by default, and each [鬼火] collision hit costs another **0.5 points**. Both are adjustable in [Mod Settings](/en/mechanics/settings#灵魂与刻印).
+Once active, you **block one Charlie attack every 40 seconds**, triggering [彼世的光芒冷却] and granting **1 stack of [闪萤]**, while your [鬼火] and marks emit light. Pairing [灵魂实体专精] III recovers Soul when Glimmerflies expire or overflow. Later, combine it with [四象离魂] (<kbd>G</kbd>) for wider mobile lighting; [四象离魂] drains **0.5 Soul** per second and **0.5 Soul** per collision hit by default (adjustable in [Server Settings](/en/mechanics/settings#灵魂与刻印)).
 
 </div>
 </div>
 
 ### Sanity: Spend It Carefully Early On {#理智和受伤-规划好每一步}
 
-Early ways to restore [理智值] are few, so rely on [兽化] at first; [怨灵] drains Sanity every second, so save it for the mid-to-late game.
+Early [理智值] recovery is limited, so rely mainly on [兽化] and save Sanity-draining [怨灵] for mid-to-late game.
 
-Once you know shadow creatures' attack rhythms, use [兽化] mobility to handle small numbers of them, or add [怨灵] for more damage. [幽灵体质] also increases the [理智值] gained from killing terror-type shadow creatures. Killing [潜伏恐惧] also restores a lot of [理智值], but with 850 Health it is far tougher than ordinary shadow creatures. Farming shadows takes time from gathering and exploring; early on, Sanity mostly comes from picking flowers on the way and unlocking new recipes.
+Once comfortable with shadow creature patterns, [兽化] mobility handles occasional shadows cleanly; [幽灵体质] increases Sanity restored from killing terror-type shadow creatures. Defeating [潜伏恐惧] also restores substantial Sanity, but with 850 Health it is rarely worth farming early — picking flowers and prototyping recipes are safer.
 
-[嘲讽], enabled by default, intermittently draws nearby creatures' aggro when **Sanity is below 50%**. At low Sanity, avoid dense groups such as Beefalo herds and the Pig King village. [兽化] itself is also treated as a monster by Pigs and similar creatures. The Normal preset disables [嘲讽], but you must still handle shadow creatures and [潜伏恐惧].
+Enabled by default, [嘲讽] periodically draws aggro from nearby creatures when **Sanity falls below 50%**, so stay alert near Beefalo herds or the Pig King; [兽化] is also treated as a monster by Pigs. The Normal preset disables Taunt while keeping [潜伏恐惧].
 
-### Recovery: Turn Soul into Health {#恢复-把灵魂转成生命}
+### Recovery: Turning Soul into Health {#恢复-把灵魂转成生命}
 
-[顷刻炼化] restores Soul through unarmed hits on enemies that have souls; [融魂术] instead requires killing a target with a soul and maximum Health **greater than 150**. Once out-of-combat recovery conditions are met, the [灵魂值] gained can gradually convert into [生命值] to make up combat losses. Their triggers differ, so ordinary Spider fights mainly rely on the former.
+[顷刻炼化] restores Soul on barehanded hits against souled enemies; [融魂术] restores Soul when killing souled targets with **> 150** max Health. Stored [灵魂值] automatically converts into [生命值] while out of combat and free of [灵魂震荡].
 
-When eating healing food at full Health, **a proportion of excess healing enters the [灵魂池], then gradually replenishes [灵魂值]**. Learning [休养死息] improves both excess-healing-to-Soul conversion and out-of-combat Soul-to-Health conversion.
+Eating healing food at full Health **sends overflow healing into the [灵魂池]**, which repairs [灵魂裂痕] 1:1 first and then gradually converts into [灵魂值]. Learning [休养死息] boosts conversion efficiency in both directions.
 
-### Starting Skills: Consider These First {#基础加点-先考虑这几个方向}
+### Starter Skills: Early Directions to Consider {#基础加点-先考虑这几个方向}
 
 <div class="archive-stack-table">
 
-| Skill | Effect | Note |
-| --- | --- | --- |
-| [顷刻炼化] | Restores Soul when unarmed attacks hit enemies with souls, helping [兽化] combat replenish some resources | Does not work on soulless units such as Clockworks |
-| [休养死息] | Improves Health / Soul conversion efficiency | Useful if you frequently need recovery |
-| [逐渐麻木] | Reduces ongoing [理智值] changes, including monster auras and dusk / night drain | Positive recovery auras are weakened too, but instant restoration such as food is unaffected; also increases both [怨灵]'s outgoing and incoming damage multipliers |
-| [精准度“优化”] | Increases [兽化] gathering speed and unarmed damage; unlocks the path to [野兽体质] | Slows crafting. With default values, **Level III** reduces the unarmed hits needed against a hundred-Health creature without additional damage reduction (such as an ordinary Spider) from four to three |
-| [野兽体质] | Allows unarmed work in [兽化], faster [跳跃], and one extra day of storage for buried food | |
+| Skill | What It Does | Watch Out For |
+| :--- | :--- | :--- |
+| [顷刻炼化] | Restores Soul on barehanded hits against souled foes, sustaining [兽化] combat | No effect on soulless targets such as Clockworks |
+| [休养死息] | Boosts two-way conversion between Health and Soul | Great for frequent fights and steady healing |
+| [逐渐麻木] | Softens continuous Sanity changes such as dusk/night and monster auras | Also weakens positive auras (instant food Sanity is unaffected); raises [怨灵] offense and vulnerability multipliers |
+| [精准度“优化”] | Boosts [兽化] gathering speed and barehanded damage; unlocks [野兽体质] | Slows crafting speed; at Lv.III under default stats, hundred-HP Spiders drop from 4 hits to 3 |
+| [野兽体质] | Barehanded chopping/mining in [兽化], faster [跳跃], and 2-day food stash holes | — |
 
 </div>
 
-None of these require an in-game [技能觉醒] challenge. See the [Skill Tree](/en/mechanics/skilltree) for full prerequisites, point costs, and other paths.
+None of the skills above require [技能局内觉醒]. See [Skill Tree](/en/mechanics/skilltree) for all prerequisites and the awakening conditions for the 7 nodes.
 
-## Settling In: Easier Exploration and Switching {#settling-in}
+## Settling In: Easier Exploration and Form Switching {#settling-in}
 
 <div class="section-lead">
 
-Once settled, scout routes with [灵魂出窍] first, then upgrade the collar and turn a Tent into [狐狸的凶宅].
+Once stabilized, scout routes with [灵魂出窍], upgrade your collar to Lv.II first, and haunt a Tent as a ghost to create [狐狸的凶宅].
 
 </div>
 
-### Scout a Route with One Out-of-Body Trip {#用一次出窍摸清路线}
+### Scout a Route with Out of Body Experience {#用一次出窍摸清路线}
 
 <div class="archive-illustrated">
 
-<MediaCard position="inline" src="/videos/ghost-map-teleport.webm" caption="Map teleportation after out-of-body projection" width="280px" :manual="true" :intrinsic-width="640" :intrinsic-height="360" />
+<MediaCard position="inline" src="/videos/ghost-map-teleport.webm" caption="Right-clicking a corpse on the map to teleport after detaching" width="280px" :manual="true" :intrinsic-width="640" :intrinsic-height="360" />
 
 <div class="archive-copy">
 
-When looking for islands or checking cave branches, scout ahead as a ghost first:
+When locating terrain, Lunar Island, or Cave branches, scout as a ghost first:
 
-1. Find **an out-of-combat spot that is easy to return to**, then press <kbd>C</kbd> for [灵魂出窍]. Items do not drop, ghosts can reveal the map, and movement speed increases by 200%.
-2. When finished scouting, open the map and **right-click a valid [尸体] anchor to teleport back**. Ghost map teleportation needs no skill, although map teleportation restrictions still apply.
-3. **Haunt the [尸体] to resurrect.** Once you know the route, bring supplies and return for gathering or combat.
+1. In a **safe, out-of-combat spot**, press <kbd>C</kbd> twice to confirm [灵魂出窍]. Your items stay on you, ghost movement speed rises by 200%, and you reveal the map directly.
+2. Open the map and **right-click a valid [芒芒的尸体] anchor to teleport back** (standard map-teleport rules apply).
+3. **Haunt your [芒芒的尸体] to revive**, then pack supplies and head out.
 
-Projection and other deaths create a [灵魂裂痕] worth **25% of maximum Soul**, whether in or out of combat, gradually repaired by the [灵魂池]. [魂墙(技能)] grants immunity to death-induced rifts. You can try an out-of-body trip right at the start to find key locations such as Worm Holes, the Eye Bone, the Pig King village, and Junk Piles. If you know how to find islands, continue looking for the Lunar Island and Moon Quay (Monkey Island).
+Both detachment and normal death inflict a **25% max-Soul** [灵魂裂痕] by default (repaired via [灵魂池], or prevented from death by [魂墙(技能)]), but voluntary detachment adds no new [灵魂震荡].
 
 </div>
 </div>
 
-::: warning Watch where the corpse appears
-A newly generated [尸体] can trigger [位面寄生] and become a boss. Environments such as the Ruins and Lunar Island affect the chance. For your first out-of-body trip, choose an ordinary, safe surface location. Read the [parasitism conditions](/en/mechanics/enemies#寄生概率因素) before trying it.
+::: warning Watch where your corpse spawns
+A newly created [芒芒的尸体] can trigger [位面寄生] and rise as a boss; areas like the Ruins and Lunar Island raise the odds. Pick safe ordinary ground for your first detachment and check [parasitism factors](/en/mechanics/enemies#寄生概率因素) beforehand.
 :::
 
 <details class="archive-disclosure">
-<summary>How do I get going again after an accidental death?</summary>
+<summary>What if you die by accident?</summary>
 
-First check whether danger remains around the [尸体]. A ghost can haunt the [尸体] to resurrect, but resurrection after an ordinary death brings [灵魂震荡]: temporarily reduced stat caps, movement speed, attack multiplier, and work efficiency, plus impaired Soul recovery. Leaving the battlefield and recovering is safer than repeatedly reviving on the spot.
+Check whether the area around your [芒芒的尸体] is safe first. Haunting to revive after a normal death applies [灵魂震荡], temporarily lowering stat caps, speed, and combat/work output; retreat and recover rather than reviving repeatedly inside a mob pack.
 
-If [死亡回归] is available, press <kbd>X</kbd> as a ghost and resurrect within the next **10 seconds** to clear [灵魂震荡] and gain a brief, powerful escape buff. Its default cooldown is **7 days**, so do not treat it as unlimited, cost-free resurrection.
-
-[灵魂震荡] recovers over time and can also be cleared by eating a Telltale Heart. [灵魂裂痕] requires separate repair through the [灵魂池]. See [Death and Resurrection](/en/mechanics/core#已死之人-死亡与复活) for the distinction.
+If [死亡回归] is off cooldown, press <kbd>X</kbd> as a ghost and revive within the next **10 seconds** to clear [灵魂震荡] and gain the escape buff [再一次的机会]; default cooldown is **7 days**, so save it for emergencies. [灵魂震荡] fades over time or via a Telltale Heart, while [灵魂裂痕] must be mended by [灵魂池]. See [Character Mechanics: Death & Revival](/en/mechanics/core#death-revival).
 
 </details>
 
-### Upgrade the Collar Once You Have Materials {#有材料后-先升级项圈}
+### Upgrade Your Collar First Once You Have Materials {#有材料后-先升级项圈}
 
-If you frequently switch between [兽化] and human form, make **Lv2 [封印项圈]** your first exclusive upgrade:
+If you switch frequently between [兽化] and human form, make **Lv.II [封印项圈]** your first gear upgrade:
 
-| Crafting | Materials | Effect |
-| --- | --- | --- |
-| Near a Science Machine | Lv1 collar, 2 Beefalo Wool, 2 Silk, 1 Bunny Puff | **Halves both reverting Sanity loss and collar-removal Health loss** |
+<div class="archive-stack-table">
 
-Lv3 branches into Lunar / Shadow for Sanity / Soul management. Collars no longer provide defense or durability; see [封印项圈] for the full rules.
-
-### After Building a Base {#建家后}
-
-Haunt a Tent as a ghost to turn it into [狐狸的凶宅]. It unlocks exclusive crafting technology, provides a ghost teleportation anchor, and gives nearby Mangem a Sanity-restoring aura, making it useful at a frequently visited base.
-
-**Sleeping in the Murder House drains Sanity by default**; only [落叶归根] changes this to normal recovery. Its Sanity effects on other characters differ as well. Discuss it before converting a Tent shared with other players.
-
-## Ready to Fight! {#bosses-and-followers}
-
-<div class="section-lead">
-
-Both exclusive bosses come from [位面寄生] of a [尸体], so you do not need to wait until after Celestial Champion; once defeated, they can be resurrected as [友善随从].
+| Tier | Tech & Recipe | Effect |
+| :--- | :--- | :--- |
+| **Lv.II** | Science Machine: Lv.I Collar + 2 Beefalo Wool + 2 Silk + 1 Bunny Puff | **Halves both the Sanity cost of leaving Beast Form and the Health penalty of removing the collar** |
+| **Seal Collar Lv.III - Lunar / Shadow** | See [Equipment: Seal Collar](/en/mechanics/equipment#等级与制作配方) | Lunar removes Beast-exit Sanity loss and boosts positive Sanity gain; Shadow removes collar-removal Health loss and converts Sanity into Soul |
 
 </div>
 
-Once you have sustained lighting, supplies, and a familiar combat style, try deliberately creating the conditions for parasitism. Use [芒芒尸体的设计图] to check the chance at your location. Successful parasitism starts a cooldown.
+None of the collar tiers have defense or durability; they use a dedicated Collar slot that coexists with helmets.
 
-### For a Portable Combat Follower: Mangelune {#想要便于携带的战斗随从-芒伊月}
+### At Base: Convert Fox's Murder House {#建家后-转化狐狸的凶宅}
+
+Before you have ever created a [狐狸的凶宅], turning into a ghost highlights unburnt ordinary Tents and 15 other vanilla shelters within **40 units**; only an ordinary Tent converts into [狐狸的凶宅]. The converted house unlocks her exclusive crafting tab, acts as a ghost teleport anchor, and emits a Sanity-restoring aura.
+
+**Sleeping in the house drains Sanity by default** until you learn [落叶归根]; check with teammates before converting a shared Tent in multiplayer (so you don't disrupt their Sanity recovery while sleeping).
+
+## Preparing for Combat: Exclusive Bosses & Followers {#bosses-and-followers}
+
+<div class="section-lead">
+
+Both exclusive bosses awaken when a [芒芒的尸体] undergoes [位面寄生] — you don't need to wait until Lunar Rifts are active. Defeating them lets you revive [友善随从] that share grave follower slots.
+
+</div>
+
+Once you have sustained light, supplies, and a reliable damage setup, use [芒芒尸体的设计图] to read local parasitism affinity (black favors shadow, blue favors lunar, white means zero chance). A successful parasitism triggers a world-wide [位面封锁] cooldown.
+
+### Want a Portable Combat Follower: Mangelune {#想要便于携带的战斗随从-芒伊月}
 
 <div class="archive-illustrated">
 
-<MediaCard position="inline" src="/videos/tjjg_web.webm" caption="Mangelune's triple strike and Orbital Laser" width="320px" :manual="true" :intrinsic-width="569" :intrinsic-height="320" />
+<MediaCard position="inline" src="/videos/tjjg_web.webm" caption="Mangelune's Triple Strike and Orbital Laser" width="320px" :manual="true" :intrinsic-width="569" :intrinsic-height="320" />
 
 <div class="archive-copy">
 
-The [芒伊月] fight includes [虚影侵蚀区], lasers, and a melee phase. Watch for the flashing markers, leave the fields that form around them, and look for attack openings; in the first phase, you can also direct [月能激光] into the boss itself. Later, [天基激光] appears alongside melee moves, so watch the positions of both. If its equipment is hard to handle (such as Brambleshade Armor), retreat first: **at the start of a new day, it receives new random equipment if it is out of combat**. See [Wartime Supplies](/en/mechanics/yue#特殊机制-战时补给) for the rules.
+[芒伊月] is now a pure lunar-faction boss: Phase One pressures with [虚影侵蚀区] zoning and tracking [月能激光], while Phase Two shifts to Triple Strike, Leaping Cleave, rage cycling, and [天基激光]. If her randomized loadout feels too harsh, disengage and leave — **she rerolls equipment out of combat on the next day**.
 
-Remember two things on your first encounter: **it can still counterattack while weakened, and the finishing laser must hit it when it is near death to complete the kill.** See the [Mangelune guide](/en/mechanics/yue#def-芒伊月) for detailed counterplay.
+Remember two keys on your first fight: **hitting her while weakened or pausing to regroup can trigger a counterattack; at near-death she enters a 54-second countdown where you must intercept [修复型虚影] to stop healing and push Mangelune below 30% HP to finish the kill.** See [Mangelune Guide](/en/mechanics/yue#def-芒伊月).
 
-With the matching drop, resurrect [友善的芒伊月]. It provides ranged support, enters timed melee mode when given certain weapons, and can call lasers through its bond item. You can temporarily [收回] it for easier travel. Melee has limited endurance, and damage requires repairs.
+Defeating her outside the Caves drops [被囚禁的虚影], which revives [友善的芒伊月]: she offers ranged support, timed melee, and targeted Orbital Lasers, and can be stored inside [光辉意志] anytime via [蒙召].
 
 </div>
 </div>
 
-### For a Follower That Helps with Work: Mangmire {#想要能辅助工作的随从-荒尹沐}
+### Want a Work-and-Combat Follower: Mangmire {#想要兼顾劳作与战斗的随从-荒尹沐}
 
-The [荒尹沐] fight revolves around its main form, shadows, and separated head and body. Watch surrounding units and choose whether to clear interference or take an opening against the head. Focusing only on shadows may let the head heal and prolong the battle. See the [Mangmire guide](/en/mechanics/shadowmem#def-荒尹沐) for first-encounter preparation.
+[荒尹沐] fights alongside shadows in Phase One and blinks after taking four hits; after entering Phase Two her head and body separate, charging up continuous barrages from the head, relaying Ghost Fires, and flanking you with shadows. Holding a lit `Queen's Torch` within 10 units burns incoming healing [编织梦魇] directly. See [Mangmire Guide](/en/mechanics/shadowmem#def-荒尹沐).
 
-The corresponding [友善的荒尹沐] can organize shadows and bodies to chop trees and mine, or join combat on command. **Freshly summoned, it only follows by default; use its bond item to designate a work or combat location.** Maintaining shadows and bodies continuously drains the main follower's [生命值] through [暗影负载], and their injuries also feed back to it. Inspect [先驱意志], or use the radial menu's “Information” command, to check the follower's Health and status.
+Defeating Mangmire in the Caves always drops [无主的先驱] (legacy [被侵蚀的虚影] from older saves remain compatible) to revive [友善的荒尹沐]: use the 12-slot [先驱意志] wheel to direct shadows and body to chop, mine, collect, or fight. She starts in Standby follow mode — issue work or combat orders with the token and watch [暗影负载] health drain.
 
-### How Do I Get a Follower After Winning? {#打赢之后-怎样获得随从}
+### How to Obtain Followers After Winning {#打赢之后-怎样获得随从}
 
-1. Prepare a [芒芒的坟墓] to provide follower capacity.
-2. Give the corresponding boss's [被囚禁的虚影] or [被侵蚀的虚影] to another [尸体].
-3. The matching follower resurrects and you receive its command bond item. The corpse's freshness affects the follower's current [生命值] at resurrection.
+1. Build and bury at least one [芒芒的坟墓] — **total living graves in the world form the shared follower slots for both boss followers** (Ascended or hidden followers still occupy 1 slot).
+2. Give a non-cooling [被囚禁的虚影] or [无主的先驱] to a [芒芒的尸体] on the ground.
+3. The follower revives and grants her command token (starting HP scales with corpse freshness).
 
-On your first outing with a follower, try a nearby fight or gathering trip to learn **commands, healing, and dormancy** before tackling other bosses. See [Obtaining and Maintaining Followers](/en/mechanics/followers#follower-lifecycle) for materials, capacity, and commands.
+Before bringing followers into heavy fights, practice **Standby/Alert toggling, guard rings, healing, and reclaiming materials via hibernation** at base. See [Followers Overview](/en/mechanics/followers#follower-lifecycle).
 
-## Once Comfortable, Try More {#more-to-try}
+## More to Try Once You're Comfortable {#more-to-try}
 
 <div class="section-lead">
 
-Once the basic loop feels familiar, try the three advanced styles below one at a time; each has extra costs, so practice in safe situations first.
+In mid-to-late game, explore these six advanced routes at your own pace; each carries its own prerequisites or trade-offs.
 
 </div>
 
 <div class="archive-cards">
 <div>
 
-[怨灵]: Low-Sanity Combat
+**[怨灵]: Low-Sanity High-Risk Combat**
 
-After removing [封印项圈], lower [理智值] raises both outgoing and incoming damage multipliers. Hits can spend [灵魂值] or [理智值] to restore [生命值], and lethal damage can also consume them to keep you alive; you still die when resources run out, and continuing to attack can drain Health fatally.
-
-[兽化] and [怨灵] can coexist, stacking their benefits and costs; the attack bonus can also transfer to your mount. See [Combat Continuation](/en/mechanics/core#专属技能-战斗续行) for the rules.
+Remove your [封印项圈] to enter Wraith Mode: lower Sanity increases both damage dealt and taken, attacks can spend Soul or Sanity to heal, and lethal damage is converted into Soul cost at near-death; [怨灵光轮] (1–4 wisps) shows how much safety margin remains, though running out of resources is still fatal. See [Wraith Mode](/en/mechanics/core#def-怨灵).
 
 </div>
 <div>
 
-[电锯惊魂]: Combos and Marks
+**[电锯惊魂]: 8 Forms & [分头行动]**
 
-A hand weapon with 49 damage that does not break when its durability runs out; repair it with Nightmare Fuel. It can also break down corpses and large meat. Later, a `Shadow Atrium` and the gestalts dropped by the two bosses stack three upgrades that add durability and planar damage and unlock [刻印形态].
-
-See [Chainsaw Upgrades](/en/mechanics/items#电锯升级) for materials.
+A hand weapon with 49 base damage that never vanishes at zero durability. Combine [被囚禁的虚影] (Pioneer's), `Shadow Atrium` (Heartstopper), and [无主的先驱] (Roaring) into 8 forms, and pair [分头行动] and [身体力行] to let your head and body act separately. See [Equipment: Dreadsaw](/en/mechanics/equipment#dreadsaw).
 
 </div>
 <div>
 
-[分头行动]: Head and Body Apart
+**[引导信标]: Enlightened Crown Airdrop Tactics**
 
-Separate your head and body to try different controls and work methods. It changes damage handling and controls; learn the relevant skills, then begin practicing in safe situations.
+After learning [死体精通], equip `Enlightened Crown` on [友善的芒伊月] to switch her token wheel to 8 airdrop slots; the more unique equipment types you have crafted, the stronger she grows, unlocking airdrops and exclusive armors. See [Friendly Mangelune & Beacon](/en/mechanics/yue-pet#def-引导信标).
+
+</div>
+<div>
+
+**Soul Chessmaster: New Orders for Friendly Mangmire**
+
+After learning [死体精通], equip `Sage's Masque` on [友善的荒尹沐] to have four shadows execute 10 orders such as Initiative, Check, Long Think, and Transpose, scaling with the revenant kill compendium to convert part of their damage into planar damage and unlock chain detonation. See [Friendly Mangmire & Soul Chessmaster](/en/mechanics/shadowmem-pet#sage-mode).
+
+</div>
+<div>
+
+**[共生亮茄] & Depressed Brightshade**
+
+Plant a non-cooling [被囚禁的虚影] into a land plant to grow a stationary plant guardian that uses no grave slots: 8-unit farm care with morning watering and fertilizing, 12-unit defense against shadow threats, and spores that weaken wild Brightshades into [致郁亮茄]. See [Symbiotic Brightshade & Understudy Mask](/en/mechanics/symbionts#共生亮茄).
+
+</div>
+<div>
+
+**[替身面具]**
+
+Transform 18 vanilla masks with [无主的先驱] into a 10-durability [替身面具] and place it on 17 whitelisted creatures to make them follow you in combat (up to 10 per player, using no grave slots); masks can be split via Infect, and Understudy creatures keep following after you switch characters. See [Symbiotic Brightshade & Understudy Mask](/en/mechanics/symbionts#替身面具).
 
 </div>
 </div>
 
-As you prepare for caves, the Ruins, or post-Celestial Champion challenges, add these abilities to your existing routes. To check a particular condition, consult [Character Mechanics](/en/mechanics/core), [Items and Food](/en/mechanics/items), [Enemies and Followers](/en/mechanics/enemies), and the [Skill Tree](/en/mechanics/skilltree).
+For exact formulas, dish seasonings, King's Staff and Queen's Torch interactions, [本源协调], or the full status registry, consult [Character Mechanics](/en/mechanics/core), [Equipment](/en/mechanics/equipment), [Items & Food](/en/mechanics/items), [Status Effects](/en/mechanics/statuses), and [Skill Tree](/en/mechanics/skilltree).

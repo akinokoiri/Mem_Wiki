@@ -1,72 +1,73 @@
 ---
 pageClass: ink-archive archive-enemies
 title: Mangmire
-description: "Mangmire, the Shadow Parasitism boss: main unit and shadow coordination, the P2 head-body split and encirclement, Ghost Fire relays, and optional combat settings."
+description: "Shadow-faction boss Mangmire: awakening ritual, Shadow Rift bonuses, Phase One hit blink, transition, Phase Two head-body split and Ghost Fire salvos, and Queen's Torch counterplay."
 outline: [2, 3]
 prev:
   text: Mangelune
   link: /en/mechanics/yue
 next:
-  text: Friendly Followers
+  text: Followers Overview
   link: /en/mechanics/followers
 ---
 
-<div class="archive-eyebrow">Creature Archive <span>Shadow boss</span></div>
-
 # [#荒尹沐]Mangmire {#荒尹沐}
 
-[#暗影位面寄生]When [暗影位面寄生] triggers, [芒芒的尸体] revives as the boss Mangmire. See [Planar Parasitism](/en/mechanics/enemies#def-位面寄生) for the conditions.
+[#暗影位面寄生]After [暗影位面寄生] triggers (or active corruption via `King's Staff`), [芒芒的尸体] completes a **7-second** countdown and a **~31-second** shadow ritual to awaken as the boss **Mangmire** (in P2 her headless body is "Mire" and floating head is "Mang"). See [Planar Parasitism](/en/mechanics/enemies#def-位面寄生) for parasitism and `Queen's Torch` 16-unit blocking rules.
 
 <section class="shadow-combat">
 
+Mangmire's fight spans two phases. In P1, she fights in melee with Shadow Reaper (featuring triple-slash escalating planar damage and a 4-hit invincible blink) while shadows echo her moves. At P1 death she undergoes a ~21-second Phase Two transition spawning 2 early P2 shadows, then splits into floating head "Mang" and body "Mire" for P2. In P2 the head orchestrates encirclement, charged salvos, and Ghost Fire that relays across head, body, and shadows while the whole group shares 4-hit swaps.
 
-Mangmire has two combat phases: **in P1, the main unit fights in melee while shadows repeat certain moves after a delay. After reaching near death in P1, Mangmire revives and splits into a head and body, entering P2.** The body then pursues targets, the shadows surround players, and the head summons shadows and fires Ghost Fire that is relayed between units.
+**P2 is decided by the head's Health.** The body takes no direct HP loss and transfers 50% of damage taken to the head; reducing the head to zero HP ends the fight.
 
-**In P2, the head's health determines the outcome.** The body takes no actual damage; 50% of incoming damage is transferred to the head. The fight ends when the head's health reaches zero.
+Numbers below assume default settings. Always in Sync, Invisible Presence, Soul Dissipation, and Soul Echo are configurable under [Optional Combat Settings](#shadow-settings).
 
-The following describes default settings. Shadow attack replication, targetability while invisible, and extra Ghost Fire when hit can be changed through [combat settings](#shadow-settings).
+<PhaseRail label="Mangmire fight phases" :phases="[{ id: 'p1-阶段-同步率100', label: 'P1 · Melee & Hit Blink', note: 'Shadow Reaper triple slash, echoing shadows & 4-hit invincible burrow blink', span: 1, tone: 'p1' }, { id: 'p2-阶段-女王馈赠', label: 'P2 · Split & Ghost Fire', note: '2 early shadows in transition; head-body split, Ghost Fire salvos, hit swaps, and defeating the head wins', span: 1, tone: 'p2' }]" :links="[{ id: 'shadow-attributes', label: 'Base Stats' }, { id: '特殊机制-灵魂驾驭', label: 'Mark Synergy' }, { id: 'shadow-settings', label: 'Combat Settings' }, { id: '荒尹沐-死亡', label: 'Drops' }, { id: '荒尹沐衍生', label: 'Derivatives' }]" />
 
-<PhaseRail label="Mangmire combat phases" :phases="[{ id: 'p1-阶段-同步率100', label: 'P1 · Main Unit and Shadows', note: 'The main unit fights in melee; shadows repeat some moves after a delay', span: 1, tone: 'p1' }, { id: 'p2-阶段-女王馈赠', label: 'P2 · Head-Body Separation', note: 'Revives and splits after P1 near death: the head decides the fight', span: 1, tone: 'p2' }]" :links="[{ id: 'shadow-attributes', label: 'Base Stats' }, { id: '特殊机制-灵魂驾驭', label: 'Mark Synergy' }, { id: 'shadow-settings', label: 'Combat Settings' }, { id: '荒尹沐-死亡', label: 'Death Drops' }, { id: '荒尹沐衍生', label: 'Associated Creatures' }]" />
+## Base Stats & Traits {#shadow-attributes}
 
-## Base Stats and Traits {#shadow-attributes}
-
-<CreatureDossier
+<CreatureDossier 
   title="Mangmire"
   image="/shadowmem.webp"
   :stats="[
-    { label: 'Health', value: '1000 (depends on mod settings)', icon: '/icons/icon_health.webp' },
-    { label: 'Physical Damage', value: '38 (Shadow Reaper stats)'},
-    { label: 'Physical Defense', value: '20% (mask stats)' },
-    { label: 'Planar Damage', value: '18 (Shadow Reaper stats) + 20' },
-    { label: 'Planar Defense', value: '10' },
-    { label: 'Movement Speed', value: '4' },
-    { label: 'Attack Range', value: '3' },
-    { label: 'Attack Interval', value: '3' },
-    { label: 'Sanity Aura', value: '-40/60', icon: '/icons/icon_sanity.webp' },
+    { label: 'Health', value: '1000 (P1 / P2 separate, configurable)', icon: '/icons/icon_health.webp' },
+    { label: 'Physical Damage', value: '38 (holding Shadow Reaper)'},
+    { label: 'Physical Defense', value: '20% (from worn Sage\'s Masque)' },
+    { label: 'Planar Damage', value: 'Weapon 28 + triple slash +0/+12/+24 (+10 more with Shadow Rift open)' },
+    { label: 'Planar Defense', value: 'No rift 0 → Shadow Rift open +10' },
+    { label: 'Move Speed', value: 'P1 Walk 3.0 / Run 4.0 · P2 Head Walk 3.0 / Run 5.0' },
+    { label: 'Attack Range', value: '2.5 – 3.0' },
+    { label: 'Attack Period', value: '3.0 s' },
+    { label: 'Sanity Aura', value: '-40 / min', icon: '/icons/icon_sanity.webp' },
     { label: 'Faction', value: 'Shadow', icon: '/icons/icon_shadowaligned.webp' },
-    { label: 'Faction Bonuses', value: '-20% damage taken from Shadow faction \n +20% damage dealt to Lunar faction' },
+    { label: 'Rift Affinity', value: 'Only while Shadow Rift open: 0.9× shadow taken / 1.1× vs lunar' },
   ]"
   :details="[
-    { label: 'Target Priority', value: 'Players > Lunar faction' },
-    { label: 'Traits', value: 'Planar Entity resistance\nHeals 5% health per second out of combat\nImmune to freezing/sleep/burning/teleportation/electric stun\nExplosion resistance\nTreated as a masked creature\nMasked-creature group aggro' }
+    { label: 'Aggro Priority', value: 'Players > Lunar faction' },
+    { label: 'Traits', value: 'Gains Planar Entity Resistance, +10 planar damage & +10 planar defense while Shadow Rift is open\nSmall humanoid hitbox\nHeals 5% HP/s out of combat; immune to freeze/sleep/burn/teleport/electric stun\nExplosion resistance; counts as a masked creature and shares masked pack aggro' }
   ]"
 />
 
-## P1: Main Unit and Shadow Coordination {#p1-阶段-同步率100}
+### Shadow Rift Effects {#动态暗影裂隙亲和}
+
+Mirroring [芒伊月], Mangmire P1, P2 head, and [沐尹荒] are affected by Shadow Rift status: when no Shadow Rift is open, they carry **no Planar Entity Resistance** and **0 / 0** base planar bonus; only while a Shadow Rift is active do they gain Planar Entity Resistance, **+10 planar damage**, **+10 planar defense**, **0.9×** shadow damage taken, and **1.1×** damage against lunar targets.
+
+## P1: Melee & Hit Blink {#p1-阶段-同步率100}
+
 <div class="phase-condition">
 
-**Head and body connected.** Mangmire spawns with 2 [沐尹荒] (shadows) to support its melee attacks. These shadows are invincible and untargetable in this phase. They do not act independently, appear only to repeat moves, and quickly turn invisible after attacking.
+**Head and body joined, equipped with `Shadow Reaper` (38 physical + 28 planar) upon awakening.** 2 P1 [沐尹荒] wear faceless parasite masks, stay invincible and untargetable, appear only to echo moves, and vanish immediately after swinging.
 
 </div>
 
-
-### Regular Attacks: Main Unit and Shadow Coordination {#shadow-p1-1}
+### Standard Attacks & Shadow Echoes {#shadow-p1-1}
 
 <div class="media-float-section">
 
 <MediaCard position="right" manual
   src="/videos/shadowmem-phase1-dual-dash.webm"
-  caption="Mangmire and its shadows using Dash in phase one"
+  caption="Mangmire Phase One coordinated dash with shadows"
   width="320px"
   :intrinsic-width="960"
   :intrinsic-height="540"
@@ -74,113 +75,100 @@ The following describes default settings. Shadow attack replication, targetabili
 
 <span id="shadow-p1-2" class="dst-anchor"></span>
 
-The main unit randomly chooses one of these moves for each attack. Sweep and Dash also trigger delayed shadow attacks:
+Mangmire rotates through three melee attacks, each applying [魂魄刻印] on hit:
 
-- [#横扫]**[横扫]**: The main unit attacks a 180° arc in front. After a short delay, shadows appear to either side in front of it and repeat the sweep toward the main unit.
-- [#冲刺]**[冲刺]**: After a brief wind-up, the main unit dashes forward, damaging targets along a straight line. After a short delay, shadows appear to either side behind it and repeat the attack in the same direction as its dash.
-- [#劈砍]**[劈砍]**: Damages a single target, randomly repeating 1–3 times.
-
-Melee hits from the main unit and shadows also apply [魂魄刻印], which later [鬼火] can detonate. See [Soul Control and Mark Synergy](#特殊机制-灵魂驾驭).
+- **[#横扫][横扫]**: attacks a 180° forward arc; after a short delay, shadows appear on both flanks in front and echo the sweep inward.
+- **[#冲刺][冲刺]**: dashes forward after wind-up, damaging targets along the path; after a short delay, shadows appear behind both flanks and echo the dash in parallel.
+- **[#劈砍][劈砍] (Triple slash, escalating planar damage)**: slashes a single target 1–3 times, adding **`+0 / +12 / +24`** temporary planar damage on hits **1 / 2 / 3**.
 
 </div>
 
-### On-Hit Responses: Ranged Counter and Weaving Life {#特殊机制-编织生命}
+### Hit Reactions: Blink, Ranged Counter & Summoning Woven Nightmares {#特殊机制-编织生命}
 
 <div class="archive-rules">
 
-- **Ranged counter** When the main unit is hit by a valid hostile target more than 4 units away, it fires an extremely fast, non-homing, non-bouncing [鬼火] at the attacker, with a 1-second cooldown.
-- **Weaving Life** A single hit of at least 10 damage from a player or their direct follower has a 40% chance to summon [编织梦魇] nearby, with a 3-second cooldown, halved in the Caves. It crawls toward the main unit, then self-destructs on approach to heal 50 health (adjustable in mod settings). Self-destruction also has an 80% chance to spawn extra enemies; see [Woven Nightmare](#def-编织梦魇).
+- **Hit blink** While fighting solo in Phase One, each unredirected hit that deals actual damage adds 1 shadow stack (darkening her visuals; decays 1 stack every **4 seconds**); at **4 stacks** she performs an invincible burrow blink within **10 units** (about **0.9 seconds**). Mid-combo, she finishes the current slash with super armor, cancels remaining swings, and blinks immediately.
+- **Ranged counter** when hit by an eligible enemy from **> 4 units** (independent **1.0-second** CD), fires a straight non-homing Ghost Fire at speed **24.5** (3.5× normal Ghost Fire speed).
+- **Summoning Woven Nightmares** taking a single hit `≥ 10` from a player or direct follower has a **40%** chance to summon a [编织梦魇] nearby (3s CD, halved in Caves). Lit `Queen's Torch` burns Woven Nightmares directly within 10 units; see [Woven Nightmare](#def-编织梦魇).
 
 </div>
 
+## P2: Phase Two Transition & Head-Body Split {#p2-阶段-女王馈赠}
 
-## P2: Head-Body Separation and Encirclement {#p2-阶段-女王馈赠}
 <div class="phase-condition">
 
-**Begins after near death in P1.** The Shadow Queen takes Mangmire away. It revives after 23 seconds, enters Head Out<DSTIcon icon="ftxd" />, and separates into a head and body. The head summons 4 [沐尹荒], forming an encirclement and Ghost Fire relay formation with the body.
+**P1 near-death triggers a ~21-second phase transition.** Spawns **2 early P2 [沐尹荒]** nearby to fight immediately and join the encirclement once P2 starts.
 
 </div>
 
-### Transition: Revival and Separation {#shadow-transition}
+### Transition & Four-Unit Roles {#shadow-transition}
 
-While awaiting revival, **2** `Terrorbeaks` spawn as a rear guard, actively attacking players and <DSTIcon icon="moonaligned"/>**Lunar-aligned creatures**.
+<span id="shadow-p2-roles" class="dst-anchor"></span>
 
-### Roles of the Head, Body, and Shadows {#shadow-p2-roles}
+After transition, Mangmire splits into floating head **Mang** (wearing `Sage's Masque`, 1000 HP, ignores terrain) and headless body **Mire**, maintaining up to 4 encircling [沐尹荒]:
 
 <ComparisonTable label-id="shadow-p2-roles" class="shadow-role-table">
 
-| Unit | Combat Role | Damage and Movement Rules |
+| Unit | Combat Role | Damage & Behavior Rules |
 | :--- | :--- | :--- |
-| Head | Summons shadows, organizes encirclement, prepares and fires Ghost Fire | Does not actively pursue or use melee; ignores terrain barriers. The fight ends at zero health |
-| Body | Continually pursues targets using P1's three melee moves | Takes no actual damage; 50% of incoming damage transfers to the head. Does not trigger shadow replication by default |
-| [沐尹荒] (shadows) | Surround players, fight in melee, and relay Ghost Fire | Targetable and damageable in P2; high sanity makes them visually invisible only by default |
-| [编织梦魇] | Summoned when the head or body is hit; crawls to the head and self-destructs to heal it | Not prioritized by attacks, so usually requires force-attacking to target. High sanity makes it visually invisible only by default |
+| Floating Head "Mang" | Resummons shadows, commands encirclement, standard shots & charged salvos | Walks 3.0 / runs 5.0 over obstacles; heals `5 × recovery mult` HP/s; **reaching zero HP ends the fight** |
+| Headless Body "Mire" | Relentlessly chases targets with Sweep, Dash & Triple Slash | Immune to direct HP loss, transfers **50%** of damage taken to the head; joins 4-hit swaps |
+| [沐尹荒] (P2 Shadows) | 14-unit encirclement, melee marking & Ghost Fire relays | Targetable and killable (default 250 HP, 40s resummon); affected by Invisible Presence; joins 4-hit swaps |
+| [编织梦魇] | Summoned on head (80%/5s) or body (40%/3s) hits, crawls to heal head | Burned directly by a lit `Queen's Torch` within 10 units; active kills no longer spawn shadow creatures |
 
 </ComparisonTable>
 
-### Regular Attacks: Body Pursuit and Shadow Encirclement {#合围与补充影子}
+### Standard Attacks: Shadow Encirclement & Hit Swaps {#合围与补充影子}
 
 <div class="archive-illustrated">
 
-<MediaCard position="inline" loading="lazy"
-  src="/box_hym.webp"
-  caption="Erimgnam spreading out into position (left)\nMangmire's body pursuing a player (bottom)\nMangem fleeing (right)"
+<MediaCard position="inline" loading="lazy" 
+  src="/box_hym.webp" 
+  caption="Encircling Erimgnams (left) and pursuing headless body (bottom)" 
   width="320px"
 />
 
 <div class="archive-copy">
 
-The body continually pursues its target with [横扫], [冲刺], and [劈砍]. Shadows act independently, using Sweep and Dash. Against players, the head prioritizes ordering shadows to surround the player at a **14-unit radius (roughly half a screen)**.
-
-- **Target approaches a shadow**: The shadow leaves formation and attacks.
-- **A shadow is killed**: The head replaces one every 40 seconds.
+- **14-unit encirclement & replenishment**: the head positions 4 P2 [沐尹荒] on a **14-unit** ring around the player; they break formation to melee when approached, and the head resummons 1 every **40 seconds** when below cap.
+- **Hit swap**: in P2, the head, body, and each P2 [沐尹荒] count hits independently; whenever any unit reaches **4 stacks**, it swaps coordinates with a random idle living ally on the field with about **0.9 seconds** of invincibility.
 
 </div>
 </div>
 
-### Special Attack: Ghost Fire Relay {#鬼火传递}
+### Special Attacks: Shots, Salvos & Ghost Fire Relay {#鬼火传递}
 
 <div class="media-float-section">
 
 <MediaCard position="right" manual
   src="/videos/shadowmem-ghost-fire-relay.webm"
-  caption="Ghost Fire relay"
+  caption="Ghost Fire relaying between P2 head, body, and shadows"
   width="320px"
   :intrinsic-width="960"
   :intrinsic-height="540"
 />
 
-The head prepares a [鬼火] every **6 seconds**, firing 1 second after it is ready, with the lighting upgrade by default. In the Caves, the firing cooldown is halved.
-
-**When targeting a player, Ghost Fire is relayed through participating units:**
-
-1. **Head fires**: Sends Ghost Fire toward the body or [沐尹荒].
-2. **Body/shadow relays**: Upon receiving Ghost Fire, fires a new one toward another associated unit.
-3. **Ends on returning to the head**: There is no limit to relay count; it stops only when it returns to the head.
-
-Relayed Ghost Fire does not harm allied associated units. It **only damages players it collides with, detonating their [魂魄刻印]**. The benefits of each detonation go to that Ghost Fire's shooter; see [Mark Synergy](#特殊机制-灵魂驾驭).
-
-**Against non-player targets**: The head fires directly at the target, with up to 5 bounces.
+- **Standard shot cycle**: the head fires a homing Ghost Fire every **6.0 seconds** on the surface or **3.0 seconds** in the Caves (including a **1s** wind-up counted within the cycle), dealing base damage from [Server Settings: Ghost Fire Damage](/en/mechanics/settings#灵魂与刻印) (default **10**) at speed **7.0** with **15.0s** max lifetime; players within **1.8 units** of a projectile are hit.
+- **Charged salvo**: every **6.0 seconds** (**12.0 seconds** while understaffed and regrouping), the head stores 1 extra Ghost Fire up to a cap of **`1 (head) + living body (1) + living P2 shadows`** (max **6**); once full, fires them consecutively at **0.25-second** intervals on the next normal attack.
+- **Relay & recall**: against players, Ghost Fire relays between allies in turn after a brief delay and disappears upon returning to the head; once **`≥ 10`** homing Ghost Fires are airborne at once, that batch returns directly to the head on its next hop.
+- **Parry compatibility**: all hostile Ghost Fires support external parries/interceptions; parried projectiles disappear harmlessly without dealing damage, detonating marks, or triggering Soul Echo.
 
 </div>
 
-### On-Hit Responses, Healing, and Reattachment {#恢复与接头}
+### Hit Reactions, Recovery & Reattachment {#恢复与接头}
 
 <div class="archive-rules">
 
-- **Shadow support** When hit, the head randomly calls shadows out of formation to attack the target.
-- **Ranged counter** The head, body, and P2 shadows all retain [Ranged Counter](#特殊机制-编织生命), firing fast Ghost Fire when attacked by valid hostile targets more than 4 units away, each with a 1-second cooldown.
-- **Weaving Life** When a single hit from a player or their direct follower deals at least 10 damage, the head has an 80% chance to summon [编织梦魇], with a 5-second cooldown. The body retains a 40% chance and 3-second cooldown. Both cooldowns are halved in the Caves; all resulting Woven Nightmares crawl toward and heal the head. Although the body loses no health, the 10-damage threshold is checked before damage transfer.
-- **Self-repair** The head heals 5 health per second.
-- **Reattachment** After losing player aggro for more than 40 seconds, the head rejoins the body and returns to P1.
+- **Shadow rescue & ranged counter** hitting the head pulls shadows off the ring to assist; head, body, and P2 shadows all retain the **> 4-unit** ranged counter (independent 1.0s CD, straight speed-24.5 non-homing Ghost Fire).
+- **Self-healing & reattachment** the head regenerates **`5 × recovery mult`** HP/s; losing player aggro for over **40 seconds** reattaches the body and reverts to P1.
 
 </div>
 
-## Shared Mechanic: Soul Control and Mark Synergy {#特殊机制-灵魂驾驭}
+## Soul Mark & Ghost Fire Detonation {#特殊机制-灵魂驾驭}
 
 <div class="section-lead">
 
-Mangmire's side stacks [魂魄刻印] with melee and detonates it with [鬼火]: the more shadows and bodies on the field, the more stacks each hit applies and the harder the detonation hits.
+Mangmire's side stacks [魂魄刻印] with melee and detonates with [鬼火]; the detonator gains [闪萤] (formerly Shining Mark) equal to stacks and counts as having maxed [灵魂实体专精].
 
 </div>
 
@@ -189,131 +177,109 @@ Mangmire's side stacks [魂魄刻印] with melee and detonates it with [鬼火]:
 <div class="flow-strip" aria-label="Mark synergy flow">
 
 1. Melee applies Soul Mark
-2. Ghost Fire detonates it
-3. The shooter gains Shining Mark
+2. Ghost Fire detonates
+3. Caster gains Glimmerflies
 
 </div>
 
-Mangmire and its associated units combine melee attacks and Ghost Fire as follows:
-
-1. **Melee applies [魂魄刻印]**: A damaging melee hit from the main unit, body, or [沐尹荒] applies 1 + living shadows + living bodies stacks. Only shadows and the body belonging to that Mangmire count; an existing body counts as 1, and Woven Nightmares do not count. For example, two shadows in P1 produce 3 stacks; four shadows plus the body in P2 produce 6 stacks. Marks have planar and lighting upgrades by default.
-2. **Ghost Fire detonates marks**: A hit from a damaging [鬼火] detonates Soul Mark. The Ghost Fire's shooter gains [闪耀刻印] equal to the number of detonated stacks.
-3. **The detonator gains buffs**: Mangmire and its associated units count as having fully upgraded [灵魂实体专精], granting Shining Mark's evasion and recovery effects. See [status details](/en/mechanics/statuses#def-闪耀刻印) for full stack, duration, and recovery formulas.
+1. **Melee stack count**: hits from main body, detached body, or [沐尹荒] apply `1 + living shadows + living body` stacks of [魂魄刻印] (excluding Woven Nightmares; 3 stacks full P1, 6 stacks full P2); applied [魂魄刻印] always glows with light (and becomes a planar mark while a Shadow Rift is open).
+2. **Detonation & payoff**: damaging Ghost Fires detonate marks and grant equal [闪萤] to the launcher (see [Status Effects: Glimmerflies](/en/mechanics/statuses#def-闪萤) for evasion and recovery).
 
 ## Optional Combat Settings {#shadow-settings}
 
 <div class="section-lead">
 
-The following options are off by default. Difficulty presets or changes to world settings may alter combat behavior.
+All options below are off by default and raise P2 difficulty when enabled. See [Server Settings](/en/mechanics/settings#荒尹沐) for full options.
 
 </div>
-
-See the [Mod Settings page](/en/mechanics/settings#荒尹沐) for demonstration videos and available values.
 
 <div class="archive-rules">
 
-- **Mangmire: In Lockstep** When enabled, the P2 body still commands 2 extra shadows to repeat its attacks. These two do not act independently and are distinct from the encircling shadows summoned by the head.
-- **Mangmire: Cognitive Blockade** When enabled, [沐尹荒] and [编织梦魇] also become untargetable at high sanity. When disabled, high sanity only affects visibility.
-- **Mangmire: Ghost Fire Overflow** Default chance 0%. When enabled, a single hit of at least 10 damage from a player or their direct follower against the main unit, P2 head, body, or P2 shadow has the configured chance to fire an extra [鬼火] toward an ally capable of receiving it. Each has a 1-second cooldown. P1's invincible shadows do not trigger this on-hit effect.
-- **Mangmire: Soul Echo** Default chance 0%. Ghost Fire hits against enemies may spawn additional independently acting shadows; see below.
+- **Mangmire: Always in Sync** P2 headless body keeps commanding 2 extra echoing shadows (non-autonomous).
+- **Mangmire: Invisible Presence** when enabled, players with normal Sanity (neither insane, wearing Nightmare Amulet, nor in Lunacy) not only cannot see P2 [沐尹荒] and [编织梦魇], but cannot target them or force-attack them with F.
+- **Mangmire: Soul Dissipation** when main body, P2 head, body, or P2 shadow takes `≥ 10` single-hit damage from a player or direct follower (1.0s CD each), rolls to fire 1 extra relay Ghost Fire to an ally (P1 shadows excluded).
+- <span id="shadow-soul-echo" class="dst-anchor"></span>**Mangmire: Soul Echo**: when Mangmire's Ghost Fires hit a living non-ally (homing, body-block, or ranged counter), rolls to spawn 1 autonomous P2 [沐尹荒] beside the victim; absorbed or parried Ghost Fires do not trigger this.
 
 </div>
 
-### Soul Echo {#shadow-soul-echo}
-
-When Ghost Fire from [荒尹沐]'s side hits a living non-allied target, and its shooter is still valid, the configured chance may spawn **1 [沐尹荒]** near the target. Shadows spawned this way act independently and do not follow normal formation commands.
-
-Homing Ghost Fire directed at a player, homing Ghost Fire intercepted by a player, and Ghost Fire fired by ranged counters can all trigger this check on hit. Hitting an ally on Mangmire's side instead resolves Ghost Fire absorption and does not trigger Soul Echo; not every relay between allies can create a shadow.
-
-With "Ghost Fire Overflow" also enabled, taking damage may produce extra Ghost Fire, which may in turn create shadows if it hits players. Each effect still follows its own trigger conditions and probability.
-
-## Muttering and World Effects {#其他机制}
+## Whispers & World Impact {#其他机制}
 
 <div class="archive-rules">
 
-- **Planar Muttering** Occasionally speaks fragments of Mangem's dialogue, with a chance to cause visual anomalies on the screens of targeted players.
-- **Shadow Forerunner** While Mangmire exists, `masked creatures` in that world can synchronize their muttering regardless of rift state. If a creature killed by a masked creature can be parasitized, a `Herald of Tenebrau` appears and parasitizes it, ignoring rift and Cave restrictions.
+- **Whispers, screen distortion & boss music** In combat with hostile Mangmire, local whispers, screen distortion effects, and boss music trigger on the client. Under `ESC → Options → Mangem Mod Settings`, `Screen Distortion` can be set to "Reduced" (whispers only) or "Off" (disables both), and boss music can be toggled separately; see [Interface, Keys & Guide](/en/mechanics/interface#audio-visual).
+- **Herald of Tenebrau** while Mangmire is present, masked creatures whisper regardless of rifts or Caves; when a masked creature kills an eligible target, a Herald of Tenebrau (seen as Void Masque by players without Shadow Affinity) spawns immediately to parasitize it.
 
 </div>
 
-## Death and Drops {#荒尹沐-死亡}
+## Death & Drops {#荒尹沐-死亡}
 
-When the head reaches zero health, the **Shadow Queen** rejoins head and body and takes them away.
+At zero head HP, the Shadow Queen recombines and claims her body, dropping:
 
 <ComparisonTable label-id="荒尹沐-死亡" class="drop-table">
 
-| Drop | Quantity | Condition |
+| Drop | Qty | Condition |
 |--------|:----:|------|
+| `Fragile Rose` (ground) | 1 | Guaranteed |
+| `Pure Horror` | 1 | Guaranteed |
 | `Nightmare Fuel` | 1 | Guaranteed |
 | `Bone Shards` | 1 | Guaranteed |
-| `Pure Horror` | 1 | Guaranteed |
 | `Morsel` | 1 | Guaranteed |
-| `Sage's Masque` | 1 | Guaranteed |
-| `Nightmare Fuel` | +1 | Outside the Caves |
-| [被侵蚀的虚影] | +1 | In the Caves |
+| `Nightmare Fuel` | +1 | Surface (non-Caves) |
+| [无主的先驱] | +1 | **Caves** |
 
 </ComparisonTable>
 
+## [#无主的先驱]<DSTIcon icon="mem_herald" />Hostless Herald {#无主的先驱}
+
+Non-stackable with no durability loss, obtained from: ① guaranteed 1 from defeating [荒尹沐] in the Caves; ② guaranteed 1 from hibernating [友善的荒尹沐] (or haunting [先驱意志] as a ghost). *Note: wild vanilla Void Masques (Heralds of Tenebrau) do not drop this item.*
+
+### Uses {#三大正式用途}
+
+1. **Revive follower**: give to a grounded [芒芒的尸体] to revive [友善的荒尹沐] (uses a follower slot; see [Follower Slots](/en/mechanics/followers#follower-lifecycle)).
+2. **Dreadsaw upgrade**: give to [电锯惊魂] to permanently upgrade it to "Roaring Dreadsaw"; see [8 Dreadsaw Forms](/en/mechanics/equipment#电锯升级).
+3. **Transform masks**: hold and right-click (`Transform Mask`) any of **18 unequipped vanilla masks** to consume both and forge an [替身面具] with 10 durability; see [Symbiotic Brightshade & Understudy Mask](/en/mechanics/symbionts#def-替身面具).
+
 </section>
 
-## Mangmire's Associated Creatures {#荒尹沐衍生}
+## Mangmire Derivatives {#荒尹沐衍生}
 
 ### [#沐尹荒]<DSTIcon icon="shadowmem_minion" />Erimgnam {#沐尹荒}
 
-Shadows summoned by Mangmire. **In P1, they only repeat attacks and are invincible and untargetable; in P2, encircling shadows act independently, take damage, and relay Ghost Fire.** See [P1 Attacks](#shadow-p1-1) and [P2 Encirclement](#合围与补充影子) for each phase's coordination. The health and damage rules below primarily describe P2 encircling shadows. Extra shadows from [In Lockstep](#shadow-settings) still only repeat the body's moves.
+Shadows summoned by Mangmire. P1 shadows wear faceless parasite masks, echo attacks while invincible, and never join the Ghost Fire relay; P2 encircling shadows act autonomously, join hit swaps and Ghost Fire relays, and follow [Shadow Rift Effects](#shadow-attributes) and [Invisible Presence](#shadow-settings).
 
-<CreatureDossier
-  title="Erimgnam (Shadow)"
+<CreatureDossier 
+  title="Erimgnam (P2 Encircling Shadow)"
   image="/shadowmem_minion.webp"
   :stats="[
-    { label: 'Health', value: '250 (depends on mod settings)', icon: '/icons/icon_health.webp' },
-    { label: 'Physical Damage', value: '68 (Dark Sword stats)'},
+    { label: 'Health', value: '250 (configurable; P1 shadows stay invincible)', icon: '/icons/icon_health.webp' },
+    { label: 'Physical Damage', value: '68'},
     { label: 'Physical Defense', value: '0' },
-    { label: 'Planar Damage', value: '20' },
-    { label: 'Planar Defense', value: '10' },
-    { label: 'Movement Speed', value: '4' },
-    { label: 'Attack Range', value: '3' },
-    { label: 'Attack Interval', value: '4' },
-    { label: 'Sanity Aura', value: '-40/60', icon: '/icons/icon_sanity.webp' },
+    { label: 'Planar Offense/Def', value: 'Shadow Rift open +10/+10, closed 0/0' },
+    { label: 'Move Speed', value: 'P1 fixed · P2 Walk 3.0 / Run 4.0 (floats over obstacles)' },
+    { label: 'Attack Range', value: 'P1 2.0 / P2 2.5 – 3.0' },
+    { label: 'Attack Period', value: '3.0 s' },
+    { label: 'Sanity Aura', value: '-40 / min', icon: '/icons/icon_sanity.webp' },
     { label: 'Faction', value: 'Shadow', icon: '/icons/icon_shadowaligned.webp' },
-    { label: 'Faction Bonuses', value: '-20% damage taken from Shadow faction \n +20% damage dealt to Lunar faction' },
   ]"
   :details="[
-    { label: 'Target Priority', value: 'Players > Lunar faction' },
-    { label: 'Traits', value: 'Planar Entity resistance\nImmune to freezing/sleep/burning/teleportation/electric stun\nExplosion resistance\nTreated as a masked creature/\nMasked-creature group aggro\nIgnores terrain and entity collision' }
+    { label: 'Aggro Priority', value: 'Players > Lunar faction' },
+    { label: 'Traits', value: 'Dynamically gains planar stats & resistance while Shadow Rifts are open\nP2 features ranged counter and hit swaps\nImmune to freeze/sleep/burn/teleport/electric stun; ignores terrain and entity collisions' }
   ]"
 />
 
-**Visibility and damage**: Shadows share the traits of low-sanity nightmare creatures and are more transparent than regular ones. By default, P2 encircling shadows are visually invisible only at high sanity and remain targetable and damageable. Enabling [Cognitive Blockade](#shadow-settings) also makes them untargetable at high sanity. P1 shadows follow the invincibility and untargetability rules above.
-
-**Attacks and inherited abilities**: Use [横扫] and [冲刺]; melee hits have Mangmire's [Soul Control](#特殊机制-灵魂驾驭) effect. Damageable P2 shadows also have [Ranged Counter](#特殊机制-编织生命). See [Encirclement](#合围与补充影子) for leaving formation and replenishment, and [Shadow Support](#恢复与接头) for their response when the head is hit.
-
 ### [#编织梦魇]<DSTIcon icon="stalker_minion" />Woven Nightmare {#编织梦魇}
 
-Similar to the `Stalker's` `Woven Shadows`, these **approach a target and self-destruct to heal it**. They also appear when [Mangelune is near death](/mechanics/yue#不死暗影). For summon chances and cooldowns in Mangmire's phases, see [P1 Weaving Life](#特殊机制-编织生命) and [P2 Enhanced Weaving](#恢复与接头).
+Has **1** HP (30s max lifetime) and **3.0** speed; crawls toward Mangmire (`< 2` units) to self-destruct, healing her for **`50 × recovery mult`** HP with an **80%** chance (on an **8-second** internal CD) to spawn 1 shadow creature lasting **45 seconds** (Crawling Nightmare / Nightmarebeak / Lurking Nightmare on surface, Ink Blight in Caves; initially targets living players within 30 units).
 
-**Visibility and targeting**: Shares low-sanity nightmare creature traits and is more transparent than regular ones. By default, it is visually invisible only at high sanity and remains targetable; [Cognitive Blockade](#shadow-settings) also makes it untargetable at high sanity. When targetable, it is not prioritized by attacks, so usually requires force-attacking to select.<span class="heimu" title="Behind the scenes">This is actually a bug, but I thought it worked as a feature, so I left it.</span>
+- **Queen's Torch 10-unit incineration**: when a lit `Queen's Torch` is within **10 units**, Woven Nightmares are destroyed immediately upon emerging — **healing nothing and spawning zero shadow creatures**.
+- **No active-kill penalty**: unlike the old version, killing Woven Nightmares directly no longer spawns shadow creatures.
+- **Invisible Presence**: also governed by [Invisible Presence](#shadow-settings); when off, it is visually translucent at high Sanity and requires force-attacking.
 
-**Weaving Flesh**: Continually crawls toward its target after spawning, then self-destructs nearby to heal the target for 50 health (adjustable in mod settings).
+### [#被侵蚀的虚影]<DSTIcon icon="shadow-gestalt" />Corrupted Gestalt (Legacy Compatibility) {#被侵蚀的虚影}
 
-**Enemies after self-destruction**: Self-destruction has an 80% chance to spawn a nightmare creature, with an 8-second cooldown after each spawn. The species depends on the environment:
+Cave Mangmire now always drops [无主的先驱]. Legacy [被侵蚀的虚影] remaining in older saves retain full compatibility (no spoilage, stacks to 20):
 
-<div class="archive-rules">
-
-- **Surface** Randomly spawns a `Crawling Horror`, `Terrorbeak`, or `Lurking Nightmare`.
-- **Caves** Instead spawns an `Ink Blight`, randomly choosing `Rasp`, `Jitters`, `Shriek`, or `Rictus`.
-
-</div>
-
-These enemies prioritize players, also actively attack the <DSTIcon icon="moonaligned" />**Lunar faction**, and can be called by Mangmire's group aggro. Their death drops are scarcer. They disappear after 45 seconds, or immediately when outside the loaded area, producing no drops when they disappear.
-
-### [#被侵蚀的虚影]<DSTIcon icon="shadow_gestalt" />Corrupted Gestalt {#被侵蚀的虚影}
-A food item that never spoils, classified as **Goodies**, with a stack size of 20.
-
-- Eating it gives <DST icon="sanity" >-15</DST>
-- Players gain [三个灵魂] after eating it.
-- Non-player creatures take 500 **armor-piercing damage** on eating it and summon 1 `Greater Gestalt` and 1 `Terrorbeak` at their position.
+- Give to [芒芒的尸体] to revive [友善的荒尹沐], or give to [电锯惊魂] to upgrade it to "Roaring Dreadsaw" (equivalent to [无主的先驱]).
+- Eating it as a player deals <DST icon="sanity">-15</DST> Sanity and grants **480 seconds** of [三个灵魂] (see [Status Effects](/en/mechanics/statuses#def-三个灵魂)); non-players eating it take 500 armor-piercing damage and spawn 1 Greater Gestalt and 1 Nightmarebeak.
 
 <span id="def-三个灵魂" class="dst-anchor"></span>
-
-[三个灵魂] lasts **480 seconds (1 day)**, granting dual faction alignment and no entity collision. See [status details](/en/mechanics/statuses#def-三个灵魂) for creatures that become neutral toward the player and additional effects.

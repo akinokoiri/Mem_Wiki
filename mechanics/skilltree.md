@@ -4,21 +4,21 @@ pageClass: ink-archive skilltree-page
 ---
 # 技能树
 
-这里是《芒伊木》模组的专属技能树深度模拟器。你可以在这里自由分配技能点，预览各种加点路线的机制与效果。
+这里是《芒伊木·重制：福音与假面》模组的专属技能树交互模拟器。你可以在这里自由分配技能点，预览各条加点路线的机制、觉醒条件与详细说明。
 
-网页允许模拟学习封印技能：满足技能前置且剩余洞察足够即可分配，**不检查存档里的觉醒进度**。树上的 7 个路径锁只表示前置条件，不单独消耗技能点；游戏中技能是否生效仍取决于觉醒条件或相关设置。
+网页允许模拟学习带`【封印】`标记的技能：满足技能前置且剩余洞察足够即可分配，**不检查存档里的觉醒进度**。树上的 7 个觉醒条件节点只表示前置条件，不单独消耗技能点；游戏中技能是否生效仍取决于觉醒条件或相关设置。
 
 <details class="skill-awakening-guide">
-<summary>封印技能与觉醒规则</summary>
+<summary>【封印】技能与觉醒规则</summary>
 
 > [!WARNING]封印<DSTIcon icon="mod"/>
-> [#技能觉醒]芒伊木的技能树中，有部分`【封印】`技能。
-> - 这部分技能即使学习了也没有效果，需要 **达成特定条件** 才能激活已学习的 **[封印技能]**（*可在设置中调整*）。
-> - 可以通过检查技能前面的 **锁**，来检查该技能是否为 **封印技能**。
-> - 当在设置关闭 **[技能觉醒]** 机制后，`锁`不会提示 `【封印】`。学习这些技能会立刻生效。
-> - 可以在游戏中按`/`键输入`mem`来检查 **当前已学习但还未解锁** 的技能的进度。
-> - 也可以输入`/mem 技能名或拼音缩写`来检查 **指定技能** 当前的进度。
-> - 例如输入`/mem 彼世的光芒`或`/mem bsdgm`来查询当前的解锁进度（**胆识**）。
+> <span id="def-技能觉醒" class="dst-anchor"></span>[#技能局内觉醒]芒伊木的技能树中，有部分`【封印】`技能。
+> - 这部分技能即使学习了也没有效果，需要达成特定条件才能激活（*可在开服配置中调整*）。
+> - 可以通过查看技能前面的锁图标，确认该技能是否带有`【封印】`标记。
+> - 当在开服配置中关闭[技能局内觉醒]机制后，`锁`不会提示 `【封印】`，学习这些技能会立刻生效。
+> - 可以在游戏中按`/`键输入 **`mem`** 来检查当前已学习但还未解锁的技能进度。
+> - 也可以输入 **`/mem 技能名或拼音缩写`** 来检查指定技能当前的进度。
+> - 例如输入 **`/mem 彼世的光芒`** 或 **`/mem bsdgm`** 来查询当前的解锁进度（胆识）。
 > - 进度在`天体传送门`换人或重置技能点后依然保留。
 
 </details>
@@ -112,9 +112,9 @@ onUnmounted(() => window.removeEventListener('hashchange', syncHash))
         <div class="skill-picker">
           <label for="skill-picker">按名称查找</label>
           <select id="skill-picker" :value="currentSkillId || ''" @change="simulatorRef.selectNode($event.target.value)">
-            <option value="" :selected="!currentSkillId" disabled>选择技能或路径锁</option>
+            <option value="" :selected="!currentSkillId" disabled>选择技能或觉醒条件</option>
             <optgroup label="技能"><option v-for="node in skills" :key="node.id" :value="node.id">{{ node.title }}</option></optgroup>
-            <optgroup label="路径锁"><option v-for="node in locks" :key="node.id" :value="node.id">{{ skillTitle(node.id) }}</option></optgroup>
+            <optgroup label="觉醒条件"><option v-for="node in locks" :key="node.id" :value="node.id">{{ skillTitle(node.id) }}</option></optgroup>
           </select>
         </div>
       </template>

@@ -1,59 +1,66 @@
 ---
 pageClass: ink-archive archive-enemies
-title: Enemies and Followers
-description: "How Planar Parasitism turns Mangem's corpse into a boss, the dossiers for both bosses and their friendly followers, and Lurking Terror."
+title: Parasitism & Enemies
+description: "How Planar Parasitism turns Mangem's Corpse into exclusive bosses, how King's Staff and Queen's Torch trigger or block parasitism, creature archive links, and Lurking Terror mechanics."
 outline: [2, 4]
 prev:
-  text: Items and Cooking
-  link: /en/mechanics/items
+  text: Skill Tree
+  link: /en/mechanics/skilltree
 next:
   text: Mangelune
   link: /en/mechanics/yue
 ---
 
-<div class="archive-eyebrow">Creature Archive <span>Encounters and Companions</span></div>
+# Parasitism & Enemies {#三、-敌人与随从}
 
-# Enemies and Followers {#三、-敌人与随从}
+<SectionRail :items="[
+  { id: 'def-位面寄生', label: 'Planar Parasitism' },
+  { id: '寄生概率因素', label: 'Planar Energy & Relics' },
+  { id: 'def-潜伏恐惧', label: 'Lurking Terror' }
+]" />
 
-The [芒芒的尸体] that Mangem leaves behind can be taken over by [位面寄生] and revive as one of two exclusive bosses. After defeating them, their drops can revive another corpse as a [友善随从]. This page explains the parasitism conditions and covers [潜伏恐惧], which appears at low Sanity. Each boss and follower has its own dossier page.
+[芒芒的尸体] left on death can undergo [位面寄生] under specific environmental or relic conditions, reviving into exclusive Lunar or Shadow bosses; boss drops in turn revive [友善随从], cultivate [共生亮茄], or craft [替身面具]. This page explains parasitism conditions alongside low-Sanity [潜伏恐惧].
 
-<nav class="creature-directory" aria-label="Creature dossiers">
+<nav class="creature-directory" aria-label="Creature and follower archive">
 
-- <img src="/mem_yue.webp" alt="" width="64" height="72" loading="lazy" /> [Mangelune](/en/mechanics/yue) Lunar Parasitism boss: Gestalt Fields, a melee second phase, and a laser finish
-- <img src="/shadowmem.webp" alt="" width="64" height="72" loading="lazy" /> [Mangmire](/en/mechanics/shadowmem) Shadow Parasitism boss: shadows that repeat its moves, then a P2 head-body split
-- <img src="/shadowmem_pet.webp" alt="" width="64" height="72" loading="lazy" /> [Friendly Followers](/en/mechanics/followers) Reviving both bosses as followers: token commands, work modes, equipment, and inherited skills
+- <img src="/mem_yue.webp" alt="" width="64" height="72" loading="lazy" /> [Mangelune](/en/mechanics/yue) Lunar boss: Lunar Rift bonuses, Gestalt Erosion Zones, melee rage, and 54-second near-death phase
+- <img src="/shadowmem.webp" alt="" width="64" height="72" loading="lazy" /> [Mangmire](/en/mechanics/shadowmem) Shadow boss: awakening ritual, hit blink, transition, and head-body split salvos
+- <img src="/shadowmem_pet.webp" alt="" width="64" height="72" loading="lazy" /> [Followers Overview](/en/mechanics/followers) Follower slots, unified commands, and coordination protection for both boss followers
+- <img src="/mem_yue_pet.webp" alt="" width="64" height="72" loading="lazy" /> [Friendly Mangelune & Beacon](/en/mechanics/yue-pet) Standard Radiant Will wheel, timed melee, and Guiding Beacon mode with Enlightened Crown
+- <img src="/shadowmem_pet_body.webp" alt="" width="64" height="72" loading="lazy" /> [Friendly Mangmire & Soul Chessmaster](/en/mechanics/shadowmem-pet) Pioneer Will work/combat wheel and Soul Chessmaster wheel
+- <img src="/icons/icon_mem_lunarthrall_ally.webp" alt="" width="64" height="64" loading="lazy" /> [Symbiotic Brightshade & Understudy Mask](/en/mechanics/symbionts) Symbiotic Brightshade care & Blight spread, plus Understudy's Masque and Understudy creatures
 
 </nav>
-
 
 ## [#位面寄生]<DSTIcon icon="shadowaligned" />Planar Parasitism {#位面寄生}
 
 <div class="section-lead">
 
-[芒芒的尸体] may be parasitized when it spawns and revive as a boss: local shadow or lunar energy decides the chance and type; once a boss appears, the current world enters [位面封锁].
+When [芒芒的尸体] spawns, local shadow or lunar energy determines parasitism chance and faction; once a boss appears, the shard enters [位面封锁].
 
 </div>
 
 <div class="archive-illustrated">
 
-<MediaCard position="inline" loading="lazy"
-  src="/box_jisheng.webp"
-  caption="An Incursive Gestalt preparing to parasitize a corpse (left)\nand a corpse about to be parasitized by a Herald of Tenebrau (right)"
+<MediaCard position="inline" loading="lazy" 
+  src="/box_jisheng.webp" 
+  caption="Incursive Gestalt approaching a corpse (left)\nand a corpse in Shadow Parasitism countdown (right)" 
   width="320px"
 />
 
 <div class="archive-copy">
 
-Each newly spawned [芒芒的尸体] has a chance to trigger [位面寄生]. If it triggers, the corpse is parasitized and **revives as a boss**.
+Every newly spawned [芒芒的尸体] evaluates local [位面能量] and resolves [暗影位面寄生] and [月亮位面寄生] independently:
 
-Planar Parasitism has two types, [暗影位面寄生] and [月亮位面寄生], which revive different bosses.
+- **[月亮位面寄生]**: on success, spawns a natural **Incursive Gestalt** (uninspectable) nearby that enters the corpse to revive [芒伊月]. Incursive Gestalts represent genuine Lunar Parasitism exclusively (unlike the old version, Shadow Affinity inversion and disguised gestalts have been removed).
+- **[暗影位面寄生]**: on winning the roll (or forced corruption via vanilla `King's Staff`), begins a **7-second** parasitism countdown followed by a roughly **31-second** shadow awakening ritual that revives [荒尹沐].
 
 </div>
 </div>
 
-### Factors Affecting Parasitism Chance {#寄生概率因素}
+### Parasitism Probability Factors {#寄生概率因素}
 
-[#位面能量]The chance and type of parasitism depend on the [位面能量] at that location. The bonuses below apply to their respective types of parasitism.
+[#位面能量]Parasitism odds and affinity depend on local [位面能量]. Each bonus below feeds its respective faction:
 
 <span id="暗影能量" class="dst-anchor"></span><span id="def-暗影能量" class="dst-anchor"></span><span id="-1"></span><span id="月亮能量" class="dst-anchor"></span><span id="def-月亮能量" class="dst-anchor"></span>
 
@@ -61,34 +68,32 @@ Planar Parasitism has two types, [暗影位面寄生] and [月亮位面寄生], 
 
 | Factor | <DSTIcon icon="shadowaligned" /> Shadow Energy | <DSTIcon icon="moonaligned" /> Lunar Energy | Effect |
 | :--- | :--- | :--- | :--- |
-| Turf | Shadow-aligned Ruins turf<span class="energy-exclusion">Excludes Archive turf</span> | Turf associated with the Lunar Island, Lunar Rifts, or Lunar Grotto<span class="energy-exclusion">Excludes Moon Quay and Shell Beach turf</span> | Parasitism weight ↑ |
-| Area | Shadow-aligned Ruins areas<span class="energy-exclusion">Excludes Archive areas</span> | Areas associated with the Lunar Island, Lunar Rifts, or Lunar Grotto<span class="energy-exclusion">Excludes Moon Quay and Hermit Island areas</span> | Parasitism weight ↑<br>Parasitism chance ↑ |
-| Moon phase | New moon | Full moon | Parasitism weight ↑<br>Parasitism chance ↑ |
-| Special conditions | Nightmare Cycle in the "Nightmare" phase | Inside a Moonstorm | Parasitism weight ↑<br>Parasitism chance ↑ |
-| Rifts | Shadow Rift stage and distance<span class="energy-exclusion">Not Nightmare Fissures activated during the Nightmare phase</span> | Lunar Rift stage and distance<span class="energy-exclusion">Not Celestial Fissures on the Lunar Island</span> | Parasitism weight ↑<br>Parasitism chance ↑ |
+| Turf | Shadow Ruins turf<span class="energy-exclusion">excludes Archive turf</span> | Lunar Island, Lunar Rift, Lunar Grotto turf<span class="energy-exclusion">excludes Moon Quay &amp; Shell Beach turf</span> | Weight ↑ |
+| Biome / Region | Shadow Ruins region<span class="energy-exclusion">excludes Archive region</span> | Lunar Island, Lunar Rift, Lunar Grotto regions<span class="energy-exclusion">excludes Moon Quay &amp; Hermit Island</span> | Weight ↑<br>Chance ↑ |
+| Moon Phase | New Moon | Full Moon | Weight ↑<br>Chance ↑ |
+| Special Environment | Nightmare Cycle in Nightmare phase | Inside a Moonstorm | Weight ↑<br>Chance ↑ |
+| Rifts | Shadow Rift stage &amp; proximity<span class="energy-exclusion">excludes Nightmare Fissures</span> | Lunar Rift stage &amp; proximity<span class="energy-exclusion">excludes Lunar Island Celestial Fissures</span> | Weight ↑<br>Chance ↑ |
 
 </ComparisonTable>
 
 <div class="archive-table-note">
 
-Use [芒芒尸体的设计图] to check the parasitism chance at your current location.
+Place [芒芒尸体的设计图] to preview local parasitism tendency and chance.
 
 </div>
 
+### Triggering, Blocking & Interrupting Parasitism {#主动干预、冷却拦截与寄生锁定}
+
 <span id="def-位面封锁" class="dst-anchor"></span>
 
-::: info Planar Lockdown
-After a parasitic boss spawns, the current world enters [位面封锁] for **10 days** by default; the Forest and Caves have separate timers. No new parasitism triggers during lockdown, and other corpses already undergoing parasitism also fail. See [Planar Lockdown](/en/mechanics/statuses#def-位面封锁) for the status.
-:::
+<div class="archive-rules">
 
-### Shadow Affinity Bias {#暗影亲和偏向}
-Because of Mangem's `Shadow Affinity`, when both shadow and lunar parasitism are possible:
-- **Shadow parasitism weight** gains an additional +10%
-- [月亮位面寄生] has a chance to be **converted into [暗影位面寄生]**
+- **King's Staff forced corruption** a vanilla `King's Staff` can actively corrupt any un-embalmed [芒芒的尸体] not yet counting down to start the Shadow Parasitism timer directly, putting the staff on a **30-second** cooldown.
+- **Queen's Torch block** a lit vanilla `Queen's Torch` within **16 units** of a corpse blocks Shadow Parasitism startup and dispels an active Shadow Parasitism countdown.
+- **Planar Lockdown** spawning a parasitic boss puts the current shard into a default **10-day** [位面封锁] (tracked separately for Forest and Caves). No new parasitism triggers during lockdown; if an **Incursive Gestalt** enters a corpse while the shard is already in [位面封锁], it bursts directly into `Nightmare Fuel ×1`, `Morsel ×1`, and `Bone Shards ×1` without spawning a boss. See [Planar Lockdown](/en/mechanics/statuses#def-位面封锁).
+- **Lock-in & cancellation** once parasitism starts, the [芒芒的尸体] can no longer be ignited (flames are extinguished by planar force). To halt awakening, destroy the corpse via explosion, upgrade it with [尸体防腐核心], dismantle it with Dreadsaw, or dispel a shadow countdown using `Queen's Torch`.
 
-### Parasitism Lock-in {#寄生锁定}
-Once [位面寄生] is confirmed, that [芒芒的尸体] can no longer be **ignited**: planar forces extinguish the flames. You must stop parasitism by other means.
-- Examples include destroying the corpse with an explosion, applying a [尸体防腐核心] upgrade, or dismantling the corpse.
+</div>
 
 ## Other Creatures {#其余生物}
 
@@ -96,123 +101,123 @@ Once [位面寄生] is confirmed, that [芒芒的尸体] can no longer be **igni
 
 ### [#潜伏恐惧]<DSTIcon icon="mem_ruinsnightmare" />Lurking Terror {#潜伏恐惧}
 
-[潜伏恐惧] is a nightmare-type shadow creature Mangem may attract at low sanity. Its base stats resemble the vanilla `Lurking Nightmare`, but it is harder to notice and wanders near the player. **Approaching it can provoke an attack even before you become insane.** It can still spawn in enlightenment zones.
+[潜伏恐惧] is a terror-type shadow creature attracted by Mangem at low Sanity. Its base stats resemble vanilla `Lurking Nightmare`, but it is harder to spot and lingers close by. **It can attack even before you become insane**, and can still spawn in Lunacy zones.
 
-<nav class="phase-links" aria-label="Lurking Terror quick reference">
+<nav class="phase-links" aria-label="Lurking Terror jump links">
 
-[Stats](#terror-attributes) · [Spawning and Lurking](#terror-spawn) · [Attacking and Disengaging](#terror-combat) · [Planar Empowerment](#位面状态强化) · [Drops and Sanity Recovery](#terror-loot) · [Related Settings](#terror-settings)
+[Stats](#terror-attributes) · [Spawning & Stealth](#terror-spawn) · [Combat & Disengage](#terror-combat) · [Planar Enhancement](#位面状态强化) · [Loot & Sanity](#terror-loot) · [Settings](#terror-settings)
 
 </nav>
 
-#### Base Stats and Traits {#terror-attributes}
+#### Base Stats & Traits {#terror-attributes}
 
-<CreatureDossier
+<CreatureDossier 
   title="Lurking Terror"
   image="/mem_ruinsnightmare.webp"
   :stats="[
     { label: 'Health', value: '850', icon: '/icons/icon_health.webp' },
     { label: 'Physical Damage', value: '50'},
     { label: 'Physical Defense', value: '0' },
-    { label: 'Planar Damage', value: '25 (planar empowerment only)' },
+    { label: 'Planar Damage', value: '25 (Planar-enhanced only)' },
     { label: 'Planar Defense', value: '0' },
-    { label: 'Movement Speed', value: '5 → 6.5 (planar empowerment)' },
+    { label: 'Move Speed', value: '5 → 6.5 (Planar-enhanced)' },
     { label: 'Attack Range', value: '3.5' },
-    { label: 'Attack Interval', value: '1.5' },
-    { label: 'Sanity Aura', value: '-100/60 (to insane players while it has aggro)', icon: '/icons/icon_sanity.webp' },
+    { label: 'Attack Period', value: '1.5' },
+    { label: 'Sanity Aura', value: '-100 / min (when aggroed, to insane players)', icon: '/icons/icon_sanity.webp' },
     { label: 'Faction', value: 'Shadow', icon: '/icons/icon_shadowaligned.webp' },
   ]"
   :details="[
-    { label: 'Active Targets', value: 'Players who are insane or enter within 3 units' },
-    { label: 'Traits', value: 'Planar Entity resistance (planar empowerment only)\nImmune to freezing/sleep/burning/electric stun\nIgnores terrain and most entity collision' },
+    { label: 'Active Aggro', value: 'Insane players or players within 3 units' },
+    { label: 'Traits', value: 'Planar Entity Resistance (Planar-enhanced only)\nImmune to freeze / sleep / burn / electric stun\nIgnores terrain and most entity collisions' },
   ]"
 />
 
-#### Spawning and Lurking {#terror-spawn}
+#### Spawning & Stealth {#terror-spawn}
 
 ##### Spawn Conditions {#terror-spawn-conditions}
 
-<p class="archive-rule-summary"><span>Sanity &lt; <strong>50%</strong></span><span>Check every <strong>15–30 seconds</strong></span><span>Base <strong>40%</strong></span><span>Within <strong>15 units</strong> of the player</span><span>At most <strong>1</strong> at a time</span></p>
+<p class="archive-rule-summary"><span>Sanity &lt; <strong>50%</strong></span><span>Rolls every <strong>15–30 s</strong></span><span>Base <strong>40%</strong></span><span>Within <strong>15 units</strong></span><span>Max <strong>1</strong> active</span></p>
 
-While Mangem is alive and below **50%** maximum sanity, a spawn check occurs every 15–30 seconds. Each Mangem can maintain at most 1 Lurking Terror that has not begun dissipating at a time. On a successful roll, it tries to spawn on passable ground within 15 units of the player.
+While Mangem is alive with Sanity below **50%**, a spawn roll runs every 15–30 seconds. Each Mangem maintains at most 1 non-despawning Lurking Terror at a time; on success, it spawns on passable ground within 15 units.
 
-The base spawn chance is **40%**, modified by local [位面能量]: it is higher when [暗影能量] exceeds [月亮能量] (up to 2.5 times), and lower in the reverse case (down to 0.2 times); the final chance is clamped to 5%–95%. If there is no valid location, nothing spawns on that check.
+Base spawn chance is **40%**, scaled by local [位面能量]: higher [暗影能量] than [月亮能量] raises odds (up to 2.5×), while higher lunar lowers them (down to 0.2×), capped within 5%–95%. If no valid spot exists, the spawn skips.
 
-##### Visibility and Enlightenment Zones {#terror-visibility}
+##### Visibility & Lunacy Zones {#terror-visibility}
 
-Outside combat, it wanders near its target rather than always keeping its distance like ordinary nightmare-type shadow creatures. It may pass right beside the player. It is more transparent than ordinary nightmare creatures, becoming harder to notice at higher sanity.
+Out of combat it wanders close to its target without keeping the usual distance of ordinary shadow creatures and may brush past you. It is more translucent than normal shadows, becoming harder to see at higher Sanity.
 
-**Enlightenment does not prevent spawning**: Spawning still checks sanity percentage. Under enlightenment, a Lurking Terror that is not yet targeting you is completely transparent, becoming visible only after targeting you. Being unable to see one therefore does not mean none are nearby.
+**Lunacy does not prevent spawning**: checks still read Sanity percentage. Under Lunacy, a Lurking Terror not yet targeting you is completely invisible until it locks on — seeing nothing does not guarantee none is nearby.
 
-<span class="heimu" title="Behind the scenes">Redesigned around the "lurking" in its name. Even in enlightenment zones, it remains a manifestation of Mangem's inner shadow power.</span>
+<span class="heimu" title="Behind the scenes">Redesigned around the word "lurking" in its name; even in Lunacy zones it manifests the shadow power inside Mangem.</span>
 
-#### Attacks, On-Hit Responses, and Disengaging {#terror-combat}
+#### Combat, Hit Reactions & Disengaging {#terror-combat}
 
 <div class="archive-illustrated">
 
 <MediaCard position="inline" manual
   src="/videos/qfmy_web.webm"
-  caption="A planar-empowered Lurking Terror resumes lurking after attacking a player"
+  caption="Planar-enhanced Lurking Terror slipping back into stealth after striking"
   width="320px" :intrinsic-width="640" :intrinsic-height="360" />
 
 <div class="archive-copy">
 
 ##### When It Attacks {#terror-aggro}
 
-- **Insanity**: Actively searches for and pursues insane players.
-- **Close contact**: Players entering within 3 units may be targeted even if not insane.
-- **Being attacked**: Gains aggro on the attacker and can share that target with nearby nightmare creatures.
+- **Insanity**: actively hunts and chases insane players.
+- **Close proximity**: entering within 3 units can provoke it even while sane.
+- **Provoked**: aggroes attackers and shares targets with nearby shadow creatures.
 
-The Shadow Lord's control effect still influences its willingness to attack.
+Shadow-domination effects such as wearing a `Bone Helm` still affect its willingness to attack (making it harass rather than actively attack).
 
-##### Regular Attacks and On-Hit Counters {#terror-attacks}
+##### Standard Attacks & Hit Reactions {#terror-attacks}
 
-Normally attacks in melee, with a base **1.5-second** interval and **3.5-unit** range. Planar empowerment also adds a forward lunge to melee attacks.
+Uses melee attacks with a **1.5-second** period and **3.5-unit** range; when planar-enhanced, melee attacks also lunge forward.
 
-When hit, if it is not attacking, in a hit reaction, or in a state that prevents attacks, it has a **75%** chance to vanish, relocate, and summon a twin-horn attack. Otherwise, it vanishes, relocates, and reappears. After a regular attack, it has roughly a **1/3** chance to stop and taunt.
+When hit outside an attack or stagger animation, has a **75%** chance to vanish, reposition, and summon shadow twin horns on both sides of the target to clamp inward (like vanilla Lurking Nightmare); otherwise vanishes and reappears nearby. After a standard attack, has roughly a **1/3** chance to pause and taunt.
 
 </div>
 </div>
 
-##### Losing Aggro and Dissipating {#terror-disengage}
+##### Losing Aggro & Despawning {#terror-disengage}
 
-Lurking Terror retains aggro on targets that remain insane. Non-insane players targeted through proximity must create distance: staying within **2.5 units** continually refreshes its disengagement timer. After leaving that range, disengagement usually takes **4 seconds**; recent attacks between the two can extend combat.
+Keeps aggro indefinitely on insane targets. Sane players aggroed by proximity must back off: staying within **2.5 units** refreshes combat; after pulling away it usually drops aggro after **4 seconds**, extended by recent hits.
 
-Once sanity recovers to **50% or above**, the spawning component requests existing Lurking Terrors to dissipate on its next check. Those already fighting first finish handling their current combat and actions before beginning to dissipate. **Restoring sanity does not immediately stop an incoming attack.**
+Once Sanity recovers to **50% or higher**, existing Lurking Terrors begin despawning on the next check; an engaged individual finishes its current action before despawning. **Restoring Sanity does not abort an attack already underway.**
 
-#### Planar Empowerment {#位面状态强化}
+#### Planar Enhancement {#位面状态强化}
 
-Lurking Terror can gain planar empowerment in two ways:
+Lurking Terror enters its planar-enhanced state in two ways:
 
-- **Shadow Rift empowerment**: Gains planar empowerment while an open `Shadow Rift` exists in the current world. When the rift closes, individuals not innately empowered return to normal.
-- **Random empowerment at spawn**: Innately empowered individuals can spawn even without a Shadow Rift. The base chance is 10%, also modified by shadow and lunar energy at the spawn location, up to 30%. Innate empowerment does not disappear when a rift closes.
+- **Shadow Rift empowerment**: gains planar enhancement while a `Shadow Rift` is open in the shard; non-innate individuals revert when the rift closes.
+- **Innate random spawn**: even without a Shadow Rift, can spawn innately enhanced at a 10% base chance scaled by local shadow/lunar energy up to 30%; innate enhancement persists even if rifts close.
 
-Empowerment grants **25 planar damage** and Planar Entity resistance, increases movement speed from 5 to 6.5, adds a melee lunge, and changes drops and sanity rewards for killing it.
+Enhanced individuals gain **25 planar damage**, Planar Entity Resistance, speed increased from 5 to 6.5, lunging melee attacks, and upgraded drops and Sanity rewards.
 
-**During [位面封锁]**: Spawn chance falls to 20% of its normal value, and random empowerment chance at spawn becomes zero. This restriction applies to random empowerment; empowerment from an existing Shadow Rift still depends on the rift's state.
+**During [位面封锁]**: spawn rate drops to 20% of normal and innate planar-spawn chance becomes zero (existing Shadow Rift empowerment still follows rift status).
 
-#### Drops and Sanity Recovery {#terror-loot}
+#### Loot & Sanity Recovery {#terror-loot}
 
-For a normal player kill, rewards depend on the Lurking Terror's state when it dies:
+Settled by the Lurking Terror's state at death on normal player kills:
 
 <ComparisonTable label-id="terror-loot">
 
-| State | Drops | Sanity Restored on Kill |
+| State | Drops | Kill Sanity Reward |
 | :--- | :--- | :--- |
-| Normal | `Nightmare Fuel` ×3; additional independent 50% and 25% chances to drop 1 each | +55 |
-| Planar empowered | `Pure Horror` ×3, with a 50% chance of +1; `Nightmare Fuel` ×2, with a 67% chance of +1 | +66 |
+| Standard | `Nightmare Fuel` ×3; plus independent 50% and 25% chances for 1 more each | +55 |
+| Planar-Enhanced | `Pure Horror` ×3, plus 50% chance for +1; `Nightmare Fuel` ×2, plus 67% chance for +1 | +66 |
 
 </ComparisonTable>
 
-Compared with a vanilla `Lurking Nightmare` in the same state, a normal Lurking Terror drops **1 extra Nightmare Fuel**; a planar-empowered one drops **1 extra Nightmare Fuel and 1 extra Pure Horror**. The sanity reward goes to the attacker who lands the kill, provided they have sanity.
+Compared to vanilla `Lurking Nightmare` in the same state, standard Lurking Terror drops **1 extra Nightmare Fuel**, and planar-enhanced drops **1 extra Nightmare Fuel and 1 extra Pure Horror**. The Sanity reward goes to the killer if they have a Sanity meter.
 
 #### Related Settings {#terror-settings}
 
-"**Taunt & Lurking Terror**" is on by default, with these choices:
+"**Taunt & Lurking Terror**" is enabled by default with three modes:
 
-- **On (Taunt + Nightmare)**: Keeps low-sanity taunting and Lurking Terror spawning.
-- **Nightmare Only**: Keeps Lurking Terror spawning and disables low-sanity taunting.
-- **Disabled**: Disables both mechanics.
+- **On (Taunt + Shadow)**: keeps both low-Sanity Taunt and Lurking Terror spawns.
+- **Shadow Only**: keeps Lurking Terror spawns while disabling low-Sanity Taunt.
+- **Off**: disables both mechanics.
 
-"Low-sanity taunting" here means Mangem's ability to draw aggro from nearby creatures. It is separate from Lurking Terror's taunt animation after attacking.
+"Low-Sanity Taunt" refers to Mangem provoking nearby creatures, distinct from Lurking Terror's post-attack taunt animation.
 
 </section>

@@ -1,28 +1,25 @@
 ### Allied Bounce Targets {#友军跳板}
 
-- [鬼火] only attempts to bounce toward allies when there are **no other attackable hostile targets** nearby.
-- Hitting an allied bounce target deals no damage, provokes no aggro, and does not detonate [魂魄刻印], so it also grants no [闪耀刻印] from detonation.
-- Automatic bounces can search for **all players**, creatures marked as followers or companions, domesticated or hitched creatures, mod [友善随从] and their derivatives, `Abigail`, and `Glommer`; **they do not need to belong to you**, and must be alive.
-- Manual cast target selection, initial aggro, and Ghost Fire hit resolution share the same ally check, which also recognizes allies confirmed by the game and Beefalo with some domestication. Targets qualifying only through these two conditions, without the category markers above, are not necessarily found by automatic bounce searches.
-- This can help prevent Ghost Fire from disappearing for lack of a bounce target when only one hostile creature is present, despite still having bounces remaining.
+- [鬼火] only tries to bounce to an ally when there are **no other attackable hostile targets** nearby and bounces remain.
+- Hitting an allied relay deals no damage, draws no aggro, and does not detonate [魂魄刻印], so it also grants no [闪萤] from detonation.
+- Automatic bounces can relay off living allies including **all players**, followers and companions, tamed or hitched creatures, mod [友善随从] and their derivatives, plus `Abigail` and `Glommer` (**they do not need to belong to you**).
+- Beefalo in domestication and other neutral allies are still protected from friendly fire during manual targeting and Ghost Fire hits, but may not be selected as automatic bounce relays.
+- When only a single hostile creature is present, you can relay through allies to keep expanding the search radius of later bounces.
 
-### Mangelune's Weakness Duration {#芒伊月的虚弱时间}
+### Follower Coordination & Friendly-Fire Protection {#随从协同作战与防误伤}
 
-The weakness period after a [友善的芒伊月] attacks in [近战模式] is reduced by **2 seconds**.
+While this skill is active, coordinated combat protection applies to all your followers and their derivative units (automatically removed if you reset skills or a follower moves to an owner without this skill):
 
-### Faction Coordination {#阵营协调}
+- **No faction infighting**: followers following you no longer attack each other over opposing factions (for example, your `Pigs` will not attack your `Merms` or `Spiders`).
+- **Follower AOE spares allies**: your followers' own area skills no longer harm allies (**excluding** [天基激光] and [月能激光]).
+- **Non-PvP external ally protection**: in non-PvP mode, protects external players, companions, `Abigail`, and other players' followers (note: Guiding Beacon tactical skills only protect the owner, the owner's followers, and duplicates, not other players or their followers).
+- **Mangelune downgrade exemption**: negative effects of [位面实体降格] do not apply to [友善的芒伊月] (melee rage buildup and splash mechanics remain).
 
-- Your followers will not fight one another because of **opposing factions**.
-- For example, a `Pigman` following you will not attack a `Merm` or `Spider` that is also following you.
-- All your followers also gain **shared aggro**. When any follower is attacked, all followers within a certain range acquire the attacker as a target and retaliate.
+### Shadow Synergy & Gestalt Synergy {#位面协调-常驻切换}
 
-### Planar Coordination {#位面协调}
+A living player who has learned this skill can right-click vanilla `Dreadstone` or `Pure Brilliance` directly in inventory or on the ground **without consuming the item** (unlike the legacy version, no longer triggered by eating):
 
-After eating the corresponding material, the buff lasts **8 minutes**.
-
-- Eating `Dreadstone` grants the <DSTIcon icon="shadowaligned"/>**Shadow Faction** buff; eating `Pure Brilliance` grants the <DSTIcon icon="moonaligned"/>**Lunar Faction** buff.
-- +20% damage against the opposing faction and -20% damage taken from the same faction.
-- Applies to the player and **all followers**, including **followers of followers**.
-- Both existing followers and those that join later receive the buff.
-- A follower with its own **faction alignment** cannot receive the **opposing faction's** buff.
-- For example, [友善的荒尹沐], aligned with the <DSTIcon icon="shadowaligned"/>**Shadow Faction**, cannot receive the buff granting <u>**-20% damage taken from the <DSTIcon icon="moonaligned"/>Lunar Faction and +20% damage against the <DSTIcon icon="shadowaligned"/>Shadow Faction**</u>.
+- Right-click `Dreadstone`: grants you and all your followers and their derivative units **permanent** [暗影协同] — damage taken from shadow faction **−10% (0.9×)**, damage dealt to lunar faction **+10% (1.1×)**.
+- Right-click `Pure Brilliance`: grants you and all your followers and their derivative units **permanent** [虚影协同] — damage taken from lunar faction **−10% (0.9×)**, damage dealt to shadow faction **+10% (1.1×)**.
+- **Cancel & switch**: right-click the same crystal again to remove Synergy; right-click the opposing crystal to switch seamlessly.
+- **Follower sync & removal**: automatically covers current and newly joined followers, as well as every tier of followers and derivative units summoned by them; immediately stripped and recalculated if the owner dies, resets skills, or a follower leaves or changes owners. Followers with an innate opposing faction alignment do not gain the opposite faction's Synergy bonuses.

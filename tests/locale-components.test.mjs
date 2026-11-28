@@ -137,7 +137,7 @@ test('approved English noun labels retain separate item and buff destinations in
   const html = await renderToString(app)
   assert.match(html, /Dreadsaw/)
   assert.match(html, /Revved Up/)
-  assert.match(html, /href="\/en\/mechanics\/items.html#def-电锯惊魂"/)
+  assert.match(html, /href="\/en\/mechanics\/equipment.html#def-电锯惊魂"/)
   assert.match(html, /href="\/en\/mechanics\/statuses.html#def-电锯轰鸣"/)
   assert.match(html, /data-term-preview="电锯惊魂"/)
   assert.match(html, /data-term-preview="电锯轰鸣"/)

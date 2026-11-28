@@ -1,11 +1,11 @@
-### Ghost Fire Bounces & Marks {#鬼火弹射与刻印}
+### Ghost Fire Bounces {#鬼火弹射}
 
-- [鬼火] fired by you can **bounce 10 additional times** after its initial hit.
-- Each bounce increases the next flight's speed and targeting range by **+10%** of the initial values: **×1.1, ×1.2, ×1.3…**.
-- After your [鬼火] detonates [魂魄刻印], you gain an equal number of [闪耀刻印] stacks for **10 seconds**.
+- Your own barehanded [鬼火] does not bounce by default (single target); after learning this skill, it can **bounce 10 additional times** after the first hit.
+- Each bounce increases the next flight speed and search range by **+10%** of their initial values: **×1.1, ×1.2, ×1.3…**.
+- Collision checks fit the target's actual physical edge; hitting fully invulnerable targets or Charlie-parried targets will not accidentally detonate [魂魄刻印].
 
-[闪耀刻印] maintaining [电锯轰鸣] stacks is already a base effect and does not require this skill.
+(Unlike the legacy version, detonating [魂魄刻印] to gain equal stacks of [闪萤] lasting **10 seconds** and using [闪萤] to preserve [电锯轰鸣] stacks are now base mechanics and do not require this skill.)
 
 ### Interaction with Highly Flammable and Explosive {#与易燃易爆的联动}
 
-This rank also increases [易燃易爆]'s meat-return chance per roll by **+5 percentage points**; all three ranks in the same branch count separately. See [易燃易爆] for the full corpse's six independent rolls, when the probability is recorded, and freshness.
+This level also adds **+5 percentage points** to each meat-return check of [易燃易爆]; all three levels in this group count separately. See [易燃易爆] for the six checks on a complete corpse, snapshot timing, and freshness.

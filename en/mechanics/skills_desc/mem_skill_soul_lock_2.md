@@ -1,7 +1,7 @@
-### A Single Soul Shock {#单次灵魂震荡}
+### Cumulative Soul Shock {#累计灵魂震荡}
 
-With [技能觉醒] enabled, you must experience **one [灵魂震荡] of at least 126% magnitude** to activate a learned [魂墙(技能)].
+When [技能局内觉醒] is enabled, your cumulative [灵魂震荡] total settled upon revival must reach at least **126%** to activate the learned [魂墙(技能)].
 
-This checks the magnitude of one shock; the accumulated amount of several smaller shocks does not satisfy the challenge. See [灵魂震荡] for triggers and magnitude calculations.
+A single normal death only adds **125%**, which is not enough on its own; you must die normally again before the previous shock fully fades so that "remaining residual + new 125%" (capped at 225%) reaches a combined total `≥ 126%` to complete awakening. See [灵魂震荡] for trigger and magnitude rules.
 
-Learning this skill requires [休养死息二级].
+Prerequisite: [休养死息二级].

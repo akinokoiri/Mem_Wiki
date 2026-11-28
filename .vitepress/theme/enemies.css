@@ -84,14 +84,20 @@
 
 /* Overview directory: each dossier page with its portrait. */
 .archive-enemies .vp-doc .creature-directory { margin: 24px 0 8px; }
-.archive-enemies .vp-doc .creature-directory ul { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.archive-enemies .vp-doc .creature-directory li { position: relative; margin: 0; padding: 14px 16px 14px 92px; min-height: 104px; border: 1px solid var(--ink-line); border-radius: 4px; background: var(--ink-surface); color: var(--ink-secondary); font-size: 14px; line-height: 1.6; }
-.archive-enemies .vp-doc .creature-directory li:hover { border-color: var(--ink-stroke); }
+.archive-enemies .vp-doc .creature-directory ul { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.archive-enemies .vp-doc .creature-directory li { position: relative; margin: 0; padding: 14px 16px 14px 92px; min-height: 98px; border: 1px solid var(--ink-line); border-radius: 4px; background: var(--ink-surface); color: var(--ink-secondary); font-size: 14px; line-height: 1.6; transition: border-color 140ms ease, background-color 140ms ease; }
+.archive-enemies .vp-doc .creature-directory li:hover { border-color: var(--ink-stroke); background: var(--ink-soft); }
 .archive-enemies .vp-doc .creature-directory img { position: absolute; left: 14px; top: 14px; width: 64px; height: 72px; object-fit: contain; }
-.archive-enemies .vp-doc .creature-directory a { display: block; margin-bottom: 4px; color: var(--ink-text); font-size: 20px; font-weight: 800; line-height: 1.3; text-decoration: none; }
+.archive-enemies .vp-doc .creature-directory a { display: block; margin-bottom: 4px; color: var(--ink-text); font-size: 17px; font-weight: 700; line-height: 1.35; text-decoration: none; }
 .archive-enemies .vp-doc .creature-directory a::after { content: ""; position: absolute; inset: 0; }
 .archive-enemies .vp-doc .creature-directory a:focus-visible { outline: none; }
 .archive-enemies .vp-doc .creature-directory li:has(a:focus-visible) { outline: 2px solid var(--ink-link); outline-offset: 2px; }
+@container wiki-content (min-width: 560px) {
+  .archive-enemies .vp-doc .creature-directory ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container wiki-content (min-width: 860px) {
+  .archive-enemies .vp-doc .creature-directory ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 /* Boss phase rail (PhaseRail.vue): health-proportional segments that link to
    each phase and light up while it is being read. */

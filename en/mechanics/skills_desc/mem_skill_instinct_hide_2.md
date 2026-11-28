@@ -1,14 +1,11 @@
 ### Hunting & Concealment {#捕猎与隐蔽}
 
-
-
-- Cumulative hunting success chance **+20 percentage points**; cumulative movement speed in Hunting Stance **+40%**.
-- Attempting a capture from behind the target in Hunting Stance grants an additional **+30 percentage points** to success chance (the final probability is limited to 0–100%).
-- Before an ordinary enemy has targeted you, its chance to ignore you when acquiring a target increases to **60%**; this is the enemy's targeting probability, not your hunting success chance.
-- On landing safely after a jump in Hunting Stance, attempts to capture **the single nearest eligible target within 3 units**, using the normal hunting success chance, without chasing it.
-- The pounce can also capture flying insects such as Butterflies and birds; birds already taking flight to escape, hidden targets, and other ineligible states remain excluded.
-
+- Cumulative hunting success rate **+20 percentage points**; [捕猎姿态] movement speed **+40%**.
+- Attempting a capture from the rear 180° semicircle behind a target in [捕猎姿态] adds another **+30 percentage points**.
+- Ordinary enemies not yet targeting you now have a **60%** chance to overlook you during target searches; this is enemy target-search avoidance, not capture chance.
+- On a safe leap landing in [捕猎姿态], automatically attempts one capture against the **nearest pocketable target within 3 units**, using normal hunting success rate without chasing the target.
+- Leap capture can catch flying insects like butterflies and grounded birds; birds already taking off, hidden targets, and large non-inventory flyers are excluded.
 
 ### Small Animals in Beast Form {#兽化下的小动物}
 
-- Only works in [兽化]; creatures such as `Rabbits` and `Birds` still flee from you in normal form or [怨灵].
+- Applies only to [兽化] outside [怨灵]; in human form or [怨灵], small animals such as `Rabbits` and `Birds` are still startled away.

@@ -29,12 +29,37 @@ export function fontCharacters(root) {
   return sortChars(text)
 }
 
-/* The display face only sets the site name (nav title and home wordmark), so its
-   subset is the site titles in the config plus printable ASCII. */
+/* The display face sets the site name (nav title and home wordmark) plus
+   Second Person meta prompts, so its subset collects config titles, home hero
+   titles, Second Person meta voice text, and printable ASCII. */
 export function displayCharacters(root) {
   const config = readFileSync(resolve(root, '.vitepress/config.mjs'), 'utf8')
   const titles = [...config.matchAll(/\btitle:\s*["']([^"']+)["']/g)].map(match => match[1]).join('')
-  return sortChars(titles + ASCII)
+  const homeTexts = ['index.md', 'en/index.md']
+    .map(file => {
+      try {
+        const src = readFileSync(resolve(root, file), 'utf8')
+        return [...src.matchAll(/<h1\b[^>]*class="[^"]*mem-home-title[^"]*"[^>]*>([\s\S]*?)<\/h1>/g)]
+          .map(match => match[1].replace(/<[^>]*>/g, ''))
+          .join('')
+      } catch {
+        return ''
+      }
+    })
+    .join('')
+  let secondPersonTexts = ''
+  try {
+    const metaSrc = readFileSync(resolve(root, '.vitepress/data/second-person-meta.js'), 'utf8')
+    const metaBlock = metaSrc.split('export const SECOND_PERSON_NODES')[0] || metaSrc
+    secondPersonTexts = unescapeJs(
+      [...metaBlock.matchAll(/(?:zh|en):\s*(?:'([^']*)'|"([^"]*)")/g)]
+        .map(match => match[1] ?? match[2] ?? '')
+        .join('')
+    )
+  } catch {
+    secondPersonTexts = ''
+  }
+  return sortChars(titles + homeTexts + secondPersonTexts + ASCII)
 }
 
 async function subsetFontsource(ctx, { css, id, characters, label, root }) {

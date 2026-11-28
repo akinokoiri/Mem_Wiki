@@ -1,3 +1,5 @@
+import { readdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { nounMap } from './theme/components/icons.js'
 import { checkWikiLinks } from '../scripts/check-links.mjs'
@@ -6,29 +8,27 @@ import { wikiSearchOptions } from './data/wiki-search.js'
 import { skillTitle } from './data/skill-presentation.js'
 import { termDisplayNamesZh } from './data/terms-zh.js'
 import { termTranslations } from './data/terms-en.js'
+import { buildNav, buildSidebar } from './data/site-navigation.js'
 import { wikiFonts } from '../scripts/wiki-fonts.mjs'
 
-const archiveSidebar = [
-  { text: '开始', items: [{ text: '极速上手', link: '/mechanics/quick-start' }] },
-  { text: '资料', items: [
-    { text: '角色机制', link: '/mechanics/core' },
-    { text: '物品与料理', link: '/mechanics/items' },
-    { text: '敌人与随从', link: '/mechanics/enemies', items: [
-      { text: '芒伊月', link: '/mechanics/yue' },
-      { text: '荒尹沐', link: '/mechanics/shadowmem' },
-      { text: '友善随从', link: '/mechanics/followers' }
-    ] },
-    { text: '状态效果', link: '/mechanics/statuses' }
-  ] },
-  { text: '工具与设置', items: [
-    { text: '技能树', link: '/mechanics/skilltree' },
-    { text: '模组设置', link: '/mechanics/settings' }
-  ] }
-]
+const mechanicsDir = fileURLToPath(new URL('../mechanics', import.meta.url))
+const enMechanicsDir = fileURLToPath(new URL('../en/mechanics', import.meta.url))
+const scanMechanicsSlugs = (dir) => new Set(
+  readdirSync(dir)
+    .filter(file => file.endsWith('.md'))
+    .map(file => file.replace(/\.md$/, ''))
+)
+const zhMechanicsPages = scanMechanicsSlugs(mechanicsDir)
+const enMechanicsPages = scanMechanicsSlugs(enMechanicsDir)
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  vite: { plugins: [wikiFonts()] },
+  vite: {
+    plugins: [wikiFonts()],
+    define: {
+      __WIKI_MECHANICS_PAGES__: JSON.stringify([...zhMechanicsPages]),
+    },
+  },
   buildEnd(siteConfig) {
     checkWikiLinks(siteConfig.outDir)
   },
@@ -36,36 +36,10 @@ export default defineConfig({
     root: { label: "中文", lang: "zh-CN", title: "芒伊木 Wiki" },
     en: {
       label: "English", lang: "en-US", title: "Mangem Wiki",
-      description: "Complete guide to the Mangem mod for Don’t Starve Together",
+      description: "Complete guide to the Mangem Reborn: Gospel & Masque mod for Don’t Starve Together",
       themeConfig: {
-        nav: [
-          { text: 'Home', link: '/en/' },
-          { text: 'Quick Start', link: '/en/mechanics/quick-start' },
-          { text: 'Reference', items: [
-            { text: 'Character Mechanics', link: '/en/mechanics/core' },
-            { text: 'Items & Food', link: '/en/mechanics/items' },
-            { text: 'Enemies & Followers', link: '/en/mechanics/enemies' },
-            { text: 'Status Effects', link: '/en/mechanics/statuses' }
-          ] },
-          { text: 'Skill Tree', link: '/en/mechanics/skilltree' }
-        ],
-        sidebar: [
-          { text: 'Start Here', items: [{ text: 'Quick Start', link: '/en/mechanics/quick-start' }] },
-          { text: 'Reference', items: [
-            { text: 'Character Mechanics', link: '/en/mechanics/core' },
-            { text: 'Items & Food', link: '/en/mechanics/items' },
-            { text: 'Enemies & Followers', link: '/en/mechanics/enemies', items: [
-              { text: 'Mangelune', link: '/en/mechanics/yue' },
-              { text: 'Mangmire', link: '/en/mechanics/shadowmem' },
-              { text: 'Friendly Followers', link: '/en/mechanics/followers' }
-            ] },
-            { text: 'Status Effects', link: '/en/mechanics/statuses' }
-          ] },
-          { text: 'Tools & Settings', items: [
-            { text: 'Skill Tree', link: '/en/mechanics/skilltree' },
-            { text: 'Mod Settings', link: '/en/mechanics/settings' }
-          ] }
-        ],
+        nav: buildNav({ english: true, existingPages: enMechanicsPages }),
+        sidebar: buildSidebar({ english: true, existingPages: enMechanicsPages }),
         outline: { label: 'On this page', level: [2, 3] },
         sidebarMenuLabel: 'Menu', returnToTopLabel: 'Back to top',
         darkModeSwitchLabel: 'Appearance', lightModeSwitchTitle: 'Switch to light theme',
@@ -76,7 +50,7 @@ export default defineConfig({
     },
   },
   title: "芒伊木 Wiki",
-  description: "饥荒：联机版 芒伊木模组全效果说明书",
+  description: "饥荒：联机版 芒伊木·重制：福音与假面模组全效果说明书",
   srcExclude: [
     'AGENTS.md',
     'CLAUDE.md',
@@ -90,20 +64,10 @@ export default defineConfig({
     'items/**'
   ],
   themeConfig: {
-    nav: [
-      { text: '首页', link: '/' },
-      { text: '极速上手', link: '/mechanics/quick-start' },
-      { text: '资料', items: [
-        { text: '角色机制', link: '/mechanics/core' },
-        { text: '物品与料理', link: '/mechanics/items' },
-        { text: '敌人与随从', link: '/mechanics/enemies' },
-        { text: '状态效果', link: '/mechanics/statuses' }
-      ] },
-      { text: '技能树', link: '/mechanics/skilltree' }
-    ],
+    nav: buildNav({ english: false, existingPages: zhMechanicsPages }),
 
-    // The sidebar switches pages; section links belong to each page's outline.
-    sidebar: archiveSidebar,
+    // Unified single-source Plan B sidebar (5 groups, max 2 levels).
+    sidebar: buildSidebar({ english: false, existingPages: zhMechanicsPages }),
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/akinokoiri/Mem_Wiki' }
@@ -163,7 +127,9 @@ export default defineConfig({
             // Detail fragments are loaded inside the skill tree. Give search
             // their skill title; extractField routes each section to that tree.
             const title = skillTitle(skill[1])
-            const label = relativePath.startsWith('en/') ? (termTranslations[title] || (termTranslations[title.replace(' · 路径锁', '')] || title.replace(' · 路径锁', '')) + (title.endsWith(' · 路径锁') ? ' · Path lock' : '')) : title
+            const baseTitle = title.replace(/ · (?:路径锁|觉醒条件)$/, '')
+            const isLock = title.endsWith(' · 路径锁') || title.endsWith(' · 觉醒条件')
+            const label = relativePath.startsWith('en/') ? (termTranslations[title] || (termTranslations[baseTitle] || baseTitle) + (isLock ? ' · Path lock' : '')) : title
             return md.render(`# ${label} {#${skill[1]}}\n\n${src}`, env)
           }
           return md.render(src, env)

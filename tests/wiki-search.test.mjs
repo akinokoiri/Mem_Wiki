@@ -45,8 +45,8 @@ test('mixed Chinese and Latin queries retain prefix and typo matching', () => {
 test('skill detail results open the matching skill and section in the unified tree', () => {
   const id = 'mem_skill_soul_lock_3'
   const index = makeSearch([
-    { id: `/mechanics/skills_desc/${id}.html#${id}`, title: '四象离魂 · 路径锁', text: '' },
-    { id: `/mechanics/skills_desc/${id}.html#灵魂池峰值`, title: '灵魂池峰值', titles: ['四象离魂 · 路径锁'], text: '需要灵魂池达到 150 点。' },
+    { id: `/mechanics/skills_desc/${id}.html#${id}`, title: '四象离魂 · 觉醒条件', text: '' },
+    { id: `/mechanics/skills_desc/${id}.html#灵魂池峰值`, title: '灵魂池峰值', titles: ['四象离魂 · 觉醒条件'], text: '需要灵魂池达到 150 点。' },
     { id: '/mechanics/shadowmem.html#shadow-soul-echo', title: '灵魂回声', text: '鬼火生成影子。' },
   ])
   const result = index.search('峰值').at(0)

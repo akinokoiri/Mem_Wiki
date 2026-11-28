@@ -1,266 +1,219 @@
 ---
 pageClass: ink-archive archive-settings
-title: Mod Settings
-description: Difficulty presets, every configuration option, defaults and input ranges for the Mangem mod, plus Boss enhancement demonstrations and mechanic interactions.
-outline: [2, 4]
+title: Server Settings
+description: "Mangem world configuration (modinfo.lua: 10 collapsible groups, 62 options), difficulty presets, two input methods, and demos of all 7 boss enhancements."
+outline: [2, 3]
 prev:
-  text: Skill Tree
-  link: /en/mechanics/skilltree
+  text: Interface, Keys & Guide
+  link: /en/mechanics/interface
 next: false
 ---
 
-<div class="archive-eyebrow">Mod Settings <span>Customization & Balance</span></div>
+# Server Settings {#五、-模组设置}
 
-# Mod Settings {#五、-模组设置}
+<SectionRail :items="[
+  { id: '基础设置', label: 'Basic & Presets' },
+  { id: 'common-switches', label: 'Common Switches' },
+  { id: 'stats-and-beast', label: 'Stats & Beast' },
+  { id: '灵魂与刻印', label: 'Soul & Head Out' },
+  { id: 'death-penalties', label: 'Death & Penalties' },
+  { id: 'boss-强化设置', label: 'Boss Settings' },
+  { id: '随从相关', label: 'Followers & Names' }
+]" />
 
-Under **World Selection → Mod Settings**, you can adjust Mangem's mechanics, values, display, and controls. All configurable options are listed below in their in-game groups. The **defaults** in the tables are the base configuration before manual changes; selecting another difficulty preset changes some of these options.
+Under **Create / Edit World → Mods → Configure**, the host tunes world-shared mechanics, numbers, and boss enhancements. Tables below follow the exact order of `modinfo.lua`'s **10 groups and 62 options**.
 
-<nav class="archive-index" aria-label="Settings categories">
+::: info Local UI, Audio & Keybind Settings Moved In-Game
+Jump habit, Safe Jump, Soul floating numbers, Buff panel and timer format, Dreadsaw/Beast audio, and all 6 skill keybindings have moved out of server configuration. Adjust them locally anytime under **`ESC → Options → Mangem Mod Settings`**; see [Interface, Keys & Guide](/en/mechanics/interface#in-game-settings).
+:::
 
-- [Basic Settings](#基础设置) Difficulty presets, language, and jump controls
-- [Interface & Sound](#界面显示与音效) Floating numbers, status panel, and sounds
-- [Mechanics & Balance](#模组设置补充) Base stats, Beast Form, Soul, and skills
-- [Boss Settings](#boss-强化设置) Parasitism cooldown, stats, and enhancement demonstrations
-- [Follower Settings](#随从相关) Names, Health, cooldowns, and summoning costs
-- [Head Out](#机制结算设置) Upkeep costs and body attack calculations
-
-</nav>
-
-## Changing Settings & Entering Values {#修改方式与数值输入}
+## Collapsible Groups, Input Methods & Preset Inheritance {#config-rules}
 
 <div class="archive-rules">
 
-- **Keybindings** After entering the game, scroll to the bottom of `ESC → Options → Controls` to change them. The “Keybindings” mod setting is only a pointer to that menu.
-- **Custom values and names** Click the relevant value or name in the world's mod settings to enter it. If you only see “World Settings,” return to the world selection screen to make the change.
-- **Ranges and precision** The listed ranges are the limits accepted by the manual input fields, inclusive of both endpoints. Options marked “integer” are rounded to the nearest whole number; other values generally retain two decimal places, while Soul Mark Health Constant retains three. Presets may use values outside the manual input ranges.
-- **Ratios and probabilities** Enter decimals: for example, `0.2` means 20% and `1` means 100%. A multiplier of `1` retains the original rate. Time units are seconds or days, as specified for each option.
-- **Custom names** Names cannot be empty; no more than 10 Chinese characters is recommended. Names apply to all players. Non-Chinese and mixed-language names are also subject to the input field's length limit.
+- **10 collapsible groups** click any group header on the client config screen to expand or collapse, with a live counter of modified items on the right. **Basic Settings** and **Common Switches** expand by default while the other 8 start collapsed; web hosting panels display them flat automatically.
+- **Two input methods (42 options)** 36 numeric options and 6 custom-name options support both input methods — the client screen accepts free typed values within bounds (automatically adjusting out-of-range inputs), while cloud/Pterodactyl web panels offer 5–7 preset dropdown steps (custom names on panels require editing `modoverrides.lua` directly).
+- **Ranges & precision** options marked "integer" round to whole numbers; others allow up to two decimal places, while `Soul Mark Health Factor` allows three. Ratios and probabilities use decimals (`0.2` = 20%).
+- **Automatic difficulty-preset inheritance** when Difficulty Preset is Casual, Normal, Default, or Hard (not Custom), unmodified preset-controlled options on web panels automatically inherit the chosen preset table on the server; literal per-option values take over only when set to Custom or individually edited.
 
 </div>
 
-<p class="archive-table-note">On narrow screens, scroll tables horizontally to see defaults and complete descriptions.</p>
+<p class="archive-table-note">On narrow screens, scroll tables horizontally to view input ranges, defaults, and full notes.</p>
 
-## Basic Settings {#基础设置}
+## 1. Basic Settings {#基础设置}
+
+Expanded by default. Covers difficulty preset, language, dialogue style, and the in-game settings pointer (5 options).
 
 <ComparisonTable label-id="基础设置">
 
-| Setting | Options | Default | Effect & Notes |
+| Option (Config Key) | Choices | Default | Notes |
 | :--- | :--- | :--- | :--- |
-| Difficulty Preset | Casual / Normal / Default / Hard / Custom | Default | Adjusts mechanics and values together, with individual fine-tuning available afterward. See [Preset Details](#难度预设) below. |
-| Language | Auto / Simplified Chinese / English | Auto | Auto follows the game client's language. |
-| Taunt Style | Normal / Meme | Normal | Changes the lines used for automatic low-Sanity [嘲讽]; “Taunt & Lurking Terror” controls whether taunting is enabled. |
-| Speech Style | Old (Classic) / New (Complete) | New (Complete) | Selects the character's item inspection text. The new version includes more complete custom inspection lines. |
-| [Beast Form] Combat Mode | Classic / Modern | Classic | Changes unarmed Beast Form attack range, player hold-F timing, and automatic body attack timing. Both modes retain a 7-frame recovery-cancel cooldown. Reload the world to apply; see the [timing comparison](/en/mechanics/core#beast-combat). |
-| [兽化状态] Jump Habit | Off (Shift Key) / On (Adaptive) | On (Adaptive) | Determines whether [跳跃] follows the cursor or movement direction. See [Jump Controls & Protection](#跳跃操作与保护) below. |
-| Safe Jump | Strict / Safe Landing / Off | Strict | Controls out-of-range handling and landing protection for cursor-directed jumps; all three modes retain the maximum jump distance. |
-| Mask Parasitism Fix | Off / On | On | Attempts to clear lingering parasitism flags and AI control after being killed by a masked creature, such as uncontrolled movement after revival or abnormal repeat parasitism. |
+| **Difficulty Preset** (`preset`) | Casual / Normal / Default / Hard / Custom | Default | Batch-switches balance profiles; see [Difficulty Presets](#难度预设) below. |
+| **Language** (`language`) | Auto / Simplified Chinese / English | Auto | Auto follows the game client's language. |
+| **Taunt Style** (`taunt_style`) | Normal / Meme | Normal | Changes low-Sanity auto-[嘲讽] dialogue flavor; toggle the mechanic under "Taunt & Lurking Terror" below. |
+| **Dialogue Style** (`speech_style`) | Legacy (Classic) / New (Full) | **New (Full)** | Chooses inspection dialogue bank; New (Full) is now default. |
+| **UI, Audio & Keys** (`MEM_ZhanWeiFu`) | Adjust in-game (placeholder) | `0` | Reminder pointing players to `ESC → Options → Mangem Mod Settings` after joining the world. |
 
 </ComparisonTable>
 
 ### Difficulty Presets {#难度预设}
 
-**“Normal” and “Default” are different presets.** When a preset is selected, options it does not specify inherit the values in the “Default” preset; only options absent from both keep their current values. Manually changing **an option covered by the presets** marks the preset as “Custom,” including numeric inputs, toggles, and selection changes (such as combat mode or Skill Awakening mode). Changing an option outside preset management does not cause this switch. Selecting a preset again reapplies all the settings it covers.
+**"Normal" and "Default" are two different presets.** Any preset-controlled option not listed uses the Default preset value; editing any preset-controlled option switches the preset to Custom. `Soul Mark Health Factor` affects both players and enemies and stays fixed at `0.02` across all presets.
 
 <ComparisonTable label-id="难度预设">
 
-| Preset | Beast Form Combat Mode | Main Differences |
-| :--- | :--- | :--- |
-| Casual | Modern | Reduces form-switching penalties and uses half supplementary collar materials; disables in-game skill awakening, low-Sanity taunting, and Lurking Terror spawning, while improving follower survival and endurance. |
-| Normal | Modern | Reduces some penalties relative to Default and uses half supplementary collar materials; retains in-game skill awakening and Lurking Terror spawning, but disables low-Sanity taunting. |
-| Default | Classic | Restores the base balance values for the options covered by the preset: retains in-game awakening, taunting, and Lurking Terror, and disables the Boss special enhancements covered by the preset. |
-| Hard | Classic | Increases some penalties, uses double supplementary collar materials and strict skill awakening, and enables Anti-Rollback Penalty; raises some Boss parameters and enables Orbital Deployment (25%), Moonscorched Earth, Ghost Fire Overflow (50%), Cognitive Blockade, and In Lockstep. It does not enable every enhancement. |
-| Custom | Current individual setting | Indicates manually adjusted settings; it is not an additional fixed difficulty. |
+| Preset | Beast Mode | Stat Caps (HP/San/Hun/Soul) | Penalties, Rift & Recipes | Awakening, Taunt & Rollback | Key Boss & Follower Changes |
+| :--- | :---: | :---: | :--- | :--- | :--- |
+| **Casual** (`casual`) | Modern | `150 / 200 / 200 / 500` | Beast/collar penalty `0%`; Rift `10%`; Death Return CD `0`; Lv.III recipe `0.5×`; Orbit/Head Out `0.25/s` | Awakening off; Taunt & Lurking Terror off; Anti-rollback off | Both bosses recovery `0.5×`; both followers `2000` HP, CD/cost `0.5×`, melee `960s`, Mangmire follower full planar def (`3`); Body AOE cap `10` |
+| **Normal** (`normal`) | Modern | `100 / 175 / 175 / 300` | Beast/collar penalty `10%`; Rift `15%`; Death Return CD `1800s`; Lv.III recipe `0.5×` | Awakening on; Shadow Only (Lurking Terror); Anti-rollback off | Both bosses recovery `0.75×`; both followers CD/cost `0.75×`, Mangelune melee `960s`, Mangmire follower Planar Entity Resistance (`2`); Body AOE cap `5` |
+| **Default** (`default`) | Classic | `75 / 200 / 150 / 150` | Beast/collar penalty `20%`; Rift `25%`; Death Return CD `3360s`; Lv.III recipe `1.0×` | Awakening on; Taunt + Lurking Terror on; Anti-rollback off | Standard baseline values; all 7 special boss enhancements off |
+| **Hard** (`hard`) | Classic | `75 / 125 / 150 / 150` | Beast/collar penalty `30%`; Hunger `2.25×`; Rift `25%`; Death Return CD `9600s`; Lv.III recipe `2.0×`; Orbit/Head Out `1.0/s` | **Strict** awakening; Taunt + Lurking Terror on; Anti-rollback **on** | Mangelune `2000` HP / recovery `1.2×` / Wartime Reinforcements `25%` / **Lunar Scorched Earth**; Mangmire recovery `1.5×` / Soul Dissipation `50%` / **Invisible Presence** / **Always in Sync**; Body: Durability / Soul Drain set to Extra |
+| **Custom** (`custom`) | Per option | Per option | Per option | Per option | Strictly uses manual values with no preset inheritance |
 
 </ComparisonTable>
 
-**Soul Mark Health Constant is not changed by difficulty presets and remains at its default of 0.02.** This constant affects damage from detonators such as both Bosses and friendly followers, so simply raising or lowering it does not consistently mean harder or easier gameplay. It can still be customized separately.
+## 2. Common Switches {#common-switches}
 
-### Jump Controls & Protection {#跳跃操作与保护}
+<span id="模组设置补充" class="dst-anchor"></span>
 
-With “Jump Habit” on, jumping while stationary follows the cursor, while jumping in motion follows your movement direction. With it off, use **Shift + Jump** to switch to cursor-directed jumping. You can also bind a dedicated cursor-jump key in the game's control settings.
+Expanded by default (8 options). Covers passive healing, collar swapping, awakening, anti-rollback, repair mode, recipe scaling, and vanilla mask-parasite fixes.
 
-“Safe Jump” applies both to the cursor-directed jumps above and to the dedicated cursor-jump key:
+<ComparisonTable label-id="common-switches">
+
+| Option (Config Key) | Choices | Default | Notes |
+| :--- | :--- | :--- | :--- |
+| **Out-of-Combat Soul Healing** (`mem_soul_passive_regen`) | Off / On | On | Allows spending [灵魂值] to heal out of combat when not blocked by [灵魂震荡]. |
+| **Safe Collar Swap** (`SAFE_COLLAR_SWAP`) | Trigger penalties / Exempt penalties | Exempt penalties | Swapping [封印项圈] directly with another collar skips collar-removal HP loss and stagger (manual unequip still follows Collar Penalty). |
+| **In-Game Skill Awakening** (`mem_skill_challenge`) | Off (`0`) / On (`1`) / Strict (`2`) | On (`1`) | Controls whether skills marked `[Sealed]` require in-game challenges and when progress counts; see below. |
+| **Taunt & Lurking Terror** (`mem_taunt_mode`) | Off (`2`) / Shadow Only (`1`, Lurking Terror) / On (`0`) | On (`0`) | Controls low-Sanity [嘲讽] and [潜伏恐惧] spawns separately without affecting vanilla shadow creatures. |
+| **Anti-Rollback Penalty** (`mem_anti_rollback`) | Off / On | Off | Detects rolling back to dodge normal deaths, tracked separately per world save; see below. |
+| **Repair Tool: Reverse Cursed** (`mem_repair_mode`) | Gambler's (`old`) / Reverse Cursed (`new`) | Reverse Cursed | Switches [芒式·修补] success/cost rules (lower durability = higher odds vs. higher durability = higher odds); see [Repair Simulator](/en/mechanics/items#修补模拟器). |
+| **Equipment Recipes** (`mem_recipe_difficulty`) | Easy (`0.5×`) / Default (`1.0×`) / Hard (`2.0×`) | Default (`1.0×`) | Scales only extra exploration materials for Seal Collar Lv.III - Lunar ([月项圈]) and Seal Collar Lv.III - Shadow ([暗项圈]) (prerequisite collar is always 1; Lv.I/II unaffected). See [Seal Collar Recipes](/en/mechanics/equipment#等级与制作配方). |
+| **Mask Parasite Logic Fix** (`mem_fix_parasite_logic`) | Off / On | On | Cleans up leftover parasite tags and abnormal AI left after dying to and reviving from vanilla masked creatures. |
+
+</ComparisonTable>
+
+### In-Game Skill Awakening {#技能局内觉醒}
 
 <div class="archive-rules">
 
-- **Strict** Rejects the jump if the cursor is beyond maximum jump range or the landing point is ocean/void.
-- **Safe Landing** If the cursor is out of range, jumps as far as possible in that direction; rejects the jump if the actual landing point is ocean/void.
-- **Off** Still limits out-of-range jumps to the maximum distance, but allows ocean/void landings, which may cause drowning or falling.
+- **Off (`0`)** learned skills take effect immediately with no challenge required.
+- **On (`1`)** skills marked `[Sealed]` require completing their challenge, and progress can be banked before learning the skill.
+- **Strict (`2`)** progress starts recording only after learning the skill.
 
 </div>
 
-See [跳跃] for form requirements and distance calculations.
+See [Skill Tree](/en/mechanics/skilltree#def-技能局内觉醒) for all awakening challenges and `/mem` progress commands.
 
-## Interface & Sound {#界面显示与音效}
+### [#反回档惩罚]Anti-Rollback Penalty {#反回档惩罚}
 
-Corresponds to the in-game “Interface” group.
+**Off** by default. When enabled, tracks only Mangem's normal deaths (voluntary [灵魂出窍] is exempt), tracked separately per world save so different saves never collide; does not trigger during the first 2 days of a world or on rollbacks exceeding 2 days. Trigger odds:
 
-<ComparisonTable label-id="界面显示与音效">
+- **5%**: grants [再一次的机会];
+- **45.5%**: inflicts **100%** total [灵魂震荡];
+- **49.5%**: inflicts **150%** total [灵魂震荡].
 
-| Setting | Options | Default | Effect & Notes |
-| :--- | :--- | :--- | :--- |
-| Soul Damage Text | Off / On | On | Displays floating numbers when [灵魂值] changes. |
-| Buff Panel | Off / On | On | Displays a status-monitoring panel containing only buffs and debuffs added by this mod. |
-| Buff Timer Format | Smart (Min/Sec) / Seconds (120s) / Detailed (2m 5s) | Smart (Min/Sec) | Changes the Buff Panel's countdown format; requires Buff Panel to be enabled. |
-| [电锯轰鸣] Sound | Off / On | On | Controls the chainsaw sound of [电锯惊魂] while [电锯轰鸣] is active. |
-| [兽化状态] Attack Sound | Off / On | Off | Plays a tearing sound when a Beast Form attack hits. |
+New penalties stack with unrecovered shock (each of Health, Sanity, and Soul loses at most 75% of its cap); [魂墙(技能)] only speeds recovery and does not block it.
 
-</ComparisonTable>
+## 3. Stats & 4. Beast Form {#stats-and-beast}
 
-## Mechanics & Balance {#模组设置补充}
+Both groups start collapsed on the config screen.
 
-### Base Stats {#基础属性}
-
-These are the character's base maximums. Changes from skills, states, and equipment are calculated separately.
+### 3. Stats {#_3-属性-4-项}
 
 <ComparisonTable label-id="基础属性">
 
-| Setting | Input Range | Default | Effect & Notes |
-| :--- | :--- | :--- | :--- |
-| Max Health | 1–999, integer | 75 | Character's base maximum [生命值]. |
-| Max Sanity | 1–999, integer | 200 | Character's base maximum [精神值]. |
-| Max Hunger | 1–999, integer | 150 | Character's base maximum [饱食度]. |
-| Max Soul | 1–999, integer | 150 | Character's base maximum [灵魂值]. |
+| Option (Config Key) | Input Range (Panel Steps) | Default | Notes |
+| :--- | :--- | :---: | :--- |
+| **Max Health** (`health_max`) | `1–999` int (`50/75/100/150/200/300`) | `75` | Character base [生命值] cap. |
+| **Max Sanity** (`sanity_max`) | `1–999` int (`100/125/150/175/200/250`) | `200` | Character base Sanity cap. |
+| **Max Hunger** (`hunger_max`) | `1–999` int (`100/125/150/175/200/250`) | `150` | Character base [饱食度] cap. |
+| **Max Soul** (`soul_max`) | `1–999` int (`100/150/200/300/400/500`) | `150` | Character base [灵魂值] cap. |
 
 </ComparisonTable>
 
-### Beast Form & Collars {#兽化与项圈}
+### 4. Beast Form {#_4-兽化-5-项}
 
 <ComparisonTable label-id="兽化与项圈">
 
-| Setting | Options or Input Range | Default | Effect & Notes |
-| :--- | :--- | :--- | :--- |
-| Beast Form Penalty | 0–0.99 | 0.2 (20%) | Deducts Hunger on entering [兽化] and Sanity on leaving it, based on the corresponding maximum; the exit penalty is also affected by the collar's suppression effect. |
-| Beast Form Unarmed Damage | 1–999 | 30 | Base damage of unarmed Beast Form attacks. |
-| Beast Form Damage Reduction | 0–0.99 | 0.65 (65%) | Beast Form's innate direct damage reduction ratio; also affects most ongoing Health-drain effects. |
-| Beast Form Hunger Rate | 0–10 | ×2 | Hunger drain multiplier in Beast Form; 0 disables this drain. |
-| Safe Collar Swap | Trigger Penalty / Bypass Penalty | Bypass Penalty | Directly replacing a worn [封印项圈] with another collar can bypass the Health loss and transformation delay caused by removing it. |
-| Collar Unequip Penalty | 0–0.99 | 0.2 (20%) | Fraction of maximum Health lost when removing the collar and entering [怨灵]. Setting it to 0 still triggers the transformation delay. |
+| Option (Config Key) | Choices / Range (Panel Steps) | Default | Notes |
+| :--- | :--- | :---: | :--- |
+| **[兽化状态] Combat Mode** (`mem_beast_combat_mode`) | Classic (`classic`) / Modern (`modern`) | Classic | Affects Beast unarmed range and cadence (requires world reload): Classic `2.5` range, hold-F `12`f, body `8`f; Modern `2.0` range, hold-F `9`f, body `12`f; walk-cancel CD is `7`f in both. See [Attack Cadence](/en/mechanics/core#beast-combat). |
+| **[兽化状态] Penalty** (`MEM_BEAST_PENALTY`) | `0–0.99` (`0%/5%/10%/15%/20%/30%`) | `0.2` (20%) | Max-stat share spent entering (Hunger) and leaving (Sanity; wearing a Seal Collar reduces the exit cost). |
+| **[兽化状态] Unarmed Damage** (`MEM_BEAST_DMG`) | `1–999` (`20/25/30/34/40/49`) | `30` | Base unarmed damage in Beast Form (fast attack speed amplifies small tweaks). |
+| **[兽化状态] Damage Reduction** (`MEM_BEAST_DEF`) | `0–0.99` (`50%–85%`) | `0.65` (65%) | Innate damage reduction in Beast Form (calculated separately from armor), also mitigating most DOT effects. |
+| **[兽化状态] Hunger Rate** (`MEM_BEAST_HUNGER_RATE`) | `0–10` (`1×–3×`) | `2.0` (×2) | Natural hunger drain multiplier in Beast Form; `0` disables natural drain. |
 
 </ComparisonTable>
 
-“Safe Collar Swap” applies to **direct replacement**; “Collar Unequip Penalty” applies to **removing a collar**. They control different situations. See [兽化], [怨灵], and [封印项圈] for form switching and basic mechanics.
+## 5. Soul Skills (Including Head Out) {#灵魂与刻印}
 
-### Soul & Marks {#灵魂与刻印}
+<span id="机制结算设置" class="dst-anchor"></span><span id="分头行动" class="dst-anchor"></span>
+
+Collapsed by default (10 options). Covers Ghost Fire, Soulfire Orbit, Dreadsaw Mark Mode, Head Out upkeep, and detached body hit resolution.
 
 <ComparisonTable label-id="灵魂与刻印">
 
-| Setting | Options or Input Range | Default | Effect & Notes |
-| :--- | :--- | :--- | :--- |
-| Soul-Fueled Healing | Off / On | On | Allows [灵魂值] to be spent to restore Health while out of combat and unaffected by disabling effects such as [灵魂震荡]. |
-| [鬼火] Cast Cost | 0.01–100 | 5 | Soul spent to cast Ghost Fire unarmed. |
-| Ghost Fire Damage | 1–100 | 10 | Affects allied, hostile, and [四象离魂] Ghost Fire; the special Ghost Fire of [友善的芒伊月] deals 2 times this value. |
-| Soulfire Orbit Drain Rate ([四象离魂]) | 0–50, up to two decimal places | 0.5 | [灵魂值] spent per second to maintain the skill; 0 disables the ongoing drain. |
-| Soulfire Orbit Collision Cost ([四象离魂]) | 0–50, up to two decimal places | 0.5 | [灵魂值] spent each time Ghost Fire collides with a target; during [分头行动]/[意识转移], the two rings check hits separately and each hit costs half this amount. |
-| Chainsaw Mark Cost | 0.01–999 | 3 | Soul spent to apply [魂魄刻印] with each attack in [刻印形态]; also affects Soul refunded by mark-detonation kills and [闪耀刻印]. |
-| Soul Mark Soul Constant | 0.01–1 | 0.2 (20%) | If the detonator has a Soul system, base damage is “detonator's missing Soul × constant × stacks.” |
-| Soul Mark Health Constant | 0.001–1, three decimal places | 0.02 (2%) | If the detonator has no Soul system, base damage is “detonator's missing Health × constant × stacks”; unaffected by difficulty presets. |
+| Option (Config Key) | Choices / Range (Panel Steps) | Default | Notes |
+| :--- | :--- | :---: | :--- |
+| **Cast [鬼火] Cost** (`GHOST_FIRE_COST`) | `0.01–100` (`1/2/3/5/8/10`) | `5` | Soul spent casting [鬼火] barehanded. |
+| **Ghost Fire Damage** (`GHOST_FIRE_DMG`) | `1–100` (`5/10/15/20/25/30`) | `10` | Applies to friendly, hostile, and [四象离魂] Ghost Fires; [友善的芒伊月] special Ghost Fire uses `×2` base. |
+| **Soulfire Orbit Drain / s** (`SXLH_DRAIN_RATE`) | `0–50` (`0–2`) | `0.5` | Soul drained per second while [四象离魂] is active; `0` disables continuous drain. |
+| **Soulfire Orbit Hit Cost** (`SXLH_COLLISION_COST`) | `0–50` (`0–2`) | `0.5` | Base Soul spent per orbiting Ghost Fire hit; during [分头行动] / [身体力行], both rings check separately at half cost per hit. |
+| **Dreadsaw Mark Mode Cost** (`mem_dj_soul_cost`) | `0.01–999` (`1–10`) | `3` | Soul spent per hit in [刻印形态] to apply [魂魄刻印]; also scales kill and [闪萤] refunds. |
+| **Soul Mark Soul Factor** (`MARK_SOUL_CONSTANT`) | `0.01–1` (`0.05–0.5`) | `0.2` (20%) | Base detonation damage for Soul users: `missing Soul × factor × stacks`. |
+| **Soul Mark Health Factor** (`MARK_HEALTH_CONSTANT`) | `0.001–1` three decimals (`0.01–0.1`) | `0.02` (2%) | Base detonation damage for non-Soul users: `missing HP × factor × stacks`; applies to [荒尹沐] and followers alike and stays fixed across presets. |
+| **Head Out Drain / s** (`SPLIT_DRAIN_RATE`) | `0–50` (`0–2`) | `0.5` | Soul drained per second during [分头行动] or [身体力行] (Casual `0.25` / Hard `1.0`); `0` disables drain. |
+| **Body: Effect Target Cap** (`mem_gjr_aoe_limit`) | `1–15` int (`1/2/3/5/10/15`) | `1` | Caps how many targets per detached-body AOE attack trigger bonus effects (lifesteal, marks, combo) without capping splash damage itself. |
+| **Body: Durability / Soul Drain** (`mem_gjr_aoe_durability_drain`) | Flat (1 per swing) / Extra (per hit) | Flat (1 per swing) | Whether body AOE swings spend 1 weapon durability/Soul flat or once per effect-triggered target (bounded by the cap above). |
 
 </ComparisonTable>
 
-The two [四象离魂] costs above change with the preset: both are **0.25** on Casual, **0.5** on Normal and Default, and **1** on Hard.
+## 6. Death & Penalties {#death-penalties}
 
-The relevant constant depends on the **detonator**, not the marked target. Units such as [荒尹沐], [友善的荒尹沐], and [友善的芒伊月] use the Health constant, so changing it affects the corresponding damage on both sides. See [魂魄刻印] and [闪耀刻印] for stack bonuses, on-kill recovery, and upgrade rules.
+Collapsed by default (3 options). Controls Death Return cooldown, Soul Rift per death, and collar removal cost.
 
-### Survival, Equipment & Skills {#生存、装备与技能}
+<ComparisonTable label-id="death-penalties">
 
-<ComparisonTable label-id="生存、装备与技能">
-
-| Setting | Options or Input Range | Default | Effect & Notes |
-| :--- | :--- | :--- | :--- |
-| Death Return Cooldown | 0–99999 seconds, integer | 3360 seconds (7 days) | Cooldown after using [死亡回归]. |
-| Equipment Recipe Difficulty | Easy (half) / Default (standard) / Hard (double) | Default (standard) | Scales only supplementary exploration materials for third-tier [暗项圈] / [月项圈]; the prerequisite always costs 1 collar. Lv1 and Lv2 are unchanged. |
-| In-Game Skill Awakening | Off / On / Strict | On | Determines whether sealed skills require in-world challenges and when progress begins to accumulate. See [Awakening Modes](#技能局内觉醒). |
-| Taunt & Lurking Terror | Disabled / Nightmare Only / Both Enabled | Both Enabled | Separately controls low-Sanity [嘲讽] and [潜伏恐惧] spawning; see below. |
-| Anti-Rollback Penalty | Off / On | Off | Detects attempts to avoid death by rolling back; only affects Mangem. See [Triggers & Outcomes](#def-反回档惩罚). |
-| Repair Tool: Reverse Cursed Technique | Gambler's Repair / Reverse Cursed Technique | Reverse Cursed Technique | Changes the success chance and cost calculations of [芒式修补工具]; see below. |
+| Option (Config Key) | Input Range (Panel Steps) | Default | Notes |
+| :--- | :--- | :---: | :--- |
+| **Death Return Cooldown** (`revive_cd`) | `0–99999` s int (`0 / 2 / 3.75 / 7 / 10 / 20 days`) | `3360` s (7 days) | Personal cooldown after using [死亡回归]. |
+| **Death Soul Rift** (`SOUL_RIFT_PER_DEATH`) | `0–0.75` (`0%–25%`) | `0.25` (25%) | Max-Soul loss added per death (Casual `10%` / Normal `15%` / Default & Hard `25%`), capped at `75%`; [魂墙(技能)] exemption unchanged. |
+| **Collar Penalty** (`MEM_xq_health`) | `0–0.99` (`0%–30%`) | `0.2` (20%) | Max-HP share deducted when removing [封印项圈] to enter [怨灵]; `0` removes HP loss while keeping the stagger. |
 
 </ComparisonTable>
 
-#### In-Game Skill Awakening {#技能局内觉醒}
-
-<div class="archive-rules">
-
-- **Off** Learned skills take effect immediately, without completing in-world awakening challenges.
-- **On** Some [封印技能] only take effect after their corresponding challenges are completed.
-- **Strict** A skill must be learned before progress toward its challenge begins to accumulate.
-
-</div>
-
-See [技能觉醒] for specific awakening conditions. The Wiki skill-tree simulator only checks prerequisites and points, not challenge progress in your world.
-
-#### Taunt & Lurking Terror {#嘲讽与潜伏恐惧}
-
-<div class="archive-rules">
-
-- **Disabled** Disables low-Sanity taunting and Lurking Terror spawning.
-- **Nightmare Only** Disables low-Sanity taunting while retaining Lurking Terror spawning.
-- **Both Enabled** Retains both mechanics.
-
-</div>
-
-“Nightmare” in this setting refers to [潜伏恐惧], not every vanilla shadow creature. See [嘲讽] and [潜伏恐惧] for their respective triggers.
-
-#### [#反回档惩罚]Anti-Rollback Penalty {#反回档惩罚}
-
-**Off** by default. When enabled, normal deaths are recorded; rolling back to before a recorded death triggers a check. [灵魂出窍] does not count as a normal death. The beginner protection period is exempt, and rolling back more than 2 days does not trigger the penalty.
-
-| Chance | Result |
-| :--- | :--- |
-| **5%** | Grants [再一次的机会] |
-| **45.5%** | Applies a total of 100% [灵魂震荡] |
-| **49.5%** | Applies a total of 150% [灵魂震荡] |
-
-New penalties accumulate with any unrecovered portion, subject to each stat's cap; [魂墙(技能)] only speeds recovery and does not grant immunity.
-
-#### The Repair Tool's Two Modes {#修补工具的两种模式}
-
-In **Gambler's Repair** mode, success chance equals the target's remaining durability percentage, with a fixed tool durability cost; failure reduces Sanity and spawns hostile shadow creatures. In **Reverse Cursed Technique** mode, success chance equals the target's damaged percentage, so more damaged items are easier to repair. The tool's own durability and Soul also increase or decrease based on the target's condition.
-
-See [芒式修补工具] for complete calculations and interactive examples.
-
-## Boss Settings {#boss-强化设置}
+## 7. Mangelune Boss & 8. Mangmire Boss {#boss-强化设置}
 
 <div class="section-lead">
 
-These settings adjust Bosses created by [位面寄生]. Special enhancements can change attacks, units on the battlefield, and warnings. All seven enhancements are off by default (probability options are 0).
+Both groups start collapsed, tuned for solo vanilla / Uncompromising Mode play — scale up for multiplayer or high-power modpacks. All 7 special boss enhancements default to off (`0` for probabilities).
 
 </div>
 
-<ComparisonTable label-id="boss-强化设置">
-
-| Setting | Input Range | Default | Effect & Notes |
-| :--- | :--- | :--- | :--- |
-| Boss Cooldown Time | 1–999 days, integer | 10 days | Cooldown before the next parasitism event after a successful infestation. Lunar and shadow parasitism share [位面封锁], with separate timers on the surface and in caves; unsuccessful parasitism does not start the cooldown. |
-
-</ComparisonTable>
-
-During Planar Lockdown, Lurking Terror spawn chance and random planar enhancements are also affected. See [位面封锁].
-
-### <DSTIcon icon="yue" />Mangelune {#芒伊月}
+### 7. <DSTIcon icon="yue" />Mangelune Boss {#芒伊月}
 
 <ComparisonTable label-id="芒伊月">
 
-| Setting | Options or Input Range | Default | Effect & Notes |
-| :--- | :--- | :--- | :--- |
-| Mangelune: Custom Name | Custom text | Mangelune | Changes [芒伊月]'s name for all players. |
-| Mangelune: Max Health | 100–50000, integer | 1000 | Boss maximum Health. |
-| Mangelune: Healing | 0.01–10 | ×1 | Changes the healing multiplier and also affects sleep duration; higher values mean more healing and shorter sleep. |
-| Mangelune: Orbital Deployment | 0–1 | 0 (0%) | Chance for laser support to additionally trigger [启迪陷阱空袭]. |
-| Mangelune: Total War | Off / On | Off | Enhances multi-player targeting, melee area attacks, and Glassmail fragments. |
-| Mangelune: Moonscorched Earth | Off / On | Off | Orbital Lasers leave damage-over-time and sleep zones, and sweep warning arrows are removed. |
+| Option (Config Key) | Choices / Range (Panel Steps) | Default | Notes |
+| :--- | :--- | :---: | :--- |
+| **Boss Respawn Cooldown** (`BOSS_COOLDOWN_TIME`) | `1–999` days int (`3/5/10/15/20/30 days`) | `10` days | [位面封锁] cooldown after spawning a parasitic boss, shared across Lunar/Shadow and tracked separately for Forest and Caves; failed parasitism triggers no cooldown. |
+| **Mangelune: Max Health** (`YUE_HEALTH`) | `100–50000` int (`1000–10000`) | `1000` | Boss maximum Health. |
+| **Mangelune: Recovery** (`YUE_REGEN_MULTIPLIER`) | `0.01–10` (`0.25×–2×`) | `1` (×1) | Scales healing per arriving [修复型虚影] (`6% × mult`); unlike the legacy version, transition and near-death durations stay fixed and no longer scale with this multiplier. |
+| **Mangelune: Wartime Reinforcements** (`WARTIME_REINFORCEMENTS`) | `0–1` (`0%–100%`) | `0` (0%) | Chance after laser strikes to call meteor strikes ([启迪袭击阵列]) and drop [常规型敌意虚影·耀斑] (scales with nearby players). |
+| **Mangelune: Total War** (`AREA_LOCK_ENABLED`) | Off / On | Off | Lets ranged attacks and Lunar Lasers lock all players in range, turns melee attacks into AOE arcs, and enhances [月光龙鳞甲·碎晶] shard replenishment speed and retention on hit in multiplayer. |
+| **Mangelune: Lunar Scorched Earth** (`BEAM_BURN_SETTING`) | Off / On | Off | Boss [天基激光] lays **45-second** lunar energy tiles along sweeps and hides sweep warning arrows. |
+| **Orbital Laser: Base Damage** (`TENKI_BEAM_DAMAGE`) | `1–9999` int (`50/75/100/150/200/300/500`) | `100` | **Uniformly scales** boss and player follower tactical/token [天基激光] base damage; halved for players, Mangmire, Mangelune, and both friendly followers (default `50`), and halved again in Caves. |
 
 </ComparisonTable>
 
-At the default healing multiplier, the hand-rubbing cooldown restores **10 Health per second**, and the “Undying Shadow” sleeps for **30 seconds**. At a multiplier of 2, these become 20 Health per second and 15 seconds. See [芒伊月] for the full encounter.
-
 <ShowcaseBlock video="/videos/66hl_web.webm">
 
-#### Orbital Deployment {#_66号令}
+#### Wartime Reinforcements {#_66号令}
 
-Raising the probability allows [芒伊月]'s laser support to additionally trigger [启迪陷阱空袭]. The number of players participating in combat affects reinforcement numbers. The finishing laser at the end of the near-death phase does not trigger it.
+When raised, [芒伊月]'s laser strikes can follow up with meteor strikes ([启迪袭击阵列]), dropping [常规型敌意虚影·耀斑] scaled by nearby player count; inactive during the near-death phase.
 
-See [Mangelune: Orbital Deployment](/en/mechanics/yue#moon-order-66) for triggers, player counting, and exceptions.
+See [Mangelune: Wartime Reinforcements](/en/mechanics/yue#moon-order-66) for trigger rules and player scaling.
 
 </ShowcaseBlock>
 
@@ -268,143 +221,115 @@ See [Mangelune: Orbital Deployment](/en/mechanics/yue#moon-order-66) for trigger
 
 #### Total War {#全面战争}
 
-Enhances [芒伊月]'s multi-player attacks, including multi-target Gestalt Fields and laser targeting, melee area attacks, and enhanced Glassmail fragments.
+Strengthens [芒伊月]'s attacks against multiple players, adding multi-target Gestalt Fields and lasers, AOE melee swings, and upgraded [月光龙鳞甲·碎晶] shard volleys.
 
-See [Mangelune: Total War](/en/mechanics/yue#moon-total-war) for target caps, hit rules, and equipment changes for each attack.
+See [Mangelune: Total War](/en/mechanics/yue#moon-total-war) for target caps and armor rules.
 
 </ShowcaseBlock>
 
 <ShowcaseBlock video="/videos/zyjt_web.webm">
 
-#### Moonscorched Earth {#灼夷焦土}
+#### Lunar Scorched Earth {#灼夷焦土}
 
-When enabled, [芒伊月]'s [天基激光] leaves damage-over-time and sleep zones. **The original path remains dangerous after the laser has passed.** The warning arrows showing the sweep direction are also disabled.
+Boss [芒伊月]'s [天基激光] lays **45-second** lunar energy tiles along sweeps (25 Lunar Burn DPS and drowsiness slow, halved in Caves) and hides sweep warning arrows.
 
-Player-summoned lasers do not leave scorched tiles, but their warning arrows are also disabled. See [Mangelune: Moonscorched Earth](/en/mechanics/yue#moon-scorched-earth) for duration and affected targets.
+Player follower lasers never leave lunar energy tiles. See [Mangelune: Lunar Scorched Earth](/en/mechanics/yue#moon-scorched-earth) for exact rules and exemptions.
 
 </ShowcaseBlock>
 
-### <DSTIcon icon="shadowmem" />Mangmire {#荒尹沐}
+### 8. <DSTIcon icon="shadowmem" />Mangmire Boss {#荒尹沐}
 
 <ComparisonTable label-id="荒尹沐">
 
-| Setting | Options or Input Range | Default | Effect & Notes |
-| :--- | :--- | :--- | :--- |
-| Mangmire: Name | Custom text | Mangmire | Changes [荒尹沐]'s name; the name splits when the head and body separate. |
-| Mangmire: Max Health | 100–50000, integer | 1000 | Boss maximum Health; a higher maximum may also increase mark detonation damage after Health is lost. |
-| Erimgnam: Max Health | 10–10000, integer | 250 | Maximum Health of hostile [沐尹荒]. |
-| Mangmire: Healing | 0.01–10 | ×1 | Scales P1 out-of-combat healing, P2 continuous healing, and healing from [编织梦魇] self-destruction. |
-| Mangmire: Soul Echo | 0–1 | 0 (0%) | Chance to create an additional independently acting shadow when Ghost Fire hits an enemy target. |
-| Mangmire: Ghost Fire Overflow | 0–1 | 0 (0%) | Chance for a qualifying incoming hit to trigger extra Ghost Fire toward allies. |
-| Mangmire: Cognitive Blockade | Off / On | Off | At high Sanity, Erimgnam and Woven Nightmare also become untargetable. |
-| Mangmire: In Lockstep | Off / On | Off | The P2 body can still command additional shadows to replicate its moves. |
+| Option (Config Key) | Choices / Range (Panel Steps) | Default | Notes |
+| :--- | :--- | :---: | :--- |
+| **Mangmire: Max Health** (`SHADOWMEM_HEALTH`) | `100–50000` int (`500–3000`) | `1000` | Boss max HP; **large increases are not recommended**, as higher missing HP amplifies her [魂魄刻印] planar detonation bursts. |
+| **Mangmire: Erimgnam Max Health** (`MINION_HEALTH`) | `10–10000` int (`150–1000`) | `250` | Hostile [沐尹荒] max HP (also scales their missing-HP mark detonation damage). |
+| **Mangmire: Recovery** (`SHADOWMEM_REGEN_MULTIPLIER`) | `0.01–10` (`0.5×–5×`) | `1` (×1) | Scales P1 out-of-combat regen, P2 passive heal, [编织梦魇] sacrifice heal, and mark-kill healing. |
+| **Mangmire: Soul Echo** (`SHADOWMEM_REUNION_CHANCE`) | `0–1` (`0%–100%`) | `0` (0%) | Chance to spawn an autonomous P2 [沐尹荒] beside a hostile target hit by Mangmire's Ghost Fires. |
+| **Mangmire: Soul Dissipation** (`SHADOWMEM_SOUL_DISSIPATION_CHANCE`) | `0–1` (`0%–100%`) | `0` (0%) | Chance on eligible hits (`≥ 10` single-hit damage) to fire an extra relay [鬼火] to an ally. |
+| **Mangmire: Invisible Presence** (`SHADOWMEM_INVISIBLE_PRESENCE`) | Off / On | Off | Sane players (neither insane, wearing Nightmare Amulet, nor in Lunacy) already see P2 [沐尹荒] and [编织梦魇] as invisible; enabling this also prevents clicking, F-targeting, and force-attacking. |
+| **Mangmire: Always in Sync** (`MEM_SHADOWMEM_ALWAYS_SYNC`) | Off / On | Off | During P2 head-body separation, the headless body continues commanding 2 stationary shadows that echo its attacks. |
 
 </ComparisonTable>
-
-Increasing the main body's or shadows' maximum Health increases the amount of Health they can lose. When these units detonate [魂魄刻印], its base damage uses the **detonator's missing Health**. Health adjustments may therefore also change their offensive threat. See [Mangmire: Soul Mastery](/en/mechanics/shadowmem#特殊机制-灵魂驾驭) for these interactions.
-
-At a healing multiplier of 1, P1 restores **5%** of maximum Health every 5 seconds out of combat, P2 restores **5 Health per second**, and each Woven Nightmare self-destruction heals **50 Health**. All three scale with the healing multiplier.
 
 <ShowcaseBlock reverse video="/videos/lhhs_web.webm">
 
 #### Soul Echo {#灵魂回声}
 
-When Ghost Fire from [荒尹沐]'s side hits an enemy target such as a player, it has the configured chance to spawn **1 [沐尹荒]** near the target. This shadow acts independently of normal formation commands.
+Whenever [荒尹沐]'s Ghost Fires hit players or hostile targets, rolls to spawn **1 autonomous P2 [沐尹荒]** nearby; absorbed or parried Ghost Fires do not trigger this.
 
-The effect does not trigger when Ghost Fire hits and is absorbed by an ally on Mangmire's side. See [Mangmire: Soul Echo](/en/mechanics/shadowmem#shadow-soul-echo) for tracking and ranged-counter hit rules.
+See [Mangmire: Soul Echo](/en/mechanics/shadowmem#shadow-soul-echo) for exact rules and exceptions.
 
 </ShowcaseBlock>
 
 <ShowcaseBlock video="/videos/yhys_web.webm">
 
-#### Ghost Fire Overflow {#幽火溢散}
+#### Soul Dissipation {#幽火溢散}
 
-When [荒尹沐]'s main form, P2 head, body, or P2 shadows take a qualifying hit, they have the configured chance to fire extra [鬼火] toward allies that can receive it.
+Whenever [荒尹沐]'s main body, P2 head, body, or P2 shadows take `≥ 10` single-hit damage from a player or direct follower, rolls to launch an extra relay [鬼火] to an eligible ally (untargetable Phase One shadows excluded).
 
-With “Soul Echo” also enabled, extra Ghost Fire from incoming hits may create further shadows if it then hits a player. **Extra Ghost Fire and shadow spawning must still satisfy their own conditions separately.** See [Mangmire: Combat Settings](/en/mechanics/shadowmem#shadow-settings) for damage thresholds, cooldowns, and exceptions.
+See [Mangmire: Optional Combat Settings](/en/mechanics/shadowmem#shadow-settings) for thresholds and cooldowns.
 
 </ShowcaseBlock>
 
 <ShowcaseBlock reverse video="/videos/rzzd_web.webm">
 
-#### Cognitive Blockade {#认知遮断}
+#### Invisible Presence {#认知遮断}
 
-When enabled, [沐尹荒] and [编织梦魇] also become **untargetable** at high Sanity, while remaining able to fight. When disabled, high Sanity only affects their visual visibility.
+When off, sane players (neither insane, wearing Nightmare Amulet, nor in Lunacy) cannot see P2 [沐尹荒] and [编织梦魇] but can still force-attack them; when enabled, sane players **cannot click, F-target, or Ctrl+F force-attack them**, requiring low Sanity, Nightmare Amulet, or Lunacy to engage.
 
-See [沐尹荒] for shadow invulnerability and targeting rules in each phase, and [编织梦魇] for its targeting and healing rules.
+See [Mangmire: Optional Combat Settings](/en/mechanics/shadowmem#shadow-settings).
 
 </ShowcaseBlock>
 
 <ShowcaseBlock video="/videos/rysx_web.webm">
 
-#### In Lockstep {#如影随形}
+#### Always in Sync {#如影随形}
 
-When enabled, after [荒尹沐]'s head and body separate in P2, the body can still command **2 additional shadows** to replicate its moves. These shadows do not act independently and differ from the encircling shadows summoned by the head.
+During [荒尹沐]'s P2 head-body split, the headless body retains **2 stationary shadows** echoing its attacks alongside the head's encircling shadows.
 
-While dodging the body's moves, you must also watch the positions of the replicating shadows. See [Mangmire: Combat Settings](/en/mechanics/shadowmem#shadow-settings) for phase roles and shadow rules.
+See [Mangmire: Optional Combat Settings](/en/mechanics/shadowmem#shadow-settings).
 
 </ShowcaseBlock>
 
-## Follower Settings {#随从相关}
+## 9. Followers & 10. Custom Names {#随从相关}
 
-These parameters apply separately to [友善的芒伊月], [友善的荒尹沐], and their derived units. Boss Health, healing, and special enhancements should not be directly applied to friendly followers. See [Soul & Marks](#灵魂与刻印) above for shared Ghost Fire damage and mark constants.
+Both groups start collapsed. Boss-specific options do not directly apply to friendly followers; shared Ghost Fire damage, Orbital Laser damage, and Soul Mark factors are in their groups above.
 
-### Friendly Mangelune {#友善的芒伊月}
+### 9. Followers {#友善的芒伊月}
 
-<ComparisonTable label-id="友善的芒伊月">
+<span id="友善的荒尹沐" class="dst-anchor"></span>
 
-| Setting | Input Range | Default | Effect & Notes |
-| :--- | :--- | :--- | :--- |
-| Luna Ally: Name | Custom text | Friendly Mangelune | Changes the follower's name globally. |
-| Luna Ally: Bond Name | Custom text | Radiant Will | Changes the name of [光辉意志] globally. |
-| Luna Ally: Max Health | 100–50000, integer | 1000 | Follower maximum Health. |
-| Luna Ally: Cooldown Scale | 0.01–10 | ×1 | Radial-menu skill cooldown multiplier; for example, 0.5 halves cooldowns and 2 doubles them. |
-| Luna Ally: Melee Duration | 1–99999 seconds, integer | 480 seconds (1 day) | Melee duration with a Glass Cutter; a Brightshade Sword lasts 2 times as long. The weapon is destroyed when the time expires. |
+<ComparisonTable label-id="随从相关">
 
-</ComparisonTable>
-
-See [友善的芒伊月] for radial commands, attack modes, and maintenance.
-
-### Friendly Mangmire {#友善的荒尹沐}
-
-<ComparisonTable label-id="友善的荒尹沐">
-
-| Setting | Options or Input Range | Default | Effect & Notes |
-| :--- | :--- | :--- | :--- |
-| Shadow Ally: Name | Custom text | Friendly Mangmire | Changes the follower's name globally; the name splits when the head and body separate. |
-| Shadow Ally: Bond Name | Custom text | Pioneer Will | Changes the name of [先驱意志] globally. |
-| Shadow Ally: Max Health | 100–50000, integer | 1000 | Maximum Health of the follower's main form. |
-| Shadow Minion: Max Health | 10–10000, integer | 250 | Friendly shadow maximum Health. |
-| Shadow Ally: Summon Cost | 0.01–10 | ×1 | Multiplier for Soul spent summoning shadows/bodies and Soul refunds. Summoning no longer consumes hand-item durability. |
-| Shadow Ally: Planar Resist | No Bonus / Planar Defense (+10) / Planar Entity / Both Bonuses | No Bonus | Grants [友善的荒尹沐] and its derived units planar defense, the planar-entity damage reduction formula, or both. |
+| Option (Config Key) | Choices / Range (Panel Steps) | Default | Notes |
+| :--- | :--- | :---: | :--- |
+| **Friendly Mangelune: Max Health** (`YUE_PET_HEALTH`) | `100–50000` int (`600–5000`) | `1000` | [友善的芒伊月] max Health. |
+| **Friendly Mangelune: Recharge Time** (`YUE_PET_CD`) | `0.01–10` (`0.25×–2×`) | `1` (×1) | Cooldown multiplier across both standard wheel orders and Enlightened Crown [引导信标] tactics. |
+| **Friendly Mangelune: Combat Duration** (`YUE_PET_P2_TIME`) | `1–99999` s int (`2/4/8/12/16/24 min`) | `480` s (8 min) | Glass Cutter melee duration (Brightshade Sword is 2×); destroys weapon on expiry. |
+| **Friendly Mangmire: Max Health** (`SHADOW_PET_HEALTH`) | `100–50000` int (`500–5000`) | `1000` | [友善的荒尹沐] main body max Health. |
+| **Friendly Erimgnam: Max Health** (`SHADOW_PET_MINION_HEALTH`) | `10–10000` int (`100–2000`) | `250` | [友善的沐尹荒] max Health. |
+| **Friendly Mangmire: Summon Cost** (`SHADOW_PET_COST`) | `0.01–10` (`0.25×–2×`) | `1` (×1) | Scales Soul costs and refunds across standard shadows, Head Out, and Sage four-shadow summoning; unlike the legacy version, summoning does not consume held-item durability. |
+| **Friendly Mangmire: Planar Defense** (`shadowmem_planar_buff`) | None (`0`) / +10 Planar Def (`1`) / Planar Entity Resistance (`2`) / Both (`3`) | None (`0`) | Grants planar defense and/or Planar Entity Resistance to [友善的荒尹沐] and her derivatives. |
 
 </ComparisonTable>
 
-See [暗影负载] for summoning cost calculations, and [友善的荒尹沐] for work, combat, and skill inheritance.
+See [Friendly Mangelune & Beacon](/en/mechanics/yue-pet) and [Friendly Mangmire & Soul Chessmaster](/en/mechanics/shadowmem-pet) for full command wheels and advanced tactics.
 
-## Head Out {#机制结算设置}
+### 10. Custom Names {#custom-names}
 
-This group controls upkeep costs for [分头行动] and [意识转移], and the body's attack calculations during [分头行动]. Friendly follower summoning costs have a separate option in the preceding group.
+Name overrides apply globally to all players on the server: the client input box caps at **30 bytes** (~10 CJK characters); editing `modoverrides.lua` directly on panels keeps up to **150 bytes** (~50 CJK characters), automatically truncating any excess.
 
-<ComparisonTable label-id="机制结算设置">
+<ComparisonTable label-id="custom-names">
 
-| Setting | Options or Input Range | Default | Effect & Notes |
-| :--- | :--- | :--- | :--- |
-| Head Out Drain Rate | 0–50, up to two decimal places; recommended 0.1–2 | 0.5 | [灵魂值] spent per second during [分头行动] or [意识转移]; 0 disables ongoing drain. |
-| Decoupled Body: Effect Limit | 1–15, integer | 1 | Limits how many targets receive additional effects from a single area attack; does not limit the area damage itself. |
-| Body: Durability/Soul Cost | Once Per Attack (1 cost) / Extra Per Target (on hit) | Once Per Attack (1 cost) | Determines whether an area attack pays its cost once, or pays more for each target receiving an effect; subject to the effect limit. |
+| Option (Config Key) | Default | Notes |
+| :--- | :---: | :--- |
+| **Mangelune: Custom Name** (`custom_yue_name`) | `Mangelune` | Globally renames hostile [芒伊月]. |
+| **Mangmire: Custom Name** (`custom_shadowmem_name`) | `Mangmire` | Globally renames hostile [荒尹沐]; automatically splits into head and body names on head-body separation and mirroring (for non-CJK names, camelCase, spaces, hyphens, or middle dots are recommended). |
+| **Friendly Mangelune: Custom Name** (`custom_yue_pet_name`) | `Friendly Mangelune` | Globally renames [友善的芒伊月]. |
+| **Friendly Mangelune: Custom Token Name** (`custom_yue_bond_name`) | `Radiant Will` | Globally renames [光辉意志]. |
+| **Friendly Mangmire: Custom Name** (`custom_shadowmem_pet_name`) | `Friendly Mangmire` | Globally renames [友善的荒尹沐]; also splits automatically during Head Out. |
+| **Friendly Mangmire: Custom Token Name** (`custom_shadowmem_bond_name`) | `Pioneer Will` | Globally renames [先驱意志]. |
 
 </ComparisonTable>
-
-### Body: Effect Limit {#身体-特效上限}
-
-Affects multi-target calculations for [怨灵] combat healing, [电锯惊魂]'s [刻印形态] and [电锯轰鸣], and similar effects. The default limit is **1**, so these additional effects apply only to the main target.
-
-**Example**: With the limit set to 4, an attack hitting 10 units can apply [魂魄刻印] or the corresponding combo effects to at most 4 of them. The remaining targets can still take area damage.
-
-### Body: Durability/Soul Cost {#身体-耐久-灵魂损耗}
-
-- **Once Per Attack (1 cost)**: Deducts weapon durability/Soul **1 time**, regardless of the number of targets hit, while still allowing effects on multiple targets up to the limit.
-- **Extra Per Target (on hit)**: Increases costs according to the number of targets receiving effects. For example, with a limit of 4 and 10 units hit, costs and effects apply at most **4 times**.
-
-“Once” here means the single-use cost of the weapon and form involved. **It does not mean every situation costs only 1 Soul.** When the effect limit is 1, both modes charge only once.

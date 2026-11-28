@@ -17,8 +17,8 @@ test('approved names retain separate canonical identities', () => {
 })
 test('Courage summary retains five percent of current progress in both languages', () => {
   const zh = AWAKENING.mem_skill_soul_lock_1
-  assert.match(zh, /当前总进度乘以 0\.05，保留 5%，损失 95%/)
-  assert.match(uiTranslations[zh], /current total progress by 0\.05, retaining 5% and losing 95%/)
+  assert.match(zh, /当前进度会损失 95%（仅保留 5%）/)
+  assert.match(uiTranslations[zh], /loses 95% of current progress \(retaining 5%\)/)
 })
 test('all seven path locks use the linked skill name convention', () => {
   for (const id of Object.keys(LOCK_RULES)) {

@@ -30,10 +30,10 @@ test('unknown terms and ordinary official numeric attributes keep their existing
 
 test('all player-visible registry states have a preview and a detail anchor', () => {
   const states = [
-    '月光灼烧', '完美复活', '灵魂震荡', '魂魄刻印', '位面实体降格',
-    '死亡回归冷却', '灵魂裂痕', '闪耀刻印', '芒伊月近战模式', '兽化身躯',
-    '怨灵身躯', '分头行动状态', '三个灵魂', '位面封锁', '轨道增援', '食物中毒',
-    '花期未至', '体温恒定', '暗影臣民', '强壮搬运',
+    '月光灼烧', '月夷焦土', '完美复活', '灵魂震荡', '魂魄刻印', '位面实体降格',
+    '死亡回归冷却', '灵魂裂痕', '闪萤', '芒伊月近战模式', '兽化状态',
+    '怨灵状态', '分头行动状态', '三个灵魂', '位面封锁', '轨道增援', '食物中毒',
+    '花期未至', '彼世的光芒冷却', '体温恒定', '理智反转', '强壮搬运',
     '暗影协同', '虚影协同', '电锯轰鸣', '工作高效'
   ]
   const page = readFileSync(new URL('../mechanics/statuses.md', import.meta.url), 'utf8')
@@ -48,7 +48,7 @@ test('all player-visible registry states have a preview and a detail anchor', ()
 })
 
 test('chainsaw marking mode and soul resource retain their operation guides', () => {
-  assert.equal(getTermPreview('刻印形态').href, '/mechanics/items.html#def-刻印形态')
+  assert.equal(getTermPreview('刻印形态').href, '/mechanics/equipment.html#def-刻印形态')
   assert.equal(getTermPreview('灵魂值').href, '/mechanics/core.html#def-灵魂值系统')
 })
 
@@ -58,7 +58,7 @@ test('registered mod nouns have summaries instead of falling back to a native ti
     .filter(([term]) => !getTermPreview(term))
     .map(([term]) => term)
   assert.deepEqual(missing, [])
-  assert.match(getTermPreview('凉拌脑花').description, /暗影臣民/)
+  assert.match(getTermPreview('凉拌脑花').description, /理智反转/)
   assert.equal(getTermPreview('凉拌脑花').href, '/mechanics/items.html#def-凉拌脑花')
   assert.match(getTermPreview('芒伊月').description, /月亮位面寄生/)
   assert.equal(getTermPreview('芒伊月').href, '/mechanics/yue.html#def-芒伊月')

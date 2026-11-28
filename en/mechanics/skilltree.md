@@ -4,21 +4,21 @@ pageClass: ink-archive skilltree-page
 ---
 # Skill Tree {#技能树}
 
-This is the dedicated in-depth skill-tree simulator for the Mangem mod. Allocate skill points freely and preview the mechanics and effects of different builds.
+This is the dedicated interactive skill-tree simulator for the Mangem Reborn: Gospel & Masque mod. Allocate skill points freely and preview each build's mechanics, awakening conditions, and detailed notes.
 
-The page lets you simulate learning sealed skills: you can allocate points as long as the prerequisites are met and enough Insight remains. **It does not check awakening progress in your world.** The 7 path locks on the tree represent prerequisites and do not cost skill points themselves; whether a skill takes effect in the game still depends on its awakening conditions or the relevant settings.
+The page lets you simulate learning skills marked `[Sealed]`: you can allocate points as long as the prerequisites are met and enough Insight remains. **It does not check awakening progress in your world.** The 7 awakening condition nodes on the tree represent prerequisites and do not cost skill points themselves; whether a skill takes effect in the game still depends on its awakening conditions or the relevant settings.
 
 <details class="skill-awakening-guide">
-<summary>Sealed Skills & Awakening Rules</summary>
+<summary>[Sealed] Skills & Awakening Rules</summary>
 
 > [!WARNING]Sealed<DSTIcon icon="mod"/>
-> [#技能觉醒]Some skills in Mangem's skill tree are marked `【Sealed】`.
-> - Learning these skills alone has no effect. You must **meet specific conditions** to activate learned **[封印技能]** (*adjustable in settings*).
-> - Inspect the **lock** before a skill to see whether it is a **sealed skill**.
-> - When **[技能觉醒]** is disabled in settings, the `lock` no longer shows `【Sealed】`. Learning these skills makes them take effect immediately.
-> - In the game, press `/` and enter `mem` to check progress for skills **you have learned but not yet awakened**.
-> - You can also enter `/mem skill name or pinyin initials` to check progress for a **specific skill**.
-> - For example, enter `/mem 彼世的光芒` or `/mem bsdgm` to check its current unlocking progress (**Courage**).
+> [#技能局内觉醒]<span id="def-技能觉醒" class="dst-anchor"></span>Some skills in Mangem's skill tree are marked `[Sealed]`.
+> - Learning these skills alone has no effect; you must meet specific conditions to activate them (*adjustable in Server Settings*).
+> - Inspect the lock icon before a skill to see whether it is marked `[Sealed]`.
+> - When [技能局内觉醒] is disabled in Server Settings, the `lock` no longer shows `[Sealed]`, and learning these skills makes them take effect immediately.
+> - In the game, press `/` and enter **`mem`** to check progress for skills you have learned but not yet awakened.
+> - You can also enter **`/mem skill name or pinyin initials`** to check progress for a specific skill.
+> - For example, enter **`/mem 彼世的光芒`** or **`/mem bsdgm`** to check its current unlocking progress (Courage).
 > - Progress is preserved after changing characters at the `Celestial Portal` or resetting skill points.
 
 </details>
@@ -115,9 +115,9 @@ onUnmounted(() => window.removeEventListener('hashchange', syncHash))
         <div class="skill-picker">
           <label for="skill-picker">Find by name</label>
           <select id="skill-picker" :value="currentSkillId || ''" @change="simulatorRef.selectNode($event.target.value)">
-            <option value="" :selected="!currentSkillId" disabled>Choose a skill or path lock</option>
+            <option value="" :selected="!currentSkillId" disabled>Choose a skill or awakening condition</option>
             <optgroup label="Skills"><option v-for="node in skills" :key="node.id" :value="node.id">{{ t(node.title) }}</option></optgroup>
-            <optgroup label="Path Locks"><option v-for="node in locks" :key="node.id" :value="node.id">{{ t(skillTitle(node.id)) }}</option></optgroup>
+            <optgroup label="Awakening Conditions"><option v-for="node in locks" :key="node.id" :value="node.id">{{ t(skillTitle(node.id)) }}</option></optgroup>
           </select>
         </div>
       </template>

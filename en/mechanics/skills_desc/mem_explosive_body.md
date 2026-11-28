@@ -4,14 +4,14 @@
 
 ### Throwing Limbs {#肢体投掷}
 
-Hold [芒芒的肢体] on the cursor and perform <DSTIcon icon="key"/><u>Toss</u> to use it as a bomb: it deals **80 damage** to targets within **2.5 units** and sets them on fire. Both raw and cooked limbs work; setting a limb on fire does not make it explode.
+Hold a limb (Mangem's Head, Body, Arm, or Leg) on the cursor and perform <DSTIcon icon="key"/><u>Toss</u> to use it as a bomb: it deals **80 damage** to targets within **2.5 units** and sets them on fire. Both raw and cooked limbs work; setting a limb on fire does not make it explode.
 
 ### Materials Returned after Explosions {#爆炸后的材料返还}
 
-| Exploding Object | Morsel Rolls | Bone Shard Roll |
+| Exploding Object | Morsel Rolls | Bone Shards Roll |
 | --- | --- | --- |
 | Limb | 1 roll; returns 1 Morsel on success | None |
-| Complete corpse | 6 independent limb meat-return rolls, potentially returning 0–6 Morsels in total | A separate fixed 25% chance to return 1 Bone Shard |
+| Complete corpse | 6 independent limb meat-return rolls, potentially returning 0–6 Morsels in total | A separate fixed 25% chance to return 1 Bone Shards |
 
 The base chance to return a Morsel is **25%**. Each **individual rank** learned in the following four skill groups adds **5 percentage points**:
 
@@ -30,7 +30,7 @@ The base chance to return a Morsel is **25%**. Each **individual rank** learned 
 
 </div>
 
-The maximum is **85%**. This is the chance for each roll; the 6 rolls for a complete corpse are independent and do not guarantee a fixed quantity. The 25% Bone Shard chance is unaffected by these skill bonuses.
+The maximum is **85%**. This is the chance for each roll; the 6 rolls for a complete corpse are independent and do not guarantee a fixed quantity. The 25% Bone Shards chance is unaffected by these skill bonuses.
 
 Returned Morsels have **random freshness from 10%–33%**. Returned materials scatter outward when the explosion occurs.
 

@@ -1,7 +1,7 @@
 ### Revival & Teleportation {#复活与传送}
 
-- Reviving at [芒芒的坟墓] preserves the grave and starts a **1-day revival cooldown**.
+- Reviving from [芒芒的坟墓] preserves the grave and puts it on a **1-day revival cooldown**.
 - Resting in [狐狸的凶宅] restores `Sanity` normally.
-- Reviving from [芒芒的尸体] leaves a [归途之花], a **single-use** teleport anchor that withers after use. The cooldown for creating a new flower is **1 day**.
+- Reviving from [芒芒的尸体] leaves behind a [归途之花], which serves as a **single-use** teleport anchor and withers after use. Creating a new bloom has a **1-day** personal cooldown (shown on the status bar as [花期未至]).
 
-Ghost map teleportation is already a base ability and no longer requires this skill; immunity to [灵魂裂痕] is now provided by [魂墙(技能)].
+(Unlike the legacy version, ghost map teleportation is now a base ability and no longer requires this skill; [灵魂裂痕] immunity is now provided by [魂墙(技能)].)
