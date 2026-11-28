@@ -40,9 +40,9 @@ export const PLAN_B_SIDEBAR_GROUPS = [
     en: 'Followers & Allies',
     items: [
       { slug: 'followers', zh: '友善随从总览', en: 'Followers Overview' },
-      { slug: 'yue-pet', zh: '友善芒伊月与引导信标', en: 'Friendly Mangelune & Beacon' },
+      { slug: 'yue-pet', zh: '友善芒伊月与引导信标', en: 'Friendly Mangelune & Guidance Beacon' },
       { slug: 'shadowmem-pet', zh: '友善荒尹沐与魂魄棋手', en: 'Friendly Mangmire & Soul Chessmaster' },
-      { slug: 'symbionts', zh: '共生亮茄与替身面具', en: 'Symbiotic Brightshade & Understudy Mask' },
+      { slug: 'symbionts', zh: '共生亮茄与替身面具', en: "Symbiotic Brightshade & Understudy's Masque" },
     ],
   },
   {

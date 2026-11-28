@@ -5,17 +5,31 @@ import { useWikiLocale } from '../../data/locale.js'
 const { t } = useWikiLocale()
 
 // Formula-transparent growth & health-prep calculator for Sage's Masque (mem_sage_tactics).
-// Covers EffectiveGrowth = growth + (corrupted king_cane ? 3 : 0), Capacity, CooldownMult,
-// Planar Ascension (>=20), OverflowDamageMultiplier (>20, +16% per point), and low-HP prep curve.
+// Verified against mods/mem_plus/scripts/util/mem_sage_rules.lua:
+// EffectiveGrowth = baseGrowth * TACTICS_GROWTH_MULT + (corrupted king_cane ? 3 : 0)
+// InitialBounces = (Mastery II ? 20 : 10) + (any usable king_cane ? 5 : 0)
+// SHADOW_PET_CD scales all 7 commands + 40s recall CD, NOT prep time/HP or 29s Long Think.
 const growth = ref(18)
-const hasCorruptedCane = ref(false)
+const caneMode = ref('none') // 'none' | 'normal' | 'corrupted'
+const growthMult = ref(1)
+const cdScale = ref(1)
 const hpPercent = ref(100)
 const hasMastery2 = ref(true)
 
+const growthMultSteps = [0.5, 0.75, 1, 1.5, 2, 3]
+const cdScaleSteps = [0.25, 0.5, 0.75, 1, 1.5, 2]
+
+const fmtNum = (value, digits = 2) => Number(value.toFixed(digits)).toString()
+
 const stats = computed(() => {
   const baseGrowth = Math.max(0, Math.round(Number(growth.value) || 0))
-  const bonus = hasCorruptedCane.value ? 3 : 0
-  const effective = baseGrowth + bonus
+  const mult = Math.max(0, Number(growthMult.value) || 0)
+  const scale = Math.max(0.001, Number(cdScale.value) || 1)
+  const hasCane = caneMode.value !== 'none'
+  const isCorruptedCane = caneMode.value === 'corrupted'
+  const bonus = isCorruptedCane ? 3 : 0
+  const scaledBase = baseGrowth * mult
+  const effective = scaledBase + bonus
   const capacity = 1 + Math.floor(effective / 4)
   const visualCapacity = Math.min(9, capacity)
   const cdr = Math.min(0.4, 0.02 * effective)
@@ -30,10 +44,17 @@ const stats = computed(() => {
   const prepHp = Math.round(10.0 * ratio * 100) / 100
   const sacrificeBlock = hpPercent.value <= 25 ? 40 : 20
 
-  const baseBounces = (hasMastery2.value ? 20 : 10) + (hasCorruptedCane.value ? 5 : 0)
+  const baseBounces = (hasMastery2.value ? 20 : 10) + (hasCane ? 5 : 0)
+
+  const roundCd = v => Math.round(v * 10) / 10
 
   return {
     baseGrowth,
+    scaledBase,
+    mult,
+    scale,
+    hasCane,
+    isCorruptedCane,
     effective,
     capacity,
     visualCapacity,
@@ -47,18 +68,22 @@ const stats = computed(() => {
     prepHp,
     sacrificeBlock,
     baseBounces,
-    initiativeCd: Math.round(15 * cdMult * 10) / 10,
-    fallbackCd: Math.round(10 * cdMult * 10) / 10,
-    transposeCd: Math.round(10 * cdMult * 10) / 10,
+    initiativeCd: roundCd(15 * (1 - cdr) * scale),
+    fallbackCd: roundCd(10 * (1 - cdr) * scale),
+    transposeCd: roundCd(10 * (1 - cdr) * scale),
+    markBetaCd: roundCd(3 * scale),
+    strikeCd: roundCd(10 * scale),
+    longthinkCd: roundCd(30 * scale),
+    summonCd: roundCd(40 * scale),
   }
 })
 
-const presets = [
-  { label: '0 种（起步）', value: 0 },
+const presets = computed(() => [
+  { label: growthMult.value === 1 ? '0 种（起步）' : '0 种', value: 0 },
   { label: '12 种', value: 12 },
-  { label: '20 种（位面升格）', value: 20 },
-  { label: '26 种（溢出增伤）', value: 26 },
-]
+  { label: growthMult.value === 1 ? '20 种（位面升格）' : '20 种', value: 20 },
+  { label: growthMult.value === 1 ? '26 种（溢出增伤）' : '26 种', value: 26 },
+])
 </script>
 
 <template>
@@ -67,13 +92,17 @@ const presets = [
       <div>
         <h3 id="sage-calc-heading">{{ t('魂魄棋手复生图鉴成长与生命整备试算') }}</h3>
         <p class="bc-desc">
-          {{ t('按累计击杀的不重复月亮变异体与暗影寄生体/替身种数，以及是否手持满腐化国王魔杖（有效计数 +3）实时推算。') }}
+          {{ t('按累计击杀的不重复月亮变异体与暗影寄生体/替身种数、国王魔杖状态，以及随从战术成长速率与技能冷却倍率实时推算。') }}
         </p>
       </div>
       <div class="bc-presets" style="margin-top: 0;">
         <label class="bc-channel-toggle">
-          <input v-model="hasCorruptedCane" type="checkbox" />
-          <span>{{ t('手持满腐化国王魔杖（+3）') }}</span>
+          <span>{{ t('国王魔杖') }}</span>
+          <select v-model="caneMode" class="bc-select" :aria-label="t('国王魔杖状态')">
+            <option value="none">{{ t('未手持') }}</option>
+            <option value="normal">{{ t('普通（+5 弹射）') }}</option>
+            <option value="corrupted">{{ t('满腐化（+5 弹射 / +3 成长）') }}</option>
+          </select>
         </label>
         <label class="bc-channel-toggle">
           <input v-model="hasMastery2" type="checkbox" />
@@ -82,14 +111,31 @@ const presets = [
       </div>
     </div>
 
+    <div class="bc-config-row">
+      <label class="bc-channel-toggle">
+        <span>{{ t('随从战术：成长速率') }}</span>
+        <select v-model.number="growthMult" class="bc-select" :aria-label="t('随从战术：成长速率')">
+          <option v-for="step in growthMultSteps" :key="step" :value="step">×{{ step }}</option>
+        </select>
+      </label>
+      <label class="bc-channel-toggle">
+        <span>{{ t('友善的荒尹沐：技能冷却') }}</span>
+        <select v-model.number="cdScale" class="bc-select" :aria-label="t('友善的荒尹沐：技能冷却')">
+          <option v-for="step in cdScaleSteps" :key="step" :value="step">×{{ step }}</option>
+        </select>
+      </label>
+    </div>
+
     <div class="bc-slider-box">
       <div class="bc-slider-top">
         <label for="sage-growth-slider" class="bc-slider-label">
-          {{ t('图鉴有效计数') }} <strong>{{ stats.effective }}</strong>
-          <small v-if="hasCorruptedCane" style="margin-left: 6px; opacity: 0.78;">({{ stats.baseGrowth }} + 3)</small>
+          {{ t('图鉴有效计数') }} <strong>{{ fmtNum(stats.effective) }}</strong>
+          <small v-if="stats.mult !== 1 || stats.isCorruptedCane" style="margin-left: 6px; opacity: 0.78;">
+            ({{ stats.baseGrowth }}<template v-if="stats.mult !== 1"> × {{ stats.mult }}</template><template v-if="stats.isCorruptedCane"> + 3</template>)
+          </small>
         </label>
         <span class="bc-stage-pill" :class="stats.effective > 20 ? 'is-s3' : stats.planarUnlocked ? 'is-s2' : 'is-s1'">
-          {{ stats.effective > 20 ? t('21+：位面升格 + 溢出转伤') : stats.planarUnlocked ? t('20：满冷却减免 + 位面升格') : t('0–19：常规冷却成长段') }}
+          {{ stats.effective > 20 ? t('有效 >20：位面升格 + 溢出转伤') : stats.planarUnlocked ? t('有效 20：满冷却减免 + 位面升格') : t('有效 <20：常规冷却成长段') }}
         </span>
       </div>
 
@@ -176,22 +222,32 @@ const presets = [
 
     <div class="bc-panels">
       <div class="bc-panel">
-        <h4>{{ t('有效战术冷却（争先 / 回防 / 易位）') }}</h4>
+        <h4>{{ t('有效指令与重召冷却') }}</h4>
         <ul class="bc-cd-list">
           <li>
             <span>{{ t('争先（γ）') }}</span>
             <span><strong>{{ stats.initiativeCd }}s</strong> <small>/ 15s</small></span>
-            <span>{{ t('补至') }} {{ stats.capacity + 1 }}</span>
+            <span>{{ t('最多补至') }} {{ stats.capacity + 1 }}</span>
           </li>
           <li>
             <span>{{ t('回防（α）') }}</span>
             <span><strong>{{ stats.fallbackCd }}s</strong> <small>/ 10s</small></span>
-            <span>−1 {{ t('弹射') }}</span>
+            <span>{{ t('在途普通巡回鬼火 −1 弹射') }}</span>
           </li>
           <li>
             <span>{{ t('易位') }}</span>
             <span><strong>{{ stats.transposeCd }}s</strong> <small>/ 10s</small></span>
             <span>26f {{ t('无敌') }}</span>
+          </li>
+          <li>
+            <span>{{ t('刻印 / 弃子（β）') }}</span>
+            <span><strong>{{ stats.markBetaCd }}s</strong> <small>/ 3s</small></span>
+            <span>{{ t('仅吃冷却倍率') }}</span>
+          </li>
+          <li>
+            <span>{{ t('将军 / 长考 / 重召') }}</span>
+            <span><strong>{{ stats.strikeCd }}s / {{ stats.longthinkCd }}s / {{ stats.summonCd }}s</strong></span>
+            <span>{{ t('长考固定 29s') }}</span>
           </li>
         </ul>
       </div>
@@ -202,7 +258,7 @@ const presets = [
           <li>
             <span>{{ t('单颗整备耗时') }}</span>
             <span><strong>{{ stats.prepTime }}s</strong> <small>/ 3.0s</small></span>
-            <span>{{ t('最低 0.75s') }}</span>
+            <span>{{ t('最低 0.75s（不吃冷却倍率）') }}</span>
           </li>
           <li>
             <span>{{ t('单颗整备耗血') }}</span>
@@ -221,9 +277,31 @@ const presets = [
     <details class="bc-formula">
       <summary>{{ t('完整规则与国王魔杖加成') }}</summary>
       <div class="bc-formula-body">
-        <p><strong>{{ t('有效计数：') }}</strong>{{ t('累计击杀种数 + 手持满腐化国王魔杖时额外 +3；满 20 自动解锁【位面升格】并达到 −40% 冷却上限。') }}</p>
+        <p><strong>{{ t('有效计数：') }}</strong>{{ t('累计击杀种数 × 随从战术成长速率 + 满腐化国王魔杖额外 +3；满 20 自动解锁【位面升格】并达到 −40% 冷却上限。') }}</p>
+        <p><strong>{{ t('国王魔杖加成：') }}</strong>{{ t('手持任意可用国王魔杖（含普通态）均提供 +5 初始弹射（10/20 → 15/25）；仅满腐化额外提供 +3 有效计数。') }}</p>
+        <p><strong>{{ t('冷却倍率作用域：') }}</strong>{{ t('「友善的荒尹沐：技能冷却」缩放全部 7 项棋盘指令与 40s 重召影子冷却；不缩放单颗整备耗时与「长考」29s 持续时间。') }}</p>
         <p><strong>{{ t('溢出转伤：') }}</strong>{{ t('有效计数超过 20 后，每高 1 点使贤者鬼火与远程反狙直击伤害 +16%。') }}</p>
       </div>
     </details>
   </section>
 </template>
+
+<style scoped>
+.bc-config-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+.bc-select {
+  margin-left: 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  background: var(--ink-paper);
+  color: var(--ink-text);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+</style>

@@ -10,7 +10,7 @@ Equippable items for the hand, head, body, back, and neck slots all count. Progr
 
 The following categories are included:
 
-- **Lunar-mutated creatures**: For example, Brightbeaks, Armored Beargers, Crystal-Crested Buzzards, Horror Hounds, and Misshapen Birds.
+- **Lunar-mutated creatures**: For example, Bright-Beaked Birds, Armored Beargers, Crystal-Crested Buzzards, Horror Hounds, and Misshapen Birds.
 - **The mod's friendly followers**: Includes [友善的芒伊月], [友善的荒尹沐], as well as [友善的沐尹荒] and [身体(友善的荒尹沐)].
 - **Creatures revived after shadow parasitism**: For example, Spiders or Bunnymen killed by masked creatures and revived wearing a Void Masque.
 

@@ -11,15 +11,15 @@
 While this skill is active, coordinated combat protection applies to all your followers and their derivative units (automatically removed if you reset skills or a follower moves to an owner without this skill):
 
 - **No faction infighting**: followers following you no longer attack each other over opposing factions (for example, your `Pigs` will not attack your `Merms` or `Spiders`).
-- **Follower AOE spares allies**: your followers' own area skills no longer harm allies (**excluding** [天基激光] and [月能激光]).
-- **Non-PvP external ally protection**: in non-PvP mode, protects external players, companions, `Abigail`, and other players' followers (note: Guiding Beacon tactical skills only protect the owner, the owner's followers, and duplicates, not other players or their followers).
+- **Follower AOE spares allies**: your followers' own area skills no longer harm allies (**excluding** [天基激光] and [月能激光] — both lasers still deal **0.2×** damage to **own-side units** (caster, owner, and followers of the same owner), while other players and their followers take normal target multipliers without the **0.2×** own-side reduction).
+- **Non-PvP external ally protection**: in non-PvP mode, protects external players, companions, `Abigail`, and other players' followers (note: Guidance Beacon tactical skills only protect the owner, the owner's followers, and duplicates, not other players or their followers).
 - **Mangelune downgrade exemption**: negative effects of [位面实体降格] do not apply to [友善的芒伊月] (melee rage buildup and splash mechanics remain).
 
 ### Shadow Synergy & Gestalt Synergy {#位面协调-常驻切换}
 
-A living player who has learned this skill can right-click vanilla `Dreadstone` or `Pure Brilliance` directly in inventory or on the ground **without consuming the item** (unlike the legacy version, no longer triggered by eating):
+A living player with this skill learned and active can right-click vanilla `Dreadstone` or `Pure Brilliance` directly in inventory or on the ground **without consuming the item** (unlike the legacy version, no longer triggered by eating):
 
-- Right-click `Dreadstone`: grants you and all your followers and their derivative units **permanent** [暗影协同] — damage taken from shadow faction **−10% (0.9×)**, damage dealt to lunar faction **+10% (1.1×)**.
-- Right-click `Pure Brilliance`: grants you and all your followers and their derivative units **permanent** [虚影协同] — damage taken from lunar faction **−10% (0.9×)**, damage dealt to shadow faction **+10% (1.1×)**.
+- Right-click `Dreadstone`: grants you and all your followers and their derivative units **permanent** [暗影协同] — shadow faction alignment, damage taken from shadow faction **−10% (0.9×)**, damage dealt to lunar faction **+10% (1.1×)**.
+- Right-click `Pure Brilliance`: grants you and all your followers and their derivative units **permanent** [虚影协同] — lunar faction alignment, damage taken from lunar faction **−10% (0.9×)**, damage dealt to shadow faction **+10% (1.1×)**.
 - **Cancel & switch**: right-click the same crystal again to remove Synergy; right-click the opposing crystal to switch seamlessly.
-- **Follower sync & removal**: automatically covers current and newly joined followers, as well as every tier of followers and derivative units summoned by them; immediately stripped and recalculated if the owner dies, resets skills, or a follower leaves or changes owners. Followers with an innate opposing faction alignment do not gain the opposite faction's Synergy bonuses.
+- **Follower sync & removal**: automatically covers current and newly joined followers, as well as every tier of followers and derivative units summoned by them; immediately stripped and recalculated if the owner dies, resets skills, or a follower leaves or changes owners. Followers with an innate opposing faction alignment do not gain the opposite faction's Synergy bonuses; removing or stripping Synergy **preserves any innate** shadow/lunar alignment already belonging to the character or follower.

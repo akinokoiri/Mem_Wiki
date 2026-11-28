@@ -1,6 +1,6 @@
 ### Glimmerflies Settlement & Recovery {#闪萤结算与恢复}
 
-When [闪萤] **expires naturally** or its **stacks overflow**, it refunds the [灵魂值] spent applying [魂魄刻印] based on the settled stack count.
+When [闪萤] **expires naturally** or its **stacks overflow**, it restores [灵魂值] equal to configured [魂魄刻印] cost × settled stacks (even for stacks gained from hits or dodging Charlie; plus threshold bonuses below).
 
 - Settling **5–9 / 10 stacks** additionally restores **5% / 10%** of maximum [灵魂值].
 - Targets without [灵魂值] recover a small amount of `Health` instead (reduced to **0.25×** for followers in Soul Chessmaster mode).

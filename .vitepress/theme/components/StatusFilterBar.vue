@@ -10,7 +10,7 @@ const categories = [
   { key: 'buff', label: '增益（金条）' },
   { key: 'stance', label: '姿态与常驻（紫条）' },
   { key: 'cooldown', label: '冷却与封锁（蓝条）' },
-  { key: 'vanilla', label: '原版机制' },
+  { key: 'vanilla', label: '相关规则说明' },
 ]
 
 const activeCategory = ref('all')

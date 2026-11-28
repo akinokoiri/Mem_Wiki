@@ -4,8 +4,9 @@ import { useWikiLocale } from '../../data/locale.js'
 
 const { t } = useWikiLocale()
 
-// Formula-transparent growth calculator for Guiding Beacon (mem_crafted_equipment_progress).
-// Supports 0–240 crafted equipment types with visible 80 / 160 stage ticks and zero "-0%" bug.
+// Formula-transparent growth calculator for Guidance Beacon (mem_crafted_equipment_progress).
+// Verified against mods/mem_plus/scripts/util/mem_yue_tactics_rules.lua & mem_yue_supply.lua:
+// EffectiveCount = count * TACTICS_GROWTH_MULT; RechargeScale = YUE_PET_CD * (1 - cdr) / (channeling ? 2 : 1).
 const props = defineProps({
   modelValue: { type: Number, default: 80 },
   channeling: { type: Boolean, default: true },
@@ -15,29 +16,43 @@ const emit = defineEmits(['update:modelValue', 'update:channeling', 'stats-chang
 
 const count = ref(props.modelValue)
 const isChanneling = ref(props.channeling)
+const growthMult = ref(1)
+const cdScale = ref(1)
+
+const growthMultSteps = [0.5, 0.75, 1, 1.5, 2, 3]
+const cdScaleSteps = [0.25, 0.5, 0.75, 1, 1.5, 2]
 
 watch(() => props.modelValue, v => { count.value = v })
 watch(() => props.channeling, v => { isChanneling.value = v })
 
+const fmtNum = (value, digits = 2) => Number(value.toFixed(digits)).toString()
+
 const stats = computed(() => {
   const c = Math.max(0, Math.round(Number(count.value) || 0))
-  const cdr = Math.min(0.4, c * 0.005)
-  const costRed = Math.max(0, Math.min(0.4, (c - 80) * 0.005))
-  const damageMult = 1 + Math.max(0, (c - 160) * 0.005)
-  const g = Math.min(1, c / 160)
+  const mult = Math.max(0, Number(growthMult.value) || 0)
+  const scale = Math.max(0.001, Number(cdScale.value) || 1)
+  const effectiveCount = c * mult
+  const amount = effectiveCount * 0.005
+  const cdr = Math.min(0.4, amount)
+  const costRed = Math.max(0, Math.min(0.4, amount - 0.4))
+  const damageMult = 1 + Math.max(0, amount - 0.8)
+  const g = Math.min(1, effectiveCount / 160)
 
   const cdrPct = Math.round(cdr * 1000) / 10
   const costRedPct = Math.round(costRed * 1000) / 10
-  const stage = c > 160 ? 3 : c > 80 ? 2 : 1
+  const stage = effectiveCount > 160 ? 3 : effectiveCount > 80 ? 2 : 1
 
   return {
     count: c,
+    effectiveCount,
+    growthMult: mult,
+    cdMult: scale,
     stage,
     cdr,
     cdrPct,
     costRed,
     costRedPct,
-    damageMult: Math.round(damageMult * 1000) / 1000,
+    damageMult,
     g: Math.round(g * 1000) / 1000,
     normalWeights: {
       t1: Math.round((70 - 60 * g) * 10) / 10,
@@ -51,7 +66,7 @@ const stats = computed(() => {
   }
 })
 
-watch([count, isChanneling], () => {
+watch([count, isChanneling, growthMult, cdScale], () => {
   emit('update:modelValue', count.value)
   emit('update:channeling', isChanneling.value)
   emit('stats-change', { ...stats.value, channeling: isChanneling.value })
@@ -59,12 +74,12 @@ watch([count, isChanneling], () => {
 
 const formatReduction = (pct) => (pct <= 0 ? '0%' : `−${pct}%`)
 
-const presets = [
+const presets = computed(() => [
   { label: '20 种', value: 20 },
-  { label: '80 种（满减 CD）', value: 80 },
-  { label: '160 种（满省魂）', value: 160 },
-  { label: '200 种（增伤段）', value: 200 },
-]
+  { label: growthMult.value === 1 ? '80 种（满减 CD）' : '80 种', value: 80 },
+  { label: growthMult.value === 1 ? '160 种（满省魂）' : '160 种', value: 160 },
+  { label: growthMult.value === 1 ? '200 种（增伤段）' : '200 种', value: 200 },
+])
 
 const sampleCds = computed(() => [
   { name: '中天', base: 70, cost: 20 },
@@ -73,7 +88,7 @@ const sampleCds = computed(() => [
   { name: '镇星', base: 960, cost: 80 },
 ].map(item => ({
   ...item,
-  effCd: Math.round((item.base * (1 - stats.value.cdr) / (isChanneling.value ? 2 : 1)) * 10) / 10,
+  effCd: Math.round((item.base * stats.value.cdMult * (1 - stats.value.cdr) / (isChanneling.value ? 2 : 1)) * 10) / 10,
   effCost: Math.max(1, Math.round((item.cost * (1 - stats.value.costRed)) * 10) / 10),
 })))
 </script>
@@ -84,7 +99,7 @@ const sampleCds = computed(() => [
       <div>
         <h3 id="beacon-calc-heading">{{ t('装备制作三段成长与天赐权重试算') }}</h3>
         <p class="bc-desc">
-          {{ t('按累计亲手制作过的不重复可穿戴装备种类数计算（限手/头/身/背/颈，不含临时装备，跨洗点持久保存）。') }}
+          {{ t('按累计亲手制作过的不重复可穿戴装备种类数（限手/头/身/背/颈，不含临时装备，跨洗点持久保存）与成长/再充能倍率实时计算。') }}
         </p>
       </div>
       <label class="bc-channel-toggle">
@@ -93,13 +108,29 @@ const sampleCds = computed(() => [
       </label>
     </div>
 
+    <div class="bc-config-row">
+      <label class="bc-channel-toggle">
+        <span>{{ t('随从战术：成长速率') }}</span>
+        <select v-model.number="growthMult" class="bc-select" :aria-label="t('随从战术：成长速率')">
+          <option v-for="step in growthMultSteps" :key="step" :value="step">×{{ step }}</option>
+        </select>
+      </label>
+      <label class="bc-channel-toggle">
+        <span>{{ t('友善的芒伊月：再充能') }}</span>
+        <select v-model.number="cdScale" class="bc-select" :aria-label="t('友善的芒伊月：再充能')">
+          <option v-for="step in cdScaleSteps" :key="step" :value="step">×{{ step }}</option>
+        </select>
+      </label>
+    </div>
+
     <div class="bc-slider-box">
       <div class="bc-slider-top">
         <label for="bc-craft-slider" class="bc-slider-label">
           {{ t('累计制作种类') }} <strong>{{ count }}</strong>
+          <small v-if="stats.growthMult !== 1" style="margin-left: 6px; opacity: 0.78;">({{ t('有效') }} {{ fmtNum(stats.effectiveCount) }})</small>
         </label>
         <span class="bc-stage-pill" :class="`is-s${stats.stage}`">
-          {{ stats.stage === 1 ? t('1–80 种：冷却缩减段') : stats.stage === 2 ? t('81–160 种：耗魂减免段') : t('161+ 种：威力增幅段') }}
+          {{ stats.stage === 1 ? t('有效 ≤80：冷却缩减段') : stats.stage === 2 ? t('有效 >80～160：耗魂减免段') : t('有效 >160：威力增幅段') }}
         </span>
       </div>
 
@@ -144,17 +175,17 @@ const sampleCds = computed(() => [
       <div :class="{ 'is-active': stats.cdrPct > 0 }">
         <dt>{{ t('冷却缩减') }}</dt>
         <dd>{{ formatReduction(stats.cdrPct) }}</dd>
-        <small>{{ t('1–80 种，每种 −0.5%，上限 −40%') }}</small>
+        <small>{{ t('有效 0～80，每点 −0.5%，上限 −40%') }}</small>
       </div>
       <div :class="{ 'is-active': stats.costRedPct > 0 }">
         <dt>{{ t('耗魂减免') }}</dt>
         <dd>{{ formatReduction(stats.costRedPct) }}</dd>
-        <small>{{ t('81–160 种，每种 −0.5%，上限 −40%') }}</small>
+        <small>{{ t('有效 >80～160，每点 −0.5%，上限 −40%') }}</small>
       </div>
       <div :class="{ 'is-active': stats.damageMult > 1 }">
         <dt>{{ t('威力增幅') }}</dt>
         <dd>{{ stats.damageMult.toFixed(2) }}×</dd>
-        <small>{{ t('161 种起，每种 +0.5%，无上限') }}</small>
+        <small>{{ t('有效 >160 起，每点 +0.5%，无上限') }}</small>
       </div>
     </dl>
 
@@ -187,7 +218,7 @@ const sampleCds = computed(() => [
         </div>
 
         <div class="bc-weight-block">
-          <div class="bc-weight-title">{{ t('阶位 1 · 启迪（排除 T1）') }}</div>
+          <div class="bc-weight-title">{{ t('天赐-启迪（排除 T1）') }}</div>
           <div class="bc-weight-bar" role="img" :aria-label="`T2 ${stats.enlightenedWeights.t2}%, T3 ${stats.enlightenedWeights.t3}%`">
             <span class="bwb-t2" :style="{ width: `${stats.enlightenedWeights.t2}%` }">{{ stats.enlightenedWeights.t2 >= 18 ? `${stats.enlightenedWeights.t2}%` : '' }}</span>
             <span class="bwb-t3" :style="{ width: `${stats.enlightenedWeights.t3}%` }">{{ stats.enlightenedWeights.t3 >= 18 ? `${stats.enlightenedWeights.t3}%` : '' }}</span>
@@ -203,9 +234,30 @@ const sampleCds = computed(() => [
     <details class="bc-formula">
       <summary>{{ t('完整公式与作用范围') }}</summary>
       <div class="bc-formula-body">
-        <p><strong>{{ t('单层充能耗时：') }}</strong>{{ t('基础冷却 × 再充能时间倍率 × (1 − 冷却缩减) ÷ 充能倍速（站定引导态为 2 倍，移动或蒙召后台为 1 倍）。') }}</p>
-        <p><strong>{{ t('天赐品质权重：') }}</strong>{{ t('按累计制作种数在 0～160 种间线性过渡：常态 T1 70%→10%、T2 25%→35%、T3 5%→55%；启迪态排除 T1，T2 60%→20%、T3 40%→80%。') }}</p>
+        <p><strong>{{ t('有效成长值：') }}</strong>{{ t('累计制作种数 × 随从战术成长速率；三阶战术（常态／启迪／天启）的充能缩减、省魂与威力增幅均按有效成长值结算；品质权重仅作用于常态与天赐-启迪。') }}</p>
+        <p><strong>{{ t('单层充能耗时：') }}</strong>{{ t('基础冷却 × 友善的芒伊月再充能倍率 × (1 − 冷却缩减) ÷ 充能倍速（站定引导态为 2 倍，移动或蒙召后台为 1 倍）。') }}</p>
+        <p><strong>{{ t('天赐品质权重：') }}</strong>{{ t('按有效成长值在 0～160 间线性过渡：常态 T1 70%→10%、T2 25%→35%、T3 5%→55%；天赐-启迪排除 T1，T2 60%→20%、T3 40%→80%；天赐-天启不走成长权重，在可用专属护甲中等概率选取（两件可用时各 50%）。') }}</p>
       </div>
     </details>
   </section>
 </template>
+
+<style scoped>
+.bc-config-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+.bc-select {
+  margin-left: 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  background: var(--ink-paper);
+  color: var(--ink-text);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+</style>

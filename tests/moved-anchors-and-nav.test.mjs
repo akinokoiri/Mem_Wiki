@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { resolveMovedAnchor, movedAnchorsByPage, enemiesMovedAnchors } from '../.vitepress/data/moved-anchors.js'
 import { buildNav, buildSidebar, PLAN_B_SIDEBAR_GROUPS } from '../.vitepress/data/site-navigation.js'
 
@@ -45,6 +46,61 @@ test('moved anchors forward directly to split pages once available and fall back
     }),
     `/mechanics/statuses#${encodeURIComponent('def-闪萤')}`
   )
+
+  // Phase 2 real-name anchor migrations (A1 / A2)
+  assert.equal(
+    resolveMovedAnchor('/mechanics/equipment', '#def-月项圈', {
+      availablePages: fullPlanB,
+      hasElement: id => id === 'def-封印项圈-凝神',
+    }),
+    `/mechanics/equipment#${encodeURIComponent('def-封印项圈-凝神')}`
+  )
+  assert.equal(
+    resolveMovedAnchor('/mechanics/items', '#def-芒式·修补', {
+      availablePages: fullPlanB,
+      hasElement: id => id === 'def-芒式修补',
+    }),
+    `/mechanics/items#${encodeURIComponent('def-芒式修补')}`
+  )
+  assert.equal(
+    resolveMovedAnchor('/mechanics/items', '#def-暗项圈', { availablePages: fullPlanB }),
+    `/mechanics/equipment#${encodeURIComponent('def-恐惧具象·封印项圈')}`
+  )
+  assert.equal(
+    resolveMovedAnchor('/mechanics/yue', '#def-W.A.R.B.I.S.盔甲·过载', {
+      availablePages: fullPlanB,
+      hasElement: id => id === 'def-W.A.R.B.I.S.盔甲-过载',
+    }),
+    `/mechanics/yue#${encodeURIComponent('def-W.A.R.B.I.S.盔甲-过载')}`
+  )
+  assert.equal(
+    resolveMovedAnchor('/mechanics/statuses', '#def-芒伊月近战模式', {
+      availablePages: fullPlanB,
+      hasElement: id => id === 'def-芒伊月：近战模式',
+    }),
+    `/mechanics/statuses#${encodeURIComponent('def-芒伊月：近战模式')}`
+  )
+  // P1 phase real-name anchor migration & legacy #启迪强化 landing target
+  assert.equal(
+    resolveMovedAnchor('/mechanics/enemies', '#p1-阶段-轰炸信标', { availablePages: fullPlanB }),
+    `/mechanics/yue#${encodeURIComponent('p1-虚影侵蚀区')}`
+  )
+  assert.equal(
+    resolveMovedAnchor('/mechanics/yue', '#p1-阶段-轰炸信标', {
+      availablePages: fullPlanB,
+      hasElement: id => id === 'p1-虚影侵蚀区',
+    }),
+    `/mechanics/yue#${encodeURIComponent('p1-虚影侵蚀区')}`
+  )
+  assert.equal(
+    resolveMovedAnchor('/mechanics/enemies', '#启迪强化', { availablePages: fullPlanB }),
+    '/mechanics/yue#启迪强化'
+  )
+  for (const rel of ['../mechanics/yue.md', '../en/mechanics/yue.md']) {
+    const content = readFileSync(new URL(rel, import.meta.url), 'utf8')
+    assert.ok(content.includes('id="启迪强化"'), `${rel} missing legacy #启迪强化 anchor`)
+    assert.ok(content.includes('{#p1-虚影侵蚀区}'), `${rel} missing #p1-虚影侵蚀区 heading anchor`)
+  }
 
   // No-op when anchor already exists on the current page
   assert.equal(

@@ -7,7 +7,7 @@ import { useWikiLocale } from '../../data/locale.js'
 const { t } = useWikiLocale()
 
 const slots = [
-  { key: 'collar', title: '项圈专槽', ok: ['封印项圈 Lv.I / Lv.II / Lv.III·月 / Lv.III·暗'], no: ['仅接收封印项圈'] },
+  { key: 'collar', title: '项圈专槽', ok: ['封印项圈 Lv.I / Lv.II / 封印项圈-凝神 / 恐惧具象·封印项圈'], no: ['仅接收封印项圈'] },
   { key: 'hand', title: '手部', ok: [], no: ['所有武器与工具'] },
   { key: 'body', title: '身体', ok: ['背包类', '所有护符', '雨衣', '花衬衫', '搬运中的重物'], no: ['护甲', '其他衣物'] },
   {

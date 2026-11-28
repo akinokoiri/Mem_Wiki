@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { getTermPreview, termDescriptions } from '../.vitepress/data/term-previews.js'
+import { termDescriptionsEn } from '../.vitepress/data/terms-en.js'
 import { linkMap, nounMap, officialTerms } from '../.vitepress/theme/components/icons.js'
 
 test('resource modifiers preview the resource rather than the literal numeric label', () => {
@@ -31,7 +32,7 @@ test('unknown terms and ordinary official numeric attributes keep their existing
 test('all player-visible registry states have a preview and a detail anchor', () => {
   const states = [
     '月光灼烧', '月夷焦土', '完美复活', '灵魂震荡', '魂魄刻印', '位面实体降格',
-    '死亡回归冷却', '灵魂裂痕', '闪萤', '芒伊月近战模式', '兽化状态',
+    '死亡回归冷却', '灵魂裂痕', '闪萤', '芒伊月：近战模式', '兽化状态',
     '怨灵状态', '分头行动状态', '三个灵魂', '位面封锁', '轨道增援', '食物中毒',
     '花期未至', '彼世的光芒冷却', '体温恒定', '理智反转', '强壮搬运',
     '暗影协同', '虚影协同', '电锯轰鸣', '工作高效'
@@ -43,13 +44,46 @@ test('all player-visible registry states have a preview and a detail anchor', ()
     assert.equal(definition.href, '/mechanics/statuses.html#def-' + term)
     assert.ok(page.includes('[#' + term + ']'), 'missing detail: ' + term)
   }
+  assert.equal(getTermPreview('芒伊月近战模式').href, '/mechanics/statuses.html#def-芒伊月：近战模式')
   assert.equal(termDescriptions['幻觉冷却'], undefined)
   assert.ok(!page.includes('_DETAIL -->'))
 })
 
-test('chainsaw marking mode and soul resource retain their operation guides', () => {
+test('chainsaw marking mode, soul resource, and new canonical names resolve previews and links', () => {
   assert.equal(getTermPreview('刻印形态').href, '/mechanics/equipment.html#def-刻印形态')
   assert.equal(getTermPreview('灵魂值').href, '/mechanics/core.html#def-灵魂值系统')
+  assert.equal(getTermPreview('芒式修补').href, '/mechanics/items.html#def-芒式修补')
+  assert.equal(getTermPreview('芒式·修补').href, '/mechanics/items.html#def-芒式修补')
+  assert.equal(getTermPreview('封印项圈-凝神').href, '/mechanics/equipment.html#def-封印项圈-凝神')
+  assert.equal(getTermPreview('月项圈').href, '/mechanics/equipment.html#def-封印项圈-凝神')
+  assert.equal(getTermPreview('恐惧具象·封印项圈').href, '/mechanics/equipment.html#def-恐惧具象·封印项圈')
+  assert.equal(getTermPreview('暗项圈').href, '/mechanics/equipment.html#def-恐惧具象·封印项圈')
+  assert.equal(getTermPreview('寄生幻影').href, '/mechanics/shadowmem.html#def-寄生幻影')
+  assert.match(getTermPreview('被囚禁的虚影').description, /修补成功/)
+  assert.match(getTermPreview('被侵蚀的虚影').description, /旧档遗留/)
+  assert.match(getTermPreview('理智反转').description, /普通理智模式.*原版影怪 ≥50%/)
+  assert.match(getTermPreview('灵魂裂痕').description, /90%.*噩梦燃料配方不加裂痕/)
+  assert.match(getTermPreview('魂魄刻印').description, /2R\/\(M\+R\).*所属的存活 Boss/)
+  assert.match(getTermPreview('本源协调').description, /己方单位/)
+  assert.match(getTermPreview('轨道增援').description, /5%/)
+  assert.doesNotMatch(getTermPreview('轨道增援').description, /引来月能激光/)
+  assert.doesNotMatch(getTermPreview('亮茄盔甲-侵袭').description, /非亮茄/)
+  assert.match(getTermPreview('亮茄盔甲-侵袭').description, /非普通月亮虚影/)
+  assert.match(termDescriptionsEn['亮茄盔甲-侵袭'], /other than an ordinary lunar Gestalt/)
+  assert.doesNotMatch(getTermPreview('侵袭型虚影').description, /非亮茄/)
+  assert.match(getTermPreview('侵袭型虚影').description, /非普通月亮虚影.*梦魇／恐惧类影怪.*斩杀未死/)
+  assert.match(termDescriptionsEn['侵袭型虚影'], /other than an ordinary lunar Gestalt/)
+  assert.match(getTermPreview('修复型虚影').description, /芒伊月周围 30 码内存活人数 2\/3\/4 人及以上/)
+  assert.match(getTermPreview('启迪强化').description, /永不妥协/)
+  assert.match(getTermPreview('天基激光').description, /治疗 100 生命（不治疗亮茄植物）/)
+  assert.match(getTermPreview('月能激光').description, /不治疗亮茄植物/)
+  assert.match(getTermPreview('月能激光').description, /己方单位另乘 0\.2×/)
+  assert.match(getTermPreview('跳劈').description, /2\.5 码/)
+  assert.match(getTermPreview('蒙召').description, /60 秒 × 再充能倍率.*天赐临时装备/)
+  assert.match(termDescriptionsEn['蒙召'], /Godsend temporary gear/)
+  assert.match(termDescriptionsEn['收回'], /Godsend temporary gear/)
+  assert.match(getTermPreview('食物').description, /生芒芒肢体.*便携香料站/)
+  assert.match(getTermPreview('藏食物').description, /25%/)
 })
 
 test('registered mod nouns have summaries instead of falling back to a native title', () => {

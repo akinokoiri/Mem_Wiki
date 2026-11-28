@@ -1,6 +1,6 @@
 ### Sanity Effects {#理智值效果}
 
-- For example, after learning this skill, a `Sanity aura` of <DST icon="sanity">60/60</DST> affects Mangem at only <DST icon="sanity">51/60</DST>.
+- For example, after learning this skill, a `Sanity aura` of <DST icon="sanity">60</DST> Sanity per 60 seconds affects Mangem at only <DST icon="sanity">51</DST> Sanity per 60 seconds.
 - Affects continuous **Sanity auras and [理智值修正]**; both **positive recovery and negative drain** are reduced.
 - Does not affect **instant changes** (*such as `Sanity` restored by food*).
 

@@ -73,3 +73,16 @@ test('displayCharacters subset includes every glyph used by Second Person displa
     assert.ok(displaySet.has(char), `Missing display glyph for Second Person prompt: ${char}`)
   }
 })
+
+test('Second Person metadata follows GLOSSARY rules and latest Lua triggers', () => {
+  const byId = Object.fromEntries(SECOND_PERSON_NODES.map(node => [node.id, node]))
+  assert.doesNotMatch(byId.understudy_full.unsaid.zh, /当前宿主/)
+  assert.doesNotMatch(byId.understudy_full.unsaid.en, /current host/i)
+  assert.match(byId.understudy_full.unsaid.zh, /替身生物/)
+  assert.match(byId.corpse_butchered.highlight.zh, /电锯/)
+  assert.match(byId.parasite_confirmed.position.zh, /400/)
+  assert.doesNotMatch(byId.tent_haunt.trigger.zh, /尚未转化/)
+  assert.match(byId.tent_haunt.trigger.zh, /重试/)
+  assert.match(byId.revive_offer.trigger.zh, /上限 6 秒/)
+  assert.doesNotMatch(byId.first_ghost_detach.highlight.zh, /高亮/)
+})

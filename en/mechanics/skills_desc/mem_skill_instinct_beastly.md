@@ -6,8 +6,8 @@
 - Chop: <DST icon="hunger">-0.05</DST>; Mine/Hammer: <DST icon="hunger">-0.25</DST>; Dig: <DST icon="hunger">-1</DST>.
 - `Chop / Mine / Hammer` executes at a fixed **7-frame** interval (about **4.3 actions/sec**), unaffected by Classic/Modern combat mode.
 - Moving can cancel the current animation, but cannot bypass the **7-frame** interval to speed up work.
-- `Dig` remains a separate **2.0-second** action and does not use this cadence; picking and harvesting are also unaffected.
-- Holding Space prioritizes closer Chop, Mine, and Hammer targets within **3 units**, preventing farther pick-up or harvest targets from blocking work; ties keep vanilla priority.
+- `Dig` remains a separate **2.0-second** action and does not use this cadence; picking and collecting are also unaffected.
+- Holding Space prioritizes closer Chop, Mine, and Hammer targets within **3 units** (or **two units** while walking with directional controls), preventing farther pick-up or harvest targets from blocking work; ties keep vanilla priority.
 
 ### Commanding the Body to Work in Beast Form {#兽化指挥身体工作}
 

@@ -11,6 +11,8 @@ const hitCount = ref(0)
 const feedbackKey = ref(0)
 const applyBerserk = ref(true)
 const numbLevel = ref(0)
+const soulLocked = ref(false)
+const sanityLocked = ref(false)
 const attackOptions = ref({ customDamage: 100, reductionPercent: 0 })
 // Meter colours match the in-game soul, sanity and health badges.
 const stats = [
@@ -73,7 +75,9 @@ function hit(preset) {
   const result = simulateAttack(resources.value, preset.damage, {
     applyBerserk: applyBerserk.value,
     numbLevel: numbLevel.value,
-    reductionPercent: attackOptions.value.reductionPercent
+    reductionPercent: attackOptions.value.reductionPercent,
+    soulLocked: soulLocked.value,
+    sanityLocked: sanityLocked.value
   })
   lastHit.value = { ...result, attacker: preset.label }
   resources.value = result.after
@@ -119,6 +123,14 @@ function reset() {
       <label class="condition-switch">
         <input v-model="applyBerserk" type="checkbox" role="switch" @change="clearFeedback" />
         {{ t("计入怨灵承伤倍率") }}
+      </label>
+      <label class="condition-switch">
+        <input v-model="soulLocked" type="checkbox" role="switch" @change="clearFeedback" />
+        {{ t("灵魂受免扣锁定") }}
+      </label>
+      <label class="condition-switch">
+        <input v-model="sanityLocked" type="checkbox" role="switch" @change="clearFeedback" />
+        {{ t("理智受免扣锁定") }}
       </label>
       <label class="skill-option">
         {{ t("逐渐麻木") }}
@@ -169,15 +181,15 @@ function reset() {
         </div>
         <p class="hit-detail"><template v-if="lastHit.applyBerserk">{{ t("受击前理智") }} {{ display(lastHit.sanityPercent) }}%{{ isEnglish ? ': ' : '：' }}</template>{{ t("基础") }} {{ display(lastHit.baseDamage) }} {{ t("→ 减伤") }} {{ display(lastHit.reductionPercent) }}{{ t("% 后") }} {{ display(lastHit.reducedDamage) }} {{ t("→ 承伤 ×") }}{{ displayMultiplier(lastHit.damageMultiplier) }} {{ t("→ 实际") }} {{ display(lastHit.damage) }} {{ t("点伤害。") }}</p>
         <p class="hit-summary">{{ t("受击") }} {{ display(lastHit.damage) }} {{ t("→ 生命 −") }}{{ display(lastHit.healthLost) }}<template v-if="lastHit.soulLost > 0"> {{ t("→ 灵魂 −") }}{{ display(lastHit.soulLost) }}</template><template v-if="lastHit.sanityLost > 0"> {{ t("→ 理智 −") }}{{ display(lastHit.sanityLost) }}</template></p>
-        <p v-if="lastHit.continued" class="hit-detail">{{ t("溢出") }} {{ display(lastHit.overflow) }} × (0.40 + 48 / (40 + {{ display(lastHit.overflow) }})) = {{ display(lastHit.resourceCost) }} {{ t("点资源消耗。") }}</p>
+        <p v-if="lastHit.continued" class="hit-detail">{{ t("溢出") }} {{ display(lastHit.overflow) }} {{ t("点伤害：") }}<template v-if="lastHit.soulLost > 0">{{ t("灵魂 2.5× 实付") }} {{ display(lastHit.soulLost) }}{{ t("（挡") }} {{ display(lastHit.soulCovered) }} {{ t("血）") }}</template><template v-if="lastHit.soulLost > 0 && lastHit.sanityLost > 0">{{ t("，") }}</template><template v-if="lastHit.sanityLost > 0">{{ t("理智 5.0× 实付") }} {{ display(lastHit.sanityLost) }}{{ t("（挡") }} {{ display(lastHit.sanityCovered) }} {{ t("血）") }}</template><template v-if="lastHit.soulLost <= 0 && lastHit.sanityLost <= 0">{{ t("无可用代偿资源") }}</template>{{ isEnglish ? '.' : '。' }}</p>
         <p v-else-if="lastHit.damage <= 0" class="hit-detail">{{ t("实际伤害为 0，三项资源均未扣减。") }}</p>
         <p v-else class="hit-detail">{{ t("本次伤害未致命，只扣生命值。") }}</p>
-        <p v-if="lastHit.uncoveredCost > 0" class="hit-detail">{{ t("灵魂与理智耗尽，未覆盖的") }} {{ display(lastHit.uncoveredCost) }} {{ t("点消耗转为扣血。") }} {{ lastHit.dead ? t('重置或调整生命值后可继续体验。') : `${t('剩余生命')} ${display(resources.health)}${t('，仍然存活。')}` }}</p>
+        <p v-if="lastHit.uncoveredOverflow > 0" class="hit-detail">{{ lastHit.soulLocked && lastHit.sanityLocked ? t("灵魂与理智均处于免扣锁定，未覆盖的") : lastHit.sanityLocked ? t("可用灵魂耗尽且理智处于免扣锁定，未覆盖的") : lastHit.soulLocked ? t("灵魂处于免扣锁定且可用理智耗尽，未覆盖的") : t("灵魂与理智耗尽，未覆盖的") }} {{ display(lastHit.uncoveredOverflow) }} {{ t("点溢出伤害穿透 1 血锁直接扣血。") }} {{ lastHit.dead ? t('重置或调整生命值后可继续体验。') : `${t('剩余生命')} ${display(resources.health)}${t('，仍然存活。')}` }}</p>
       </template>
       <p v-else-if="isDead" class="empty-result">{{ t("生命值为 0。重置或调整生命值后可继续体验。") }}</p>
-      <p v-else class="empty-result">{{ t("调整资源，或点击上方生物受伤。致命时优先耗魂，再扣理智。") }}</p>
+      <p v-else class="empty-result">{{ t("调整资源，或点击上方生物受伤。致命时先按 2.5× 实付灵魂，不足部分再按 5.0× 实付理智。") }}</p>
     </div>
-    <p class="sim-note">{{ t("预设和自定义伤害均先减伤，再计入受击前的怨灵承伤倍率，最后结算续行；关闭易伤时仍应用减伤。耗理智后更新下一击倍率。熊獾对玩家基础伤害为 87.5。减伤率按固定值演示普通伤害，不模拟护甲耐久、位面伤害或每秒理智流失。") }}</p>
+    <p class="sim-note">{{ t("预设和自定义伤害均先减伤，再计入受击前的怨灵承伤倍率，最后按分级实付结算锁 1 血代偿（每 2.5 实付灵魂挡 1 溢出伤，默认 150 魂挡 60 血；魂空后每 5.0 实付理智挡 1 溢出伤，默认 200 脑挡 40 血；资源受免扣锁定时未覆盖部分穿透 1 血锁直接扣血，扣至 0 才死亡）。关闭易伤时仍应用减伤，耗理智后更新下一击倍率。熊獾对玩家基础伤害为 87.5。减伤率按固定值演示普通伤害，不模拟护甲耐久、位面伤害或每秒理智流失。") }}</p>
   </section>
 </template>
 

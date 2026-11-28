@@ -27,7 +27,7 @@ export const movedAnchorsByPage = {
     'def-战斗': { page: 'yue-pet', fallback: 'followers' },
     'def-战斗(友善的荒尹沐)': { page: 'shadowmem-pet', fallback: 'followers' },
     'def-收回': { page: 'yue-pet', anchor: 'def-蒙召', fallback: 'followers' },
-    'def-敌意虚影·启迪': 'yue',
+    'def-敌意虚影·启迪': { page: 'yue', anchor: 'def-常规型敌意虚影-耀斑' },
     'def-暗影位面寄生': 'shadowmem',
     'def-暗影负载': { page: 'shadowmem-pet', fallback: 'followers' },
     'def-月亮位面寄生': 'yue',
@@ -68,7 +68,7 @@ export const movedAnchorsByPage = {
     'moon-total-war': 'yue',
     'moon-transition': 'yue',
     'p1-阶段-同步率100': 'shadowmem',
-    'p1-阶段-轰炸信标': 'yue',
+    'p1-阶段-轰炸信标': { page: 'yue', anchor: 'p1-虚影侵蚀区' },
     'p2-阶段-女王馈赠': 'shadowmem',
     'p2-阶段-背叛月光': 'yue',
     'shadow-attributes': 'shadowmem',
@@ -218,10 +218,12 @@ export const movedAnchorsByPage = {
     'def-封印项圈lv1': { page: 'equipment', anchor: 'def-封印项圈' },
     'def-封印项圈lv2': { page: 'equipment', anchor: 'def-封印项圈' },
     'def-封印项圈lv3': { page: 'equipment', anchor: 'def-封印项圈' },
-    'def-封印项圈lv4·暗': { page: 'equipment', anchor: 'def-暗项圈' },
-    'def-封印项圈lv4·月': { page: 'equipment', anchor: 'def-月项圈' },
-    'def-暗项圈': 'equipment',
-    'def-月项圈': 'equipment',
+    'def-封印项圈lv3·暗': { page: 'equipment', anchor: 'def-恐惧具象·封印项圈' },
+    'def-封印项圈lv4·暗': { page: 'equipment', anchor: 'def-恐惧具象·封印项圈' },
+    'def-封印项圈lv3·月': { page: 'equipment', anchor: 'def-封印项圈-凝神' },
+    'def-封印项圈lv4·月': { page: 'equipment', anchor: 'def-封印项圈-凝神' },
+    'def-暗项圈': { page: 'equipment', anchor: 'def-恐惧具象·封印项圈' },
+    'def-月项圈': { page: 'equipment', anchor: 'def-封印项圈-凝神' },
     '物品栏与装备继承': 'equipment',
     'lv4-暗项圈与月项圈': 'equipment',
     '电锯惊魂': 'equipment',
@@ -233,7 +235,17 @@ export const movedAnchorsByPage = {
     '分头行动': 'equipment',
     'def-分头行动': 'equipment',
     'def-别捣鼓了，回来！': 'equipment',
-    'def-芒式修补工具': { page: 'items', anchor: 'def-芒式·修补' },
+    'def-芒式·修补': { page: 'items', anchor: 'def-芒式修补' },
+    'def-芒式修补工具': { page: 'items', anchor: 'def-芒式修补' },
+  },
+
+  equipment: {
+    'def-月项圈': { page: 'equipment', anchor: 'def-封印项圈-凝神' },
+    'def-封印项圈lv3·月': { page: 'equipment', anchor: 'def-封印项圈-凝神' },
+    'def-封印项圈lv4·月': { page: 'equipment', anchor: 'def-封印项圈-凝神' },
+    'def-暗项圈': { page: 'equipment', anchor: 'def-恐惧具象·封印项圈' },
+    'def-封印项圈lv3·暗': { page: 'equipment', anchor: 'def-恐惧具象·封印项圈' },
+    'def-封印项圈lv4·暗': { page: 'equipment', anchor: 'def-恐惧具象·封印项圈' },
   },
 
   // Anchors moving out of /mechanics/settings into /mechanics/interface (Phase 2-D).
@@ -250,6 +262,7 @@ export const movedAnchorsByPage = {
     '暗影臣民': { page: 'statuses', anchor: 'def-理智反转' },
     'def-兽化身躯': { page: 'statuses', anchor: 'def-兽化状态' },
     'def-怨灵身躯': { page: 'statuses', anchor: 'def-怨灵状态' },
+    'def-芒伊月近战模式': { page: 'statuses', anchor: 'def-芒伊月：近战模式' },
   },
 
   core: {
@@ -261,11 +274,21 @@ export const movedAnchorsByPage = {
   },
 
   yue: {
+    'p1-阶段-轰炸信标': { page: 'yue', anchor: 'p1-虚影侵蚀区' },
     'def-启迪陷阱阵列': { page: 'yue', anchor: 'def-启迪袭击阵列' },
+    'def-W.A.R.B.I.S.盔甲·过载': { page: 'yue', anchor: 'def-W.A.R.B.I.S.盔甲-过载' },
+    'def-W.A.R.B.I.S.盔甲·启迪': { page: 'yue', anchor: 'def-W.A.R.B.I.S.盔甲-过载' },
+    'def-月光龙鳞甲·碎晶': { page: 'yue', anchor: 'def-月光龙鳞甲-碎晶' },
+    'def-月光龙鳞甲·启迪': { page: 'yue', anchor: 'def-月光龙鳞甲-碎晶' },
+    'def-常规型敌意虚影·耀斑': { page: 'yue', anchor: 'def-常规型敌意虚影-耀斑' },
+    'def-敌意虚影·启迪': { page: 'yue', anchor: 'def-常规型敌意虚影-耀斑' },
   },
 
   'yue-pet': {
     'def-收回': { page: 'yue-pet', anchor: 'def-蒙召' },
+    'def-增援型敌意虚影·耀斑': { page: 'yue-pet', anchor: 'def-增援型敌意虚影-耀斑' },
+    'def-W.A.R.B.I.S.盔甲·加速': { page: 'yue-pet', anchor: 'def-W.A.R.B.I.S.盔甲-加速' },
+    'def-亮茄盔甲·侵袭': { page: 'yue-pet', anchor: 'def-亮茄盔甲-侵袭' },
   },
 }
 

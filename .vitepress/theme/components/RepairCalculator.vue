@@ -2,7 +2,7 @@
   <div class="repair-calc">
     <div class="calc-header">
       <span class="calc-icon">🔮</span>
-      <p class="calc-title">{{ t("修补模拟器") }}</p>
+      <p class="calc-title">{{ t("芒式修补模拟器") }}</p>
       <select v-model="mode" class="mode-select" :aria-label="t('修补机制')">
         <option value="new">{{ t("反转术式") }}</option>
         <option value="old">{{ t("赌徒修补") }}</option>
@@ -11,7 +11,7 @@
     <div class="calc-body">
       <div class="slider-container">
         <div class="slider-header">
-          <span>{{ t("目标物品剩余耐久") }}</span>
+          <span>{{ targetType === 'stack' ? t("堆叠易腐物当前新鲜度") : t("目标物品剩余耐久") }}</span>
           <span class="slider-val">{{ currentDur }}%</span>
         </div>
         <input 
@@ -28,19 +28,60 @@
         </div>
       </div>
 
+      <div class="stack-controls">
+        <label class="stack-toggle">
+          <input v-model="isStack" type="checkbox" />
+          <span>{{ t("易腐堆叠批量修补（整组单次掷骰）") }}</span>
+        </label>
+        <div v-if="isStack" class="stack-inputs">
+          <label class="stack-field">
+            <span>{{ t("堆叠数量") }}</span>
+            <input v-model.number="stackSize" type="number" min="1" max="40" :aria-label="t('堆叠数量')" />
+          </label>
+          <label class="stack-field">
+            <span>{{ t("工具剩余耐久") }}</span>
+            <input v-model.number="toolUses" type="number" min="0" max="100" :aria-label="t('工具剩余耐久')" />
+          </label>
+        </div>
+      </div>
+
       <div class="results-container">
         <div class="result-row border-dash">
           <span class="result-label">{{ t("修补成功率") }}</span>
-          <span class="result-val highlight" :style="{ color: successColor }">
+          <span v-if="isStack && !canInitiate" class="result-val">
+            {{ t("未发动（不掷骰）") }} <small class="sub-note">({{ t("满足耐久后") }} {{ successChance }}%)</small>
+          </span>
+          <span v-else class="result-val highlight" :style="{ color: successColor }">
             {{ successChance }}%
           </span>
         </div>
         <div class="result-row border-dash">
-          <span class="result-label">{{ t("工具消耗耐久") }}</span>
-          <span class="result-val">{{ toolCost }} {{ t("点") }}</span>
+          <span class="result-label">{{ isStack ? t("成功时工具消耗") : t("工具消耗耐久") }}</span>
+          <span class="result-val">
+            <template v-if="isStack">
+              <template v-if="canInitiate">{{ stackSuccessCost }} {{ t("点") }} <small class="sub-note">({{ t("单件") }} {{ singleToolCost }} × {{ repairedCount }})</small></template>
+              <template v-else>{{ t("耐久不足，无法发动") }}</template>
+            </template>
+            <template v-else>{{ singleToolCost }} {{ t("点") }}</template>
+          </span>
+        </div>
+        <div v-if="!isStack && mode === 'new' && singleToolCost === 0" class="calc-hint">
+          {{ t("30% 成功率点实际耗 0 耐久，但发动仍需工具剩余耐久 ≥ 1。") }}
+        </div>
+        <div v-if="isStack" class="result-row border-dash">
+          <span class="result-label">{{ t("成功批量结果") }}</span>
+          <span class="result-val">
+            <template v-if="canInitiate">
+              {{ t("修补") }} {{ repairedCount }} / {{ clampedStackSize }} · {{ t("整组新鲜度") }} → {{ refreshedFreshness }}%
+            </template>
+            <template v-else>{{ t("需工具耐久") }} ≥ {{ requiredUses }}</template>
+          </span>
+        </div>
+        <div v-if="isStack && !canInitiate" class="calc-hint">
+          {{ t("工具耐久不足，不会掷骰且不触发奖惩；下方卡片仅作发动后的条件预览。") }}
         </div>
 
-        <div v-if="mode === 'new'" class="details-section">
+        <div v-if="mode === 'new'" class="details-section" :class="{ 'is-preview': isStack && !canInitiate }">
           <div class="detail-card success-card">
             <div class="card-title text-success">{{ t("修补成功奖励") }}</div>
             <div>{{ t("灵魂值:") }} <span class="text-soul">+{{ rewardSoul }}</span></div>
@@ -48,19 +89,19 @@
           </div>
           <div class="detail-card failure-card">
             <div class="card-title text-danger">{{ t("修补失败代价") }}</div>
-            <div>{{ t("扣除灵魂:") }} <span class="text-danger">-{{ penaltySoul }}</span></div>
-            <div class="card-desc">{{ t("灵魂不足扣双倍理智，理智不足扣生命") }}</div>
+            <div>{{ t("扣除灵魂:") }} <span class="text-danger">-{{ penaltySoul }}</span><template v-if="isStack"> · {{ t("耗耐久") }} {{ singleToolCost }} {{ t("点") }}</template></div>
+            <div class="card-desc">{{ t("灵魂不足扣双倍理智，理智不足扣生命（最低保留 1 血，不致死）") }}</div>
           </div>
         </div>
 
-        <div v-else class="details-section">
+        <div v-else class="details-section" :class="{ 'is-preview': isStack && !canInitiate }">
           <div class="detail-card success-card">
             <div class="card-title text-success">{{ t("修补成功奖励") }}</div>
-            <div class="card-desc">{{ t("无属性改变，目标直接恢复 100% 耐久。") }}</div>
+            <div class="card-desc">{{ isStack ? t("无属性改变，按工具剩余耐久批量修补（消耗 10 × 实际件数）并加权刷新整组新鲜度。") : t("无属性改变，目标直接恢复 100% 耐久（消耗 10 点耐久）。") }}</div>
           </div>
           <div class="detail-card failure-card">
             <div class="card-title text-danger">{{ t("修补失败代价") }}</div>
-            <div>{{ t("扣除理智:") }} <span class="text-danger">-30</span></div>
+            <div>{{ t("扣除理智:") }} <span class="text-danger">-30</span> · {{ t("固定耗耐久 10 点") }}</div>
             <div class="card-desc">{{ t("概率在身边召唤无掉落的恶梦生物") }}</div>
           </div>
         </div>
@@ -74,10 +115,18 @@ import { useWikiLocale } from '../../data/locale.js'
 const { t } = useWikiLocale()
 import { ref, computed } from 'vue'
 
+// Verified against mods/mem_plus/scripts/components/mem_repair.lua:92-139, 264-313.
 const currentDur = ref(50)
 const mode = ref('new')
+const isStack = ref(false)
+const stackSize = ref(10)
+const toolUses = ref(100)
 
-// 计算成功率
+const targetType = computed(() => (isStack.value ? 'stack' : 'single'))
+const clampedStackSize = computed(() => Math.max(1, Math.min(40, Math.round(Number(stackSize.value) || 1))))
+const clampedToolUses = computed(() => Math.max(0, Math.min(100, Math.floor(Number(toolUses.value) || 0))))
+
+// 计算成功率（堆叠易腐物整组只掷一次骰子）
 const successChance = computed(() => {
   return mode.value === 'new' ? 100 - currentDur.value : currentDur.value
 })
@@ -88,12 +137,36 @@ const successColor = computed(() => {
   return successChance.value > 50 ? 'var(--ink-tip)' : 'var(--ink-danger)'
 })
 
-// 工具耐久消耗
-const toolCost = computed(() => {
+// 单件工具耐久消耗
+const singleToolCost = computed(() => {
   if (mode.value === 'new') {
     return Math.floor(Math.min(30, Math.abs(successChance.value - 30)) + 0.5)
   }
   return 10
+})
+
+// 发动所需最低耐久：新版 0 耗点仍需 >= 1，旧版需 >= 10
+const requiredUses = computed(() => {
+  return mode.value === 'new' ? Math.max(1, singleToolCost.value) : 10
+})
+
+const canInitiate = computed(() => clampedToolUses.value >= requiredUses.value)
+
+// 堆叠批量修补件数（新版 0 耗点按 max(1, consume) 计算可修件数上限，但总耗为 0）
+const repairedCount = computed(() => {
+  if (!canInitiate.value) return 0
+  const perItemCap = mode.value === 'new' ? Math.max(1, singleToolCost.value) : 10
+  return Math.min(clampedStackSize.value, Math.floor(clampedToolUses.value / perItemCap))
+})
+
+const stackSuccessCost = computed(() => repairedCount.value * singleToolCost.value)
+
+const refreshedFreshness = computed(() => {
+  const n = clampedStackSize.value
+  const k = repairedCount.value
+  if (k <= 0) return currentDur.value
+  const pct = ((n - k) * currentDur.value + k * 100) / n
+  return Number(pct.toFixed(1)).toString()
 })
 
 // 成功灵魂值奖励
@@ -286,5 +359,64 @@ const penaltySoul = computed(() => {
 .card-desc {
   color: var(--mem-text-2);
   margin-top: 1px;
+}
+
+.stack-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--mem-text-2);
+}
+
+.stack-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.stack-toggle input {
+  accent-color: var(--ink-link);
+  cursor: pointer;
+}
+
+.stack-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.stack-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stack-field input {
+  width: 60px;
+  padding: 2px 6px;
+  border: 1px solid var(--mem-border);
+  border-radius: 4px;
+  background: var(--mem-bg);
+  color: var(--mem-text-1);
+  font: inherit;
+  text-align: center;
+}
+
+.sub-note {
+  font-size: 11px;
+  font-weight: normal;
+  color: var(--mem-text-2);
+}
+
+.details-section.is-preview {
+  opacity: 0.58;
+}
+
+.calc-hint {
+  font-size: 11px;
+  color: var(--mem-text-2);
+  line-height: 1.45;
 }
 </style>

@@ -17,8 +17,8 @@ The page lets you simulate learning skills marked `[Sealed]`: you can allocate p
 > - Inspect the lock icon before a skill to see whether it is marked `[Sealed]`.
 > - When [技能局内觉醒] is disabled in Server Settings, the `lock` no longer shows `[Sealed]`, and learning these skills makes them take effect immediately.
 > - In the game, press `/` and enter **`mem`** to check progress for skills you have learned but not yet awakened.
-> - You can also enter **`/mem skill name or pinyin initials`** to check progress for a specific skill.
-> - For example, enter **`/mem 彼世的光芒`** or **`/mem bsdgm`** to check its current unlocking progress (Courage).
+> - You can also enter **`/mem alias or initials`** (single-word) to check progress for a specific skill.
+> - For example, enter **`/mem loto`** or **`/mem bsdgm`** to check its current unlocking progress (Courage).
 > - Progress is preserved after changing characters at the `Celestial Portal` or resetting skill points.
 
 </details>

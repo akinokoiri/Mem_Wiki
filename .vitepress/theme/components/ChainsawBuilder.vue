@@ -26,12 +26,12 @@ const stats = computed(() => {
   const comboType = p ? '位面伤害' : '物理伤害'
 
   const baseNameZh = h ? '电锯惊心' : '电锯惊魂'
-  const fullNameZh = `${v ? '轰鸣的' : ''}${baseNameZh}${p ? '·先驱者' : ''}`
+  const fullNameZh = `${v ? '轰鸣驱动·' : ''}${baseNameZh}${p ? '-升格' : ''}`
   const baseNameEn = h ? 'Heartstopper' : 'Dreadsaw'
-  const fullNameEn = `${v ? 'Roaring ' : ''}${baseNameEn}${p ? " (Pioneer's)" : ''}`
+  const fullNameEn = `${v ? 'Roar-Driven ' : ''}${baseNameEn}${p ? ' - Ascended' : ''}`
 
-  const installedZh = [p && '先驱者', h && '惊心', v && '轰鸣'].filter(Boolean)
-  const installedEn = [p && 'Pioneer', h && 'Heartstopper', v && 'Roaring'].filter(Boolean)
+  const installedZh = [p && '升格', h && '惊心', v && '轰鸣驱动'].filter(Boolean)
+  const installedEn = [p && 'Ascended', h && 'Heartstopper', v && 'Roar-Driven'].filter(Boolean)
   const moduleSummary = isEnglish.value
     ? (installedEn.length ? installedEn.join(' + ') : 'Base Form')
     : (installedZh.length ? installedZh.join(' + ') : '初始形态')

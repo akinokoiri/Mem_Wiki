@@ -1,17 +1,18 @@
 <script setup>
 // Boss Mangelune's P2 melee as frame-driven animations (30 fps), from
-// stategraphs/SGmem_yue.lua and the animation lengths in the anim packs
+// stategraphs/SGmem_yue_combat.lua and prefabs/mem_yue.lua
 // (player_attack_leap.zip: atk_leap_pre 13 frames, atk_leap 35 frames;
 // werewilba_actions.zip: combo swings 19 frames).
-// Leap: attack_leap_pre dashes toward the target at 10 units/s for its 13
-// frames (stopped by body contact, approximated as 1 unit apart). At takeoff
-// it locks the target's position; speed = distance / 0.4 s clamped to 15–60,
-// so the jump covers the takeoff distance clamped to 6–24 units. Frame 12:
-// damage within 3.5, Lunar Burn within 2. Frame 15: slides on at 15 units/s;
-// busy ends on frame 22. The leap starts at attack range 10.
+// Leap: attack_leap_pre uses segmented pre-dash speed by initial distance:
+// >=6 units: 10 u/s, 4–6 units: 4 u/s, <4 units: 0 u/s (stopped by body contact).
+// At takeoff it locks the target's position:
+//   d >= 6: speed = clamp(d / 0.4, 15, 60) => jump distance clamp(d, 6, 24)
+//   d <  6: speed = clamp(max(0, d - 0.5) / 0.4, 6, 60) => jump clamp(d - 0.5, 2.4, 24)
+// Frame 12: damage within 3.5, Lunar Burn within 2.5 (only when lunar rifts are active).
+// Frame 15: slides on at 15 units/s; busy ends on frame 22.
 // Combo: each swing dashes 5 units/s for 5 frames and hits on frame 9; busy
 // ends on frame 13, when the next swing can start. Hits reach 3 units plus
-// the target's body; Total War makes each a 180° arc of radius 3.
+// the target's body; Total War makes each a 180° arc of radius 3. No burn on hit 3.
 import { ref, computed, onBeforeUnmount } from 'vue'
 import { withBase } from 'vitepress'
 import { useWikiLocale } from '../../data/locale.js'
@@ -26,13 +27,16 @@ const S = 26, BX = 60, BY = 240
 const px = u => BX + u * S
 const py = w => BY - w * S
 const PRE = 13, LAND = 12, SLIDE_AT = 15, FREE = 22
-const PRE_SPEED = 10, SLIDE_SPEED = 15, CONTACT = 1
-const OUTER = 3.5, INNER = 2
+const SLIDE_SPEED = 15, CONTACT = 1
+const OUTER = 3.5, INNER = 2.5
 
 const start = ref(9)
 const move = ref('still')       // still | side | away
 const when = ref('pre')         // pre | takeoff
 const speed = ref(6)
+
+// Segmented pre-dash speed from BeginLeapPreLunge (SGmem_yue_combat.lua:502-511)
+const preSpeed = computed(() => start.value >= 6 ? 10 : (start.value >= 4 ? 4 : 0))
 
 // player position at frame f (f from -PRE)
 const runFrom = computed(() => when.value === 'pre' ? -PRE : 0)
@@ -42,10 +46,12 @@ const player = f => {
 }
 // boss pre-dash along +u toward the starting position, stopped by contact
 const preDash = f => {
+  const v = preSpeed.value
+  if (v <= 0) return 0
   let u = 0
   for (let k = -PRE; k < Math.min(f, 0); k++) {
     const p = player(k + 1)
-    const next = u + PRE_SPEED / FPS
+    const next = u + v / FPS
     if (Math.hypot(p.u - next, p.w) < CONTACT) break
     u = next
   }
@@ -58,7 +64,12 @@ const dir = computed(() => {
   const d = Math.hypot(dx, dw) || 1
   return { u: dx / d, w: dw / d, d }
 })
-const jump = computed(() => Math.min(24, Math.max(6, dir.value.d)))
+// Segmented takeoff jump distance from attack_leap onenter (SGmem_yue_combat.lua:606-613)
+const jump = computed(() => {
+  const d = dir.value.d
+  if (d >= 6) return Math.min(24, Math.max(6, d))
+  return Math.min(24, Math.max(2.4, d - 0.5))
+})
 const landing = computed(() => ({ u: takeoff.value.u + dir.value.u * jump.value, w: takeoff.value.w + dir.value.w * jump.value }))
 const boss = f => {
   if (f <= 0) return { u: preDash(f), w: 0, air: false }
@@ -102,7 +113,10 @@ const landed = computed(() => f.value >= LAND)
 const phase = computed(() => {
   const v = f.value
   if (v < -PRE) return isEnglish.value ? 'Ready' : '准备'
-  if (v < 0) return isEnglish.value ? 'Wind-up: dashes toward you' : '前摇：朝你冲刺'
+  if (v < 0) {
+    if (preSpeed.value === 0) return isEnglish.value ? 'Wind-up: stationary (< 4 units, no pre-dash)' : '前摇：原地蓄力（< 4 码不前滑）'
+    return isEnglish.value ? `Wind-up: pre-dash at ${preSpeed.value} units/s` : `前摇：以 ${preSpeed.value} 码/秒朝你前滑`
+  }
   if (v < LAND) return isEnglish.value ? 'In the air: landing spot is locked' : '起跳：落点已锁定'
   if (v < SLIDE_AT) return isEnglish.value ? 'Landing check' : '落地判定'
   return isEnglish.value ? 'Slides on (no damage)' : '前滑（无伤害）'
@@ -114,7 +128,7 @@ const frameText = computed(() => {
 const outcomeText = computed(() => {
   const g = fmt(gapAtLanding.value)
   if (outcome.value === 'safe') return isEnglish.value ? `${g} units from the landing spot: dodged` : `落地时离落点 ${g} 码：躲开`
-  if (outcome.value === 'burn') return isEnglish.value ? `${g} units from the landing spot: hit and burned` : `落地时离落点 ${g} 码：被击中并灼烧`
+  if (outcome.value === 'burn') return isEnglish.value ? `${g} units from the landing spot: hit (Lunar Burn if rifts open)` : `落地时离落点 ${g} 码：被击中（裂隙开启时灼烧）`
   return isEnglish.value ? `${g} units from the landing spot: hit` : `落地时离落点 ${g} 码：被击中`
 })
 // timeline strip
@@ -163,8 +177,8 @@ const cBoss = computed(() => comboBoss(Math.max(0, cframe.value)))
 const comboPhase = computed(() => {
   const v = cframe.value
   if (v < 0) return isEnglish.value ? 'Ready' : '准备'
+  if (v >= CHAIN * 2 + HIT) return isEnglish.value ? 'Swing 3 frame 9: 10 s weakness starts (unless Rage spent)' : '第 3 击第 9 帧判定：起算 10 秒虚弱（未耗怒）'
   const k = Math.min(2, Math.floor(v / CHAIN))
-  if (v >= CHAIN * 2 + 19) return isEnglish.value ? 'Combo over: 10 s of weakness' : '连击结束：进入 10 秒虚弱'
   return isEnglish.value ? `Swing ${k + 1}` : `第 ${k + 1} 击`
 })
 </script>
@@ -177,7 +191,7 @@ const comboPhase = computed(() => {
     </div>
 
     <template v-if="tab === 'leap'">
-      <svg viewBox="0 0 640 340" role="img" :aria-label="t('跳劈动画：前摇 13 帧朝目标冲刺，起跳时锁定目标位置，第 12 帧落地，3.5 码内造成伤害、2 码内附加月光灼烧。')">
+      <svg viewBox="0 0 640 340" role="img" :aria-label="t('跳劈动画：前摇 13 帧按出招距离分段前滑（≥6 码 10 速、4～6 码 4 速、<4 码不前滑），起跳时锁定目标位置，第 12 帧落地，3.5 码内造成伤害、裂隙开启时 2.5 码内附加月光灼烧。')">
         <defs>
           <pattern id="moon-leap-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="md-hatch" /></pattern>
           <marker id="moon-leap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="md-ink-fill" /></marker>
@@ -224,7 +238,7 @@ const comboPhase = computed(() => {
       <div class="moon-melee-controls">
         <label class="ml-range">
           <span>{{ isEnglish ? `Distance when she starts: ${fmt(start)} units` : `出招时你离她 ${fmt(start)} 码` }}</span>
-          <input v-model.number="start" type="range" min="7" max="10" step="0.5" :disabled="playing" />
+          <input v-model.number="start" type="range" min="2" max="10" step="0.5" :disabled="playing" />
         </label>
         <div class="ml-choice" role="group" :aria-label="t('你的走位')">
           <button v-for="m in [['still', '站着不动'], ['side', '横着跑'], ['away', '往外跑']]" :key="m[0]" type="button" :aria-pressed="move === m[0]" :disabled="playing" @click="move = m[0]">{{ t(m[1]) }}</button>
@@ -237,7 +251,7 @@ const comboPhase = computed(() => {
         </div>
         <button type="button" class="ml-play" :disabled="playing" @click="play">{{ playing ? t('演示中…') : t('播放') }}</button>
       </div>
-      <figcaption>{{ t('按游戏内节奏放慢 3 倍播放。前摇里的冲刺会被身体挡住；起跳后落点不再变化，飞行只有 0.4 秒，常规跑速在这段时间只能跑 2.4 码。') }}</figcaption>
+      <figcaption>{{ t('按游戏内节奏放慢 3 倍播放。前摇 13 帧按初始距离分段前滑（≥6 码 10 速、4～6 码 4 速、<4 码不前滑，会被身体挡住）；起跳距离 <6 码时按落点前移 0.5 码且最短跳 2.4 码。飞行仅 0.4 秒，常规跑速只够跑 2.4 码；裂隙开启时中心 2.5 码附加月光灼烧。') }}</figcaption>
     </template>
 
     <template v-else>
@@ -262,14 +276,14 @@ const comboPhase = computed(() => {
           <text v-if="s.done" :x="cx(s.bu)" :y="CY + 52" text-anchor="middle" class="md-note">{{ s.k + 1 }}</text>
         </g>
         <text x="16" y="24" class="md-label">{{ comboPhase }}</text>
-        <text x="16" y="240" class="md-note ml-halo">{{ t('三击共前冲约 2.5 码，会被身体挡住；第三击有 30% 概率附加月光灼烧') }}</text>
+        <text x="16" y="240" class="md-note ml-halo">{{ t('目标定点、未耗怒示意；三击共前冲约 2.5 码，常规命中击退、无月光灼烧') }}</text>
         <text v-if="totalWar" x="624" y="240" text-anchor="end" class="md-note ml-danger ml-halo">{{ t('全面战争：前方 180° · 半径 3 码') }}</text>
       </svg>
       <div class="moon-melee-controls">
         <label class="moon-melee-check"><input v-model="totalWar" type="checkbox" :disabled="cplaying" />{{ t('开启全面战争') }}</label>
         <button type="button" class="ml-play" :disabled="cplaying" @click="playCombo">{{ cplaying ? t('演示中…') : t('播放') }}</button>
       </div>
-      <figcaption>{{ t('按游戏内节奏放慢 3 倍播放。每击先向前冲 5 帧，第 9 帧命中，第 13 帧起可接下一击；默认只打锁定目标，攻击距离 3 码并计入目标体积。整套结束后进入 10 秒虚弱。') }}</figcaption>
+      <figcaption>{{ t('按游戏内节奏放慢 3 倍播放（示意按目标定点、未耗怒）。每击先向前冲 5 帧，第 9 帧判定，第 13 帧起可接下一击；默认只打锁定目标，攻击距离 3 码并计入目标体积，常规命中附带击退。第 3 击第 9 帧判定时（不论是否命中）起算 10 秒虚弱，若消耗怒气则免除虚弱并直接接招。') }}</figcaption>
     </template>
   </figure>
 </template>

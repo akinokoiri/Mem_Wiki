@@ -46,7 +46,7 @@ const openSearch = () => document.querySelector('#local-search button, .VPNavBar
       <a href="/en/mechanics/whats-new">Change Index</a>
       <a href="/en/mechanics/whats-new#renames">Rename Reference</a>
       <a href="/en/mechanics/interface#in-game-settings">In-Game ESC Settings</a>
-      <a href="/en/mechanics/symbionts">Symbiotic Brightshade &amp; Understudy Mask</a>
+      <a href="/en/mechanics/symbionts">Symbiotic Brightshade &amp; Understudy's Masque</a>
     </div>
   </article>
 
@@ -70,13 +70,13 @@ const openSearch = () => document.querySelector('#local-search button, .VPNavBar
       <img src="/icons/icon_mem_yue.webp" alt="" width="32" height="32" />
       <div>
         <strong>Mangelune</strong>
-        <p>Pure lunar boss with Lunar Rift buffs, Gestalt Fields, melee rage, and a 54-second near-death countdown.</p>
+        <p>Pure lunar boss with Lunar Rift buffs, Gestalt Erosion Zones, melee rage, and a 54-second near-death countdown.</p>
       </div>
     </a>
     <a href="/en/mechanics/yue-pet" class="mem-polarity-item">
       <img src="/icons/icon_mem_yue_pet.webp" alt="" width="32" height="32" />
       <div>
-        <strong>Friendly Mangelune &amp; Guiding Beacon</strong>
+        <strong>Friendly Mangelune &amp; Guidance Beacon</strong>
         <p>Command wheel, timed melee mode, and airdrops after equipping Enlightened Crown.</p>
       </div>
     </a>
@@ -90,12 +90,12 @@ const openSearch = () => document.querySelector('#local-search button, .VPNavBar
   </div>
 
   <div class="mem-polarity-col is-shadow">
-    <h2>Shadow Branch · Boss, Soul Chessmaster &amp; Understudy Mask</h2>
+    <h2>Shadow Branch · Boss, Soul Chessmaster &amp; Understudy's Masque</h2>
     <a href="/en/mechanics/shadowmem" class="mem-polarity-item">
       <img src="/icons/icon_shadowmem.webp" alt="" width="32" height="32" />
       <div>
         <strong>Mangmire</strong>
-        <p>Shadow boss featuring an awakening ritual, blinking after four hits, Phase Two transition, and detached head barrages.</p>
+        <p>Shadow boss featuring an awakening ritual, blinking after four qualifying direct hits, Phase Two transition, and detached head barrages.</p>
       </div>
     </a>
     <a href="/en/mechanics/shadowmem-pet" class="mem-polarity-item">
@@ -108,8 +108,8 @@ const openSearch = () => document.querySelector('#local-search button, .VPNavBar
     <a href="/en/mechanics/symbionts#替身面具" class="mem-polarity-item">
       <img src="/icons/icon_shadowaligned.webp" alt="" width="32" height="32" />
       <div>
-        <strong>Hostless Herald &amp; Understudy Mask</strong>
-        <p>Transform 18 vanilla masks so 17 creatures become Understudy creatures that follow you.</p>
+        <strong>Hostless Herald &amp; Understudy's Masque</strong>
+        <p>Transform 18 vanilla masks so 17 eligible creature types can become Understudy creatures that follow you.</p>
       </div>
     </a>
   </div>
@@ -129,11 +129,11 @@ const openSearch = () => document.querySelector('#local-search button, .VPNavBar
     <li><a href="/en/mechanics/yue">Mangelune</a><span>Pure lunar boss phases, attacks, and drops</span></li>
     <li><a href="/en/mechanics/shadowmem">Mangmire</a><span>Shadow boss phases, whispers, and drops</span></li>
     <li><a href="/en/mechanics/followers">Followers Overview</a><span>Obtaining followers, grave slots, and shared commands</span></li>
-    <li><a href="/en/mechanics/yue-pet">Friendly Mangelune &amp; Beacon</a><span>Radiant Will and Enlightened Crown airdrop tactics</span></li>
+    <li><a href="/en/mechanics/yue-pet">Friendly Mangelune &amp; Guidance Beacon</a><span>Radiant Will and Enlightened Crown airdrop tactics</span></li>
     <li><a href="/en/mechanics/shadowmem-pet">Friendly Mangmire &amp; Soul Chessmaster</a><span>Pioneer Will and Soul Chessmaster</span></li>
-    <li><a href="/en/mechanics/symbionts">Symbiotic Brightshade &amp; Understudy Mask</a><span>Symbiotic Brightshade, Depressed Brightshade, and Understudy creatures</span></li>
-    <li><a href="/en/mechanics/interface">Interface, Keys &amp; Guide</a><span>13 local ESC settings, 6 keybinds, and Second Person guidance</span></li>
-    <li><a href="/en/mechanics/settings">Server Settings</a><span>10 groups, 62 world options, difficulty presets, and demos</span></li>
+    <li><a href="/en/mechanics/symbionts">Symbiotic Brightshade &amp; Understudy's Masque</a><span>Symbiotic Brightshade, Depressed Brightshade, and Understudy creatures</span></li>
+    <li><a href="/en/mechanics/interface">Interface, Keys &amp; Guide</a><span>13 local ESC settings, 6 keybinds, Second Person guidance, and save protection</span></li>
+    <li><a href="/en/mechanics/settings">Server Settings</a><span>10 groups, 68 world options, difficulty presets, and demos</span></li>
   </ul>
 </nav>
 

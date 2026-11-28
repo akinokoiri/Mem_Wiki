@@ -2,8 +2,8 @@
 layout: page
 sidebar: false
 pageClass: ink-archive mem-home-page
-title: "芒伊木·重制：福音与假面 Wiki"
-description: "《饥荒：联机版》芒伊木·重制：福音与假面模组资料库：形态与灵魂机制、独立的项圈槽与电锯 8 形态、专属 Boss 与各类随从、局内引导与开服配置。"
+title: "芒伊木-重制：福音与假面 Wiki"
+description: "《饥荒：联机版》芒伊木-重制：福音与假面模组资料库：形态与灵魂机制、独立的项圈槽与电锯 8 形态、专属 Boss 与各类随从、局内引导与开服配置。"
 ---
 
 <script setup>
@@ -16,7 +16,7 @@ const openSearch = () => document.querySelector('#local-search button, .VPNavBar
 <section class="mem-home-hero" aria-labelledby="mem-home-title">
   <div class="mem-home-masthead">
     <h1 id="mem-home-title" class="mem-home-title">
-      <span>芒伊木·重制</span><span class="mem-title-colon">：</span><span>福音与假面</span>
+      <span>芒伊木-重制</span><span class="mem-title-colon">：</span><span>福音与假面</span>
     </h1>
     <p class="mem-home-tagline">《饥荒：联机版》芒伊木模组资料库。兽化与灵魂出窍、独立的项圈槽与电锯八形态、两位专属 Boss 与多种随从，以及全部局内与开服配置。</p>
     <button type="button" class="mem-home-search" aria-label="搜索 Wiki" @click="openSearch">
@@ -95,7 +95,7 @@ const openSearch = () => document.querySelector('#local-search button, .VPNavBar
       <img src="/icons/icon_shadowmem.webp" alt="" width="32" height="32" />
       <div>
         <strong>荒尹沐</strong>
-        <p>暗影 Boss 的苏醒仪式、受击四次闪现、转入二阶段与头身分离齐射。</p>
+        <p>暗影 Boss 的苏醒仪式、有效直击叠满四层闪现、转入二阶段与头身分离齐射。</p>
       </div>
     </a>
     <a href="/mechanics/shadowmem-pet" class="mem-polarity-item">
@@ -132,8 +132,8 @@ const openSearch = () => document.querySelector('#local-search button, .VPNavBar
     <li><a href="/mechanics/yue-pet">友善芒伊月与引导信标</a><span>光辉意志与启迪之冠空投战术</span></li>
     <li><a href="/mechanics/shadowmem-pet">友善荒尹沐与魂魄棋手</a><span>先驱意志与魂魄棋手</span></li>
     <li><a href="/mechanics/symbionts">共生亮茄与替身面具</a><span>共生亮茄、致郁亮茄与替身生物</span></li>
-    <li><a href="/mechanics/interface">界面、按键与引导</a><span>局内 ESC 13 项设置、6 键位与第二人引导</span></li>
-    <li><a href="/mechanics/settings">开服配置</a><span>10 组 62 项世界配置、难度预设与演示</span></li>
+    <li><a href="/mechanics/interface">界面、按键与引导</a><span>局内 ESC 13 项设置、6 键位、第二人引导与存档保护</span></li>
+    <li><a href="/mechanics/settings">开服配置</a><span>10 组 68 项世界配置、难度预设与演示</span></li>
   </ul>
 </nav>
 
