@@ -203,17 +203,17 @@ const presets = computed(() => [
     </div>
 
     <dl class="bc-metrics">
-      <div :class="{ 'is-active': stats.capacity > 1 }">
+      <div :class="{ 'is-active': stats.effective <= 0 }">
         <dt>{{ t('鬼火库存上限') }}</dt>
         <dd>{{ stats.capacity }} <small v-if="stats.capacity > 9">({{ t('视觉槽') }} 9)</small></dd>
         <small>{{ t('基础 1 + 每满 4 计数 +1') }} · {{ t('初始弹射') }} {{ stats.baseBounces }}</small>
       </div>
-      <div :class="{ 'is-active': stats.cdrPct > 0 }">
+      <div :class="{ 'is-active': stats.effective > 0 && stats.effective <= 20 }">
         <dt>{{ t('棋局冷却缩减') }}</dt>
         <dd>{{ stats.cdrPct <= 0 ? '0%' : `−${stats.cdrPct}%` }}</dd>
         <small>{{ stats.planarUnlocked ? t('已解锁【位面升格】') : t('未满 20：物理魂印池') }}</small>
       </div>
-      <div :class="{ 'is-active': stats.overflowMult > 1 }">
+      <div :class="{ 'is-active': stats.effective > 20 }">
         <dt>{{ t('鬼火直击倍率') }}</dt>
         <dd>{{ stats.overflowMult.toFixed(2) }}×</dd>
         <small>{{ stats.overflowPct > 0 ? `+${stats.overflowPct}%` : t('有效计数 > 20 后每点 +16%') }}</small>

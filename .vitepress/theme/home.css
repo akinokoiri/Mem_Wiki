@@ -1,293 +1,201 @@
-/* Home: hybrid Almanac bone-vellum / celestial-slate ground with task-routing
-   cards, pill shortcuts, and dual-polarity Lunar/Shadow blocks. Single clean
-   surface hierarchy without nested frames. */
+/* Home: the stage hero lives in HomeStage.vue. Below it the page returns to
+   the archive paper: one mirrored Lunar/Shadow face-off (echoing Mangem and
+   her shadow on the banner), a quick-lookup row, and the footer. */
 .mem-home-page .VPPage { padding: 0; }
 .mem-home-page .VPFooter { border-top: 0; background: transparent; }
 
 .mem-home {
   box-sizing: border-box;
-  width: min(100%, 1160px);
+  width: min(100%, 1240px);
   margin: 0 auto;
-  padding: 28px 32px 24px;
+  padding: 44px 32px 24px;
   color: var(--ink-text);
 }
 
-.mem-home-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 160px;
-  gap: 32px;
-  align-items: center;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--ink-rule);
-}
+/* Lunar / Shadow face-off */
+.mem-duel-head { max-width: 40em; margin: 0 auto; text-align: center; }
 
-.mem-home-masthead { min-width: 0; }
-
-.mem-home-page .mem-home-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+.mem-home-page .mem-duel-head h2 {
   margin: 0;
+  padding: 0;
+  border: 0;
   font-family: var(--ink-display);
-  font-size: clamp(32px, 4.4vw, 52px);
+  font-size: clamp(24px, 3vw, 32px);
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.25;
   letter-spacing: .02em;
   color: var(--ink-text);
 }
 
-.mem-title-colon { margin-inline: -0.04em; }
-
-.mem-home-page .mem-home-tagline {
-  margin: 12px 0 0;
-  max-width: 44em;
+.mem-home-page .mem-duel-head p {
+  margin: 10px 0 0;
   color: var(--ink-secondary);
+  font-size: 15px;
+  line-height: 1.75;
+  text-wrap: balance;
+}
+
+.mem-duel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 0;
+}
+
+/* Animated idle WebPs share a 358px canvas height and 94.56% groundline
+   (244:308 width ratio), with ~47% body height in the lower half so the
+   raised sword and dark crown have headroom. Paired column widths keep
+   both characters large, equal-sized, and locked to the same baseline;
+   both text blocks share a top offset so the headings sit on one line. */
+.mem-duel-side {
+  --side: var(--ink-lunar);
+  position: relative;
+  display: grid;
+  grid-template-columns: 188px minmax(0, 1fr);
+  gap: 8px;
+  align-items: end;
+  padding: 0 28px 0 0;
+}
+
+.mem-duel-side.is-shadow {
+  --side: var(--ink-masque);
+  grid-template-columns: minmax(0, 1fr) 237px;
+  padding: 0 0 0 28px;
+}
+
+.mem-duel-side.is-shadow::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 72px;
+  bottom: 12px;
+  width: 1px;
+  background: var(--ink-rule);
+}
+
+.mem-duel-side.is-shadow .mem-duel-figure { order: 2; }
+
+.mem-duel-text {
+  align-self: start;
+  padding: 82px 0 12px;
+}
+
+.mem-duel-figure {
+  display: block;
+  width: 100%;
+  user-select: none;
+}
+
+.mem-duel-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.mem-home-page .mem-duel-text h3 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--ink-display);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.mem-home-page .mem-duel-text h3 a { color: var(--side); text-decoration: none; }
+.mem-home-page .mem-duel-text h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.mem-home-page .mem-duel-text p {
+  margin: 8px 0 0;
+  color: var(--ink-text);
   font-size: 15px;
   line-height: 1.7;
   text-wrap: pretty;
 }
 
-.mem-home-search {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  max-width: 640px;
-  min-height: 50px;
-  margin-top: 18px;
-  padding: 0 16px;
-  box-sizing: border-box;
-  border: 1.5px solid var(--ink-rule);
-  border-radius: 8px;
-  background: var(--ink-surface);
-  color: var(--ink-muted);
-  font: inherit;
-  font-size: 15px;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color .15s, box-shadow .15s;
+.mem-home-page .mem-duel-text p.mem-duel-follow { color: var(--ink-secondary); font-size: 14px; }
+
+.mem-home-page .mem-duel-follow a {
+  color: var(--side);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--side) 40%, transparent);
+  text-underline-offset: 3px;
 }
+.mem-home-page .mem-duel-follow a:hover { text-decoration-color: currentColor; }
 
-.mem-home-search:hover {
-  border-color: var(--ink-lunar);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink-lunar) 14%, transparent);
-}
-
-.mem-home-search:focus-visible { outline: 2px solid var(--ink-lunar); outline-offset: 2px; }
-.mem-home-search svg { flex: 0 0 auto; color: var(--ink-secondary); }
-.mem-home-search span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mem-home-search kbd {
-  flex: 0 0 auto;
-  padding: 2px 8px;
-  border: 1px solid var(--ink-line);
-  border-radius: 4px;
-  background: var(--ink-paper);
-  font: 600 12px/1.5 var(--ink-font);
-  color: var(--ink-muted);
-}
-
-.mem-home-portrait {
-  display: block;
-  width: 100%;
-  max-height: 176px;
-  height: auto;
-  object-fit: contain;
-  user-select: none;
-}
-
-/* 3 Task-Routing Entry Cards with Pill Shortcuts */
-.mem-home-tasks {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 20px;
-}
-
-.mem-task-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px 18px;
-  border: 1px solid var(--ink-line);
-  border-top: 3px solid var(--ink-lunar);
-  border-radius: 6px;
-  background: var(--ink-surface);
-}
-
-.mem-task-card.is-reference { border-top-color: var(--ink-brass); }
-.mem-task-card.is-lookup { border-top-color: var(--ink-masque); }
-
-.mem-task-heading {
-  color: var(--ink-text);
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.35;
-  text-decoration: none;
-}
-
-.mem-task-heading:hover { color: var(--ink-lunar); }
-
-.mem-home-page .mem-task-card p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--ink-secondary);
-}
-
-.mem-task-pills {
+/* Quick lookup */
+.mem-quick {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 8px;
-}
-
-.mem-task-pills a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  padding: 0 11px;
-  border: 1px solid var(--ink-line);
-  border-radius: 999px;
-  background: var(--ink-paper);
-  color: var(--ink-text);
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color .14s, color .14s, background-color .14s;
-}
-
-.mem-task-pills a:hover {
-  border-color: var(--ink-lunar);
-  background: var(--ink-lunar-soft);
-  color: var(--ink-lunar);
-}
-
-/* Dual-Polarity Lunar / Shadow Columns */
-.mem-home-polarity {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 28px;
-}
-
-.mem-polarity-col {
-  border: 1px solid var(--ink-line);
-  border-radius: 6px;
-  background: var(--ink-surface);
-  overflow: hidden;
-}
-
-.mem-home-page .mem-polarity-col h2 {
-  margin: 0;
-  padding: 11px 16px;
-  border-bottom: 1px solid var(--ink-line);
-  background: var(--ink-lunar-soft);
-  color: var(--ink-lunar);
-  font-size: 15px;
-  font-weight: 800;
-  line-height: 1.4;
-}
-
-.mem-home-page .mem-polarity-col.is-shadow h2 {
-  background: var(--ink-masque-soft);
-  color: var(--ink-masque);
-}
-
-.mem-polarity-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
-  color: inherit;
-  text-decoration: none;
-  transition: background-color .14s;
-}
-
-.mem-polarity-item + .mem-polarity-item { border-top: 1px solid var(--ink-line); }
-.mem-polarity-item:hover { background: var(--ink-soft); }
-
-.mem-polarity-item img {
-  flex: 0 0 32px;
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-  margin-top: 2px;
-}
-
-.mem-polarity-item strong {
-  display: block;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--ink-text);
-  line-height: 1.35;
-}
-
-.mem-home-page .mem-polarity-item p {
-  margin: 4px 0 0;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--ink-secondary);
-}
-
-/* Compact Complete Directory */
-.mem-home-directory {
-  margin-top: 28px;
-  padding-top: 20px;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px 16px;
+  margin-top: 44px;
+  padding-top: 24px;
   border-top: 1px solid var(--ink-line);
 }
 
-.mem-home-page .mem-home-directory h2 {
-  margin: 0 0 12px;
+.mem-home-page .mem-quick h2 {
+  margin: 0;
   padding: 0;
   border: 0;
   color: var(--ink-muted);
   font-size: 14px;
   font-weight: 700;
+  line-height: 32px;
 }
 
-.mem-home-page .mem-home-directory ul {
+.mem-home-page .mem-quick ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px 14px;
 }
 
-.mem-home-page .mem-home-directory li {
-  margin: 0;
-  padding: 10px 12px;
+.mem-home-page .mem-quick li { margin: 0; }
+
+.mem-quick a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 5px 11px;
   border: 1px solid var(--ink-line);
-  border-radius: 5px;
+  border-radius: 4px;
   background: var(--ink-surface);
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.mem-home-directory li > a {
   color: var(--ink-text);
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.35;
+  text-wrap: balance;
   text-decoration: none;
+  transition: border-color .14s, color .14s, background-color .14s;
 }
 
-.mem-home-directory li > a:hover { color: var(--ink-lunar); }
-.mem-home-directory li > span { color: var(--ink-secondary); font-size: 13px; line-height: 1.5; }
+.mem-quick a:hover {
+  border-color: var(--ink-lunar);
+  background: var(--ink-lunar-soft);
+  color: var(--ink-lunar);
+}
+
 .mem-home-page .mem-home a:focus-visible { outline: 2px solid var(--ink-lunar); outline-offset: 2px; }
 
+/* Footer */
 .mem-home-foot {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
+  gap: 6px;
   margin-top: 32px;
+  text-align: center;
 }
 
-.mem-home-social { display: inline-flex; gap: 4px; }
+.mem-home-social { display: inline-flex; gap: 8px; }
 .mem-home-page .mem-home-social a { display: inline-flex; width: 40px; height: 40px; padding: 8px; box-sizing: border-box; border-radius: 4px; }
 .mem-home-social img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0); opacity: .55; }
 .dark .mem-home-social img { filter: brightness(0) invert(1); }
@@ -296,26 +204,35 @@
 .mem-easter-egg:hover { color: var(--ink-muted); }
 
 @media (max-width: 960px) {
-  .mem-home-tasks { grid-template-columns: minmax(0, 1fr); }
-  .mem-home-polarity { grid-template-columns: minmax(0, 1fr); }
-  .mem-home-page .mem-home-directory ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mem-duel-grid { grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
+  .mem-duel-side,
+  .mem-duel-side.is-shadow { padding: 8px 0 18px; }
+  .mem-duel-side.is-shadow { border-top: 1px solid var(--ink-rule); }
+  .mem-duel-side.is-shadow::before { display: none; }
+  .mem-duel-text { align-self: center; padding: 36px 0 0; }
 }
 
 @media (max-width: 640px) {
-  .mem-home { padding: 16px 16px 12px; }
-  .mem-home-hero { grid-template-columns: minmax(0, 1fr) 72px; gap: 14px; align-items: start; padding-bottom: 16px; }
-  .mem-home-page .mem-home-title { font-size: 28px; }
-  .mem-title-colon { display: none; }
-  .mem-home-title > span:last-child { flex-basis: 100%; font-size: 0.92em; color: var(--ink-lunar); }
-  .mem-home-page .mem-home-tagline { font-size: 13.5px; line-height: 1.55; margin-top: 6px; }
-  .mem-home-search { min-height: 46px; margin-top: 12px; padding: 0 12px; font-size: 14px; }
-  .mem-home-search kbd { display: none; }
-  .mem-home-portrait { max-height: 92px; }
-  .mem-home-tasks { gap: 10px; margin-top: 14px; }
-  .mem-task-card { padding: 13px 14px; gap: 6px; }
-  .mem-home-page .mem-home-directory ul { grid-template-columns: minmax(0, 1fr); }
+  .mem-home { padding: 32px 16px 12px; }
+  .mem-duel-side { grid-template-columns: 116px minmax(0, 1fr); gap: 8px; }
+  .mem-duel-side.is-shadow { grid-template-columns: minmax(0, 1fr) 146px; }
+  .mem-duel-text { padding: 24px 0 0; }
+  .mem-home-page .mem-duel-text h3 { font-size: 25px; }
+  .mem-home-page .mem-duel-text p { font-size: 14px; }
+  .mem-home-page .mem-duel-text p.mem-duel-follow { font-size: 13px; }
+  .mem-quick { margin-top: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mem-home * { transition: none !important; }
+  .mem-duel-grid { margin-top: 28px; }
+  .mem-duel-side { grid-template-columns: 132px minmax(0, 1fr); gap: 20px; align-items: center; }
+  .mem-duel-side.is-shadow { grid-template-columns: minmax(0, 1fr) 148px; }
+  .mem-duel-side.is-shadow::before { top: 8px; bottom: 8px; }
+  .mem-duel-text { align-self: center; padding: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 640px) {
+  .mem-duel-side { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; }
+  .mem-duel-side.is-shadow { grid-template-columns: minmax(0, 1fr) 104px; }
 }

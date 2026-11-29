@@ -40,6 +40,8 @@ test('Second Person meta copy keeps English free of Han characters and avoids ex
     SECOND_PERSON_META.cues.settings.en,
     SECOND_PERSON_META.cues.detach.zh,
     SECOND_PERSON_META.cues.detach.en,
+    SECOND_PERSON_META.cues.yue.zh,
+    SECOND_PERSON_META.cues.yue.en,
     SECOND_PERSON_META.table.voiceConcealed.zh,
     SECOND_PERSON_META.table.voiceConcealed.en,
     SECOND_PERSON_META.table.voiceRevealed.zh,
@@ -51,6 +53,7 @@ test('Second Person meta copy keeps English free of Han characters and avoids ex
   const englishStrings = [
     SECOND_PERSON_META.cues.settings.en,
     SECOND_PERSON_META.cues.detach.en,
+    SECOND_PERSON_META.cues.yue.en,
     SECOND_PERSON_META.table.summary.en,
     SECOND_PERSON_META.table.summaryNote.en,
     SECOND_PERSON_META.table.voiceConcealed.en,

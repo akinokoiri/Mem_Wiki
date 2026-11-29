@@ -36,10 +36,11 @@ const startingBranches = startingSkills()
 const groupLabel = group => group.skills.length === 1 ? '需要学习'
   : group.min === group.skills.length ? '需要全部学习'
   : group.min === 1 ? '以下任选一项' : '以下任选两项'
+const groupMet = group => group.skills.filter(has).length >= group.min
 </script>
 
 <template>
-  <section class="skill-summary" aria-labelledby="skill-summary-title">
+  <section class="skill-summary" :data-selected-skill="node?.id" aria-labelledby="skill-summary-title">
     <template v-if="node">
       <p class="skill-summary-kicker">{{ t(info.category) }} · {{ node.isLock ? t('路径条件') : info.awakening ? t('封印技能') : t('普通技能') }}</p>
       <div class="skill-summary-heading">
@@ -63,12 +64,12 @@ const groupLabel = group => group.skills.length === 1 ? '需要学习'
       </ul>
       <div class="skill-requirement">
         <h3>{{ t("学习前置") }} <span v-if="!info.requirements.length">{{ t("起始技能，可直接学习") }}</span><span v-else-if="info.requirements.length > 1">{{ t("以下各组均需满足") }}</span></h3>
-        <div v-for="(group, index) in info.requirements" :key="index" class="skill-requirement-group">
-          <p class="skill-group-label">{{ t(groupLabel(group)) }} <span>{{ group.skills.filter(has).length }} / {{ group.min }}</span></p>
-          <ul>
+        <div v-for="(group, index) in info.requirements" :key="index" class="skill-requirement-group" :class="{ 'is-met': groupMet(group) }">
+          <p class="skill-group-label">{{ t(groupLabel(group)) }} <span class="skill-group-count">{{ group.skills.filter(has).length }} / {{ group.min }}</span></p>
+          <ul class="skill-requirement-list">
             <li v-for="id in group.skills" :key="id">
-              <button type="button" class="skill-prerequisite" @click="emit('select', id)">
-                <img :src="withBase(skillIcon(id))" alt="" />{{ t(skillTitle(id)) }}<span v-if="has(id)" class="skill-check">{{ t("已学") }}</span>
+              <button type="button" class="skill-prerequisite" :class="{ 'is-learned': has(id) }" @click="emit('select', id)">
+                <img :src="withBase(skillIcon(id))" alt="" /><span class="skill-prerequisite-name">{{ t(skillTitle(id)) }}</span><span v-if="has(id)" class="skill-check">{{ t("已学") }}</span>
               </button>
             </li>
           </ul>
@@ -103,10 +104,10 @@ const groupLabel = group => group.skills.length === 1 ? '需要学习'
       <div class="skill-starts">
         <h3>{{ t("起点技能") }} <span>{{ t("无需前置，可直接学习") }}</span></h3>
         <div v-for="branch in startingBranches" :key="branch.category" class="skill-start-branch">
-          <p class="skill-group-label">{{ t(branch.category) }}</p>
+          <p class="skill-branch-label">{{ t(branch.category) }}</p>
           <ul>
             <li v-for="id in branch.skills" :key="id">
-              <button type="button" class="skill-prerequisite" @click="emit('select', id)"><img :src="withBase(skillIcon(id))" alt="" />{{ t(skillTitle(id)) }}</button>
+              <button type="button" class="skill-prerequisite" :class="{ 'is-learned': has(id) }" @click="emit('select', id)"><img :src="withBase(skillIcon(id))" alt="" /><span class="skill-prerequisite-name">{{ t(skillTitle(id)) }}</span><span v-if="has(id)" class="skill-check">{{ t("已学") }}</span></button>
             </li>
           </ul>
         </div>
@@ -133,13 +134,29 @@ const groupLabel = group => group.skills.length === 1 ? '需要学习'
 .vp-doc .skill-effects { padding-left: 20px; margin: 20px 0; }
 .vp-doc .skill-effects li { margin: 8px 0; line-height: 1.8; }
 .vp-doc .skill-requirement { border-top: 1px solid var(--ink-line); padding-top: 16px; margin-top: 18px; }
-.vp-doc .skill-requirement h3 { margin: 0 0 10px; padding: 0; border: 0; font-size: 16px; line-height: 1.6; }
+.vp-doc .skill-requirement h3 { margin: 0 0 12px; padding: 0; border: 0; font-size: 16px; line-height: 1.6; }
 .vp-doc .skill-requirement h3 span { font-size: 13px; color: var(--ink-muted); font-weight: 400; margin-left: 8px; }
-.vp-doc .skill-requirement ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 12px; padding: 0; margin: 0; }
-.vp-doc .skill-requirement li { margin: 0; }
-.vp-doc .skill-prerequisite { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-link); font-size: 13px; text-align: left; line-height: 1.6; }
-.vp-doc .skill-prerequisite:hover { text-decoration: underline; }
-.vp-doc .skill-prerequisite img { width: 20px; height: 20px; flex-shrink: 0; }
+.vp-doc .skill-requirement-group { --branch-line: var(--ink-rule); --branch-node: var(--ink-stroke); }
+.vp-doc .skill-requirement-group.is-met { --branch-line: color-mix(in srgb, var(--ink-tip) 62%, var(--ink-line)); --branch-node: var(--ink-tip); }
+.vp-doc .skill-requirement-group + .skill-requirement-group { margin-top: 16px; }
+.vp-doc .skill-requirement .skill-group-label { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; font-size: 12px; line-height: 1.5; color: var(--ink-secondary); }
+.vp-doc .skill-group-label::before { content: ""; width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid var(--branch-node); background: var(--ink-paper); box-sizing: border-box; transition: background-color .15s ease, border-color .15s ease; }
+.vp-doc .skill-requirement-group.is-met .skill-group-label::before { background: var(--ink-tip); }
+.vp-doc .skill-group-count { margin-left: 2px; padding: 0 7px; border-radius: 999px; background: var(--ink-soft); color: var(--ink-muted); font-size: 11px; line-height: 1.7; font-variant-numeric: tabular-nums; }
+.vp-doc .skill-requirement-group.is-met .skill-group-count { background: var(--ink-tip-bg); color: var(--ink-tip); font-weight: 600; }
+.vp-doc .skill-requirement-list { list-style: none; display: flex; flex-direction: column; gap: 6px; padding: 0 0 0 20px; margin: 0; }
+.vp-doc .skill-requirement-list li { position: relative; margin: 0; display: flex; }
+.vp-doc .skill-requirement-list li::before { content: ""; position: absolute; left: -16px; top: -6px; width: 16px; height: calc(50% + 6px); border-left: 1.5px solid var(--branch-line); border-bottom: 1.5px solid var(--branch-line); border-bottom-left-radius: 5px; box-sizing: border-box; pointer-events: none; }
+.vp-doc .skill-requirement-list li:first-child::before { top: -12px; height: calc(50% + 12px); }
+.vp-doc .skill-requirement-list li:not(:last-child)::after { content: ""; position: absolute; left: -16px; top: 0; bottom: -6px; border-left: 1.5px solid var(--branch-line); pointer-events: none; }
+.vp-doc .skill-requirement-list li:first-child:not(:last-child)::after { top: -12px; }
+.vp-doc .skill-prerequisite { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 36px; padding: 5px 10px 5px 6px; border: 1px solid var(--ink-line); border-radius: 4px; background: var(--ink-surface); color: var(--ink-link); font-size: 13px; text-align: left; line-height: 1.45; transition: border-color .15s ease, background-color .15s ease; }
+.vp-doc .skill-prerequisite:hover { border-color: var(--ink-link); background: var(--ink-focus-bg); }
+.vp-doc .skill-prerequisite.is-learned { border-color: color-mix(in srgb, var(--ink-tip) 50%, var(--ink-line)); background: var(--ink-tip-bg); }
+.vp-doc .skill-prerequisite.is-learned:hover { border-color: var(--ink-tip); }
+.vp-doc .skill-prerequisite-name { min-width: 0; }
+.vp-doc .skill-prerequisite img { width: 24px; height: 24px; padding: 2px; border-radius: 4px; background: var(--ink-soft); border: 1px solid color-mix(in srgb, var(--ink-line) 75%, transparent); flex-shrink: 0; box-sizing: border-box; }
+.vp-doc .skill-prerequisite.is-learned img { background: var(--ink-surface); border-color: color-mix(in srgb, var(--ink-tip) 32%, var(--ink-line)); }
 .vp-doc .skill-requirement p { margin: 8px 0; }
 .vp-doc .skill-hint { font-size: 13px; line-height: 1.7; color: var(--ink-muted); }
 .vp-doc .skill-controls { margin-top: 20px; }
@@ -156,22 +173,22 @@ const groupLabel = group => group.skills.length === 1 ? '需要学习'
 .vp-doc .skill-starts { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--ink-line); }
 .vp-doc .skill-starts h3 { margin: 0 0 6px; padding: 0; border: 0; font-size: 16px; line-height: 1.6; }
 .vp-doc .skill-starts h3 span { margin-left: 8px; color: var(--ink-muted); font-size: 13px; font-weight: 400; }
-.vp-doc .skill-start-branch { margin-top: 10px; }
-.vp-doc .skill-start-branch ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px 12px; padding: 0; margin: 4px 0 0; max-width: none; }
+.vp-doc .skill-start-branch { margin-top: 14px; }
+.vp-doc .skill-branch-label { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--ink-muted); }
+.vp-doc .skill-start-branch ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; max-width: none; }
 .vp-doc .skill-start-branch li { margin: 0; }
 .vp-doc .skill-summary > h2::before,
 .vp-doc .skill-summary > h2::after { display: none; }
 .vp-doc .skill-summary-heading > img { flex-shrink: 0; }
 .dark .vp-doc .skill-summary-heading > img,
-.dark .vp-doc .skill-prerequisite img { padding: 3px; border-radius: 4px; background: #cbbb9f; }
+.dark .vp-doc .skill-prerequisite img,
+.dark .vp-doc .skill-prerequisite.is-learned img { padding: 3px; border-radius: 4px; background: #cbbb9f; border-color: #9e876a66; }
 .vp-doc .skill-levels { display: flex; gap: 8px; margin: 18px 0; }
 .vp-doc .skill-levels button { border: 1px solid var(--ink-line); padding: 5px 12px; border-radius: 3px; font-size: 13px; }
 .vp-doc .skill-levels [aria-current=true] { color: var(--ink-link); border-color: var(--ink-link); background: var(--ink-surface); font-weight: 600; }
 .vp-doc .skill-lock-intro button, .vp-doc .skill-next button { color: var(--ink-link); }
-.vp-doc .skill-requirement-group + .skill-requirement-group { margin-top: 14px; }
-.vp-doc .skill-group-label { font-size: 12px; color: var(--ink-muted); }
-.vp-doc .skill-group-label span { margin-left: 8px; font-variant-numeric: tabular-nums; }
-.vp-doc .skill-check { font-size: 11px; white-space: nowrap; color: var(--ink-secondary); }
+.vp-doc .skill-check { margin-left: 2px; font-size: 11px; font-weight: 600; white-space: nowrap; color: var(--ink-tip); }
+.vp-doc .skill-check::before { content: "✓ "; }
 .vp-doc .skill-next { border-top: 1px solid var(--ink-line); margin-top: 20px; padding-top: 14px; font-size: 13px; }
 .vp-doc .skill-next-title,
 .vp-doc .skill-guide-title { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--ink-secondary); }

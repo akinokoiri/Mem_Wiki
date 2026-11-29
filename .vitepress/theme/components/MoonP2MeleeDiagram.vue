@@ -13,13 +13,20 @@
 // Combo: each swing dashes 5 units/s for 5 frames and hits on frame 9; busy
 // ends on frame 13, when the next swing can start. Hits reach 3 units plus
 // the target's body; Total War makes each a 180° arc of radius 3. No burn on hit 3.
-import { ref, computed, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { withBase } from 'vitepress'
 import { useWikiLocale } from '../../data/locale.js'
 const { t, isEnglish } = useWikiLocale()
 
 const FPS = 30
+const SLOW = 3
+const HOLD_FRAMES = Math.round(1.8 * FPS / SLOW) // ~1.8 s real-time pause on end frame
+const root = ref(null)
 const tab = ref('leap')
+const visible = ref(false)
+const userPaused = ref(false)
+const dragging = ref(false)
+const playing = ref(false)
 const fmt = n => (Math.round(n * 10) / 10).toString()
 
 // ---------- leap ----------
@@ -48,12 +55,26 @@ const player = f => {
 const preDash = f => {
   const v = preSpeed.value
   if (v <= 0) return 0
+  const end = Math.min(f, 0)
+  if (end <= -PRE) return 0
+  const whole = Math.floor(end)
+  const frac = end - whole
   let u = 0
-  for (let k = -PRE; k < Math.min(f, 0); k++) {
+  for (let k = -PRE; k < whole; k++) {
     const p = player(k + 1)
     const next = u + v / FPS
-    if (Math.hypot(p.u - next, p.w) < CONTACT) break
+    if (Math.hypot(p.u - next, p.w) < CONTACT) return u
     u = next
+  }
+  if (frac > 0 && whole < 0) {
+    const p = player(end)
+    const next = u + (v / FPS) * frac
+    if (Math.hypot(p.u - next, p.w) >= CONTACT) {
+      u = next
+    } else if (Math.abs(p.w) < CONTACT) {
+      const limit = p.u - Math.sqrt(Math.max(0, CONTACT * CONTACT - p.w * p.w))
+      if (limit > u) u = limit
+    }
   }
   return u
 }
@@ -86,27 +107,11 @@ const gapAtLanding = computed(() => {
 })
 const outcome = computed(() => gapAtLanding.value <= INNER ? 'burn' : gapAtLanding.value <= OUTER ? 'hit' : 'safe')
 
+const LEAP_START = -PRE - 4
 const END = FREE + 4
 const frame = ref(END)
-const playing = ref(false)
-let raf = 0
-const SLOW = 3
-function play() {
-  cancelAnimationFrame(raf)
-  if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) { frame.value = END; return }
-  playing.value = true
-  const t0 = performance.now()
-  const tick = now => {
-    const f = -PRE - 6 + (now - t0) / 1000 * FPS / SLOW
-    if (f >= END) { frame.value = END; playing.value = false; return }
-    frame.value = f
-    raf = requestAnimationFrame(tick)
-  }
-  raf = requestAnimationFrame(tick)
-}
-onBeforeUnmount(() => cancelAnimationFrame(raf))
 
-const f = computed(() => frame.value)
+const f = computed(() => Math.min(frame.value, END))
 const B = computed(() => boss(Math.max(-PRE, f.value)))
 const P = computed(() => player(Math.max(-PRE, f.value)))
 const landed = computed(() => f.value >= LAND)
@@ -142,24 +147,11 @@ const DASH_SPEED = 5, DASH_FRAMES = 5, HIT = 9, CHAIN = 13, REACH = 3, BODY = 0.
 const TARGET_U = 3
 const COMBO_CONTACT = 1.2
 const totalWar = ref(false)
+const COMBO_START = -4
 const comboEnd = CHAIN * 2 + 19
 const cframe = ref(comboEnd)
-const cplaying = ref(false)
-let craf = 0
-function playCombo() {
-  cancelAnimationFrame(craf)
-  if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) { cframe.value = comboEnd; return }
-  cplaying.value = true
-  const t0 = performance.now()
-  const tick = now => {
-    const v = -6 + (now - t0) / 1000 * FPS / SLOW
-    if (v >= comboEnd + 10) { cframe.value = comboEnd; cplaying.value = false; return }
-    cframe.value = Math.min(v, comboEnd)
-    craf = requestAnimationFrame(tick)
-  }
-  craf = requestAnimationFrame(tick)
-}
-onBeforeUnmount(() => cancelAnimationFrame(craf))
+const cf = computed(() => Math.min(cframe.value, comboEnd))
+
 const comboBoss = v => {
   let u = 0
   for (let k = 0; k < 3; k++) {
@@ -171,23 +163,151 @@ const comboBoss = v => {
 const swings = computed(() => [0, 1, 2].map(k => {
   const at = k * CHAIN + HIT
   const bu = comboBoss(at)
-  return { k, at, bu, done: cframe.value >= at, flash: cframe.value >= at && cframe.value < at + 5, reaches: TARGET_U - bu <= REACH + BODY }
+  return { k, at, bu, done: cf.value >= at, flash: cf.value >= at && cf.value < at + 5, reaches: TARGET_U - bu <= REACH + BODY }
 }))
-const cBoss = computed(() => comboBoss(Math.max(0, cframe.value)))
+const cBoss = computed(() => comboBoss(Math.max(0, cf.value)))
 const comboPhase = computed(() => {
-  const v = cframe.value
+  const v = cf.value
   if (v < 0) return isEnglish.value ? 'Ready' : '准备'
   if (v >= CHAIN * 2 + HIT) return isEnglish.value ? 'Swing 3 frame 9: 10 s weakness starts (unless Rage spent)' : '第 3 击第 9 帧判定：起算 10 秒虚弱（未耗怒）'
   const k = Math.min(2, Math.floor(v / CHAIN))
   return isEnglish.value ? `Swing ${k + 1}` : `第 ${k + 1} 击`
 })
+
+// ---------- shared auto-play & loop controller ----------
+let raf = 0
+let lastTime = 0
+let observer = null
+let reduceMotion = false
+
+function stopRaf() {
+  cancelAnimationFrame(raf)
+  raf = 0
+  lastTime = 0
+  playing.value = false
+}
+
+function tick(now) {
+  if (!playing.value) return
+  const dt = lastTime ? Math.min(0.1, (now - lastTime) / 1000) : 0
+  lastTime = now
+  const step = dt * FPS / SLOW
+  if (tab.value === 'leap') {
+    const next = frame.value + step
+    if (reduceMotion && next >= END) {
+      frame.value = END
+      stopRaf()
+      return
+    }
+    frame.value = next >= END + HOLD_FRAMES ? LEAP_START : next
+  } else {
+    const next = cframe.value + step
+    if (reduceMotion && next >= comboEnd) {
+      cframe.value = comboEnd
+      stopRaf()
+      return
+    }
+    cframe.value = next >= comboEnd + HOLD_FRAMES ? COMBO_START : next
+  }
+  raf = requestAnimationFrame(tick)
+}
+
+function startLoop() {
+  if (playing.value) return
+  if (tab.value === 'leap' && frame.value >= END) {
+    frame.value = LEAP_START
+  } else if (tab.value === 'combo' && cframe.value >= comboEnd) {
+    cframe.value = COMBO_START
+  }
+  playing.value = true
+  lastTime = 0
+  raf = requestAnimationFrame(tick)
+}
+
+function syncPlayback() {
+  const pageVisible = typeof document === 'undefined' || !document.hidden
+  if (!visible.value || !pageVisible || userPaused.value || dragging.value) {
+    stopRaf()
+  } else if (!reduceMotion) {
+    startLoop()
+  }
+}
+
+function togglePlay() {
+  if (playing.value) {
+    userPaused.value = true
+    stopRaf()
+  } else {
+    userPaused.value = false
+    startLoop()
+  }
+}
+
+function restartActive() {
+  if (reduceMotion) {
+    stopRaf()
+    frame.value = END
+    cframe.value = comboEnd
+    return
+  }
+  userPaused.value = false
+  if (tab.value === 'leap') frame.value = LEAP_START
+  else cframe.value = COMBO_START
+  if (!playing.value && visible.value) startLoop()
+}
+
+function selectTab(next) {
+  if (tab.value === next) return
+  tab.value = next
+  restartActive()
+}
+
+function onDistanceInput() {
+  dragging.value = true
+  stopRaf()
+  frame.value = END
+}
+
+function onDistanceChange() {
+  dragging.value = false
+  restartActive()
+}
+
+function onVisibilityChange() {
+  syncPlayback()
+}
+
+onMounted(() => {
+  reduceMotion = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (typeof IntersectionObserver !== 'undefined' && root.value) {
+    observer = new IntersectionObserver(([entry]) => {
+      visible.value = entry.isIntersecting
+      syncPlayback()
+    }, { threshold: 0.25 })
+    observer.observe(root.value)
+  } else {
+    visible.value = true
+    syncPlayback()
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', onVisibilityChange)
+  }
+})
+
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  if (typeof document !== 'undefined') {
+    document.removeEventListener('visibilitychange', onVisibilityChange)
+  }
+  stopRaf()
+})
 </script>
 
 <template>
-  <figure class="mechanic-diagram moon-melee">
+  <figure ref="root" class="mechanic-diagram moon-melee">
     <div class="moon-melee-tabs" role="group" :aria-label="t('P2 近战招式')">
-      <button type="button" :aria-pressed="tab === 'leap'" :disabled="playing || cplaying" @click="tab = 'leap'">{{ t('跳劈') }}</button>
-      <button type="button" :aria-pressed="tab === 'combo'" :disabled="playing || cplaying" @click="tab = 'combo'">{{ t('三连击') }}</button>
+      <button type="button" :aria-pressed="tab === 'leap'" @click="selectTab('leap')">{{ t('跳劈') }}</button>
+      <button type="button" :aria-pressed="tab === 'combo'" @click="selectTab('combo')">{{ t('三连击') }}</button>
     </div>
 
     <template v-if="tab === 'leap'">
@@ -238,18 +358,18 @@ const comboPhase = computed(() => {
       <div class="moon-melee-controls">
         <label class="ml-range">
           <span>{{ isEnglish ? `Distance when she starts: ${fmt(start)} units` : `出招时你离她 ${fmt(start)} 码` }}</span>
-          <input v-model.number="start" type="range" min="2" max="10" step="0.5" :disabled="playing" />
+          <input v-model.number="start" type="range" min="2" max="10" step="0.5" @input="onDistanceInput" @change="onDistanceChange" />
         </label>
         <div class="ml-choice" role="group" :aria-label="t('你的走位')">
-          <button v-for="m in [['still', '站着不动'], ['side', '横着跑'], ['away', '往外跑']]" :key="m[0]" type="button" :aria-pressed="move === m[0]" :disabled="playing" @click="move = m[0]">{{ t(m[1]) }}</button>
+          <button v-for="m in [['still', '站着不动'], ['side', '横着跑'], ['away', '往外跑']]" :key="m[0]" type="button" :aria-pressed="move === m[0]" @click="move = m[0]; restartActive()">{{ t(m[1]) }}</button>
         </div>
         <div v-if="move !== 'still'" class="ml-choice" role="group" :aria-label="t('开始跑的时机')">
-          <button type="button" :aria-pressed="when === 'pre'" :disabled="playing" @click="when = 'pre'">{{ t('看到前摇就跑') }}</button>
-          <button type="button" :aria-pressed="when === 'takeoff'" :disabled="playing" @click="when = 'takeoff'">{{ t('起跳后才跑') }}</button>
-          <button type="button" :aria-pressed="speed === 6" :disabled="playing" @click="speed = 6">{{ t('常规 6 码/秒') }}</button>
-          <button type="button" :aria-pressed="speed === 8.1" :disabled="playing" @click="speed = 8.1">{{ t('兽化 8.1 码/秒') }}</button>
+          <button type="button" :aria-pressed="when === 'pre'" @click="when = 'pre'; restartActive()">{{ t('看到前摇就跑') }}</button>
+          <button type="button" :aria-pressed="when === 'takeoff'" @click="when = 'takeoff'; restartActive()">{{ t('起跳后才跑') }}</button>
+          <button type="button" :aria-pressed="speed === 6" @click="speed = 6; restartActive()">{{ t('常规 6 码/秒') }}</button>
+          <button type="button" :aria-pressed="speed === 8.1" @click="speed = 8.1; restartActive()">{{ t('兽化 8.1 码/秒') }}</button>
         </div>
-        <button type="button" class="ml-play" :disabled="playing" @click="play">{{ playing ? t('演示中…') : t('播放') }}</button>
+        <button type="button" class="ml-play" @click="togglePlay">{{ playing ? t('暂停演示') : t('播放演示') }}</button>
       </div>
       <figcaption>{{ t('按游戏内节奏放慢 3 倍播放。前摇 13 帧按初始距离分段前滑（≥6 码 10 速、4～6 码 4 速、<4 码不前滑，会被身体挡住）；起跳距离 <6 码时按落点前移 0.5 码且最短跳 2.4 码。飞行仅 0.4 秒，常规跑速只够跑 2.4 码；裂隙开启时中心 2.5 码附加月光灼烧。') }}</figcaption>
     </template>
@@ -280,8 +400,8 @@ const comboPhase = computed(() => {
         <text v-if="totalWar" x="624" y="240" text-anchor="end" class="md-note ml-danger ml-halo">{{ t('全面战争：前方 180° · 半径 3 码') }}</text>
       </svg>
       <div class="moon-melee-controls">
-        <label class="moon-melee-check"><input v-model="totalWar" type="checkbox" :disabled="cplaying" />{{ t('开启全面战争') }}</label>
-        <button type="button" class="ml-play" :disabled="cplaying" @click="playCombo">{{ cplaying ? t('演示中…') : t('播放') }}</button>
+        <label class="moon-melee-check"><input v-model="totalWar" type="checkbox" @change="restartActive" />{{ t('开启全面战争') }}</label>
+        <button type="button" class="ml-play" @click="togglePlay">{{ playing ? t('暂停演示') : t('播放演示') }}</button>
       </div>
       <figcaption>{{ t('按游戏内节奏放慢 3 倍播放（示意按目标定点、未耗怒）。每击先向前冲 5 帧，第 9 帧判定，第 13 帧起可接下一击；默认只打锁定目标，攻击距离 3 码并计入目标体积，常规命中附带击退。第 3 击第 9 帧判定时（不论是否命中）起算 10 秒虚弱，若消耗怒气则免除虚弱并直接接招。') }}</figcaption>
     </template>

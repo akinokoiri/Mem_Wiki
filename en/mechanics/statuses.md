@@ -11,6 +11,10 @@ next:
   link: /en/mechanics/skilltree
 ---
 
+<script setup>
+import StatusFilterBar from '../../.vitepress/theme/components/StatusFilterBar.vue'
+</script>
+
 # Status Effects {#状态与机制}
 
 <SectionRail :items="[
@@ -83,7 +87,7 @@ Sources: [芒伊月]'s [虚影侵蚀区], [月能激光], certain melee attacks,
 
 ### [#月夷焦土]Lunar Scorched Earth {#月夷焦土}
 
-Ongoing scorch damage from standing on lunar energy tiles, independent from [月光灼烧]:
+This effect is **not a default mechanic** — off by default, and only triggers from Boss [天基激光] strikes when Server Setting "Mangelune: Scorched Earth" is enabled (on in the Hard preset; see [Mangelune: Scorched Earth](/en/mechanics/yue#moon-scorched-earth)). Ongoing scorch damage from standing on lunar energy tiles, independent from [月光灼烧]:
 
 - **Damage rate**: base **25 Lunar Burn damage/s** (halved to `0.5×` in the Caves).
 - **Immunity**: **not blocked** by a 5-Celestial-Jewel `Enlightened Crown`; leave the lunar energy tile area to stop taking damage.
@@ -151,7 +155,7 @@ Stackable mark on a target detonated by damaging [鬼火].
 #### Kill Recovery & Glimmerflies Gain {#击杀恢复与返层}
 
 - **Kill recovery**: if detonation damage kills the target, Soul users recover `mark cost × stacks × 2` Soul (default mark cost 3); non-Soul users recover `max Health × stacks × 2%` (hostile [荒尹沐] derivatives always anchor settlement to **their own** living Boss unit (the Phase One body or Phase Two floating head), falling back to the actual detonator if ownership is unknown or their Boss is dead rather than transferring to another Boss; Boss kill healing is scaled by the healing multiplier and then **halved to ×0.5**).
-- **Glimmerflies on detonation**: players, friendly followers, duplicates, and Mangmire's faction automatically gain equal stacks of [闪萤] on detonating [魂魄刻印] (unlike the legacy version, no longer requires learning [灵魂实体专精]).
+- **Glimmerflies on detonation**: players, friendly followers, duplicates, and Mangmire's faction automatically gain equal stacks of [闪萤] on detonating [魂魄刻印] (unlike the old version, this does not require learning [灵魂实体专精]).
 
 </section>
 
@@ -163,7 +167,7 @@ Stackable mark on a target detonated by damaging [鬼火].
 
 <section class="imprint-reference">
 
-Formerly "Shining Mark". Detonating [魂魄刻印] grants equal stacks of [闪萤] (unlike the legacy version, no skill required); gaining more stacks adds onto the count and refreshes **10.0 seconds**, while overflow past 10 stacks settles immediately.
+Detonating [魂魄刻印] grants equal stacks of [闪萤] (unlike the old version, no skill is required); gaining more stacks adds onto the count and refreshes **10.0 seconds**, while overflow past 10 stacks settles immediately.
 
 <dl class="imprint-facts">
 <div><dt>Max Stacks</dt><dd>10 stacks</dd></div>
@@ -254,7 +258,7 @@ Normal deaths leave [灵魂震荡] and [灵魂裂痕]; [灵魂出窍] adds no So
 
 - **Trigger & stacking** reviving from a normal death (not [灵魂出窍]) reduces Health, Sanity, and Soul caps by a combined 125 percentage points split randomly across the three (each keeps at least 25%); unrecovered penalty carries into the next revival up to 225% total. Reviving via [死亡回归] or [芒芒的坟墓] grants [再一次的机会], adding no new shock and clearing prior shock.
 - **Active penalties** movement speed, attack, and work efficiency each **−20%**; blocks [灵魂值] recovery and rejects new overhealing — **resources already in [灵魂池] do not pause, but continue draining and evaporating at their normal rate** (converting neither to Soul nor to [灵魂裂痕] repair) — and disables out-of-combat Soul-to-Health healing and crafting-bar exchanges.
-- **Natural recovery** every 5 seconds each of the three stats recovers up to 2.5 percentage points; awakened [魂墙(技能)] doubles recovery to 5 percentage points every 5 seconds (unlike the legacy version, does not grant shock immunity).
+- **Natural recovery** every 5 seconds each of the three stats recovers up to 2.5 percentage points; awakened [魂墙(技能)] doubles recovery to 5 percentage points every 5 seconds (unlike the old version, it does not grant shock immunity).
 - **Instant removal** eating a `Telltale Heart` clears Soul Shock; `Shadow Atrium` and `Possessed Shadow Atrium` also refill Health and Sanity to usable caps (do not restore Hunger), refilling missing [灵魂值] first then adding 60 / 120 directly (both positive Soul gains halve during [分头行动], though small deficits may still top off) and injecting a full 60 / 120 into [灵魂池] (none clear [灵魂裂痕] directly).
 
 </div>
@@ -322,11 +326,11 @@ Granted by eating [热心肠血冻] for **300 seconds (5 minutes)**, locking bod
 
 <span id="def-暗影臣民" class="dst-anchor"></span>
 
-Granted by eating [凉拌脑花] for **300 seconds (5 minutes)** (replaces the legacy "Shadow Subjects" mechanic):
+Granted by eating [凉拌脑花] for **300 seconds (5 minutes)**:
 
 - **Continuous Sanity drain**: **−1 Sanity/s (−60/min)** as a [理智值修正], unaffected by Bee Queen Crown's aura inversion.
 - **Sanity state inversion**: inverts Sanity checks across **two threshold pairs** (without changing the displayed Sanity value): ① **Shadow creatures & taunt** (active only in normal Sanity mode without forced insanity/enlightenment): true Sanity **≥ 50%** begins spawning vanilla shadow creatures (**< 50%** dismisses them), while Mangem's [潜伏恐惧] spawns and paired low-Sanity [嘲讽] require true Sanity **> 50%** (**≤ 50%** dismisses them and suppresses taunts); ② **Insanity / sanity hysteresis**: in normal mode, true Sanity **≥ 85%** enters insanity and dropping to **≤ 82.5%** restores sanity (in Enlightenment mode, this inverts to true Sanity **≤ 15%** entering enlightenment and rising to **≥ 17.5%** leaving enlightenment).
-- No longer grants legacy shadow neutrality or [暗影观察者] immunity; eating again refreshes the 300-second timer.
+- **Refresh & scope**: eating again refreshes the 300-second timer (unlike the old version, it does not grant shadow neutrality or [暗影观察者] immunity).
 
 </section>
 
@@ -355,7 +359,7 @@ A living player with [本源协调] learned and active **right-clicks without co
 
 ### [#三个灵魂]Three Souls {#三个灵魂}
 
-Granted by eating a legacy [被侵蚀的虚影] from an older save (no new drop source in the current version), lasting **480 seconds (1 day)** (debuff mechanically; shows a **purple bar**):
+Granted by eating a legacy [被侵蚀的虚影] from an older save (no new drop source), lasting **480 seconds (1 day)** (debuff mechanically; shows a **purple bar**):
 
 - Grants both <DSTIcon icon="moonaligned" />**Lunar faction** and <DSTIcon icon="shadowaligned" />**Shadow faction** tags, allowing you to **pass through walls, trees, rocks, and creatures** (keeps world-edge and ground collision, so you still cannot cross ocean or void).
 - On application, rolls a random trigger interval of **10–20 seconds**; when it fires while alive and not busy or attacking (including during ordinary walking), it rolls one disturbance: **25%** chance to speak, **25%** chance to emote, or **20%** chance to wander briefly (the remaining 30% does nothing; wandering and emotes are immediately interruptible by player input).
@@ -484,6 +488,6 @@ Continuous Sanity change applied directly to the character with no distance fall
 
 ### [#暗影等级]Shadow Level {#暗影等级}
 
-A level value on shadow equipment tracked separately from Sanity drain: buffs Maxwell's Shadow Duelists (+4 base damage per level) and governs [友善的荒尹沐]'s equipment inheritance and mitigation. Upgraded [电锯惊魂] reaches up to **Level 6** Shadow Level (Mangem is exempt from its −3/min per-level Sanity drain); [恐惧具象·封印项圈] (Shadow Collar) carries **Level 3** Shadow Level.
+A level value on shadow equipment tracked separately from Sanity drain: buffs Maxwell's Shadow Duelists (+4 base damage per level) and governs [友善的荒尹沐]'s equipment inheritance and mitigation. [电锯惊魂] starts at **Level 1** and reaches up to **Level 7** Shadow Level when fully upgraded (Mangem is exempt from its −3/min per-level Sanity drain); [恐惧具象·封印项圈] (Shadow Collar) carries **Level 3** Shadow Level.
 
 </section>

@@ -55,7 +55,7 @@
 .archive-items .vp-doc .repair-sidecar .repair-calc { margin: 0; padding: 18px; }
 .archive-items .repair-sidecar .details-section { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .archive-items .vp-doc .repair-tool-note { font-size: 13px; color: var(--ink-secondary); margin: 8px 0 0; }
-.archive-items .vp-doc .repair-explanation > h4:first-child { margin-top: 0; }
+.archive-items .vp-doc .repair-explanation > :first-child { margin-top: 0; }
 .archive-items .vp-doc .repair-explanation > h4 { display: flow-root; }
 @container wiki-content (min-width: 860px) {
   .repair-workspace { display: flow-root; }

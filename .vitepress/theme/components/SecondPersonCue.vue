@@ -7,29 +7,35 @@ const props = defineProps({
   scene: {
     type: String,
     required: true,
-    validator: value => value === 'settings' || value === 'detach',
+    validator: value => value === 'settings' || value === 'detach' || value === 'yue',
   },
 })
 
 const { isEnglish } = useWikiLocale()
 const anchor = ref(null)
 const visible = ref(false)
+const revealedOnce = ref(false)
 
+const isInteractiveYue = computed(() => props.scene === 'yue')
 const cue = computed(() => SECOND_PERSON_META.cues[props.scene])
 const line = computed(() => (isEnglish.value ? cue.value.en : cue.value.zh))
+const shouldRenderLine = computed(() => !isInteractiveYue.value || revealedOnce.value)
 const storageKey = computed(() => `${SECOND_PERSON_META.storagePrefix}${cue.value.storageKey}`)
 
 let observer = null
 let showTimer = null
 let hideTimer = null
 let clearShimmerTimer = null
+let hoverTimer = null
 let waitingForVisible = false
 let highlightedEls = []
+let boundCleanup = []
 
 function clearTimers() {
   clearTimeout(showTimer)
   clearTimeout(hideTimer)
   clearTimeout(clearShimmerTimer)
+  clearTimeout(hoverTimer)
 }
 
 function clearHighlights() {
@@ -37,6 +43,11 @@ function clearHighlights() {
     el.classList.remove(cls)
   }
   highlightedEls = []
+}
+
+function clearBoundListeners() {
+  for (const fn of boundCleanup) fn()
+  boundCleanup = []
 }
 
 function findTargets() {
@@ -144,7 +155,124 @@ function onVisibilityChange() {
   }
 }
 
+function findYueScope() {
+  const host = anchor.value
+  if (!host) return null
+  return host.closest('.yue-combat') || host.parentElement
+}
+
+function activateYueCue() {
+  const scope = findYueScope()
+  if (!scope) return
+  revealedOnce.value = true
+  visible.value = true
+
+  const heimu = scope.querySelector('.sp-yue-heimu')
+  if (heimu) {
+    heimu.classList.add('is-revealed')
+    heimu.setAttribute('aria-expanded', 'true')
+  }
+  const trigger = scope.querySelector('.sp-yue-trigger')
+  if (trigger) {
+    trigger.classList.add('is-activated')
+    trigger.setAttribute('aria-expanded', 'true')
+  }
+
+  clearHighlights()
+  clearTimeout(clearShimmerTimer)
+
+  const targets = Array.from(scope.querySelectorAll('.sp-yue-target'))
+  for (const el of targets) {
+    el.classList.add('is-ringed')
+  }
+
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  if (!reduced) {
+    for (const el of targets) {
+      el.classList.remove('is-ringing')
+      void el.offsetWidth
+      el.classList.add('is-ringing')
+      highlightedEls.push({ el, cls: 'is-ringing' })
+    }
+    clearShimmerTimer = window.setTimeout(clearHighlights, 1900)
+  }
+}
+
+function setupYueInteractive() {
+  clearBoundListeners()
+  const scope = findYueScope()
+  if (!scope) return
+
+  const trigger = scope.querySelector('.sp-yue-trigger')
+  const heimu = scope.querySelector('.sp-yue-heimu')
+  const interactiveEls = [trigger, heimu].filter(Boolean)
+
+  for (const el of interactiveEls) {
+    el.setAttribute('aria-expanded', visible.value ? 'true' : 'false')
+    const onClick = event => {
+      event.preventDefault()
+      activateYueCue()
+    }
+    const onKeydown = event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        activateYueCue()
+      }
+    }
+    el.addEventListener('click', onClick)
+    el.addEventListener('keydown', onKeydown)
+    boundCleanup.push(() => {
+      el.removeEventListener('click', onClick)
+      el.removeEventListener('keydown', onKeydown)
+    })
+  }
+
+  if (heimu) {
+    const onPointerEnter = event => {
+      if (event.pointerType === 'touch' || visible.value) return
+      clearTimeout(hoverTimer)
+      hoverTimer = window.setTimeout(() => {
+        activateYueCue()
+      }, 320)
+    }
+    const onPointerLeave = () => {
+      clearTimeout(hoverTimer)
+    }
+    heimu.addEventListener('pointerenter', onPointerEnter)
+    heimu.addEventListener('pointerleave', onPointerLeave)
+    boundCleanup.push(() => {
+      heimu.removeEventListener('pointerenter', onPointerEnter)
+      heimu.removeEventListener('pointerleave', onPointerLeave)
+    })
+  }
+}
+
+function resetYueCue() {
+  const scope = findYueScope()
+  visible.value = false
+  clearHighlights()
+  clearTimers()
+  if (!scope) return
+  const heimu = scope.querySelector('.sp-yue-heimu')
+  if (heimu) {
+    heimu.classList.remove('is-revealed')
+    heimu.setAttribute('aria-expanded', 'false')
+  }
+  const trigger = scope.querySelector('.sp-yue-trigger')
+  if (trigger) {
+    trigger.classList.remove('is-activated')
+    trigger.setAttribute('aria-expanded', 'false')
+  }
+  for (const el of scope.querySelectorAll('.sp-yue-target')) {
+    el.classList.remove('is-ringed', 'is-ringing')
+  }
+}
+
 function onReplay() {
+  if (isInteractiveYue.value) {
+    resetYueCue()
+    return
+  }
   visible.value = false
   waitingForVisible = false
   clearHighlights()
@@ -153,13 +281,18 @@ function onReplay() {
 }
 
 onMounted(() => {
-  observeOnce()
-  document.addEventListener('visibilitychange', onVisibilityChange)
+  if (isInteractiveYue.value) {
+    setupYueInteractive()
+  } else {
+    observeOnce()
+    document.addEventListener('visibilitychange', onVisibilityChange)
+  }
   window.addEventListener('mem-wiki-sp-replay', onReplay)
 })
 
 onUnmounted(() => {
   observer?.disconnect()
+  clearBoundListeners()
   clearTimers()
   clearHighlights()
   document.removeEventListener('visibilitychange', onVisibilityChange)
@@ -176,7 +309,7 @@ onUnmounted(() => {
     :aria-hidden="!visible"
   >
     <div class="sp-voice-slot-inner">
-      <p class="sp-voice-line">{{ line }}</p>
+      <p v-if="shouldRenderLine" class="sp-voice-line">{{ line }}</p>
     </div>
   </div>
 </template>

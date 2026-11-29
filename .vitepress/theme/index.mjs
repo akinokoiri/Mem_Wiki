@@ -1,5 +1,6 @@
 import DefaultTheme from 'vitepress/theme-without-fonts'
 import LanguageSwitch from './components/LanguageSwitch.vue'
+import MirrorSwitch from './components/MirrorSwitch.vue'
 import './term-preview-events.js'
 import './language-switch-events.js'
 import '@fontsource-variable/noto-sans-sc'
@@ -15,37 +16,13 @@ import './reborn-components.css'
 import './second-person.css'
 import SectionRail from './components/SectionRail.vue'
 import SecondPersonCue from './components/SecondPersonCue.vue'
-import SecondPersonTable from './components/SecondPersonTable.vue'
-import CommandWheel from './components/CommandWheel.vue'
-import TierComparison from './components/TierComparison.vue'
-import BeaconGrowthCalc from './components/BeaconGrowthCalc.vue'
-import SageGrowthCalc from './components/SageGrowthCalc.vue'
-import ChainsawBuilder from './components/ChainsawBuilder.vue'
-import StatusFilterBar from './components/StatusFilterBar.vue'
 import CreatureDossier from './components/CreatureDossier.vue'
-import CharacterDossier from './components/CharacterDossier.vue'
 import ComparisonTable from './components/ComparisonTable.vue'
-import ItemSummary from './components/ItemSummary.vue'
-import Infobox from './components/Infobox.vue'
 import DST from './components/DST.vue'
 import MediaCard from './components/MediaCard.vue'
 import DSTIcon from './components/DSTIcon.vue'
-import ShowcaseBlock from './components/ShowcaseBlock.vue'
 import ReturnCapsule from './components/ReturnCapsule.vue'
 import TermPreview from './components/TermPreview.vue'
-import MechanicCard from './components/MechanicCard.vue'
-import MechanicItem from './components/MechanicItem.vue'
-import HighlightCard from './components/HighlightCard.vue'
-import InteractiveTimeline from './components/InteractiveTimeline.vue'
-import BossCard from './components/BossCard.vue'
-import RepairCalculator from './components/RepairCalculator.vue'
-import PhaseRail from './components/PhaseRail.vue'
-import GestaltZoneDiagram from './components/GestaltZoneDiagram.vue'
-import BeastAttackRhythm from './components/BeastAttackRhythm.vue'
-import BeastEquipSlots from './components/BeastEquipSlots.vue'
-import BeastAttackWindow from './components/BeastAttackWindow.vue'
-import SoulCycleDiagram from './components/SoulCycleDiagram.vue'
-import MoonP2MeleeDiagram from './components/MoonP2MeleeDiagram.vue'
 
 import { resolveMovedAnchor } from '../data/moved-anchors.js'
 import { h, nextTick } from 'vue'
@@ -59,42 +36,19 @@ export default {
   extends: DefaultTheme,
   Layout() {
     return h(DefaultTheme.Layout, null, {
-      'nav-bar-content-after': () => h(LanguageSwitch),
+      'nav-bar-content-after': () => [h(MirrorSwitch), h(LanguageSwitch)],
+      'nav-screen-content-after': () => h('div', { class: 'wiki-nav-screen-links' }, [h(MirrorSwitch)]),
       'layout-bottom': () => [h(ReturnCapsule), h(TermPreview)]
     })
   },
   enhanceApp({ app, router }) {
-    app.component('CharacterDossier', CharacterDossier)
     app.component('CreatureDossier', CreatureDossier)
     app.component('ComparisonTable', ComparisonTable)
-    app.component('ItemSummary', ItemSummary)
-    app.component('Infobox', Infobox)
     app.component('DST', DST)
     app.component('MediaCard', MediaCard)
     app.component('DSTIcon', DSTIcon)
-    app.component('ShowcaseBlock', ShowcaseBlock)
-    app.component('MechanicCard', MechanicCard)
-    app.component('MechanicItem', MechanicItem)
-    app.component('HighlightCard', HighlightCard)
-    app.component('InteractiveTimeline', InteractiveTimeline)
-    app.component('BossCard', BossCard)
-    app.component('RepairCalculator', RepairCalculator)
-    app.component('PhaseRail', PhaseRail)
-    app.component('GestaltZoneDiagram', GestaltZoneDiagram)
-    app.component('BeastAttackRhythm', BeastAttackRhythm)
-    app.component('BeastEquipSlots', BeastEquipSlots)
-    app.component('BeastAttackWindow', BeastAttackWindow)
-    app.component('SoulCycleDiagram', SoulCycleDiagram)
-    app.component('MoonP2MeleeDiagram', MoonP2MeleeDiagram)
     app.component('SectionRail', SectionRail)
-    app.component('CommandWheel', CommandWheel)
-    app.component('TierComparison', TierComparison)
-    app.component('BeaconGrowthCalc', BeaconGrowthCalc)
-    app.component('SageGrowthCalc', SageGrowthCalc)
-    app.component('ChainsawBuilder', ChainsawBuilder)
-    app.component('StatusFilterBar', StatusFilterBar)
     app.component('SecondPersonCue', SecondPersonCue)
-    app.component('SecondPersonTable', SecondPersonTable)
 
     if (typeof window !== 'undefined') {
       let currentActiveUrl = location.href
@@ -210,10 +164,11 @@ export default {
              }
            }
 
-           // Find nearest heading and its anchor ID
-           let foundHeading = null
-           let headingId = null
-           const headings = Array.from(document.querySelectorAll('.vp-doc h1, .vp-doc h2, .vp-doc h3, .vp-doc h4'))
+           // A summary's heading is shared by every skill. Its node ID restores the selection.
+           const skillSummary = a.closest('.skill-summary[data-selected-skill]')
+           let foundHeading = skillSummary?.querySelector('h2')?.textContent.trim()
+           let headingId = skillSummary?.dataset.selectedSkill
+           const headings = skillSummary ? [] : document.querySelectorAll('.vp-doc h1, .vp-doc h2, .vp-doc h3, .vp-doc h4')
            for (let i = headings.length - 1; i >= 0; i--) {
               // Find the closest heading BEFORE the clicked link
               if (headings[i].compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING) {

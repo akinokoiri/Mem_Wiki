@@ -1,141 +1,71 @@
-const fs = require('fs');
-const path = require('path');
+const { readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } = require('node:fs')
+const { randomUUID } = require('node:crypto')
+const path = require('node:path')
+const { aliasMap, linkMap, nounMap, officialTerms, specialLinks } = require('../.vitepress/theme/components/icons.js')
+const { SKILL_NODES } = require('../.vitepress/data/skilltree.js')
+const { localizeWikiLink } = require('../.vitepress/data/locale-routing.js')
+const { validateLinks } = require('./check-links.mjs')
 
-const iconsPath = path.join(__dirname, '../.vitepress/theme/components/icons.js');
-let iconsContent = fs.readFileSync(iconsPath, 'utf-8');
+const root = path.resolve(__dirname, '..')
 
-// Extract nounMap keys
-const nounMapMatch = iconsContent.match(/export const nounMap = \{([\s\S]*?)\};/);
-const nounMap = {};
-if (nounMapMatch) {
-  const lines = nounMapMatch[1].split('\n');
-  lines.forEach(line => {
-    const m = line.match(/'([^']+)':\s*'([^']+)'/);
-    if (m) nounMap[m[1]] = m[2];
-  });
-}
-
-// Extract officialTerms
-const officialMatch = iconsContent.match(/export const officialTerms = \[([\s\S]*?)\];/);
-const officialTerms = new Set();
-if (officialMatch) {
-  const terms = officialMatch[1].match(/'([^']+)'/g) || [];
-  terms.forEach(t => officialTerms.add(t.replace(/'/g, '')));
-}
-
-// Extract aliasMap
-const aliasMatch = iconsContent.match(/export const aliasMap = \{([\s\S]*?)\};/);
-const aliasMap = {};
-if (aliasMatch) {
-  const lines = aliasMatch[1].split('\n');
-  lines.forEach(line => {
-    const m = line.match(/'([^']+)':\s*'([^']+)'/);
-    if (m) aliasMap[m[1]] = m[2];
-  });
-}
-
-// Extract specialLinks
-const specialLinksMatch = iconsContent.match(/export const specialLinks = \{([\s\S]*?)\};/);
-const specialLinks = {};
-if (specialLinksMatch) {
-  const lines = specialLinksMatch[1].split('\n');
-  lines.forEach(line => {
-    const m = line.match(/'([^']+)':\s*'([^']+)'/);
-    if (m) specialLinks[m[1]] = m[2];
-  });
-}
-
-const validTerms = Object.keys(nounMap).filter(t => !officialTerms.has(nounMap[t]) && !aliasMap[t] && !specialLinks[t]);
-
-const mechanicsDir = path.join(__dirname, '../mechanics');
-const files = fs.readdirSync(mechanicsDir).filter(f => f.endsWith('.md'));
-
-let linkMap = {};
-const alreadyPlaced = new Set();
-
-// PASS 1: Find existing anchors globally
-files.forEach(file => {
-  const filePath = path.join(mechanicsDir, file);
-  const content = fs.readFileSync(filePath, 'utf-8');
-  
-  validTerms.forEach(term => {
-    if (content.includes(`[#${term}]`)) {
-      alreadyPlaced.add(term);
-      linkMap[term] = `/mechanics/${file.replace('.md', '.html')}#def-${term}`;
+// An explicit definition in the authoritative article determines ownership.
+// Picking the first ordinary mention would move terms to summaries and guides.
+function readDefinitions() {
+  const definitions = new Map()
+  const dir = path.join(root, 'mechanics')
+  for (const file of readdirSync(dir).filter(file => file.endsWith('.md'))) {
+    const text = readFileSync(path.join(dir, file), 'utf8')
+    for (const match of text.matchAll(/\[#([^\]\n]+)\]|\bid=["']def-([^"']+)["']/g)) {
+      const term = match[1] ?? match[2]
+      if (!definitions.has(term)) definitions.set(term, [])
+      definitions.get(term).push(`/mechanics/${file.slice(0, -3)}.html#def-${term}`)
     }
-  });
-});
-
-// PASS 2: For terms NOT already placed, identify their globally best location
-const termsToPlace = validTerms.filter(t => !alreadyPlaced.has(t));
-const bestLocations = {}; // term -> { file, priority, matchRegexStr }
-
-files.forEach(file => {
-  const filePath = path.join(mechanicsDir, file);
-  const content = fs.readFileSync(filePath, 'utf-8');
-
-  termsToPlace.forEach(term => {
-    const escapedTerm = term.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');
-    const p1RegexStr = `(###\\s+)(?:\\[#[^\\]]+\\])?(${escapedTerm})(?=[\\s<]|$)`;
-    const p2RegexStr = `(\\**\\[)(?:\\[#[^\\]]+\\])?(${escapedTerm})(\\]\\**)`;
-    const p3RegexStr = `(\\*\\*)(?:\\[#[^\\]]+\\])?(${escapedTerm})(\\*\\*)`;
-
-    let priority = 4;
-    let matchRegexStr = null;
-
-    if (new RegExp(p1RegexStr, 'm').test(content)) { priority = 1; matchRegexStr = `(###\\s+)(${escapedTerm})(?=[\\s<]|$)`; }
-    else if (new RegExp(p2RegexStr, 'm').test(content)) { priority = 2; matchRegexStr = `(\\**\\[)(${escapedTerm})(\\]\\**)`; }
-    else if (new RegExp(p3RegexStr, 'm').test(content)) { priority = 3; matchRegexStr = `(\\*\\*)(${escapedTerm})(\\*\\*)`; }
-
-    if (priority < 4) {
-      if (!bestLocations[term] || priority < bestLocations[term].priority) {
-        bestLocations[term] = { file, priority, matchRegexStr };
-      }
-    }
-  });
-});
-
-// PASS 3: Inject missing anchors at their best locations
-Object.entries(bestLocations).forEach(([term, loc]) => {
-  const filePath = path.join(mechanicsDir, loc.file);
-  let content = fs.readFileSync(filePath, 'utf-8');
-
-  const regex = new RegExp(loc.matchRegexStr, 'm');
-  if (loc.priority === 1) {
-    content = content.replace(regex, `$1[#${term}]$2`);
-  } else {
-    content = content.replace(regex, `[#${term}]$1$2$3`);
   }
-  fs.writeFileSync(filePath, content);
-  
-  linkMap[term] = `/mechanics/${loc.file.replace('.md', '.html')}#def-${term}`;
-});
+  return definitions
+}
 
-// Update icons.js linkMap
-let newLinkMapStr = "export const linkMap = {\n";
-Object.entries(linkMap).forEach(([k, v]) => {
-  newLinkMapStr += `  '${k}': '${v}',\n`;
-});
-
-// Resolve aliases
-Object.entries(aliasMap).forEach(([alias, target]) => {
-  if (linkMap[target]) {
-    newLinkMapStr += `  '${alias}': '${linkMap[target]}',\n`;
-  } else if (specialLinks[target]) {
-    newLinkMapStr += `  '${alias}': '${specialLinks[target]}',\n`;
-  } else {
-    console.warn(`[Warning] Target for alias '${alias}' ('${target}') was not found in generated linkMap.`);
+function proposedLinks({ nouns, links, aliases, specials, official, definitions }) {
+  const additions = Object.create(null)
+  for (const [term, icon] of Object.entries(nouns)) {
+    if (Object.hasOwn(links, term) || Object.hasOwn(aliases, term) || official.includes(icon)) continue
+    const targets = definitions.get(term) || []
+    if (targets.length === 1) additions[term] = targets[0]
   }
-});
+  for (const [term, target] of Object.entries(specials)) {
+    if (!Object.hasOwn(links, term)) additions[term] = target
+  }
+  for (const [term, canonical] of Object.entries(aliases)) {
+    const target = links[canonical] ?? additions[canonical]
+    if (target && !Object.hasOwn(links, term)) additions[term] = target
+  }
+  return additions
+}
 
-// Inject specialLinks
-Object.entries(specialLinks).forEach(([term, url]) => {
-  newLinkMapStr += `  '${term}': '${url}',\n`;
-});
+function run() {
+  const args = process.argv.slice(2)
+  if (args.length > 1 || (args.length && args[0] !== '--write')) throw new Error('Usage: node scripts/auto-anchor.js [--write]')
+  const additions = proposedLinks({ nouns: nounMap, links: linkMap, aliases: aliasMap, specials: specialLinks, official: officialTerms, definitions: readDefinitions() })
+  const entries = Object.entries(additions)
+  console.log(`Preserving ${Object.keys(linkMap).length} existing targets. ${entries.length} additions.`)
+  for (const [term, url] of entries) console.log(`${term} → ${url}`)
+  if (!args.includes('--write') || !entries.length) return
 
-newLinkMapStr += "};";
+  const all = { ...linkMap, ...additions }
+  const outDir = path.join(root, '.vitepress/dist')
+  const english = Object.fromEntries(Object.entries(all).map(([key, url]) => [key, localizeWikiLink(url, true)]))
+  const errors = [...validateLinks(outDir, all, SKILL_NODES), ...validateLinks(outDir, english, SKILL_NODES)]
+  if (errors.length) throw new Error(`Check the definitions in both editions and rebuild before applying:\n${errors.join('\n')}`)
 
-iconsContent = iconsContent.replace(/export const linkMap = \{[\s\S]*?\};/, newLinkMapStr);
-fs.writeFileSync(iconsPath, iconsContent);
+  const file = path.join(root, '.vitepress/theme/components/icons.js')
+  const before = readFileSync(file, 'utf8')
+  const header = /^export const linkMap = \{(\r?\n)/m
+  if (!header.test(before)) throw new Error('Cannot locate the linkMap declaration.')
+  const after = before.replace(header, (line, eol) => line + entries.map(([term, url]) =>
+    `  ${JSON.stringify(term)}: ${JSON.stringify(url)},${eol}`).join(''))
+  const temp = `${file}.${randomUUID()}.tmp`
+  writeFileSync(temp, after, { flag: 'wx' })
+  try { renameSync(temp, file) } catch (error) { unlinkSync(temp); throw error }
+}
 
-console.log('Auto-anchoring complete (Two-Pass Global Unique)! LinkMap updated.');
+module.exports = { proposedLinks }
+if (require.main === module) run()

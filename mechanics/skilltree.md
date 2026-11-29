@@ -6,10 +6,10 @@ pageClass: ink-archive skilltree-page
 
 这里是《芒伊木-重制：福音与假面》模组的专属技能树交互模拟器。你可以在这里自由分配技能点，预览各条加点路线的机制、觉醒条件与详细说明。
 
-网页允许模拟学习带`【封印】`标记的技能：满足技能前置且剩余洞察足够即可分配，**不检查存档里的觉醒进度**。树上的 7 个觉醒条件节点只表示前置条件，不单独消耗技能点；游戏中技能是否生效仍取决于觉醒条件或相关设置。
-
 <details class="skill-awakening-guide">
-<summary>【封印】技能与觉醒规则</summary>
+<summary>模拟规则与【封印】觉醒说明</summary>
+
+网页允许模拟学习带`【封印】`标记的技能：满足技能前置且剩余洞察足够即可分配，**不检查存档里的觉醒进度**。树上的 7 个觉醒条件节点只表示前置条件，不单独消耗技能点；游戏中技能是否生效仍取决于觉醒条件或相关设置。
 
 > [!WARNING]封印<DSTIcon icon="mod"/>
 > <span id="def-技能觉醒" class="dst-anchor"></span>[#技能局内觉醒]芒伊木的技能树中，有部分`【封印】`技能。
@@ -140,6 +140,7 @@ onUnmounted(() => window.removeEventListener('hashchange', syncHash))
 .skill-page-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 20px; width: 100%; }
 .skill-awakening-guide { margin: 20px 0 32px; border-block: 1px solid var(--ink-line); padding: 12px 0; }
 .skill-awakening-guide > summary { cursor: pointer; color: var(--ink-secondary); font-size: 14px; font-weight: 600; }
+.skill-awakening-guide > p:first-of-type { margin-top: 12px; }
 .skill-page-layout, .skill-details, .skill-details :is(h2, h3, h4, h5) { scroll-margin-top: 84px; }
 .skill-page-layout:focus-visible, .skill-details:focus-visible { outline: none; }
 .skill-details { min-width: 0; border-top: 2px solid var(--ink-stroke); }
@@ -168,5 +169,9 @@ onUnmounted(() => window.removeEventListener('hashchange', syncHash))
 @container wiki-content (max-width: 760px) {
   .ink-archive .vp-doc .skill-detail-heading h2 { font-size: 26px; }
   .skill-page-layout { gap: 28px; }
+}
+@media (max-width: 640px) {
+  .skill-awakening-guide { margin: 12px 0 14px; padding: 10px 0; }
+  .skill-page-layout { margin-top: 12px; gap: 24px; }
 }
 </style>

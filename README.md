@@ -48,18 +48,23 @@ fails the build. To recheck an existing build, run `npm run docs:check` (or
 
 When adding or renaming a term, keep `.vitepress/theme/components/icons.js`
 and its `[#词条名]` definition anchor in sync. Skill links must use an existing ID
-from `.vitepress/data/skilltree.js`. The existing auto-anchor scripts rewrite
-source files; review their diff and run a build after using them.
+from `.vitepress/data/skilltree.js`. Declare a new term at its authoritative
+definition in both editions. `node scripts/auto-anchor.js` previews missing
+mappings, including aliases, without changing existing destinations or pages.
+After building, add `--write` to apply the proposed additions against both
+editions' rendered anchors, then rebuild. Review changes from `cleanup-anchors.js`
+before keeping them, as that separate script edits Chinese Markdown directly.
 
 ### Netlify deployment
-Netlify builds from the Git repository using the root `netlify.toml`: tests run
-first, then VitePress builds and validates links; `.vitepress/dist` is published.
+Both Cloudflare Pages (`memwiki.105024.xyz`, primary) and Netlify (`mem-mod-wiki.netlify.app`, backup mirror) build from the Git repository with `npm test && npm run docs:build` and publish `.vitepress/dist`.
 Build output and cache directories are generated locally and are not tracked
 in Git. A fresh checkout needs `npm ci` and a build, not committed HTML files.
 
 Only Vite's content-hashed `/assets/*` files use long-lived immutable browser
-caching. HTML and unversioned `public/` media keep Netlify's revalidation policy;
-do not apply the immutable rule to `/skills/*` or `/videos/*`.
+caching. Shared cache headers and legacy URL redirects live in `public/_headers`
+and `public/_redirects` so Cloudflare Pages and Netlify stay in sync; HTML and
+unversioned `public/` media keep revalidation, so do not apply the immutable
+rule to `/skills/*` or `/videos/*`.
 
 ### Dependency maintenance
 The `speech-rule-engine` override in `package.json` replaces its pinned XML parser
@@ -89,10 +94,19 @@ one main visual, and a major section opens with its conclusion (`phase-condition
 boss pages, `section-lead` elsewhere) before the detail. Short parallel options can
 sit in `archive-cards` (one term-led card each); a term-led table whose rows read on
 their own can wrap in `archive-stack-table` so rows stack on phones. Motion is
-started by the reader or plays once, and respects reduced-motion settings.
+started by the reader, plays once, or loops cleanly while visible with a pause
+control and end-of-cycle hold, pausing offscreen and respecting reduced-motion
+settings.
 
 Boss pages put a `<PhaseRail>` under the lead; keep its notes in step with the
-`phase-condition` text. Add mechanic diagrams or animations (for example
+`phase-condition` text. Place non-default switches such as optional boss
+enhancements at the end of the page as individual collapsed
+`<details class="archive-disclosure">` blocks (using
+`<span class="disclosure-description">` in `<summary>` for the summary and preset
+status) with explicit `<span id="..." class="dst-anchor"></span>` anchors inside
+instead of H3 headings, keeping the right-hand outline uncluttered while letting
+the theme's `revealHashTarget` auto-expand and scroll to linked targets. Add
+mechanic diagrams or animations (for example
 `<GestaltZoneDiagram>`) only when text and recordings convey geometry, timing or
 resource flow poorly. Draw their parameters from source code (note the source file
 path when a component hardcodes frame counts or values), use common in-game
@@ -101,6 +115,8 @@ confirm them against the game, and avoid visual showcases where no distinct mode
 exists. When an entity or item icon is missing, extract a clear frame from the
 corresponding prefab's real animation instead of reusing a similar existing icon.
 
+The theme uses an installed Noto Sans SC or ZCOOL QingKe HuangYou when available.
+For missing faces or glyphs it downloads the matching WOFF2 subsets from the site.
 Production builds use `scripts/wiki-fonts.mjs` to subset Noto Sans SC across both
 language editions, async skill descriptions and shared component/data strings. The
 display face is subset only against `displayCharacters`; extend the collector if
@@ -140,7 +156,7 @@ Markdown and file gotchas:
 
 `.vitepress/data/site-navigation.js` is the source of truth for pages and bilingual
 navigation. Record moved or renamed anchors in `.vitepress/data/moved-anchors.js`,
-and add legacy URL redirects in `netlify.toml`.
+and add legacy URL redirects in `public/_redirects`.
 
 ### Chinese and English editions
 

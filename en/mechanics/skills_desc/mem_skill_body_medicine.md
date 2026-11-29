@@ -17,7 +17,7 @@ While this skill is active, coordinated combat protection applies to all your fo
 
 ### Shadow Synergy & Gestalt Synergy {#位面协调-常驻切换}
 
-A living player with this skill learned and active can right-click vanilla `Dreadstone` or `Pure Brilliance` directly in inventory or on the ground **without consuming the item** (unlike the legacy version, no longer triggered by eating):
+A living player with this skill learned and active can right-click vanilla `Dreadstone` or `Pure Brilliance` directly in inventory or on the ground **without consuming the item** (unlike the old version, no longer triggered by eating):
 
 - Right-click `Dreadstone`: grants you and all your followers and their derivative units **permanent** [暗影协同] — shadow faction alignment, damage taken from shadow faction **−10% (0.9×)**, damage dealt to lunar faction **+10% (1.1×)**.
 - Right-click `Pure Brilliance`: grants you and all your followers and their derivative units **permanent** [虚影协同] — lunar faction alignment, damage taken from lunar faction **−10% (0.9×)**, damage dealt to shadow faction **+10% (1.1×)**.

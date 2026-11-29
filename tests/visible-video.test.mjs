@@ -118,3 +118,38 @@ test('autoplay rejection is handled and native controls can still start playback
   assert.equal(f.video.paused, false)
   f.stop()
 })
+
+test('reduced-motion defers autoplay on entry until the reader explicitly plays', () => {
+  const page = new EventTarget()
+  page.hidden = false
+  const video = new EventTarget()
+  Object.assign(video, { paused: true, src: '', plays: 0, loads: 0, events: [] })
+  video.play = () => {
+    video.plays++
+    video.paused = false
+    video.events.push('play')
+    return Promise.resolve()
+  }
+  video.pause = () => {
+    if (!video.paused) video.events.push('pause')
+    video.paused = true
+  }
+  video.removeAttribute = name => { if (name === 'src') video.src = '' }
+  video.load = () => video.loads++
+  let observer
+  class Observer {
+    constructor(callback) { this.callback = callback; observer = this }
+    observe() {}
+    disconnect() {}
+  }
+  const stop = observeVideo(video, '/demo.webm', { Observer, page, reducedMotion: true })
+  observer.callback([{ isIntersecting: true }])
+  assert.equal(video.src, '/demo.webm')
+  assert.equal(video.plays, 0)
+  assert.equal(video.paused, true)
+  video.play()
+  while (video.events.length) video.dispatchEvent(new Event(video.events.shift()))
+  assert.equal(video.plays, 1)
+  assert.equal(video.paused, false)
+  stop()
+})

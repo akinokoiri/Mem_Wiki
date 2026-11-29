@@ -9,6 +9,10 @@ prev:
 next: false
 ---
 
+<script setup>
+import ShowcaseBlock from '../../.vitepress/theme/components/ShowcaseBlock.vue'
+</script>
+
 # Server Settings {#五、-模组设置}
 
 <SectionRail :items="[
@@ -23,8 +27,8 @@ next: false
 
 Under **Create / Edit World → Mods → Configure**, the host tunes world-shared mechanics, numbers, and boss enhancements. Tables below follow the exact order of `modinfo.lua`'s **10 groups and 68 options** (67 active + 1 in-game guidance placeholder).
 
-::: info Local UI, Audio & Keybind Settings Moved In-Game
-Jump habit, Safe Jump, Soul floating text, Buff panel and timer format, Dreadsaw/Beast audio, and all 6 skill keybindings have moved out of server configuration. Adjust them locally anytime under **`ESC → Options → Mangem Mod Settings`**; see [Interface, Keys & Guide](/en/mechanics/interface#in-game-settings).
+::: info Adjust Local UI, Audio & Keybinds In-Game
+Jump habit, Safe Jump, Soul floating text, Buff panel and timer format, Dreadsaw/Beast audio, and all 6 skill keybindings are configured locally in-game (unlike the old version, not in server settings). Adjust them anytime under **`ESC → Options → Mangem Mod Settings`**; see [Interface, Keys & Guide](/en/mechanics/interface#in-game-settings).
 :::
 
 ## Collapsible Groups, Input Methods & Preset Inheritance {#config-rules}
@@ -51,7 +55,7 @@ Expanded by default. Covers difficulty preset, language, dialogue style, and the
 | **Difficulty Preset** (`preset`) | Casual / Normal / Default / Hard / Custom | Default | Batch-switches balance profiles; see [Difficulty Presets](#难度预设) below. |
 | **Language** (`language`) | Auto / Simplified Chinese (shown in Chinese in the selector) / English | Auto | Auto follows the game client's language. |
 | **Taunt Style** (`taunt_style`) | Normal / Meme | Normal | Changes low-Sanity auto-[嘲讽] dialogue style; toggle the mechanic under "Taunt & Lurking Terror" below. |
-| **Speech Style** (`speech_style`) | Old (Classic) / New (Complete) | **New (Complete)** | Chooses inspection dialogue bank; New (Complete) is now enabled by default. |
+| **Speech Style** (`speech_style`) | Old (Classic) / New (Complete) | **New (Complete)** | Chooses the inspection dialogue bank; defaults to New (Complete). |
 | **UI, Audio & Keybinds** (`MEM_ZhanWeiFu`) | Set In-Game (placeholder) | `0` | Guidance placeholder reminding players to open `ESC → Options → Mangem Mod Settings` in-game to adjust local options. |
 
 </ComparisonTable>
@@ -87,7 +91,7 @@ Expanded by default (8 options). Covers passive healing, collar swapping, awaken
 | **In-Game Skill Awakening** (`mem_skill_challenge`) | Off (`0`) / On (`1`) / Strict (`2`) | On (`1`) | Controls whether skills marked `[Sealed]` require in-game challenges and when progress counts; see below. |
 | **Taunt & Lurking Terror** (`mem_taunt_mode`) | Disabled (`2`) / Terror Only (`1`) / Both On (`0`) | Both On (`0`) | Switches low-Sanity [嘲讽] and [潜伏恐惧] spawns across three modes (`Disabled` turns both off, `Terror Only` keeps only Lurking Terror, `Both On` enables both; other vanilla shadow creatures are unaffected). |
 | **Anti-Rollback Penalty** (`mem_anti_rollback`) | Off / On | Off | Detects rolling back to evade normal deaths, isolated per world save; see below. |
-| **Mangem Repair Mode** (`mem_repair_mode`) | Gambler (`old`) / Reverse (`new`) | Reverse | Switches [芒式修补] success-rate and cost rules: default `Reverse` has success chance `1 − target durability ratio` (**more worn = higher success chance**, with tool cost scaling by target durability); legacy `Gambler` has success chance equal to target durability ratio (**higher durability = higher success chance**, costing 10 uses per single item or `10 × items actually repaired` for stacked perishables on success; failure consumes ten tool uses, costs 30 Sanity, with a 50% chance to spawn a 1st shadow creature, and if spawned another 50% chance for a 2nd). See [Items & Food: Repair Simulator](/en/mechanics/items#修补模拟器). |
+| **Mangem Repair Mode** (`mem_repair_mode`) | Gambler (`old`) / Reverse (`new`) | Reverse | Switches [芒式修补] success-rate and cost rules: default `Reverse` has success chance `1 − target durability ratio` (**more worn = higher success chance**, with tool cost scaling by target durability); `Gambler` has success chance equal to target durability ratio (**higher durability = higher success chance**, costing 10 uses per single item or `10 × items actually repaired` for stacked perishables on success; failure consumes ten tool uses, costs 30 Sanity, with a 50% chance to spawn a 1st shadow creature, and if spawned another 50% chance for a 2nd). See [Items & Food: Repair Simulator](/en/mechanics/items#修补模拟器). |
 | **Collar Recipe Cost** (`mem_recipe_difficulty`) | `Hard (2x)` (`hard`) / `Default` (`default`) / `Easy (0.5x)` (`easy`) | `Default` | Scales only extra exploration materials for [封印项圈-凝神] and [恐惧具象·封印项圈] (prerequisite collar is always 1; Lv.I/II unaffected). See [Seal Collar Recipes](/en/mechanics/equipment#等级与制作配方). |
 | **Mask Parasitism Fix** (`mem_fix_parasite_logic`) | Off / On | On | Experimental fix: attempts to clear lingering parasitism marks and abnormal movement left after dying to and reviving from vanilla masked creatures. |
 
@@ -201,7 +205,7 @@ Both groups start collapsed, tuned for solo vanilla / Uncompromising Mode play �
 | **Mangelune: Healing** (`YUE_REGEN_MULTIPLIER`) | `0.01–10` (`x0.25/x0.5/x0.75/x1/x1.2/x1.5/x2`) | `1` (x1) | Scales out-of-combat, catch-breath, Salt Crystal / Brightshade Husk (`20% × mult`), and arriving [修复型虚影] (`6% × mult`) healing; transition stops spawning gestalts at 40% HP or 30 seconds and waits for in-flight gestalts to settle (forcing remaining ones away at 60 seconds latest) before waking, so this multiplier indirectly affects transition duration; only the **54-second** near-death countdown is fixed. |
 | **Mangelune: Orbit Drop** (`WARTIME_REINFORCEMENTS`) | `0–1` (`0%/10%/25%/50%/75%/100%`) | `0` (0%) | Chance when Lunar Support is off cooldown and [月能激光] (P1) or [天基激光] (P2, both target sweeps and self-targeted strikes) fires to trigger an extra meteor airstrike ([启迪袭击阵列]) dropping [常规型敌意虚影-耀斑]; uses solo count when "Total War" is off and scales with nearby players only when "Total War" is on. |
 | **Mangelune: Total War** (`AREA_LOCK_ENABLED`) | Off / On | Off | Ranged and laser attacks prioritize valid living player primary targets and select additional players within **30 units** (up to **4 living players** total), turns single-target melee into AOE, and strengthens [W.A.R.B.I.S.盔甲-过载], [月光龙鳞甲-碎晶], and [修复型虚影] interception difficulty. |
-| **Mangelune: Scorched Earth** (`BEAM_BURN_SETTING`) | Off / On | Off | Boss [天基激光] leaves Lunar Energy Tiles at impact points and along sweep paths; all tiles laid by a volley share a **45-second** expiry counted from that volley's start (later tiles keep only the remaining time; telegraph trimming has been split into "Undeclared War" below). |
+| **Mangelune: Scorched Earth** (`BEAM_BURN_SETTING`) | Off / On | Off | Boss [天基激光] leaves Lunar Energy Tiles at impact points and along sweep paths; all tiles laid by a volley share a **45-second** expiry counted from that volley's start (later tiles keep only the remaining time; unlike the old version, this does not trim laser telegraphs, which are controlled separately by "Undeclared War" below). |
 | **Mangelune: Undeclared War** (`BEAM_UNDECLARED_WAR`) | Off / On | Off (On in Hard) | Trims sweep and spiral telegraphs for Boss [天基激光] only (player-side tactical and bond lasers unaffected); see [Mangelune: Undeclared War](/en/mechanics/yue#moon-undeclared-war). |
 | **Orbital Laser: Damage** (`TENKI_BEAM_DAMAGE`) | `1–9999` int (`50/75/100/150/200/300/500`) | `100` | **Uniformly scales** base [天基激光] damage for both Boss and player follower tactical/token strikes; resolved at **0.5×** vs players (including Head Out entities), [荒尹沐], [芒伊月], and both bosses' friendly variants (excluding [友善的沐尹荒]), with player-side lasers applying an additional **0.2×** vs own-side units, and halved again in Caves. |
 | **Lunar Laser: Base DPS** (`LUNAR_BEAM_DPS`) | `1–9999` int (`25/35/50/75/100/150/200`) | `50` | **Uniformly scales** base [月能激光] DPS for both Boss and both empowered tiers of [引导信标] "Halo - Enlightened"; uses the same half-damage list, player-side `0.2×` friendly-fire multiplier, and Cave halving as above; see [Mangelune: Lunar Laser](/en/mechanics/yue#moon-p1-3) and [Guidance Beacon](/en/mechanics/yue-pet#def-引导信标). |
@@ -228,22 +232,25 @@ See [Mangelune: Total War](/en/mechanics/yue#moon-total-war) for full rules and 
 
 </ShowcaseBlock>
 
-<!-- TODO: zyjt_web.webm legacy Lunar Scorched Earth clip includes sweep warning arrows; replace with updated Scorched Earth / Undeclared War footage -->
 <ShowcaseBlock video="/videos/zyjt_web.webm">
 
 #### Scorched Earth {#灼夷焦土}
 
-When enabled, [芒伊月]'s [天基激光] lays Lunar Energy Tiles at impact points and along sweep paths; all tiles laid by a volley share a **45-second** expiry counted from that volley's start (later tiles keep only the remaining time; 25 Lunar Burn DPS and drowsiness slow, halved in Caves); sweep telegraph trimming has been split into "Undeclared War".
+When enabled, [芒伊月]'s [天基激光] lays Lunar Energy Tiles at impact points and along sweep paths; all tiles laid by a volley share a **45-second** expiry counted from that volley's start (later tiles keep only the remaining time; 25 Lunar Burn DPS and drowsiness slow, halved in Caves; unlike the old version, sweep telegraph trimming is controlled separately by "Undeclared War").
 
 Player follower lasers never leave Lunar Energy Tiles. See [Mangelune: Scorched Earth](/en/mechanics/yue#moon-scorched-earth) for exact rules and exemptions.
 
 </ShowcaseBlock>
 
-<!-- TODO: Undeclared War demo clip (hidden sweep arrows/charge rings + 4 pulsing spiral sparks) pending -->
+<ShowcaseBlock reverse video="/videos/yue-undeclared-war.webm">
 
 #### Undeclared War {#不宣而战}
 
-Demo footage for this option is pending; see [Mangelune: Undeclared War](/en/mechanics/yue#moon-undeclared-war) for full charge-audio cues and spiral beam-drop / retraction details.
+When enabled, [芒伊月]'s Orbital Laser sweeps hide standard ground warning arrows and charge rings; tracking spirals hide overhead columns during tracking while keeping breathing ground foot-sparks on select beams, then drop sky lines from above with ground area rings and brightening foot-sparks upon entering the **0.8-second** lock-on telegraph.
+
+See [Mangelune: Undeclared War](/en/mechanics/yue#moon-undeclared-war) for full charge-audio cues and spiral beam-drop / retraction details.
+
+</ShowcaseBlock>
 
 ### 8. <DSTIcon icon="shadowmem" />Mangmire Boss {#荒尹沐}
 
@@ -292,18 +299,25 @@ See [Mangmire: Mind Blockade](/en/mechanics/shadowmem#shadow-cognitive-blockade)
 
 </ShowcaseBlock>
 
-<!-- TODO: rysx_web.webm legacy In Lockstep clip is obsolete; replace with Parasitic Phantom footage -->
-<!-- <ShowcaseBlock video="/videos/rysx_web.webm"> -->
+<ShowcaseBlock video="/videos/rysx_web.webm">
 
 #### In Lockstep {#如影随形}
 
-The legacy demo clip is obsolete, and replacement footage for [寄生幻影] is pending; see [Mangmire: Parasitic Phantom](/en/mechanics/shadowmem#def-寄生幻影) for player caps, charging, light-triggered materialization, and combat rules.
+When enabled, [荒尹沐] projects [寄生幻影] beneath nearby living players during combat and materializes them to flank and fire Ghost Fire, while her P2 headless body draws them to echo sweeps and dashes.
 
-<!-- TODO: Mangmire Soul Persist demo clip (Woven Nightmare damage absorption & in-flight wisp mitigation) pending -->
+See [Mangmire: Parasitic Phantom](/en/mechanics/shadowmem#def-寄生幻影) for player caps, charging, light-triggered materialization, and combat rules.
+
+</ShowcaseBlock>
+
+<ShowcaseBlock reverse video="/videos/shadowmem-soul-continuation.webm">
 
 #### Soul Persist {#灵魂续行}
 
-Demo footage for this option is pending; see [Mangmire: Soul Persist](/en/mechanics/shadowmem#shadow-soul-continuation) for Woven Nightmare boosted damage absorption, in-flight homing Ghost Fire mitigation, and early recall details.
+When enabled, [荒尹沐]'s P1 main body and P2 floating head redirect direct hits to surviving [编织梦魇] summons at a boosted multiplier, or consume airborne homing [鬼火] for a damage-mitigation shield when no summons are active; independently of whether summons are alive, enabling this option also raises the airborne homing Ghost Fire batch early-recall threshold from **10** to **15**.
+
+See [Mangmire: Soul Persist](/en/mechanics/shadowmem#shadow-soul-continuation) for Woven Nightmare boosted damage absorption, in-flight homing Ghost Fire mitigation, and early recall details.
+
+</ShowcaseBlock>
 
 ## 9. Companions & 10. Custom Names {#随从相关}
 
@@ -318,11 +332,11 @@ Both groups start collapsed. Boss-specific options do not directly apply to frie
 | Option (Config Key) | Choices / Range (Panel Steps) | Default | Notes |
 | :--- | :--- | :---: | :--- |
 | **Friendly Mangelune: HP** (`YUE_PET_HEALTH`) | `100–50000` int (`600/1000/1500/2000/3000/5000`) | `1000` | [友善的芒伊月] max Health. |
-| **Friendly Mangelune: CD** (`YUE_PET_CD`) | `0.01–10` (`x0.25/x0.5/x0.75/x1/x1.5/x2`) | `1` (x1) | Cooldown multiplier across both standard wheel orders and Enlightened Crown [引导信标] tactics (does not scale the fixed 45-second forced-interrupt penalty cooldown). |
+| **Friendly Mangelune: CD** (`YUE_PET_CD`) | `0.01–10` (`x0.25/x0.5/x0.75/x1/x1.5/x2`) | `1` (x1) | Cooldown multiplier across both standard wheel orders and Enlightened Crown [引导信标] tactics (does not scale the fixed 3-second Channel toggle/break cooldown). |
 | **Friendly Mangelune: Melee** (`YUE_PET_P2_TIME`) | `1–99999` s int (`2/4/8/12/16/24 min`) | `480` s (8 min) | Glass Cutter melee duration (Brightshade Sword is 2×); destroys the held weapon on expiry. |
 | **Friendly Mangmire: HP** (`SHADOW_PET_HEALTH`) | `100–50000` int (`500/1000/1500/2000/3000/5000`) | `1000` | [友善的荒尹沐] main body max Health. |
 | **Friendly Erimgnam: HP** (`SHADOW_PET_MINION_HEALTH`) | `10–10000` int (`100/250/500/1000/2000`) | `250` | [友善的沐尹荒] max Health. |
-| **Friendly Mangmire: Cost** (`SHADOW_PET_COST`) | `0.01–10` (`x0.25/x0.5/x0.75/x1/x1.5/x2`) | `1` (x1) | Scales Soul costs and refunds across standard mode and Soul Chessmaster shadow/body summons; summoning no longer consumes held-item durability. |
+| **Friendly Mangmire: Cost** (`SHADOW_PET_COST`) | `0.01–10` (`x0.25/x0.5/x0.75/x1/x1.5/x2`) | `1` (x1) | Scales Soul costs and refunds across standard mode and Soul Chessmaster shadow/body summons (unlike the old version, summoning does not consume held-item durability). |
 | **Friendly Mangmire: CD** (`SHADOW_PET_CD`) | `0.01–10` (`x0.25/x0.5/x0.75/x1/x1.5/x2`) | `1` (x1) | Scales command cooldowns and the 40-second shadow re-summon cooldown while wearing `Sage's Masque` (Soul Chessmaster mode); does not affect Health-to-wisp stockpiling speed or the 29-second duration of "Long Think"; unmanaged by difficulty presets. |
 | **Friendly Mangmire: Planar** (`shadowmem_planar_buff`) | No Bonus (`0`) / +10 Planar Def (`1`) / Planar Entity (`2`) / Both Bonuses (`3`) | No Bonus (`0`) | Grants planar defense and/or Planar Entity Resistance to [友善的荒尹沐] and her derivatives. |
 | **Tactics: Growth Rate** (`TACTICS_GROWTH_MULT`) | `0–10` (`x0.5/x0.75/x1/x1.5/x2/x3`) | `1` (x1) | Scales effective growth multiplier for both [引导信标] (crafted equipment types) and Soul Chessmaster (revenant kill compendium); affects resolved values only without changing saved counts; entering `0` zeroes both crafted-equipment and compendium count contributions (Soul Chessmaster holding a fully corrupted King's Staff still receives its bonus effective count). |

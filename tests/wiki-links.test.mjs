@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { validateLinks } from '../scripts/check-links.mjs'
 import { resolveSkillId } from '../.vitepress/data/skill-links.js'
+import anchorTool from '../scripts/auto-anchor.js'
 
 test('rendered link check distinguishes anchors, client-side skills and missing pages', t => {
   const root = mkdtempSync(path.join(tmpdir(), 'mem-wiki-links-'))
@@ -47,4 +48,16 @@ test('non-skill anchors and malformed URLs cannot select a node', () => {
   for (const value of ['#def-技能觉醒', '#mem_absent', '#%ZZ', '__proto__', 'constructor', '', null]) {
     assert.equal(resolveSkillId(value), null, String(value))
   }
+})
+test('auto-anchor adds explicit definitions and aliases without rewriting manual and skill destinations', () => {
+  const links = { Skill: '/mechanics/skilltree.html#mem_known', Old: '/mechanics/core.html#manual' }
+  const definitions = new Map([
+    ['Skill', ['/mechanics/core.html#def-Skill']], ['New', ['/mechanics/core.html#def-New']],
+    ['Ambiguous', ['first', 'second']],
+  ])
+  const additions = anchorTool.proposedLinks({
+    nouns: { Skill: 'mod', Old: 'mod', New: 'mod', Ambiguous: 'mod' }, links,
+    aliases: { Synonym: 'New', OldAlias: 'Old' }, specials: { Special: '/mechanics/settings.html#special' }, official: [], definitions,
+  })
+  assert.deepEqual({ ...additions }, { New: '/mechanics/core.html#def-New', Special: '/mechanics/settings.html#special', Synonym: '/mechanics/core.html#def-New', OldAlias: links.Old })
 })

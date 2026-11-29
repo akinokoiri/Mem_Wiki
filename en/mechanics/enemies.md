@@ -52,7 +52,7 @@ When [芒芒的尸体] spawns, local shadow or lunar energy determines parasitis
 
 Every newly spawned [芒芒的尸体] evaluates local [位面能量] and makes a single parasitism roll from combined energy, choosing one outcome between [暗影位面寄生] and [月亮位面寄生] in proportion to their respective weights when both are present:
 
-- **[月亮位面寄生]**: on success, spawns a natural **Incursive Gestalt** (uninspectable) nearby that enters the corpse to revive [芒伊月]. Incursive Gestalts represent genuine Lunar Parasitism exclusively (unlike the old version, Shadow Affinity inversion and disguised gestalts have been removed).
+- **[月亮位面寄生]**: on success, spawns a natural **Incursive Gestalt** (uninspectable) nearby that enters the corpse to revive [芒伊月]. Incursive Gestalts represent genuine Lunar Parasitism exclusively (unlike the old version, there is no Shadow Affinity inversion or disguised gestalt).
 - **[暗影位面寄生]**: on winning the roll (or forced corruption via vanilla `King's Staff`), begins a **7-second** parasitism countdown followed by a roughly **31-second** shadow awakening ritual that revives [荒尹沐].
 
 </div>

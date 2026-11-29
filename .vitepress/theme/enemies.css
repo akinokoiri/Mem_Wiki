@@ -99,14 +99,14 @@
   .archive-enemies .vp-doc .creature-directory ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* Boss phase rail (PhaseRail.vue): health-proportional segments that link to
+/* Boss phase rail (PhaseRail.vue): balanced phase columns that link to
    each phase and light up while it is being read. */
-.archive-enemies .vp-doc .phase-rail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin: 24px 0 8px; padding: 14px 0 12px; border-block: 1px solid var(--ink-line); background: var(--ink-paper); }
+.archive-enemies .vp-doc .phase-rail { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 32px; margin: 24px 0 8px; padding: 14px 0 12px; border-block: 1px solid var(--ink-line); background: var(--ink-paper); }
 .archive-enemies .vp-doc .phase-rail ol,
 .archive-enemies .vp-doc .phase-rail ul { list-style: none; margin: 0; padding: 0; max-width: none; }
 .archive-enemies .vp-doc .phase-rail li { margin: 0; }
-.archive-enemies .vp-doc .phase-rail-phases { flex: 1 1 480px; display: flex; gap: 6px; min-width: 0; }
-.archive-enemies .vp-doc .phase-rail-phases > li { --tone: var(--ink-stroke); flex-basis: 0; min-width: 116px; }
+.archive-enemies .vp-doc .phase-rail-phases { flex: 1 1 480px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; min-width: 0; }
+.archive-enemies .vp-doc .phase-rail-phases > li { --tone: var(--ink-stroke); min-width: 0; }
 .archive-enemies .vp-doc .phase-rail-phases > li[data-tone="p1"] { --tone: var(--ink-link); }
 .archive-enemies .vp-doc .phase-rail-phases > li[data-tone="p2"] { --tone: var(--ink-warning); }
 .archive-enemies .vp-doc .phase-rail-phases > li[data-tone="end"] { --tone: var(--ink-danger); }
@@ -129,8 +129,7 @@
   .archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-bar { margin-bottom: 4px; }
 }
 @media (max-width: 639px) {
-  .archive-enemies .vp-doc .phase-rail-phases { flex-wrap: wrap; }
-  .archive-enemies .vp-doc .phase-rail-phases > li { flex-basis: 100%; min-width: 0; }
+  .archive-enemies .vp-doc .phase-rail-phases { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .archive-enemies .vp-doc .phase-rail-bar { transition: none; }

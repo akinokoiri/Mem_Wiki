@@ -5,9 +5,9 @@
 // the target's position then, lead it by 0.5 s / 0.8 s of velocity and shift
 // 2.5 / 4.0 units toward its sideways movement (a fixed side when it has none).
 // Each field warns for 37 frames, then deals damage for 3 s within 3.5 units.
-// The finished picture is always shown; "play" runs the timeline slowed down.
-// Reduced-motion readers get the static picture.
-import { ref, computed, onBeforeUnmount } from 'vue'
+// Reduced motion shows the finished picture and permits one manual pass.
+// Otherwise the timeline auto-plays while visible and loops after an end hold.
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { withBase } from 'vitepress'
 import { useWikiLocale } from '../../data/locale.js'
 const { t } = useWikiLocale()
@@ -19,6 +19,8 @@ const R = 3.5                 // field radius
 const ARM = 37 / 30           // warning before damage
 const RUN = 6                 // run speed for the strafing case
 const END = 3.2, SLOW = 1.6   // simulated seconds, playback slowdown
+const HOLD = 1.8 / SLOW       // pause at final frame before looping (~1.8 s real time)
+const CYCLE = END + HOLD
 const AXIS = 6                // timeline length in seconds
 const TL_X = 300, TL_W = 320
 
@@ -27,8 +29,11 @@ const y = w => BY - w * S
 const tlx = s => TL_X + (s / AXIS) * TL_W
 const ROW = y(DIST)
 
+const root = ref(null)
 const scenario = ref('strafe')
 const playing = ref(false)
+const userPaused = ref(false)
+const visible = ref(false)
 const now = ref(null)
 const speed = computed(() => scenario.value === 'strafe' ? RUN : 0)
 const targetU = s => speed.value * s
@@ -49,33 +54,112 @@ const ghosts = computed(() => scenario.value === 'strafe'
   : [])
 
 let frame = 0
-const stop = () => { cancelAnimationFrame(frame); frame = 0 }
-function play() {
-  stop()
-  if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) { now.value = null; return }
-  playing.value = true
-  const start = performance.now()
-  const tick = time => {
-    const s = (time - start) / 1000 / SLOW
-    if (s >= END + 0.6) { now.value = null; playing.value = false; frame = 0; return }
-    now.value = Math.min(s, END)
-    frame = requestAnimationFrame(tick)
+let lastTime = 0
+let cursor = 0
+let observer = null
+let reduceMotion = false
+
+const stopRaf = () => {
+  cancelAnimationFrame(frame)
+  frame = 0
+  lastTime = 0
+  playing.value = false
+}
+
+function tick(time) {
+  if (!playing.value) return
+  const dt = lastTime ? Math.min(0.1, (time - lastTime) / 1000) : 0
+  lastTime = time
+  const next = cursor + dt / SLOW
+  if (reduceMotion && next >= END) {
+    cursor = END
+    now.value = END
+    stopRaf()
+    return
   }
-  now.value = 0
+  cursor = next % CYCLE
+  now.value = Math.min(cursor, END)
   frame = requestAnimationFrame(tick)
 }
-function pick(name) {
+
+function startLoop() {
   if (playing.value) return
-  scenario.value = name
+  if (now.value === null || (reduceMotion && cursor >= END)) {
+    cursor = 0
+    now.value = 0
+  }
+  playing.value = true
+  lastTime = 0
+  frame = requestAnimationFrame(tick)
 }
-onBeforeUnmount(stop)
+
+function syncPlayback() {
+  const pageVisible = typeof document === 'undefined' || !document.hidden
+  if (!visible.value || !pageVisible || userPaused.value) {
+    stopRaf()
+  } else if (!reduceMotion) {
+    startLoop()
+  }
+}
+
+function togglePlay() {
+  if (playing.value) {
+    userPaused.value = true
+    stopRaf()
+  } else {
+    userPaused.value = false
+    startLoop()
+  }
+}
+
+function pick(name) {
+  scenario.value = name
+  if (reduceMotion) {
+    stopRaf()
+    now.value = null
+    return
+  }
+  userPaused.value = false
+  cursor = 0
+  now.value = 0
+  if (!playing.value && visible.value) startLoop()
+}
+
+function onVisibilityChange() {
+  syncPlayback()
+}
+
+onMounted(() => {
+  reduceMotion = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (typeof IntersectionObserver !== 'undefined' && root.value) {
+    observer = new IntersectionObserver(([entry]) => {
+      visible.value = entry.isIntersecting
+      syncPlayback()
+    }, { threshold: 0.25 })
+    observer.observe(root.value)
+  } else {
+    visible.value = true
+    syncPlayback()
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', onVisibilityChange)
+  }
+})
+
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  if (typeof document !== 'undefined') {
+    document.removeEventListener('visibilitychange', onVisibilityChange)
+  }
+  stopRaf()
+})
 </script>
 
 <template>
-  <figure class="mechanic-diagram gestalt-diagram">
+  <figure ref="root" class="mechanic-diagram gestalt-diagram">
     <div class="gz-switch" role="group" :aria-label="t('目标的走位')">
-      <button type="button" :aria-pressed="scenario === 'strafe'" :disabled="playing" @click="pick('strafe')">{{ t('持续横移') }}</button>
-      <button type="button" :aria-pressed="scenario === 'still'" :disabled="playing" @click="pick('still')">{{ t('站着不动') }}</button>
+      <button type="button" :aria-pressed="scenario === 'strafe'" @click="pick('strafe')">{{ t('持续横移') }}</button>
+      <button type="button" :aria-pressed="scenario === 'still'" @click="pick('still')">{{ t('站着不动') }}</button>
     </div>
     <svg viewBox="0 0 640 380" role="img" :aria-label="t('示意图：虚影侵蚀区的三个落点。第一个落在芒伊月与目标连线的 60% 处；第二、三个在 0.8 秒、1.6 秒后按目标当时的位置和速度落下，预判 0.5 秒、0.8 秒的走位，再朝横移方向偏出 2.5 码、4.0 码。')">
       <defs>
@@ -149,7 +233,7 @@ onBeforeUnmount(stop)
     <figcaption>
       <span v-if="scenario === 'strafe'">{{ t('以 6 码/秒朝同一侧横移：② ③ 都落在前进方向上，开始造成伤害时目标正好跑进圈内。') }}</span>
       <span v-else>{{ t('不横移时 ② ③ 偏向固定一侧：② 偏 2.5 码，仍罩住目标；③ 偏 4 码，边缘离目标约 0.5 码。') }}</span>
-      <button type="button" :disabled="playing" @click="play">{{ playing ? t('演示中…') : t('播放落点顺序') }}</button>
+      <button type="button" @click="togglePlay">{{ playing ? t('暂停演示') : t('播放演示') }}</button>
     </figcaption>
   </figure>
 </template>

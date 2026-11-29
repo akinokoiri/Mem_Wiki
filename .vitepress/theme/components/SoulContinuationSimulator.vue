@@ -95,7 +95,6 @@ function reset() {
   <section id="灵魂续行演示" class="soul-simulator" :aria-label="t('灵魂续行受伤演示')">
     <header class="sim-header">
       <div>
-        <p class="sim-eyebrow">{{ t("点一下，承受一次伤害") }}</p>
         <p class="sim-title">{{ t("灵魂续行 · 受伤演示") }}</p>
       </div>
       <button type="button" class="reset-button" :title="t('恢复三项资源，保留伤害与减伤设置')" @click="reset">{{ t("重置") }}</button>
@@ -104,10 +103,10 @@ function reset() {
     <div class="sim-resources">
       <div v-for="stat in stats" :key="stat.id" class="stat-control" :style="{ '--stat-colour': stat.colour }">
         <div class="badge" aria-hidden="true">
-          <img class="badge-layer" :src="asset('backing')" alt="" width="192" height="192" />
-          <img class="badge-layer badge-liquid" :src="asset(`${stat.id}-fill`)" :style="{ clipPath: `inset(${liquidCut(stat)} 0 0 0)` }" alt="" width="192" height="192" />
-          <img class="badge-layer" :src="asset('frame')" alt="" width="192" height="192" />
-          <img class="badge-layer" :src="asset(`${stat.id}-icon`)" alt="" width="192" height="192" />
+          <img class="badge-layer" loading="lazy" :src="asset('backing')" alt="" width="192" height="192" />
+          <img class="badge-layer badge-liquid" loading="lazy" :src="asset(`${stat.id}-fill`)" :style="{ clipPath: `inset(${liquidCut(stat)} 0 0 0)` }" alt="" width="192" height="192" />
+          <img class="badge-layer" loading="lazy" :src="asset('frame')" alt="" width="192" height="192" />
+          <img class="badge-layer" loading="lazy" :src="asset(`${stat.id}-icon`)" alt="" width="192" height="192" />
           <span v-if="lost(stat.id) > 0" :key="feedbackKey" class="badge-loss">−{{ display(lost(stat.id)) }}</span>
         </div>
         <label class="stat-label" :for="`continuation-${stat.id}`">{{ t(stat.label) }}</label>
@@ -151,13 +150,26 @@ function reset() {
       <input type="range" :aria-label="t('调整减伤率')" :value="attackOptions.reductionPercent" min="0" max="100" step="0.1" @input="setAttackOption('reductionPercent', $event)" />
       <small>{{ t("多件普通护甲取最高减伤率，不相加。") }}</small>
     </div>
-    <p class="multiplier-readout" aria-live="polite">{{ t("下一击：理智") }} {{ display(sanityPercent) }}{{ t("% · 承伤") }} <strong>×{{ displayMultiplier(currentMultiplier) }}</strong><span v-if="!applyBerserk">{{ t("（未计入易伤）") }}</span> {{ t("· 减伤") }} {{ display(attackOptions.reductionPercent) }}%</p>
+    <div class="attacks-header">
+      <p class="multiplier-readout" aria-live="polite">{{ t("下一击：理智") }} {{ display(sanityPercent) }}{{ t("% · 承伤") }} <strong>×{{ displayMultiplier(currentMultiplier) }}</strong><span v-if="!applyBerserk">{{ t("（未计入易伤）") }}</span> {{ t("· 减伤") }} {{ display(attackOptions.reductionPercent) }}%</p>
+      <p class="sim-action-prompt">
+        <svg class="prompt-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+          <path d="M9.2 1.5L3.8 8.7h4l-1 5.8 5.4-7.2h-4l1-5.8z" fill="currentColor" />
+        </svg>
+        <span>{{ t("点一下，承受一次伤害") }}</span>
+      </p>
+    </div>
 
     <div class="sim-attacks" role="group" :aria-label="t('伤害预设')">
       <button v-for="preset in damagePresets" :key="preset.id" type="button" class="attack-button" :disabled="isDead" @click="hit(preset)">
         <span class="attacker-name">{{ t(preset.label) }}</span>
         <span class="attacker-damage">{{ display(actualDamage(preset.damage)) }} <small>{{ t("点伤害") }}</small></span>
-        <small class="attack-base">{{ t("基础") }} {{ preset.damage }}</small>
+        <small class="attack-base">
+          <span>{{ t("基础") }} {{ preset.damage }}</span>
+          <svg class="attack-cue" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+            <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </small>
       </button>
     </div>
 
@@ -237,18 +249,24 @@ function reset() {
 .custom-attack { margin-top: 12px; }
 .custom-attack .option-amount input { width: 96px; }
 .custom-hit-button { flex: 1 1 180px; margin-left: auto; }
-.soul-simulator .multiplier-readout { margin: 12px 0; color: var(--ink-secondary); font-size: 12px; line-height: 1.8; }
+.attacks-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; margin: 14px 0 8px; }
+.soul-simulator .multiplier-readout { margin: 0; color: var(--ink-secondary); font-size: 12.5px; line-height: 1.6; }
 .multiplier-readout strong { color: var(--ink-link); font-weight: 650; }
+.soul-simulator .sim-action-prompt { display: inline-flex; align-items: center; gap: 5px; margin: 0; color: var(--ink-lunar); font-size: 12.5px; font-weight: 700; line-height: 1.5; }
+.prompt-icon { flex-shrink: 0; }
 .sim-attacks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.attack-button { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 8px; padding: 12px 14px; border: 1px solid var(--ink-line); border-radius: 7px; background: var(--ink-paper); text-align: left; cursor: pointer; transition: border-color 150ms, background 150ms; }
-.attack-button:hover:enabled { border-color: var(--ink-link); background: var(--ink-focus-bg); }
-.attack-button:active:enabled { transform: translateY(1px); }
-.attack-button:disabled { opacity: .45; cursor: default; }
-.attacker-name { color: var(--ink-text); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.attack-button { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 8px; min-height: 44px; padding: 12px 14px; border: 1.5px solid color-mix(in srgb, var(--ink-lunar) 30%, var(--ink-line)); border-radius: 8px; background: var(--ink-paper); text-align: left; cursor: pointer; box-shadow: 0 2px 0 color-mix(in srgb, var(--ink-text) 10%, transparent); transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease, box-shadow 140ms ease; }
+.attack-button:hover:enabled { border-color: var(--ink-lunar); background: color-mix(in srgb, var(--ink-lunar-soft) 52%, var(--ink-paper)); transform: translateY(-1px); box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--ink-lunar) 35%, transparent), 0 2px 0 color-mix(in srgb, var(--ink-lunar) 42%, transparent); }
+.attack-button:focus-visible { outline: 2px solid var(--ink-lunar); outline-offset: 2px; }
+.attack-button:active:enabled { transform: translateY(1px); box-shadow: none; }
+.attack-button:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.attacker-name { color: var(--ink-text); font-size: 14px; font-weight: 700; white-space: nowrap; }
 .soul-simulator:lang(en) .attacker-name { white-space: normal; }
 .attacker-damage { color: var(--ink-secondary); font-size: 16px; font-weight: 650; white-space: nowrap; }
 .attacker-damage small { font-size: 11px; font-weight: 400; }
-.attack-base { grid-column: 1 / -1; color: var(--ink-muted); font-size: 11px; line-height: 1.5; }
+.attack-base { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 6px; color: var(--ink-muted); font-size: 11.5px; line-height: 1.4; }
+.attack-cue { flex-shrink: 0; color: var(--ink-lunar); opacity: 0.78; transition: transform 140ms ease, opacity 140ms ease; }
+.attack-button:hover:enabled .attack-cue { transform: translateX(2px); opacity: 1; }
 .sim-result { margin-top: 14px; padding: 14px 16px; border-radius: 7px; background: var(--ink-soft); font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
 .result-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 6px; color: var(--ink-secondary); font-size: 12px; }
 .result-heading strong { color: var(--ink-link); font-weight: 600; }
@@ -256,22 +274,23 @@ function reset() {
 .hit-summary { color: var(--ink-text); font-weight: 600; }
 .soul-simulator .hit-detail { margin-top: 4px; color: var(--ink-secondary); font-size: 12px; }
 .empty-result { color: var(--ink-secondary); }
-.soul-simulator .sim-note { margin-top: 12px; color: var(--ink-muted); font-size: 11px; line-height: 1.8; }
+.soul-simulator .sim-note { margin-top: 12px; color: var(--ink-secondary); font-size: 12.5px; line-height: 1.55; }
 @container continuation-demo (max-width: 640px) {
-  .soul-simulator { padding: 18px 16px 14px; }
+  .soul-simulator { padding: 14px 12px 12px; }
   .sim-resources { gap: 12px; margin: 4px 0 14px; }
   .badge { width: 100px; }
   .stat-label { margin-top: 0; }
   .stat-amount { margin-bottom: 6px; }
   .stat-amount input { width: 64px; font-size: 16px; }
   .attack-button { display: flex; flex-direction: column; gap: 4px; padding: 10px 6px; text-align: center; }
+  .attack-base { justify-content: center; }
   .custom-attack { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 6px 10px; }
   .custom-attack > label { grid-column: 1 / -1; }
   .custom-attack .option-amount input { width: 84px; }
   .custom-hit-button { display: flex; flex-direction: row; justify-content: space-between; min-width: 0; margin-left: 0; padding: 8px 10px; }
 }
 @container continuation-demo (max-width: 380px) {
-  .soul-simulator { padding: 16px 10px 12px; }
+  .soul-simulator { padding: 14px 10px 12px; }
   .sim-title { font-size: 16px !important; }
   .sim-resources { gap: 8px; margin-top: 16px; }
   .stat-label { margin-top: 0; }
@@ -287,5 +306,7 @@ function reset() {
 @media (prefers-reduced-motion: reduce) {
   .badge-liquid { transition: none; }
   .badge-loss { animation: none; opacity: 1; }
+  .attack-button, .attack-cue { transition: none; }
+  .attack-button:hover:enabled, .attack-button:active:enabled, .attack-button:hover:enabled .attack-cue { transform: none; }
 }
 </style>

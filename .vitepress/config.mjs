@@ -10,6 +10,7 @@ import { termDisplayNamesZh } from './data/terms-zh.js'
 import { termTranslations } from './data/terms-en.js'
 import { buildNav, buildSidebar } from './data/site-navigation.js'
 import { wikiFonts } from '../scripts/wiki-fonts.mjs'
+import { deferSearchIndex } from '../scripts/defer-search-index.mjs'
 
 const mechanicsDir = fileURLToPath(new URL('../mechanics', import.meta.url))
 const enMechanicsDir = fileURLToPath(new URL('../en/mechanics', import.meta.url))
@@ -23,8 +24,19 @@ const enMechanicsPages = scanMechanicsSlugs(enMechanicsDir)
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
+  router: { prefetchLinks: false },
+  head: [
+    ['link', { rel: 'icon', href: '/favicon.ico', sizes: 'any' }],
+    // Homepage stage curtain plays once per browser session; mark repeat
+    // visits before first paint so a hard reload never flashes the curtain.
+    // On the homepage the nav starts in the stage colour (html.mem-stage-top).
+    ['script', {}, "try{var h=document.documentElement;if(sessionStorage.getItem('mem-curtain')==='1')h.classList.add('mem-curtain-seen');if(/^\\/(en\\/?)?(index\\.html)?$/.test(location.pathname)&&!location.hash){h.classList.add('mem-stage-top','mem-stage-search-on')}}catch(e){}"],
+  ],
   vite: {
-    plugins: [wikiFonts()],
+    // Keep even small font subsets independently cacheable and avoid paying
+    // for embedded web fonts when the reader has the same font installed.
+    build: { assetsInlineLimit: file => file.endsWith('.woff2') ? false : undefined },
+    plugins: [wikiFonts(), deferSearchIndex()],
     define: {
       __WIKI_MECHANICS_PAGES__: JSON.stringify([...zhMechanicsPages]),
     },
@@ -55,9 +67,11 @@ export default defineConfig({
     'AGENTS.md',
     'CLAUDE.md',
     'GEMINI.md',
+    'GLOSSARY.md',
     '_RAW_DATA_SOURCE.md',
     'docs/**',
     'scratch/**',
+    'output/**',
     '.antigravity/**',
     '**/superpowers/**',
     '**/README.md',
@@ -92,7 +106,7 @@ export default defineConfig({
 
     footer: {
       message: 'Released under the <a href="https://github.com/akinokoiri/Mem_Wiki/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>. | <a href="https://github.com/akinokoiri/Mem_Wiki/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a>',
-      copyright: 'Copyright © 2026-present akinokoiri <br/> <a href="https://www.netlify.com" target="_blank" rel="noopener"><img src="https://www.netlify.com/img/global/badges/netlify-color-accent.svg" alt="Deploys by Netlify" style="display:inline; margin-top:8px; height: 32px;" /></a>'
+      copyright: 'Copyright © 2026-present akinokoiri <br/> <a href="https://www.netlify.com" target="_blank" rel="noopener">Deploys by Netlify</a>'
     },
 
     search: {

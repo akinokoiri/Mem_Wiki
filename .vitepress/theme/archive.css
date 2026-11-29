@@ -1,5 +1,13 @@
 /* One token set for the whole site. Day is bone-vellum paper; night is deep
    celestial ink-slate. Lunar, masque and brass accents serve semantic polarity. */
+/* Use the installed display face when available. Fontsource publishes its web
+   face under the family name too, so the local-only alias must come first. */
+@font-face {
+  font-family: "Wiki Local QingKe";
+  src: local("ZCOOL QingKe HuangYou Regular"), local("ZCOOLQingKeHuangYou-Regular");
+  font-weight: 400;
+  font-style: normal;
+}
 :root {
   --ink-paper: #f3efe6;
   --ink-soft: #e7e1d4;
@@ -27,9 +35,9 @@
   --ink-tip: #2f6c47;
   --ink-tip-bg: #dfece2;
   --ink-shadow: rgb(42 35 24 / .09);
-  --ink-font: "Noto Sans SC Variable", system-ui, "Microsoft YaHei", sans-serif;
+  --ink-font: "Noto Sans SC", "Noto Sans SC Variable", system-ui, "Microsoft YaHei", sans-serif;
   /* The cut-paper face is reserved for the site name; headings use the body family. */
-  --ink-display: "ZCOOL QingKe HuangYou", "Noto Sans SC Variable", system-ui, sans-serif;
+  --ink-display: "Wiki Local QingKe", "ZCOOL QingKe HuangYou", var(--ink-font);
   --ink-grain-opacity: 0;
   --mem-bg: var(--ink-paper);
   --mem-bg-soft: var(--ink-soft);
@@ -106,6 +114,7 @@ body:has(.ink-archive) { background: var(--ink-paper); }
   outline-offset: 4px;
   border-radius: 2px;
 }
+.ink-archive .VPNavBar :focus-visible { outline-offset: -2px; }
 
 /* Keep navigation at the edges and use all the space between the two rails. */
 .ink-archive .VPContent .VPDoc {
@@ -122,10 +131,13 @@ body:has(.ink-archive) { background: var(--ink-paper); }
 .ink-archive .VPSidebarItem.level-1 > .item .text { font-size: 14px; font-weight: 400; }
 .ink-archive .VPSidebarItem.is-active > .item > .link > .text { color: var(--ink-link); font-weight: 600; }
 .ink-archive .VPNavBar { backdrop-filter: none; border-bottom: 0 !important; }
-/* One full-width rule; the nav background must not cover it at wide breakpoints. */
-.ink-archive .VPNavBar > .divider { position: absolute; bottom: 0; z-index: 3; pointer-events: none; }
+/* One full-width rule below the nav content so flyout menus never collide with it. */
+.ink-archive .VPNavBar > .wrapper { position: relative; z-index: 1; }
+.ink-archive .VPNav .VPNavBar:not(.home.top) .content-body { background-color: transparent; }
+.ink-archive .VPNavBar > .divider { position: absolute; bottom: 0; z-index: 0; pointer-events: none; }
 .ink-archive .VPNavBar.has-sidebar > .divider { padding: 0; }
 .ink-archive .VPNavBar .divider-line { background: var(--ink-line); }
+.ink-archive .VPNavBar .VPFlyout > .menu { top: var(--vp-nav-height); padding-top: 6px; }
 .ink-archive .VPNavBarTitle.has-sidebar .title { border-bottom: 0; }
 .ink-archive .VPNavBarTitle .title { color: var(--ink-text); font-family: var(--ink-display); font-size: 22px; font-weight: 400; letter-spacing: .03em; }
 .ink-archive .VPLocalNavOutlineDropdown button { min-height: 32px; font-size: 14px; }
@@ -258,9 +270,11 @@ body:has(.ink-archive) { background: var(--ink-paper); }
   .ink-archive .vp-doc .archive-status { display: flow-root; clear: right; }
 }
 /* Demonstration clips are the pages' main visuals: on a wide article they get
-   more room than stills, whatever width the page authored. */
+   more room than stills, whatever width the page authored. Short sections can
+   opt into .is-compact so a floated clip respects its narrower authored width. */
 @container wiki-content (min-width: 760px) {
   .ink-archive .vp-doc :is(.archive-illustrated, .media-float-section) > .media-card:has(video) { width: min(44%, 420px); }
+  .ink-archive .vp-doc .archive-illustrated.is-compact > .media-card:has(video) { width: min(36%, var(--media-width, 300px)); }
 }
 .ink-archive .vp-doc .archive-media-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin: 18px 0 24px; }
 .ink-archive .vp-doc .archive-media-pair > .media-card { float: none; clear: none; margin: 0; padding: 0; width: 100%; }
@@ -525,4 +539,18 @@ body:has(.ink-archive) { background: var(--ink-paper); }
 .ink-archive .vp-doc .mechanic-diagram button:focus-visible { outline: 2px solid var(--ink-link); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .mechanic-diagram .md-zone { transition: none; }
+}
+
+/* Narrow-screen SectionRail right clearance so dynamic edge fade masks never clip active pills. */
+.ink-archive .vp-doc .section-rail-track { padding-right: 32px; }
+
+/* SkillTree unselected picker reads as a muted placeholder until a real skill is selected. */
+.ink-archive .vp-doc .skill-picker select { font-weight: 600; }
+.ink-archive .vp-doc .skill-picker select:has(> option[value=""]:checked) {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+.ink-archive .vp-doc .skill-picker select option {
+  color: var(--ink-text);
+  font-weight: 400;
 }

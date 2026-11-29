@@ -3,7 +3,7 @@
 - [鬼火] fired by your following [友善的荒尹沐] gains **+5** bounces, rising from **5 to 10** (excluding the first hit).
 - [鬼火] fired by your following [友善的芒伊月] applies **double** the [魂魄刻印] stacks.
 
-(Unlike the legacy version, evasion from [闪萤] is now a base effect and does not require this skill: **5% evasion chance** per stack, up to **50%**, and a successful dodge consumes half of current stacks, rounded up.)
+(Unlike the old version, evasion from [闪萤] is a base effect and does not require this skill: **5% evasion chance** per stack, up to **50%**, and a successful dodge consumes half of current stacks, rounded up.)
 
 ### Interaction with Highly Flammable and Explosive {#与易燃易爆的联动}
 

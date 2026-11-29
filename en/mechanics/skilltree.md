@@ -6,10 +6,10 @@ pageClass: ink-archive skilltree-page
 
 This is the dedicated interactive skill-tree simulator for the Mangem Reborn: Gospel & Masque mod. Allocate skill points freely and preview each build's mechanics, awakening conditions, and detailed notes.
 
-The page lets you simulate learning skills marked `[Sealed]`: you can allocate points as long as the prerequisites are met and enough Insight remains. **It does not check awakening progress in your world.** The 7 awakening condition nodes on the tree represent prerequisites and do not cost skill points themselves; whether a skill takes effect in the game still depends on its awakening conditions or the relevant settings.
-
 <details class="skill-awakening-guide">
-<summary>[Sealed] Skills & Awakening Rules</summary>
+<summary>Simulation Rules &amp; [Sealed] Awakening Guide</summary>
+
+The page lets you simulate learning skills marked `[Sealed]`: you can allocate points as long as the prerequisites are met and enough Insight remains. **It does not check awakening progress in your world.** The 7 awakening condition nodes on the tree represent prerequisites and do not cost skill points themselves; whether a skill takes effect in the game still depends on its awakening conditions or the relevant settings.
 
 > [!WARNING]Sealed<DSTIcon icon="mod"/>
 > [#技能局内觉醒]<span id="def-技能觉醒" class="dst-anchor"></span>Some skills in Mangem's skill tree are marked `[Sealed]`.
@@ -143,6 +143,7 @@ onUnmounted(() => window.removeEventListener('hashchange', syncHash))
 .skill-page-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 20px; width: 100%; }
 .skill-awakening-guide { margin: 20px 0 32px; border-block: 1px solid var(--ink-line); padding: 12px 0; }
 .skill-awakening-guide > summary { cursor: pointer; color: var(--ink-secondary); font-size: 14px; font-weight: 600; }
+.skill-awakening-guide > p:first-of-type { margin-top: 12px; }
 .skill-page-layout, .skill-details, .skill-details :is(h2, h3, h4, h5) { scroll-margin-top: 84px; }
 .skill-page-layout:focus-visible, .skill-details:focus-visible { outline: none; }
 .skill-details { min-width: 0; border-top: 2px solid var(--ink-stroke); }
@@ -171,5 +172,9 @@ onUnmounted(() => window.removeEventListener('hashchange', syncHash))
 @container wiki-content (max-width: 760px) {
   .ink-archive .vp-doc .skill-detail-heading h2 { font-size: 26px; }
   .skill-page-layout { gap: 28px; }
+}
+@media (max-width: 640px) {
+  .skill-awakening-guide { margin: 12px 0 14px; padding: 10px 0; }
+  .skill-page-layout { margin-top: 12px; gap: 24px; }
 }
 </style>

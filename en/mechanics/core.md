@@ -12,6 +12,11 @@ next:
 ---
 
 <script setup>
+import CharacterDossier from '../../.vitepress/theme/components/CharacterDossier.vue'
+import BeastAttackRhythm from '../../.vitepress/theme/components/BeastAttackRhythm.vue'
+import BeastEquipSlots from '../../.vitepress/theme/components/BeastEquipSlots.vue'
+import BeastAttackWindow from '../../.vitepress/theme/components/BeastAttackWindow.vue'
+import SoulCycleDiagram from '../../.vitepress/theme/components/SoulCycleDiagram.vue'
 import SoulContinuationSimulator from '../../.vitepress/theme/components/SoulContinuationSimulator.vue'
 import GhostFireDemo from '../../.vitepress/theme/components/GhostFireDemo.vue'
 </script>
@@ -50,7 +55,7 @@ import GhostFireDemo from '../../.vitepress/theme/components/GhostFireDemo.vue'
 In vanilla and near-vanilla environments, Mangem is designed as a survival character with many tools but low individual baselines: human form attacks at only `×0.5`, requiring switching across [灵魂值], [兽化], and [怨灵], paired with [封印项圈] and [电锯惊魂].
 
 - **Skin**: character skin is "Phantom Apparition Mangem" (the matching Seal and Corpse skins are "Phantom Apparition Seal" and "Phantom Apparition Corpse").
-- **Inventory & equipment slots**: base inventory has **14 slots**, plus a **dedicated collar slot** accepting only [封印项圈]; the native head slot equips hats directly. See [Equipment](/en/mechanics/equipment#collar-slot).
+- **Inventory & equipment slots**: base inventory has **14 slots** (vanilla characters have 15), plus a **dedicated collar slot** accepting only [封印项圈]; the native head slot equips hats directly. See [Equipment](/en/mechanics/equipment#collar-slot).
 
 ## Core Stats {#core-stats}
 
@@ -125,7 +130,7 @@ Mangem leaves [芒芒的尸体] instead of a skeleton on death; as a ghost she c
 
 <div class="media-float-section">
 
-<MediaCard position="right" manual src="/mechanics/ghost-map-right-click.png" caption="Right-clicking on the map as a ghost to teleport" width="280px" :intrinsic-width="412" :intrinsic-height="252" />
+<MediaCard position="right" loading="lazy" src="/mechanics/ghost-map-right-click.webp" caption="Right-clicking on the map as a ghost to teleport" width="280px" :intrinsic-width="412" :intrinsic-height="252" />
 
 #### Death Changes & Ghost Speech {#死亡变化与鬼魂双轨台词}
 
@@ -135,7 +140,7 @@ Mangem leaves [芒芒的尸体] instead of a skeleton on death; as a ghost she c
 
 #### Ghost Movement & Map Teleport {#鬼魂移动与地图传送}
 
-Ghost movement speed becomes **2× (+100%)**, and ghosts can reveal unexplored map areas. Open the map and right-click any valid [芒芒的尸体], [芒芒的坟墓], [狐狸的凶宅], or [归途之花] to teleport directly (unlike the legacy version, this is now a base ability and does not require [落叶归根]; still subject to standard map-teleport rules).
+Ghost movement speed becomes **2× (+100%)**, and ghosts can reveal unexplored map areas. Open the map and right-click any valid [芒芒的尸体], [芒芒的坟墓], [狐狸的凶宅], or [归途之花] to teleport directly (unlike the old version, this is a base ability and does not require [落叶归根]; still subject to standard map-teleport rules).
 
 </div>
 
@@ -160,15 +165,15 @@ This was added purely for supposed "game balance"; narratively it's quite forced
 <span id="def-灵魂震荡" class="dst-anchor"></span><span id="def-灵魂裂痕" class="dst-anchor"></span>
 
 - **[灵魂震荡]**: reviving from a normal death (not [灵魂出窍]) adds a combined 125% reduction across Health, Sanity, and Soul caps (up to 225% cumulative, 25% floor per stat) and lowers movement, attack, and work efficiency; fades over time or clears immediately via `Telltale Heart` or `Shadow Atrium`.
-- **[灵魂裂痕]**: every normal death (including [灵魂出窍], except parasite-flagged deaths by masked creatures, which skip the death snapshot and clear any existing Rift upon revival) reduces max Soul — Casual **10%** / Normal **15%** / Default **25%** (legacy 5% out-of-combat detachment exception removed), with **death-added rift capped at 75%** (crafting [芒芒的尸体] via the max-Soul recipe can push it to **90%**, and an existing > 75% rift never drops back to 75% on subsequent deaths); repaired 1:1 first by [灵魂池], while [魂墙(技能)] blocks only Soul Rift from death and revival.
+- **[灵魂裂痕]**: every normal death (including [灵魂出窍], except parasite-flagged deaths by masked creatures, which skip the death snapshot and clear any existing Rift upon revival) reduces max Soul — Casual **10%** / Normal **15%** / Default **25%** (unlike the old version, out-of-combat detachment has no 5% exception), with **death-added rift capped at 75%** (crafting [芒芒的尸体] via the max-Soul recipe can push it to **90%**, and an existing > 75% rift never drops back to 75% on subsequent deaths); repaired 1:1 first by [灵魂池], while [魂墙(技能)] blocks only Soul Rift from death and revival.
 - **[死亡回归]**: reviving during its window prevents new shock and clears prior [灵魂震荡]; [魂墙(技能)] doubles shock recovery speed.
 
 See [Status Effects: Death & Revival](/en/mechanics/statuses#死亡与复活) for full ratios and cures.
 
 <span id="def-复生虚弱" class="dst-anchor"></span><span id="def-澎湃心核" class="dst-anchor"></span><span id="def-永恒心核" class="dst-anchor"></span>
 
-::: info Legacy Mechanics Removed
-`Resurrection Weakness`, `Surging Heart Core`, `Eternal Heart Core`, and their triggers have been removed; anchors remain here for historical reference only.
+::: info Historical Term Anchors
+Unlike the old version, `Resurrection Weakness`, `Surging Heart Core`, and `Eternal Heart Core` are not in the current version; these anchors remain for historical reference only, and details live in [What's New](/en/mechanics/whats-new).
 :::
 
 ### Death & Revival Skills {#死亡与复活相关技能}
@@ -240,7 +245,7 @@ Entering and leaving immediately deduct resources as a share of maximum (default
 <dl class="dossier-facts">
 <div><dt>Attack Multiplier</dt><dd>1.0</dd></div>
 <div><dt>Unarmed Range</dt><dd>Classic 2.5 / Modern 2.0</dd></div>
-<div><dt>Barehanded Dig</dt><dd>2.0 s (was 2.5 s)</dd></div>
+<div><dt>Barehanded Dig</dt><dd>2.0 s</dd></div>
 </dl>
 </div>
 
@@ -301,7 +306,7 @@ Poisoning lasts **10 seconds**, rolling one of 3 stat-drain symptoms, 1 of 5 scr
 
 Press <kbd>R</kbd> to leap across terrain; distance scales with movement speed. Grants **super armor** mid-flight and **10 frames (~0.33 s) of invincibility** from takeoff startup.
 
-- **Cooldown & Hunger cost**: cooldown is **$1.0 + \text{actual distance} \times 0.2$ seconds**, Hunger cost is **$\min(6.0,\; 1.0 + \text{actual distance} \times 0.3)$**.
+- For a jump that covers distance *d*, **cooldown** is $1.0 + d \times 0.2$ seconds and **Hunger cost** is $\min(6.0,\; 1.0 + d \times 0.3)$.
 - **Room barriers & safe landings**: cannot cross room or arena teleport barriers; if blocked across a boundary, stays in place with **no Hunger cost and no cooldown**. With Safe Jump enabled, invalid targets refuse takeoff; with Safe Jump off, leaping onto ocean or void resolves drowning or falling normally.
 
 <details class="archive-disclosure">
@@ -317,17 +322,18 @@ Skipping this affects nothing at all; you don't need these formulas for normal p
 
 ##### 1. Maximum Jump Distance {#_1-基础物理距离公式}
 
-When actual speed $v \le 10$, max jump distance equals $v$; when $v > 10$, excess speed counts at half rate with a hard cap of **12 units**:
+At actual speed $v \le 10$, maximum jump distance (*d*<sub>max</sub>) equals $v$. When $v > 10$, excess speed counts at half rate up to a hard cap of **12 units**.
 
-$$\text{Max Distance} = \begin{cases} v, & v \le 10 \\ \min\big(12.0,\; 10 + (v - 10) \times 0.5\big), & v > 10 \end{cases}$$
+$$d_{\max} = \begin{cases} v, & v \le 10 \\ \min\big(12.0,\; 10 + (v - 10) \times 0.5\big), & v > 10 \end{cases}$$
 
 ##### 2. Airtime, Cooldown & Hunger Cost {#_2-滞空时间与飞行速度-落点动态解算}
 
-Let actual landing distance be $d$ and max jump distance be $d_{\max}$:
+Let *d* be the distance actually covered. For airtime in seconds, use *k* = **0.6** with Beastly Constitution or **1.0** without it.
 
-$$\text{Airtime} = \left(0.25 + 0.4 \times \frac{d}{d_{\max}}\right) \times \begin{cases} 0.6 & \text{(with Beastly Constitution)} \\ 1.0 & \text{(without)} \end{cases}$$
+$$t = \left(0.25 + 0.4 \times \frac{d}{d_{\max}}\right) \times k$$
 
-$$\text{Cooldown} = 1.0 + d \times 0.2 \quad \text{(s)}, \qquad \text{Hunger Cost} = \min(6.0,\; 1.0 + d \times 0.3)$$
+- **Cooldown** is $1.0 + d \times 0.2$ seconds.
+- **Hunger cost** is $\min(6.0,\; 1.0 + d \times 0.3)$.
 
 </div>
 </details>
@@ -389,9 +395,9 @@ Remove [封印项圈] from the collar slot to enter Wraith Mode. Low Sanity scal
 
 Wraith's **attack multiplier equals its incoming-damage multiplier**, rising linearly as Sanity ratio falls; [怨灵光轮] grows brighter as Sanity drops.
 
-Let $L$ be [逐渐麻木] level (0–3) and $p$ be current Sanity / max Sanity:
+To calculate the shared multiplier *M*, use $L$ for [逐渐麻木] level (0–3) and $p$ for current Sanity divided by max Sanity.
 
-$$\text{Attack / Damage-Taken Multiplier} = 1 + (0.5 + 0.15L) \times (1 - p)$$
+$$M = 1 + (0.5 + 0.15L) \times (1 - p)$$
 
 | Gradual Numbness | 100% Sanity | 50% Sanity | 0% Sanity |
 | :--- | ---: | ---: | ---: |
@@ -447,9 +453,8 @@ This effect covers only the overflow portion of lethal damage and is not ordinar
 
 </div>
 
-$$\text{Overflow} = \text{Actual Damage} - \max(0,\; \text{Current Health} - 1)$$
-
-$$\text{Soul Mitigation} = \frac{\text{Actual Soul Paid}}{2.5}, \qquad \text{Sanity Mitigation} = \frac{\text{Actual Sanity Paid}}{5.0}$$
+- **Overflow damage** from a lethal hit is $D - \max(0,\; H - 1)$, where *D* is the actual damage and *H* is Health before the hit.
+- **Damage blocked by Soul** is the Soul actually paid divided by **2.5**. **Damage blocked by Sanity** is the Sanity actually paid divided by **5.0**.
 
 | Overflow Damage | Priority Cost (Soul 2.5×) | Overflow Fallback (Sanity 5.0×) | Notes |
 | ---: | ---: | ---: | :--- |

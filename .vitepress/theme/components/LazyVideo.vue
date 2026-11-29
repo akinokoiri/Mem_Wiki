@@ -5,8 +5,24 @@ import { observeVideo } from '../visible-video.js'
 
 const props = defineProps({ src: { type: String, required: true } })
 const video = ref(null)
+const isPaused = ref(true)
 let stop
 let stopPoster
+
+const syncPaused = () => {
+  isPaused.value = video.value ? video.value.paused : true
+}
+
+const toggle = () => {
+  const element = video.value
+  if (!element) return
+  if (element.paused) {
+    if (!element.getAttribute('src')) element.src = withBase(props.src)
+    element.play()?.catch(() => {})
+  } else {
+    element.pause()
+  }
+}
 
 // Each clip has a first-frame still in /videos/posters/. It is attached shortly
 // before the video scrolls into view, so the page never shows an empty black
@@ -33,10 +49,21 @@ const start = () => {
   stop?.()
   stop = observeVideo(video.value, withBase(props.src))
   watchPoster()
+  syncPaused()
 }
-onMounted(start)
+onMounted(() => {
+  video.value?.addEventListener('play', syncPaused)
+  video.value?.addEventListener('pause', syncPaused)
+  start()
+})
 watch(() => props.src, start, { flush: 'post' })
-onBeforeUnmount(() => { stop?.(); stopPoster?.() })
+onBeforeUnmount(() => {
+  video.value?.removeEventListener('play', syncPaused)
+  video.value?.removeEventListener('pause', syncPaused)
+  stop?.()
+  stopPoster?.()
+})
+defineExpose({ video, isPaused, toggle })
 </script>
 
 <template>

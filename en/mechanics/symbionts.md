@@ -67,7 +67,7 @@ Hold an off-cooldown [被囚禁的虚影] and use "Parasitize" on an unburnt eli
 
 - **Right-click Recall Gestalt**: arrival reach is relaxed by **+1.0 unit** (avoiding blocks from plant hitboxes or adjacent crops), restoring the original plant intact and ejecting a [被囚禁的虚影] carrying a save-persistent cooldown:
   $$\text{Cooldown} = \bigl(2 - \text{Current HP Ratio at Reclaim}\bigr) \times 480\text{ s}$$
-  Reclaiming at full HP cools for **480 seconds (1 day)**, up to **960 seconds (2 days)** near zero HP. While cooling, it cannot parasitize plants, revive [芒芒的尸体], or upgrade Dreadsaw, but **it can now be repaired with [芒式修补]** (resolved as a recharge-type target; a **successful repair** refills it immediately and clears the cooldown).
+  Reclaiming at full HP cools for **480 seconds (1 day)**, up to **960 seconds (2 days)** near zero HP. While cooling, it cannot parasitize plants, revive [芒芒的尸体], or upgrade Dreadsaw, but **it can be repaired with [芒式修补]** (resolved as a recharge-type target; a **successful repair** refills it immediately and clears the cooldown).
 - **Death at zero HP**: restores the original plant and drops `Brightshade Husk ×2 + Leafy Meat ×2`, **without refunding [被囚禁的虚影]**.
 
 ---

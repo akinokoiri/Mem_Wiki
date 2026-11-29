@@ -12,6 +12,9 @@ next:
 ---
 
 <script setup>
+import CommandWheel from '../../.vitepress/theme/components/CommandWheel.vue'
+import TierComparison from '../../.vitepress/theme/components/TierComparison.vue'
+import BeaconGrowthCalc from '../../.vitepress/theme/components/BeaconGrowthCalc.vue'
 import { computed, ref } from 'vue'
 
 const beaconCount = ref(80)
@@ -247,18 +250,18 @@ const beaconWheelSlots = computed(() => [
     id: 'channel',
     angle: 45,
     name: 'Channel / Stop Channeling',
-    meta: '×2 Recharge · 3s/45s CD',
+    meta: '×2 Recharge · 3s Toggle CD',
     highlight: 'brass',
     tag: 'Toggle Channel',
     summary: 'Requires the owner within ≤ 14 units to start and maintain (shows a 14-unit ring; leaving auto-breaks with a 3s CD): doubles charge speed for all 5 tactics and unlocks Fixed Star plus flare feeding.',
     metrics: [
-      { label: 'Normal / Forced CD', value: '3s / 45s fixed penalty' },
+      { label: 'Toggle / Break CD', value: 'Uniform 3s fixed CD' },
       { label: 'Recharge Rate', value: '×2 (Mobile/Ascended ×1)' },
       { label: 'Vulnerability / Taunt', value: 'Combat-resist damage ×1.25 (Shadow ×1.5625) · taunts shadow every 4s' },
     ],
     details: [
-      'While Channeling, combat-resistance damage taken is ×1.25 (×1.5625 from Shadow-aligned); taking >0 actual HP loss from >40 pre-armor physical+planar damage in one hit, losing >100 HP within 5s (including direct HP loss), or suffering freeze/sleep/stun/hibernation immediately breaks Channeling with a fixed 45s penalty cooldown (persists across saves, ignores all CD scaling).',
-      'Every 4s taunts Shadow-aligned foes within 14 units (28 units while flare-empowered, plus an immediate taunt on flare burst) that are not targeting the owner or follower; ending Channeling ends empowerment and active Fixed Star zones (interrupting within the 0.9s fuse refunds the flare).',
+      'While Channeling, combat-resistance damage taken is ×1.25 (×1.5625 from Shadow-aligned); taking >0 actual HP loss from >40 pre-armor physical+planar damage in one hit, losing >100 HP within 5s (including direct HP loss), or suffering combat control states (freeze/sleep/stun) immediately breaks Channeling with the same uniform 3s fixed cooldown (persists across saves and ignores all CD scaling; loading an older save with a longer remaining cooldown finishes that remaining timer first).',
+      'Every 4s taunts Shadow-aligned foes within 14 units (28 units while flare-empowered, plus an immediate taunt on flare burst) that are not targeting the owner or follower; ending manually, leaving the ring, getting broken by hits/control, or reloading removes any active Fixed Star zone immediately, and live manual endings or interrupts within the 0.9s fuse refund the pending flare (reloading a save made mid-fuse does not restore a pending flare); already-active flare empowerment is retained and keeps counting down (inactive outside Channeling, resuming immediately on re-channel; cleared only on de-crowning, Ascension, wheel Hibernate, out-of-range entity sleep, or death).',
     ],
   },
   {
@@ -306,7 +309,7 @@ const beaconTierRows = computed(() => [
     tier1: '~1.2s warning opens a 3.5-unit, 3.0s Gestalt Erosion Zone (applies Lunar Burn + 1 true-damage interrupt every 1.5s; when wearing a jewel-socketed Enlightened Crown, also extends existing Downgrade by +0.4×jewels s, capped at 18s).',
     tier2: 'Halo - Enlightened: selecting a 2nd point within 3.0s adds a 6.0s, 3.0-unit-radius Lunar Laser (base DPS follows "Lunar Laser: Base DPS", default 50/s, 0.5× vs players & specific targets, 0.5× again in Caves; continuously heals lunar Gestalt creatures, applies Lunar Burn to other living combat units hit, and reduces both laser and burn damage to 0.2× for own-side units): holds midpoint if ≤6 units apart, or sweeps evenly from point 1 to point 2 if >6 units.',
     tier3: 'Revelation tier continues using the "Halo - Enlightened" button and paired beam (no "- Revelation" button label); Hostile Flare detonation immediately refills charges to 3/3.',
-    notes: 'When hit from >4 units in Guidance Beacon mode (5.0s CD), automatically predicts 0.8s of target movement (up to 5.0 units) to place 1 ally-safe Gestalt Erosion Zone (note: while stationary Channeling, if that hit exceeds the heavy-hit or 5s cumulative HP-loss threshold, it still forcibly breaks Channeling and starts the 45s cooldown).',
+    notes: 'When hit from >4 units in Guidance Beacon mode (5.0s CD), automatically predicts 0.8s of target movement (up to 5.0 units) to place 1 ally-safe Gestalt Erosion Zone (note: while stationary Channeling, if that hit exceeds the heavy-hit or 5s cumulative HP-loss threshold, it still forcibly breaks Channeling and starts the 3s cooldown).',
   },
   {
     id: 'reinforce',
@@ -400,17 +403,15 @@ Values shown as **A → B** represent **Standard Ranged → Timed Melee**.
 | Item | Standard Follower (Default / Armed Melee) | [引导信标] (Wearing `Enlightened Crown`) |
 | :--- | :--- | :--- |
 | **Unlock & Return** | Ready upon revival | Owner must have [死体精通] active (losing the skill or handing her to someone without it automatically unequips and returns the crown); normally removing the crown to return resets Broadcast Coordinates / Orbital Reinforcement cooldowns to **at least** full duration, and re-equipping starts all five tactics at 0 charges |
-| **Weapons & Melee** | Give `Glass Cutter` or `Brightshade Sword` for timed melee | **Immediately dissolves held weapon and blocks weapon gifts** (unlike the old version where Enlightened Crown allowed armed leaping cleaves), avoiding melee and keeping distance |
+| **Weapons & Melee** | Give `Glass Cutter` or `Brightshade Sword` for timed melee | **Immediately dissolves held weapon and blocks weapon gifts** (unlike the old version, no longer allows armed leaping cleaves), avoiding melee and keeping distance |
 | **Wheel Layout** | [光辉意志] standard **5-command** wheel | Auto-switches to **8-slot Guidance Beacon wheel** (5 rechargeable tactics + Channel + Ascension + Hibernate) |
-| **Ranged Hit Counter** | Hit from `> 4` units (5s CD): fires 3 Ghost Fires (0.25s interval) | Hit from `> 4` units (5s CD): predicts 0.8s of the attacker's movement (up to 5 units) to spawn 1 Gestalt Erosion Zone (note: while stationary Channeling, if the hit exceeds the heavy-hit or cumulative HP-loss break threshold, Channeling is still forcibly broken with a 45-second cooldown) |
+| **Ranged Hit Counter** | Hit from `> 4` units (5s CD): fires 3 Ghost Fires (0.25s interval) | Hit from `> 4` units (5s CD): predicts 0.8s of the attacker's movement (up to 5 units) to spawn 1 Gestalt Erosion Zone (note: while stationary Channeling, if the hit exceeds the heavy-hit or cumulative HP-loss break threshold, Channeling is still forcibly broken with a 3-second cooldown) |
 
 </ComparisonTable>
 
 ## [#光辉意志]Radiant Will: Standard Wheel {#光辉意志}
 
-<!-- TODO: 先驱/光辉意志动画待补 -->
-
-[光辉意志] binds [友善的芒伊月] — **right-click to open the radial wheel**. The old separate Status Info slot is removed; **left-click inspect the follower or token directly** for live HP, Celestial Jewels, and Standby/Alert/Stationed status. Give [月亮装备], `Brightshade Repair Kit`, `Brightshade Husk`, or `Celestial Jewels` directly to the token to "Warp" them to the follower (replaced non-temporary Lunar Equipment or Enlightened Crown returns to your inventory; `Salt Crystals` cannot be warped through the token and must be given directly to the follower).
+[光辉意志] binds [友善的芒伊月] — **right-click to open the radial wheel**, and **left-click inspect the follower or token directly** for live HP, Celestial Jewels, and Standby/Alert/Stationed status (unlike the old version, there is no longer a separate Status Info slot on the wheel). Give [月亮装备], `Brightshade Repair Kit`, `Brightshade Husk`, or `Celestial Jewels` directly to the token to "Warp" them to the follower (replaced non-temporary Lunar Equipment or Enlightened Crown returns to your inventory; `Salt Crystals` cannot be warped through the token and must be given directly to the follower).
 
 <span id="轮盘菜单" class="dst-anchor"></span><span id="def-收回" class="dst-anchor"></span><span id="def-蒙召" class="dst-anchor"></span><span id="def-战斗" class="dst-anchor"></span><span id="yue-pet-orbital" class="dst-anchor"></span><span id="yue-pet-supply" class="dst-anchor"></span>
 
@@ -424,7 +425,7 @@ Values shown as **A → B** represent **Standard Ranged → Timed Melee**.
 
 ### [#走私空投仓]Smuggled Supply Drop Pod {#走私空投仓}
 
-Called by standard Orbital Reinforcement (**50 Soul**, cooldown **`480 s × Friendly Mangelune: CD`**) and separate from the boss's [启迪陷阱空投仓] (unlike the old version that shared the same pod, **wild [芒伊月] bosses never steal player follower drops**).
+Called by standard Orbital Reinforcement (**50 Soul**, cooldown **`480 s × Friendly Mangelune: CD`**) and separate from the boss's [启迪陷阱空投仓] (unlike the old version, it does not share a pod with the boss, so **wild [芒伊月] bosses never steal player follower drops**).
 
 - **Independent armor pool (ignores lunar rifts)**: pods last **120 seconds** (**not restricted to the owner** — any player can interact to open them), teleporting the designated follower and equipping **240-second** temporary armor only if that **follower is still alive** (if dead or invalid, opening announces a missing recipient and consumes the pod with no armor granted). Unlike the boss requiring open lunar rifts for its upgraded pool, Smuggled Supply Drop Pods **always draw independently** from `Brambleshade Armor` or [W.A.R.B.I.S.盔甲-过载] (also adding [月光龙鳞甲-碎晶] when Uncompromising Mode is installed); see [Mangelune: Enlightened Upgrades](/en/mechanics/yue#启迪强化) for full Overcharge and Shatter mechanics.
 - **Temporary armor rules**: Smuggled temporary armor is **indestructible** and **cannot be repaired with `Brightshade Repair Kit`**; unequipping or replacing it with a new drop immediately dissolves it in light, and it expires cleanly after 240 seconds (**executing Ascension while already wearing Smuggled temporary armor pauses the 240-second timer**; landed unopened pods are not paused by Ascension). Any regular armor she was previously wearing is returned to the **player who opened the pod**.
@@ -436,7 +437,7 @@ Called by standard Orbital Reinforcement (**50 Soul**, cooldown **`480 s × Frie
 
 <span id="明哲保身·强化" class="dst-anchor"></span>
 
-- **Standard attack (3-shot Ghost Fire)**: each ranged attack (**6.0-second** cycle) fires **3** non-bouncing (`0` bounces) homing Ghost Fires at **0.25-second** intervals, each dealing **0.5 × base Ghost Fire damage** (default 5) and applying **1 stack** of rose-red [魂魄刻印] (unlike the old version where Ghost Fire could detonate marks, it now only stacks them without detonating); with owner's [灵魂实体专精] II, **stacks double (`1 → 2` stacks)**.
+- **Standard attack (3-shot Ghost Fire)**: each ranged attack (**6.0-second** cycle) fires **3** non-bouncing (`0` bounces) homing Ghost Fires at **0.25-second** intervals, each dealing **0.5 × base Ghost Fire damage** (default 5) and applying **1 stack** of rose-red [魂魄刻印] (unlike the old version, Ghost Fire only stacks marks without detonating them); with owner's [灵魂实体专精] II, **stacks double (`1 → 2` stacks)**.
 - **Ranged hit counterfire**: when hit from **`> 4` units** in standard non-melee mode (**5.0-second** CD), immediately returns **3** Ghost Fires (**0.25-second** interval).
 - **During attack cooldown**: constant **6.0** move speed in standard mode, positioning around the owner and target during cooldowns.
 
@@ -447,13 +448,13 @@ Called by standard Orbital Reinforcement (**50 Soul**, cooldown **`480 s × Frie
 <MediaCard position="inline" manual 
   src="/videos/myytp_web.webm" 
   caption="Friendly Mangelune fighting in timed melee mode" 
-  width="320px" :intrinsic-width="569" :intrinsic-height="320" />
+  width="320px" :intrinsic-width="640" :intrinsic-height="360" />
 
 <div class="archive-copy">
 
 Give `Glass Cutter` (default **480 seconds**, adjustable in [Server Settings: Friendly Mangelune: Melee](/en/mechanics/settings#随从相关)) or `Brightshade Sword` (2× duration) to enter timed melee. The weapon cannot break from durability or drop, but shatters when timed melee expires (**Ascension freezes remaining melee duration, as well as expiry timers on Godsend temporary gear — worn or in inventory — and worn Smuggled temporary armor**):
 
-- **Moveset & weakness**: runs at **11.0** speed; [跳劈] starts ready upon entering melee (or re-engaging after 8 seconds out of combat), after which she chooses between [三连击] (70%, 3rd hit retains a 30% chance to apply [月光灼烧]) and [跳劈] (30%, **3.5-unit** outer damage, **2.5-unit** inner [月光灼烧], and a **2.0-second `×1.5` speed boost** on landing), keeping super armor while targeting outside weakness. Triple Strike normally ends in **8.0 seconds** of weakness (speed drops to `0.4×` (`4.4`); spending 1 stack of Rage skips weakness); **melee kills immediately reset Leaping Cleave to ready**.
+- **Moveset & weakness**: runs at **11.0** speed; [跳劈] starts ready upon entering melee (or re-engaging after 8 seconds out of combat), after which she chooses between [三连击] (70%, 3rd hit has a 30% chance to apply [月光灼烧]) and [跳劈] (30%, **3.5-unit** outer damage, **2.5-unit** inner [月光灼烧], and a **2.0-second `×1.5` speed boost** on landing), keeping super armor while targeting outside weakness. Triple Strike normally ends in **8.0 seconds** of weakness (speed drops to `0.4×` (`4.4`); spending 1 stack of Rage skips weakness); **melee kills immediately reset Leaping Cleave to ready**.
 - **Brightshade Sword sustain**: while wielding `Brightshade Sword`, auto-heals **+3 HP** every **5 seconds** (**+4.5 HP** after [尸体防腐核心] salt upgrade); each kill of a souled creature also restores a total of **20%** durability percentage across worn eligible non-temporary [月亮装备] head/body armor (excluding `Enlightened Crown`), prioritizing the piece with lower durability percentage first and dividing the remainder evenly once equalized.
 - **[近战反击]**: taking a `< 4`-unit hit while weakened in timed melee mode has an **80%** chance to trigger a telegraphed sweep counterattack (independent **3.0-second** CD, 3.0-unit 180° + knockback + 5.0s 60% slow).
 - **Shared Mangelune rage**: shares the boss's 3-stack rage mechanic (taking `≥ 4`-unit ranged hits while weakened adds 1 stack, subject to the shared gain cooldown, stack cap, and interruptible-state check; Downgrade has a 50% chance to add 1 stack; stacking cuts 2s of weakness, 25% spends 1 stack to force a Leaping Cleave or skip weakness; takes up to `1.3×` damage from normal targets, `1.69×` from Lunar-aligned sources); see [Mangelune Rage](/en/mechanics/yue#yue-rage).
@@ -469,7 +470,7 @@ While carrying [位面实体降格], melee hits clear her own Downgrade and spre
 
 <span id="人偶武装" class="dst-anchor"></span><span id="-2" class="dst-anchor"></span>
 
-- **[#月亮装备]Equipment & auto-pickup**: wears any armor (right-click body to strip); accepts only `Brightshade Sword` or `Glass Cutter` as weapons (weapon gifts blocked in Guidance Beacon mode). Eligible non-temporary [月亮装备] head/body armors repairable by `Brightshade Repair Kit` and `Brightshade Sword` kills are `Bramble Husk`, `Brightshade Armor`, `Brightshade Helm`, `Brambleshade Armor`, `W.A.R.B.I.S. Head Gear`, `W.A.R.B.I.S. Armor`, and `Moonglass Mail` (Uncompromising Mode; **excludes `Enlightened Crown`**). Auto-pickup never grabs `Celestial Jewels` off the ground.
+- **[#月亮装备]Equipment & auto-pickup**: wears any armor (right-click body to strip; in Guidance Beacon mode, if body armor is still equipped, right-clicking strips only the body armor without starting a confirmation timer — once `Enlightened Crown` is the sole remaining item, the first right-click opens a **5-second** confirmation window and a second right-click within **5 seconds** removes it); accepts only `Brightshade Sword` or `Glass Cutter` as weapons (weapon gifts blocked in Guidance Beacon mode). Eligible non-temporary [月亮装备] head/body armors repairable by `Brightshade Repair Kit` and `Brightshade Sword` kills are `Bramble Husk`, `Brightshade Armor`, `Brightshade Helm`, `Brambleshade Armor`, `W.A.R.B.I.S. Head Gear`, `W.A.R.B.I.S. Armor`, and `Moonglass Mail` (Uncompromising Mode; **excludes `Enlightened Crown`**). Auto-pickup never grabs `Celestial Jewels` off the ground.
 - **Refused items**: refuses `Queen's Torch` and accepts up to **5** `Celestial Jewels` (a **6th** is refused).
 
 ### Healing & Repair {#尸骸修复}
@@ -498,7 +499,7 @@ While carrying [位面实体降格], melee hits clear her own Downgrade and spre
 | Server Setting | Default | Scope |
 | :--- | :--- | :--- |
 | Friendly Mangelune: HP | `1000` | Maximum Health |
-| Friendly Mangelune: CD | `1×` | Scales cooldowns across regular orders and all 5 Guidance Beacon tactics (does not scale the ordinary Channel toggle or the 45-second forced Channel break penalty) |
+| Friendly Mangelune: CD | `1×` | Scales cooldowns across regular orders and all 5 Guidance Beacon tactics (does not scale the 3-second Channel toggle/break cooldown) |
 | Friendly Mangelune: Melee | `480 s` | Glass Cutter melee duration (Brightshade Sword is 2×) |
 | Tactics: Growth Rate | `1×` | Scales Guidance Beacon's effective growth value from unique equipment crafted (affects calculations only; saved count stays intact) |
 | Orbital Laser: Damage | `100` | Base damage for Broadcast Coordinates, Zenith (first point strike and Zenith - Enlightened sweep), and Fixed Star - Revelation Orbital Laser (0.5× vs specific targets, 0.5× again in Caves; 0.2× own-side friendly fire; heals lunar Gestalt creatures instead without Downgrade) |
@@ -531,17 +532,27 @@ When the owner has [死体精通], equipping vanilla `Enlightened Crown` on [友
 
 ### 14-Unit Command Tether, Channeling Risk & Shadow Taunt {#beacon-command-chain}
 
-<!-- TODO: Record demo clip for Guidance Beacon 14-unit command tether and glass-cannon Channel break mechanics -->
+<div class="archive-illustrated">
+
+<MediaCard position="inline" manual
+  src="/videos/beacon-command-chain.webm"
+  caption="Guidance Beacon 14-unit command tether ring, stationary Channeling, and tactic casts"
+  width="320px" :intrinsic-width="640" :intrinsic-height="360" />
+
+<div class="archive-copy">
 
 <div class="archive-rules">
 
-- **14-unit command tether** starting stationary Channeling and casting all 5 tactics require the **owner within `≤ 14` units of the follower** (tactic target spots remain `≤ 25` units from the follower on passable ground away from sinkholes). Stationary Channeling displays a **14-unit** range ring around the follower; stepping `> 14` units away immediately auto-breaks Channeling with the normal **3-second** toggle cooldown (no 45-second penalty).
-- **Glass-cannon vulnerability & 45-second forced break penalty** stationary Channeling doubles recharge speed, but leaves the follower fragile — **combat-resistance damage taken is `×1.25`**, multiplied by another `×1.25` from **Shadow-aligned** sources (**`×1.5625`** total). Meeting any of the following conditions during Channeling immediately forcibly breaks Channeling (ending active flare empowerment and any active Fixed Star suppression zone; an unexploded flare within its 0.9-second fuse is refunded) and puts Channel on a **45-second fixed penalty cooldown** (**persists across saves and ignores "Friendly Mangelune: CD" and all cooldown reductions**):
+- **14-unit command tether** starting stationary Channeling and casting all 5 tactics require the **owner within `≤ 14` units of the follower** (tactic target spots remain `≤ 25` units from the follower on passable ground away from sinkholes). Stationary Channeling displays a **14-unit** range ring around the follower; stepping `> 14` units away immediately auto-breaks Channeling with the uniform **3-second** fixed toggle cooldown.
+- **Glass-cannon vulnerability & Channel interrupts** stationary Channeling doubles recharge speed, but leaves the follower fragile — **combat-resistance damage taken is `×1.25`**, multiplied by another `×1.25` from **Shadow-aligned** sources (**`×1.5625`** total). Meeting any of the following conditions during Channeling immediately forcibly breaks Channeling (removing any active Fixed Star suppression zone; a live interrupt within the 0.9-second fuse refunds an unexploded flare; **active flare empowerment is retained** and keeps counting down while inactive outside Channeling, resuming immediately upon re-entering Channeling, and is cleared only on de-crowning, Ascension, wheel Hibernate, out-of-range entity sleep, or death) and puts Channel on the uniform **3-second fixed cooldown** (**persists across saves and ignores "Friendly Mangelune: CD" and all cooldown reductions**; loading an older save with more than 3 seconds remaining finishes that saved timer first, while new toggles and breaks use 3 seconds):
   1. A single hit causing **actual HP loss `> 0`** with pre-armor **raw physical + planar damage `> 40`**;
   2. Losing **`> 100`** cumulative HP within any **5-second** window (including direct HP loss);
-  3. Suffering control states such as **freeze, sleep, stun, or hibernation** (ending manually, leaving the ring, or using Ascension never triggers the 45-second penalty).
+  3. Suffering combat control states such as **freeze, combat sleep, or stun** (ending manually, leaving the ring, or breaking from the hits/control above all share the same **3-second** fixed cooldown and retain active flare empowerment countdowns; using wheel Hibernate reverts the follower into a corpse and clears flare empowerment).
 - **Periodic Shadow-aligned taunt & aggro routing** while stationary Channeling, the follower automatically taunts **Shadow-aligned** enemies within **14 units** (expanding to **28 units** during flare empowerment, plus an **immediate taunt** upon flare detonation) every **4 seconds** if they are not already targeting the owner or follower. Additionally, when unaggroed enemies are hit by Guidance Beacon tactics, non-Channeling casts draw aggro toward the owner, while Channeling casts draw aggro toward whichever of the owner or follower is closer to the target (defaulting to the follower on a tie or if ownerless).
 
+</div>
+
+</div>
 </div>
 
 ### Crafted Equipment Types & Growth (Calculator) {#装备制作三阶永久成长试算}
@@ -562,7 +573,7 @@ Adjust the slider and Stationary Channeling / server multiplier controls below t
 
 ### Guidance Beacon Wheel & Flare Empowerment {#北冕弧-8-格战术轮盘与双阶信号弹强化}
 
-Feed flares to Friendly Mangelune while Channeling to activate higher tactical tiers (stopping Channeling or getting interrupted within the ~**0.9-second** fuse refunds the flare intact):
+Feed flares to Friendly Mangelune while Channeling to activate higher tactical tiers (if live Channeling ends or breaks for any reason before the ~**0.9-second** fuse detonates — including manual cancellation, leaving the 14-unit command tether, or hit/control interrupts — the unexploded flare is refunded intact; reloading a save made mid-fuse does not restore a pending flare, whereas already-active empowerment keeps counting down across manual end, leaving range, interrupts, or reloads — inactive while not Channeling and resuming immediately when re-channeling — and clears only on de-crowning, Ascension, wheel Hibernate, out-of-range entity sleep, or death):
 
 | Tier | Fed Item | Duration & Enlightenment / Taunt Range | Cave Extra Support Meteor Penetration | Special Effect |
 | :--- | :--- | :--- | :--- | :--- |

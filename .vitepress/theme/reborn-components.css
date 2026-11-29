@@ -169,9 +169,36 @@
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+  mask-image: none;
+  -webkit-mask-image: none;
+  padding: 8px 32px 8px 0;
+}
+
+.section-rail-track.can-scroll-left {
+  mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 100%);
+}
+
+.section-rail-track.can-scroll-right {
   mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 20px), transparent 100%);
   -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 20px), transparent 100%);
-  padding: 8px 18px 8px 0;
+}
+
+.section-rail-track.can-scroll-left.can-scroll-right {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 20px,
+    #000 calc(100% - 20px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 20px,
+    #000 calc(100% - 20px),
+    transparent 100%
+  );
 }
 
 .section-rail-track::-webkit-scrollbar {
@@ -1206,11 +1233,14 @@
   padding: 11px 13px;
   border: 1px solid var(--ink-line);
   border-radius: 6px;
-  background: var(--ink-paper);
+  background: color-mix(in srgb, var(--ink-soft) 45%, var(--ink-paper));
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .bc-metrics > div.is-active {
   border-color: var(--ink-lunar);
+  background: var(--ink-paper);
+  box-shadow: inset 0 2px 0 var(--ink-lunar);
 }
 
 .bc-metrics dt {
@@ -1385,5 +1415,48 @@
   .cmd-wheel-node.is-center {
     width: 72px;
     height: 72px;
+  }
+}
+
+@media (max-width: 640px) {
+  .beacon-calc {
+    padding: 14px 12px;
+  }
+  .bc-metrics {
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .bc-metrics > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 8px;
+    row-gap: 2px;
+    padding: 8px 10px;
+  }
+  .bc-metrics dt {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+  .bc-metrics dd {
+    margin: 0;
+    font-size: 18px;
+    text-align: right;
+  }
+  .bc-metrics > div > small {
+    grid-column: 1 / -1;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .bc-panels {
+    gap: 10px;
+  }
+  .bc-panel {
+    padding: 11px 10px;
+  }
+  .bc-cd-list li {
+    gap: 6px;
+    font-size: 12.5px;
   }
 }

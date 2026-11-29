@@ -172,17 +172,17 @@ const sampleCds = computed(() => [
     </div>
 
     <dl class="bc-metrics">
-      <div :class="{ 'is-active': stats.cdrPct > 0 }">
+      <div :class="{ 'is-active': stats.stage === 1 }">
         <dt>{{ t('冷却缩减') }}</dt>
         <dd>{{ formatReduction(stats.cdrPct) }}</dd>
         <small>{{ t('有效 0～80，每点 −0.5%，上限 −40%') }}</small>
       </div>
-      <div :class="{ 'is-active': stats.costRedPct > 0 }">
+      <div :class="{ 'is-active': stats.stage === 2 }">
         <dt>{{ t('耗魂减免') }}</dt>
         <dd>{{ formatReduction(stats.costRedPct) }}</dd>
         <small>{{ t('有效 >80～160，每点 −0.5%，上限 −40%') }}</small>
       </div>
-      <div :class="{ 'is-active': stats.damageMult > 1 }">
+      <div :class="{ 'is-active': stats.stage === 3 }">
         <dt>{{ t('威力增幅') }}</dt>
         <dd>{{ stats.damageMult.toFixed(2) }}×</dd>
         <small>{{ t('有效 >160 起，每点 +0.5%，无上限') }}</small>

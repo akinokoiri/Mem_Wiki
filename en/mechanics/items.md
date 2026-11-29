@@ -11,6 +11,11 @@ next:
   link: /en/mechanics/statuses
 ---
 
+<script setup>
+import ItemSummary from '../../.vitepress/theme/components/ItemSummary.vue'
+import RepairCalculator from '../../.vitepress/theme/components/RepairCalculator.vue'
+</script>
+
 # Items & Food {#二、-建筑、物品、装备与料理}
 
 <SectionRail :items="[
@@ -20,7 +25,7 @@ next:
   { id: 'special-edibles', label: 'Special Consumables' }
 ]" />
 
-This page documents Mangem's exclusive structures, tools, corpse mechanics, and five Crock Pot dishes. [封印项圈], [电锯惊魂], and [分头行动] now live in [Equipment](/en/mechanics/equipment).
+This page documents Mangem's exclusive structures, tools, corpse mechanics, and five Crock Pot dishes. [封印项圈], [电锯惊魂], and [分头行动] are covered in [Equipment](/en/mechanics/equipment).
 
 ## Structures {#_1-建筑}
 
@@ -162,12 +167,6 @@ Spawns on nearby open ground when reviving from [芒芒的尸体] after learning
   ]"
 />
 
-- **Repair scope, stack settlement & refilling**: repairs most items with durability, freshness, charge, or health. For **perishable stacks**, the entire stack shares a single roll; on success it batch-repairs as many items as remaining tool durability covers and updates the stack's freshness as a weighted average (single-item targets restore directly to full on success). Refill **5 / 10 / 20 / 100** durability using `Thulecite` / `Red, Blue, or Purple Gems` / `Yellow, Orange, or Green Gems` / `Iridescent Gem`.
-- **Three special target rules**:
-  - ① [封印项圈] (no durability): hides the repair action outright and cannot be repaired;
-  - ② [替身面具]: still shows the right-click repair option, but executing it intercepts before the full-durability check with a dedicated refusal line, **consuming zero durability**;
-  - ③ [被囚禁的虚影] (while cooling): **now repairable with** [芒式修补] as a chargeable target; a successful repair immediately refills its charge and clears the reclaim cooldown.
-
 <div class="repair-workspace">
 
 <aside class="repair-sidecar" id="修补模拟器" aria-label="Repair Simulator" tabindex="-1">
@@ -179,6 +178,12 @@ Spawns on nearby open ground when reviving from [芒芒的尸体] after learning
 
 <div class="repair-explanation">
 
+- **Repair scope, stack settlement & refilling**: repairs most items with durability, freshness, charge, or health. For **perishable stacks**, the entire stack shares a single roll; on success it batch-repairs as many items as remaining tool durability covers and updates the stack's freshness as a weighted average (single-item targets restore directly to full on success). Refill **5 / 10 / 20 / 100** durability using `Thulecite` / `Red, Blue, or Purple Gems` / `Yellow, Orange, or Green Gems` / `Iridescent Gem`.
+- **Three special target rules**:
+  - ① [封印项圈] (no durability): hides the repair action outright and cannot be repaired;
+  - ② [替身面具]: still shows the right-click repair option, but executing it intercepts before the full-durability check with a dedicated refusal line, **consuming zero durability**;
+  - ③ [被囚禁的虚影] (while cooling): **repairable with** [芒式修补] as a chargeable target; a successful repair immediately refills its charge and clears the reclaim cooldown.
+
 #### Reverse (Default) {#反转术式-默认}
 
 - **Chance**: success rate equals one minus the fraction of durability remaining (`1 − remaining durability ratio`; more damaged items succeed more often).
@@ -186,6 +191,8 @@ Spawns on nearby open ground when reviving from [芒芒的尸体] after learning
 - **Failure penalty**: closer to **70%** success rate increases Soul lost on failure (up to <DST icon="soul">−70</DST>), deducts the single-item durability cost, and adds a brief stagger; missing Soul converts to `Sanity` at double rate, and missing Sanity converts to `Health` (**retains at least 1 HP, non-lethal**).
 
 #### Gambler (Alternate) {#顺向修补-备用}
+
+Non-default alternate mode: all difficulty presets default to **Reverse**; this mode takes effect only when manually switching "Mangem Repair Mode" to Gambler in [Server Settings](/en/mechanics/settings#common-switches).
 
 - **Chance & cost**: success rate equals remaining durability percentage and requires **≥ 10** remaining tool durability; single-item targets cost a flat **10** durability, while perishable stacks cost **10 × actual items repaired** on success (failure costs a flat **10**).
 - **Failure penalty**: deducts <DST icon="sanity">30</DST> Sanity with a brief stagger, and rolls (50% for 1, then another 50% for a 2nd) to summon lootless Shadow Creatures nearby.
@@ -223,8 +230,8 @@ The embalming upgrade inherits seamlessly between player and corpse, follower an
 
 ### Imprisoned Gestalt, Dreadstone & Pure Brilliance {#关键掉落与结晶道具联动说明}
 
-- **[被囚禁的虚影] reclaim cooldown**: reclaiming a planted Symbiotic Brightshade returns a [被囚禁的虚影] carrying a save-persistent cooldown of **$1 + (1 - \text{HP ratio})$ days** (full HP **1 day = 480s**, low HP up to **2 days = 960s**). While cooling, it refuses Brightshade implantation, [电锯惊魂] upgrades, and reviving [友善的芒伊月] from [芒芒的尸体]; however, it **is now repairable with** [芒式修补] as a chargeable target, refilling immediately and clearing the cooldown on success. See [Mangelune](/en/mechanics/yue#def-被囚禁的虚影) for drop sources.
-- **Dreadstone & Pure Brilliance**: legacy eating triggers are removed. A living player with [本源协调] active right-clicks `Dreadstone` or `Pure Brilliance` in inventory or on the ground **without consuming it** to toggle or clear permanent team-wide [暗影协同] / [虚影协同].
+- **[被囚禁的虚影] reclaim cooldown**: reclaiming a planted Symbiotic Brightshade returns a [被囚禁的虚影] carrying a save-persistent cooldown of **$1 + (1 - \text{HP ratio})$ days** (full HP **1 day = 480s**, low HP up to **2 days = 960s**). While cooling, it refuses Brightshade implantation, [电锯惊魂] upgrades, and reviving [友善的芒伊月] from [芒芒的尸体]; however, it **is repairable with** [芒式修补] as a chargeable target, refilling immediately and clearing the cooldown on success. See [Mangelune](/en/mechanics/yue#def-被囚禁的虚影) for drop sources.
+- **Dreadstone & Pure Brilliance**: a living player with [本源协调] active right-clicks `Dreadstone` or `Pure Brilliance` in inventory or on the ground **without consuming it** to toggle or clear permanent team-wide [暗影协同] / [虚影协同] (unlike the old version, not triggered by eating).
 
 ## [#食物]Body Parts & Exclusive Dishes {#_4-食物与料理}
 
@@ -290,6 +297,6 @@ Eating these 5 exclusive dishes in [兽化] avoids their direct negative basic-s
 | `Telltale Heart` | 0 | +5 | 0 | 0 | Clears [灵魂震荡] and its cap penalties; does not clear [灵魂裂痕] |
 | `Shadow Atrium` | 0 | Full | Full | Missing + 60 (each halved in Head Out) | Clears [灵魂震荡], refills **Health and Sanity** to usable caps (**does not restore Hunger**); refills missing [灵魂值] first then adds **60** directly (both positive Soul gains halve during [分头行动], though small deficits may still top off), and also injects a full **60** into [灵魂池] (does not clear Soul Rift directly) |
 | `Possessed Shadow Atrium` | 0 | Full | Full | Missing + 120 (each halved in Head Out) | Clears [灵魂震荡], refills **Health and Sanity** to usable caps (**does not restore Hunger**); refills missing [灵魂值] first then adds **120** directly (both positive Soul gains halve during [分头行动], though small deficits may still top off), and also injects a full **120** into [灵魂池] (does not clear Soul Rift directly) |
-| `Pure Brilliance` / `Dreadstone` | — | — | — | — | **Inedible** (triggered by eating in the legacy version): with [本源协调] active, **right-click without consuming** in inventory or on the ground to toggle permanent [虚影协同] / [暗影协同] |
+| `Pure Brilliance` / `Dreadstone` | — | — | — | — | **Inedible** (unlike the old version, not triggered by eating): with [本源协调] active, **right-click without consuming** in inventory or on the ground to toggle permanent [虚影协同] / [暗影协同] |
 
 </ComparisonTable>

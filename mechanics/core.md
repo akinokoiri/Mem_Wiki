@@ -12,6 +12,11 @@ next:
 ---
 
 <script setup>
+import CharacterDossier from '../.vitepress/theme/components/CharacterDossier.vue'
+import BeastAttackRhythm from '../.vitepress/theme/components/BeastAttackRhythm.vue'
+import BeastEquipSlots from '../.vitepress/theme/components/BeastEquipSlots.vue'
+import BeastAttackWindow from '../.vitepress/theme/components/BeastAttackWindow.vue'
+import SoulCycleDiagram from '../.vitepress/theme/components/SoulCycleDiagram.vue'
 import SoulContinuationSimulator from '../.vitepress/theme/components/SoulContinuationSimulator.vue'
 import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 </script>
@@ -50,7 +55,7 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 在原版及类原版环境下，芒伊木的设计定位是手段多、单项强度偏低的生存角色：人类形态输出仅 `×0.5`，需要在[灵魂值]、[兽化]与[怨灵]之间切换，并配合[封印项圈]和[电锯惊魂]作战。
 
 - **皮肤**：角色皮肤为「幽魂魍魉·芒伊木」（对应的封印与尸体皮肤名为「幽魂魍魉·封印」「幽魂魍魉·尸体」）。
-- **物品栏与装备槽**：基础物品栏为 **14 格**，另配有仅接收[封印项圈]的**独立的项圈槽**；原生头部槽可直接穿戴帽子，详情见[核心装备](/mechanics/equipment#collar-slot)。
+- **物品栏与装备槽**：基础物品栏为 **14 格**（原版角色为 15 格），另配有仅接收[封印项圈]的**独立的项圈槽**；原生头部槽可直接穿戴帽子，详情见[核心装备](/mechanics/equipment#collar-slot)。
 
 ## 基础数值 {#core-stats}
 
@@ -125,7 +130,7 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 
 <div class="media-float-section">
 
-<MediaCard position="right" manual src="/mechanics/ghost-map-right-click.png" caption="在鬼魂状态打开地图后右键传送" width="280px" :intrinsic-width="412" :intrinsic-height="252" />
+<MediaCard position="right" loading="lazy" src="/mechanics/ghost-map-right-click.webp" caption="在鬼魂状态打开地图后右键传送" width="280px" :intrinsic-width="412" :intrinsic-height="252" />
 
 #### 死亡变化与鬼魂发言 {#死亡变化与鬼魂双轨台词}
 
@@ -135,7 +140,7 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 
 #### 鬼魂移动与地图传送
 
-鬼魂移动速度变为 **2 倍（+100%）**，且能探索未揭开的地图区域。打开地图右键有效的[芒芒的尸体]、[芒芒的坟墓]、[狐狸的凶宅]或[归途之花]即可直接传送（与旧版不同，现为基础能力，无需学习[落叶归根]；仍受游戏地图传送规则约束）。
+鬼魂移动速度变为 **2 倍（+100%）**，且能探索未揭开的地图区域。打开地图右键有效的[芒芒的尸体]、[芒芒的坟墓]、[狐狸的凶宅]或[归途之花]即可直接传送（与旧版不同，为基础能力，无需学习[落叶归根]；仍受游戏地图传送规则约束）。
 
 </div>
 
@@ -160,15 +165,15 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 <span id="def-灵魂震荡" class="dst-anchor"></span><span id="def-灵魂裂痕" class="dst-anchor"></span>
 
 - **[灵魂震荡]**：普通死亡（非[灵魂出窍]）复活时，新增共 125% 的三维上限惩罚（累计最高 225%，每项保底 25%）并降低移速、攻击与作业效率；随时间恢复，食用`告密的心`或`暗影心房`可立即解除。
-- **[灵魂裂痕]**：每次死亡（含[灵魂出窍]）均会留下灵魂上限损失——按难度预设为休闲 **10%**／普通 **15%**／默认 **25%**（不再保留旧版脱战出窍 5% 特判），**死亡新增裂痕累计上限为 75%**（以灵魂上限制作[芒芒的尸体]可进一步叠至 **90%**，已有 > 75% 的裂痕不会因再次死亡回落至 75%）；由[灵魂池]优先 1∶1 修补，[魂墙(技能)]仅免疫死亡与复活造成的裂痕。
+- **[灵魂裂痕]**：每次死亡（含[灵魂出窍]）均会留下灵魂上限损失——按难度预设为休闲 **10%**／普通 **15%**／默认 **25%**（与旧版不同，脱战出窍无 5% 特判），**死亡新增裂痕累计上限为 75%**（以灵魂上限制作[芒芒的尸体]可进一步叠至 **90%**，已有 > 75% 的裂痕不会因再次死亡回落至 75%）；由[灵魂池]优先 1∶1 修补，[魂墙(技能)]仅免疫死亡与复活造成的裂痕。
 - **[死亡回归]**：在窗口内复活，本次不新增[灵魂震荡]，并清除之前残留的震荡；[魂墙(技能)]使震荡恢复速率翻倍。
 
 完整比例与解除方式见[状态效果：死亡与复活](/mechanics/statuses#死亡与复活)。
 
 <span id="def-复生虚弱" class="dst-anchor"></span><span id="def-澎湃心核" class="dst-anchor"></span><span id="def-永恒心核" class="dst-anchor"></span>
 
-::: info 旧版机制已移除
-`复生虚弱`、`澎湃心核`、`永恒心核`及其施加方式均已移除，此处仅保留历史词条锚点。
+::: info 历史词条锚点
+与旧版不同，当前版本不再包含`复生虚弱`、`澎湃心核`与`永恒心核`；此处仅保留历史词条锚点，变动说明见[大更新导览](/mechanics/whats-new)。
 :::
 
 ### 死亡与复活相关技能
@@ -240,7 +245,7 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 <dl class="dossier-facts">
 <div><dt>攻击倍率</dt><dd>1.0</dd></div>
 <div><dt>空手攻距</dt><dd>经典 2.5 ／ 现代 2.0</dd></div>
-<div><dt>徒手挖掘</dt><dd>2.0 秒（原 2.5 秒）</dd></div>
+<div><dt>徒手挖掘</dt><dd>2.0 秒</dd></div>
 </dl>
 </div>
 

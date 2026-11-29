@@ -17,6 +17,11 @@ export const SECOND_PERSON_META = {
       zh: '比起真死，自己出窍省事得多，复活也没负面减益的。',
       en: 'Detaching yourself is far less trouble than dying for real, with no revival debuffs either.',
     },
+    yue: {
+      storageKey: 'cue_yue',
+      zh: '要是赶上裂隙开着，那就不算“常规情况”了。天上那些“大人物”指不定在琢磨什么，再活过来一次的芒伊月，搞不好会被拿去当什么载体。',
+      en: 'Once the rifts are open, "usual" goes out the window. Who knows what those "big shots" up there are scheming -- let a Mangelune come back a second time, and she might end up as a vessel for something.',
+    },
   },
   table: {
     storageKey: 'table_revealed',
@@ -356,6 +361,8 @@ export function secondPersonDisplayText() {
     cues.settings.en,
     cues.detach.zh,
     cues.detach.en,
+    cues.yue.zh,
+    cues.yue.en,
     table.voiceConcealed.zh,
     table.voiceConcealed.en,
     table.voiceRevealed.zh,

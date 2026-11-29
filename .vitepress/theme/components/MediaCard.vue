@@ -3,7 +3,7 @@
     <div class="media-container">
       <LazyVideo v-if="isVideo" :src="src" :width="intrinsicWidth" :height="intrinsicHeight" :controls="manual" :aria-label="t(caption)" class="media-content" />
       <button v-else-if="src" type="button" class="media-zoom-trigger" :aria-label="`${t('放大图片：')}${t(caption) || t('机制演示')}`" aria-haspopup="dialog" @click="openImage">
-        <img :src="withBase(src)" :alt="t(caption) || ''" :width="intrinsicWidth" :height="intrinsicHeight" :loading="loading" class="media-content" />
+        <img :loading="loading" :src="withBase(src)" :alt="t(caption) || ''" :width="intrinsicWidth" :height="intrinsicHeight" class="media-content" />
         <span class="media-zoom-hint" aria-hidden="true">{{ t("放大 ↗") }}</span>
       </button>
       <slot v-else></slot>
@@ -18,7 +18,7 @@
       <dialog v-if="src && !isVideo" ref="imageDialog" class="media-lightbox" :aria-label="t(caption) || t('机制演示大图')" @click="closeOnBackdrop">
         <div class="media-lightbox-content">
           <button type="button" class="media-lightbox-close" autofocus @click="imageDialog.close()">{{ t("关闭大图 ×") }}</button>
-          <img :src="withBase(src)" :alt="t(caption) || t('机制演示')" :width="intrinsicWidth" :height="intrinsicHeight" loading="lazy" />
+          <img v-if="imageOpened" :src="withBase(src)" :alt="t(caption) || t('机制演示')" :width="intrinsicWidth" :height="intrinsicHeight" />
           <p v-if="caption">{{ formattedCaption }}</p>
         </div>
       </dialog>
@@ -33,7 +33,11 @@ import { computed, ref, onBeforeUnmount } from 'vue'
 import { withBase } from 'vitepress'
 import LazyVideo from './LazyVideo.vue'
 const imageDialog = ref(null)
-const openImage = () => imageDialog.value?.showModal()
+const imageOpened = ref(false)
+const openImage = () => {
+  imageOpened.value = true
+  imageDialog.value?.showModal()
+}
 const closeOnBackdrop = event => {
   if (event.target === imageDialog.value) imageDialog.value.close()
 }

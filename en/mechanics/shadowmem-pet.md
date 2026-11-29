@@ -12,6 +12,8 @@ next:
 ---
 
 <script setup>
+import CommandWheel from '../../.vitepress/theme/components/CommandWheel.vue'
+import SageGrowthCalc from '../../.vitepress/theme/components/SageGrowthCalc.vue'
 import { ref } from 'vue'
 
 const selectedNormalCmd = ref('summon')
@@ -86,7 +88,7 @@ const pioneerWheelSlots = [
       { label: 'Fully Corrupted King\'s Staff', value: '1.5× work per action on 4 destructive jobs; short pick/harvest animation, 1.5× speed on pick/harvest/collect' },
     ],
     details: [
-      'Pick safely harvests Bee Boxes and Sea Weed without pulling player-planted flowers; explicit Collect picks up eligible ground gear (skipping irreplaceables, heavies, bundles, traps, backpacks, etc.), unlike incidental pickup during other jobs (which skips gear, table decor, and critters).',
+      'Besides regular gathering, Pick also automatically harvests finished Drying Racks, Crock Pots, Bee Boxes, and Sea Weed without aggro or pulling player-planted flowers; explicit Collect picks up eligible ground gear (skipping irreplaceables, heavies, bundles, traps, backpacks, etc.), unlike incidental pickup during other jobs (which skips gear, table decor, and critters).',
       'Idle shadows cause zero Shadow Overload; active work drains 0.5 HP/s per unit and stops safely at ≤25% HP.',
     ],
   },
@@ -306,15 +308,13 @@ Give [无主的先驱] (compatible with legacy [被侵蚀的虚影]) to a ground
 | **Unlock Gate** | Ready upon revival | Owner must have [死体精通] active (auto-returns mask if skill is lost) |
 | **Wheel & Units** | [先驱意志] wheel (**12 commands**); body + 2–4 damageable shadows able to perform 7 jobs | Auto-dismisses normal shadows and body with Soul refund, switching to the **Soul Chessmaster wheel (10 commands)** with 4 **permanently invincible, untargetable** shadows (no labor) |
 | **Head Out & Overload** | Supports Head Out; active combat/work triggers 0.5 HP/s Shadow Overload | **No Head Out, no Shadow Overload**, no weapon damage inheritance; instead spends main Health to create patrolling wisps |
-| **Masks & Aggro** | Only `Halfwit's Masque` / `Toady's Masque` heal every 5s; no longer grants the old Sage's Masque disguise aggro immunity or play-mask healing | **No play-mask healing**; once the Revenant Compendium effective count reaches **20**, Soul Marks and bonus damage become planar damage |
+| **Masks & Aggro** | Only `Halfwit's Masque` / `Toady's Masque` heal every 5s (unlike the old version, `Sage's Masque` no longer grants disguise aggro immunity or play-mask healing) | **No play-mask healing**; once the Revenant Compendium effective count reaches **20**, Soul Marks and bonus damage become planar damage |
 
 </ComparisonTable>
 
 ## [#先驱意志]Pioneer Will Wheel {#先驱意志}
 
-<!-- TODO: 先驱/光辉意志动画待补 -->
-
-[先驱意志] binds [友善的荒尹沐] — **right-click to open the Pioneer Will wheel (12 commands)** (left-click inspect the follower or token directly for live Health, Shadow Level, inheritance rate, and stance; the old separate Status Info slot has been removed). Give gear with [暗影等级] (including play/Sage masks) or `Dreadstone` directly to the token to "Warp" them to the follower (replaced gear returns to your inventory; the token does not accept `Salt Crystals` or `Queen's Torch`).
+[先驱意志] binds [友善的荒尹沐] — **right-click to open the Pioneer Will wheel (12 commands)** (left-click inspect the follower or token directly for live Health, Shadow Level, inheritance rate, and stance; unlike the old version, the wheel no longer has a separate Status Info slot). Give gear with [暗影等级] (including play/Sage masks) or `Dreadstone` directly to the token to "Warp" them to the follower (replaced gear returns to your inventory; the token does not accept `Salt Crystals` or `Queen's Torch`).
 
 <span id="轮盘菜单-1" class="dst-anchor"></span><span id="def-解散" class="dst-anchor"></span><span id="def-工作命令" class="dst-anchor"></span><span id="def-战斗(友善的荒尹沐)" class="dst-anchor"></span>
 
@@ -335,9 +335,9 @@ Give [无主的先驱] (compatible with legacy [被侵蚀的虚影]) to a ground
 
 ### [#暗影负载]Shadow Overload & Damage Transfer {#shadow-pet-feedback}
 
-- **Shadow Overload (zero drain while idle)**: unlike the old version that drained continuously whenever summoned, **idle states (not actively fighting or working) now drain zero HP**; only during **active combat** or **active work**, each active derivative continuously drains **`0.5 HP/s`** (pauses when leaving player loading range and entering sleep).
+- **Shadow Overload (zero drain while idle)**: **idle states (not actively fighting or working) drain zero HP** (unlike the old version, no longer draining continuously whenever summoned); only during **active combat** or **active work**, each active derivative continuously drains **`0.5 HP/s`** (pauses when leaving player loading range and entering sleep).
 - **Safe low-HP work halt**: if work drain drops Mangmire to **`≤ 25%`** max HP, she **automatically stops working** and refuses new work anchors while `≤ 25%` HP; combat drain has no HP floor and can be fatal.
-- **Damage transfer**: [友善的沐尹荒] (250 HP) takes damage on its own and **no longer transfers damage to Mangmire** (previously transferred 100%); only [身体(友善的荒尹沐)] (1000 HP) stays immune to direct HP loss while **transferring 50% of damage taken to Mangmire** (further scaled by Mangmire's current HP ratio, minimum **25%**, capped at **250** per hit; simultaneous transfer hits in the same game tick apply only the single largest resulting transfer toward Mangmire's HP loss).
+- **Damage transfer**: [友善的沐尹荒] (250 HP) takes damage on its own and **does not transfer damage to Mangmire** (unlike the old version, no longer transferring 100%); only [身体(友善的荒尹沐)] (1000 HP) stays immune to direct HP loss while **transferring 50% of damage taken to Mangmire** (further scaled by Mangmire's current HP ratio, minimum **25%**, capped at **250** per hit; simultaneous transfer hits in the same game tick apply only the single largest resulting transfer toward Mangmire's HP loss).
 
 ### Shadow Level Inheritance {#人偶武装·收集}
 
@@ -356,18 +356,44 @@ Standard mode calculates live inheritance from total [暗影等级] across Mangm
 
 ### Labor & King's Staff Speedup {#_7-项-14-码劳作与国王魔杖加速}
 
-After setting a work spot, body and shadows perform the chosen job within **14 units** of Mangmire (keeping 3s work blinks, safe Bee Box / Sea Weed harvesting, and leaving player-planted flowers intact; incidental pickup within **6 units** during other jobs skips gear, table decor, live critters, and bundles, whereas the explicit Collect command picks up eligible ground gear while skipping irreplaceables, heavies, bundles, traps, backpacks, etc.), storing loot in Mangmire's **9-slot inventory** (right-clicking Mangmire retrieves collected loot first, or un-equips gear when empty). Shadows and body keep only 1 carry slot and do not pick up random ground weapons outside explicit Collect.
+<div class="archive-illustrated">
+
+<MediaCard position="inline" manual
+  src="/videos/shadowmem-pet-work.webm"
+  caption="Friendly Mangmire coordinating her body and shadows on labor within the 14-unit ring"
+  width="320px" :intrinsic-width="640" :intrinsic-height="360"
+/>
+
+<div class="archive-copy">
+
+After setting a work spot, body and shadows perform the chosen job within **14 units** of Mangmire (keeping 3s work blinks; besides regular gathering, Pick also harvests finished Drying Racks and Crock Pots as well as safe Bee Box / Sea Weed harvesting while leaving player-planted flowers intact; incidental pickup within **6 units** during other jobs skips gear, table decor, live critters, and bundles, whereas the explicit Collect command picks up eligible ground gear while skipping irreplaceables, heavies, bundles, traps, backpacks, etc.), storing loot in Mangmire's **9-slot inventory** (right-clicking Mangmire retrieves collected loot first, or un-equips gear when empty; while wearing `Sage's Masque` in Soul Chessmaster form, right-clicking strips other gear first while keeping `Sage's Masque` without arming confirmation; once only `Sage's Masque` remains, the first right-click arms confirmation, and another right-click within **5 seconds** removes it). Shadows and body keep only 1 carry slot and do not pick up random ground weapons outside explicit Collect.
 
 - **King's Staff bonuses**: holding a usable `King's Staff` gives **Mangmire, body, and shadows 1.3× move speed**; holding a **fully corrupted `King's Staff`** raises **work output per action on the 4 destructive jobs (Chop, Mine, Dig, and Hammer) to 1.5×** (action speed unchanged), while switching **Pick and Harvest to a fast short animation and speeding Pick, Harvest, and Collect / incidental pickup animations to 1.5×**.
+
+</div>
+</div>
 
 ### Combat, Head Ghost Fire & Ranged Counterattack {#shadow-pet-combat}
 
 <span id="灵魂掌握" class="dst-anchor"></span><span id="shadow-pet-empower" class="dst-anchor"></span>
 
+<div class="archive-illustrated">
+
+<MediaCard position="inline" manual
+  src="/videos/shadowmem-pet-combat.webm"
+  caption="Friendly Mangmire Head Out combat: body and shadows stacking marks while the head fires homing Ghost Fire"
+  width="320px" :intrinsic-width="640" :intrinsic-height="360"
+/>
+
+<div class="archive-copy">
+
 - **Standby vs. Alert roles**: in Combat (Standby), Mangmire stays peaceful — she does not auto-guard, initiate, or chase attackers when hit, responding only to targets explicitly focused via the wheel; being hit by an enemy from **`> 4` units** away still fires 1 straight high-speed Ghost Fire at the attacker (independent **1.0-second** cooldown, **active even during the 4-second cease-fire**). In Combat (Alert), she acquires targets within **16 units** while following (**14 units** while stationed by dropping the token; targets leaving the 14-unit ring lose lock), defends herself, follow-guards her owner, and proactively clears hostile mobs and Lunar-aligned creatures (ignoring neutrals).
 - **Melee marks & blinks**: body uses Sweep, Dash, and Triple Slash (6s combat blink); shadows periodically blink-ambush on command, each melee hit applying 1 stack of [魂魄刻印] (carries planar damage when the attack deals planar damage).
 - **Head Ghost Fire**: Head Out by itself does not independently search for targets or start Ghost Fire; while Headed Out and Alert or holding a combat target, the head uses Mangmire's current combat target to fire homing Ghost Fire — about **7.0 seconds** for the first shot from zero charge (6s CD + 1s charge), then every **6.0 seconds** (5s CD + 1s charge): **5** base bounces, **10** with [灵魂实体专精] II, plus **+2 overflow bounces per 1 Shadow Level above 12**.
 - **Ranged counterattack**: when Mangmire is hit by an enemy from **`> 4` units** away (independent **1.0-second** CD, active in Standby and during the 4-second cease-fire), she fires a high-speed straight Ghost Fire at the attacker (speed **24.5**, range 30 units; standard base damage follows [Server Settings: Ghost Fire Damage](/en/mechanics/settings#灵魂与刻印), default **10**).
+
+</div>
+</div>
 
 ### Healing, Skill Inheritance & Server Settings {#shadow-pet-care}
 
@@ -441,7 +467,7 @@ Drops `Nightmare Fuel ×1`, `Bone Shards ×1`, `Pure Horror ×1`, and `Morsel ×
 
 ---
 
-## Soul Chessmaster Form (Wearing Sage's Masque) {#sage-tactics}
+## [#魂魄棋手]Soul Chessmaster Form (Wearing Sage's Masque) {#sage-tactics}
 
 <span id="sage-mode" class="dst-anchor"></span>
 

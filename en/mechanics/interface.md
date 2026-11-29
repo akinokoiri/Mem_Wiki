@@ -11,6 +11,10 @@ next:
   link: /en/mechanics/settings
 ---
 
+<script setup>
+import SecondPersonTable from '../../.vitepress/theme/components/SecondPersonTable.vue'
+</script>
+
 # Interface, Keys & Guide {#interface}
 
 <SectionRail :items="[

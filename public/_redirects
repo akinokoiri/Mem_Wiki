@@ -1,0 +1,8 @@
+# The quick start guide moved from a draft-named URL.
+# Shared by Cloudflare Pages and Netlify.
+/mechanics/lite_draft /mechanics/quick-start 301
+/mechanics/lite_draft.html /mechanics/quick-start 301
+/en/mechanics/lite_draft /en/mechanics/quick-start 301
+/en/mechanics/lite_draft.html /en/mechanics/quick-start 301
+
+/mechanics/ghost-map-right-click.png /mechanics/ghost-map-right-click.webp 301

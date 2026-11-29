@@ -1,0 +1,4 @@
+# Vite-generated assets have content hashes; public/ media keeps revalidation.
+# Shared by Cloudflare Pages and Netlify.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

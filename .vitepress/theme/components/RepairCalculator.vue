@@ -1,12 +1,24 @@
 <template>
   <div class="repair-calc">
     <div class="calc-header">
-      <span class="calc-icon">🔮</span>
+      <span class="calc-icon" aria-hidden="true">🔮</span>
       <p class="calc-title">{{ t("芒式修补模拟器") }}</p>
-      <select v-model="mode" class="mode-select" :aria-label="t('修补机制')">
-        <option value="new">{{ t("反转术式") }}</option>
-        <option value="old">{{ t("赌徒修补") }}</option>
-      </select>
+      <div class="mode-segmented" role="group" :aria-label="t('修补机制')">
+        <button
+          type="button"
+          class="mode-pill"
+          :class="{ 'is-active': mode === 'new' }"
+          :aria-pressed="mode === 'new'"
+          @click="mode = 'new'"
+        >{{ t("反转术式") }}</button>
+        <button
+          type="button"
+          class="mode-pill"
+          :class="{ 'is-active': mode === 'old' }"
+          :aria-pressed="mode === 'old'"
+          @click="mode = 'old'"
+        >{{ t("赌徒修补") }}</button>
+      </div>
     </div>
     <div class="calc-body">
       <div class="slider-container">
@@ -207,11 +219,12 @@ const penaltySoul = computed(() => {
 
 .calc-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-bottom: 12px;
   border-bottom: 2px solid var(--mem-border);
-  padding-bottom: 8px;
+  padding-bottom: 10px;
 }
 
 .calc-icon {
@@ -223,20 +236,61 @@ const penaltySoul = computed(() => {
   font-size: 15px !important;
   color: var(--mem-heading) !important;
   font-weight: bold !important;
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 120px;
   border: none !important;
   padding: 0 !important;
 }
 
-.mode-select {
-  background: var(--mem-bg);
-  border: 1px solid var(--mem-border);
-  border-radius: 4px;
-  padding: 2px 6px;
-  font-size: 12px;
-  color: var(--mem-text-1);
-  outline: none;
+.mode-segmented {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--ink-line);
+  border-radius: 999px;
+  background: var(--ink-soft);
+  flex: 1 0 100%;
+}
+
+.mode-pill {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.mode-pill:hover:not(.is-active) {
+  color: var(--ink-text);
+  border-color: var(--ink-line);
+  background: color-mix(in srgb, var(--ink-paper) 70%, transparent);
+}
+
+.mode-pill:focus-visible {
+  outline: 2px solid var(--ink-lunar);
+  outline-offset: 1px;
+}
+
+.mode-pill.is-active {
+  border-color: var(--ink-lunar);
+  background: var(--ink-lunar);
+  color: var(--ink-on-accent);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .repair-calc {
+    padding: 12px;
+  }
 }
 
 .calc-body {

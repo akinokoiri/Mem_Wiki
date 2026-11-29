@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { getScrollOffset } from 'vitepress'
 import { useWikiLocale } from '../../data/locale.js'
 
 const { t } = useWikiLocale()
@@ -10,11 +11,15 @@ const props = defineProps({
 })
 
 const railRef = ref(null)
+const trackRef = ref(null)
 const activeId = ref(props.items[0]?.id || '')
 const activeSub = ref(null) // { id, label } | null
 const progress = ref(0)
 const isStuck = ref(false)
+const canScrollLeft = ref(false)
+const canScrollRight = ref(false)
 let raf = 0
+let outlineObserver = null
 
 const activeIndex = computed(() => {
   const idx = props.items.findIndex(item => item.id === activeId.value)
@@ -39,56 +44,131 @@ const resolveSectionEl = (id) => {
   return el.closest('h2') || el
 }
 
+const updateTrackFade = () => {
+  const track = trackRef.value
+  if (!track || track.offsetParent === null) {
+    canScrollLeft.value = false
+    canScrollRight.value = false
+    return
+  }
+  canScrollLeft.value = track.scrollLeft > 2
+  canScrollRight.value = track.scrollLeft + track.clientWidth < track.scrollWidth - 2
+}
+
+const syncActivePill = () => {
+  const track = trackRef.value
+  if (!track || track.offsetParent === null) {
+    updateTrackFade()
+    return
+  }
+  const pill = track.querySelector('.section-rail-link.is-active')
+  if (pill) {
+    const padLeft = pill.offsetLeft > 8 ? 24 : 8
+    const padRight = 28
+    const pillLeft = pill.offsetLeft
+    const pillRight = pillLeft + pill.offsetWidth
+    if (pillLeft - padLeft < track.scrollLeft) {
+      track.scrollLeft = Math.max(0, pillLeft - padLeft)
+    } else if (pillRight + padRight > track.scrollLeft + track.clientWidth) {
+      track.scrollLeft = pillRight + padRight - track.clientWidth
+    }
+  }
+  updateTrackFade()
+}
+
+const syncFromOutline = (sectionEls) => {
+  if (window.innerWidth < 1280) return false
+  const activeLink = document.querySelector('.VPDocAsideOutline .outline-link.active')
+  const href = activeLink?.getAttribute('href')
+  if (!href || !href.startsWith('#')) return false
+  let hashId = ''
+  try {
+    hashId = decodeURIComponent(href.slice(1))
+  } catch {
+    hashId = href.slice(1)
+  }
+  const targetEl = document.getElementById(hashId)
+  if (!targetEl) return false
+  const targetHeading = targetEl.closest('h2, h3') || targetEl
+
+  let curIdx = -1
+  for (let i = 0; i < sectionEls.length; i++) {
+    const el = sectionEls[i]
+    if (!el) continue
+    if (el === targetHeading || el === targetEl) {
+      curIdx = i
+      break
+    }
+    if (el.compareDocumentPosition(targetHeading) & Node.DOCUMENT_POSITION_FOLLOWING) {
+      curIdx = i
+    }
+  }
+  if (curIdx < 0) return false
+
+  activeId.value = props.items[curIdx]?.id || ''
+  if (targetHeading.tagName === 'H3') {
+    const text = extractHeadingText(targetHeading) || (activeLink.textContent || '').trim()
+    activeSub.value = text ? { id: targetHeading.id || hashId, label: text } : null
+  } else {
+    activeSub.value = null
+  }
+  return true
+}
+
 const updateActive = () => {
   raf = 0
   if (typeof window === 'undefined' || typeof document === 'undefined') return
 
   const isNarrow = window.innerWidth < 960
-  const baseThreshold = isNarrow ? 112 : 140
+  const vpOffset = typeof getScrollOffset === 'function' ? getScrollOffset() : 112
+  const baseThreshold = isNarrow ? 112 : Math.max(vpOffset + 12, 112)
   const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
   const threshold = atBottom ? Math.max(baseThreshold, window.innerHeight * 0.65) : baseThreshold
 
-  let curIdx = 0
   const sectionEls = props.items.map(item => resolveSectionEl(item.id))
-  for (let i = 0; i < sectionEls.length; i++) {
-    const el = sectionEls[i]
-    if (!el) continue
-    if (el.getBoundingClientRect().top <= threshold) curIdx = i
-    else break
-  }
-
-  activeId.value = props.items[curIdx]?.id || ''
-
-  // Track active H3 inside the current H2 section
-  const curEl = sectionEls[curIdx]
-  const nextEl = sectionEls.slice(curIdx + 1).find(Boolean) || null
   const docEl = railRef.value?.closest('.vp-doc') || document.querySelector('.vp-doc')
 
-  let sub = null
-  if (docEl && curEl && curEl.getBoundingClientRect().top <= threshold) {
-    const headings = Array.from(docEl.querySelectorAll('h3[id]')).filter(h => h.querySelector('.header-anchor'))
-    for (const h of headings) {
-      if (h.offsetParent === null) continue
-      const afterCur = Boolean(curEl.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)
-      if (!afterCur) continue
-      if (nextEl) {
-        const beforeNext = Boolean(h.compareDocumentPosition(nextEl) & Node.DOCUMENT_POSITION_FOLLOWING)
-        if (!beforeNext) break
-      }
-      if (h.getBoundingClientRect().top <= threshold) {
-        const text = extractHeadingText(h)
-        if (text) {
-          sub = {
-            id: h.id || h.querySelector('[id]')?.id || '',
-            label: text,
-          }
+  if (!syncFromOutline(sectionEls)) {
+    let curIdx = 0
+    for (let i = 0; i < sectionEls.length; i++) {
+      const el = sectionEls[i]
+      if (!el) continue
+      if (el.getBoundingClientRect().top <= threshold) curIdx = i
+      else break
+    }
+
+    activeId.value = props.items[curIdx]?.id || ''
+
+    // Track active H3 inside the current H2 section
+    const curEl = sectionEls[curIdx]
+    const nextEl = sectionEls.slice(curIdx + 1).find(Boolean) || null
+
+    let sub = null
+    if (docEl && curEl && curEl.getBoundingClientRect().top <= threshold) {
+      const headings = Array.from(docEl.querySelectorAll('h3[id]')).filter(h => h.querySelector('.header-anchor'))
+      for (const h of headings) {
+        if (h.offsetParent === null) continue
+        const afterCur = Boolean(curEl.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)
+        if (!afterCur) continue
+        if (nextEl) {
+          const beforeNext = Boolean(h.compareDocumentPosition(nextEl) & Node.DOCUMENT_POSITION_FOLLOWING)
+          if (!beforeNext) break
         }
-      } else {
-        break
+        if (h.getBoundingClientRect().top <= threshold) {
+          const text = extractHeadingText(h)
+          if (text) {
+            sub = {
+              id: h.id || h.querySelector('[id]')?.id || '',
+              label: text,
+            }
+          }
+        } else {
+          break
+        }
       }
     }
+    activeSub.value = sub
   }
-  activeSub.value = sub
 
   // Reading progress across the article
   if (docEl) {
@@ -115,6 +195,11 @@ const onScroll = () => {
   if (!raf) raf = requestAnimationFrame(updateActive)
 }
 
+const onResize = () => {
+  onScroll()
+  updateTrackFade()
+}
+
 const jumpTo = (id) => {
   if (!id) return
   const el = document.getElementById(id)
@@ -127,24 +212,42 @@ const jumpTo = (id) => {
   })
 }
 
+watch(activeId, () => {
+  nextTick(syncActivePill)
+})
+
 watch(
   () => props.items,
   () => {
     activeId.value = props.items[0]?.id || ''
     activeSub.value = null
-    nextTick(updateActive)
+    nextTick(() => {
+      updateActive()
+      syncActivePill()
+    })
   },
 )
 
 onMounted(() => {
   updateActive()
+  nextTick(() => {
+    syncActivePill()
+    updateTrackFade()
+  })
+  document.fonts?.ready?.then(() => updateTrackFade())
   window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', onScroll, { passive: true })
+  window.addEventListener('resize', onResize, { passive: true })
+  const outlineEl = document.querySelector('.VPDocAsideOutline')
+  if (outlineEl && typeof MutationObserver !== 'undefined') {
+    outlineObserver = new MutationObserver(onScroll)
+    outlineObserver.observe(outlineEl, { attributes: true, subtree: true, attributeFilter: ['class'] })
+  }
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
-  window.removeEventListener('resize', onScroll)
+  window.removeEventListener('resize', onResize)
+  outlineObserver?.disconnect()
   if (raf) cancelAnimationFrame(raf)
 })
 </script>
@@ -191,7 +294,13 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- Narrow screens (<1280px, where VitePress hides the right-hand outline): horizontal jump pills -->
-      <div class="section-rail-track" role="list">
+      <div
+        ref="trackRef"
+        class="section-rail-track"
+        :class="{ 'can-scroll-left': canScrollLeft, 'can-scroll-right': canScrollRight }"
+        role="list"
+        @scroll.passive="updateTrackFade"
+      >
         <a
           v-for="item in items"
           :key="item.id"

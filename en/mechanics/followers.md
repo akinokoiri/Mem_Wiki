@@ -19,7 +19,7 @@ next:
   { id: 'three-systems', label: 'Follower Comparison' }
 ]" />
 
-Followers in the current version fall into three categories: **two boss followers revived from corpses that share grave follower slots** ([友善的芒伊月] and [友善的荒尹沐]), plus **two categories that use no grave slots** — [共生亮茄] plant guardians and understudy creatures wearing [替身面具]. This page summarizes how to obtain them, follower slots, and the shared rules for both boss followers; see each dedicated page for stats, command wheels, and headgear forms.
+Followers fall into three categories: **two boss followers revived from corpses that share grave follower slots** ([友善的芒伊月] and [友善的荒尹沐]), plus **two categories that use no grave slots** — [共生亮茄] plant guardians and understudy creatures wearing [替身面具]. This page summarizes how to obtain them, follower slots, and the shared rules for both boss followers; see each dedicated page for stats, command wheels, and headgear forms.
 
 <nav class="creature-directory" aria-label="Follower and ally archive">
 
@@ -64,13 +64,13 @@ $$\text{Grave Build Cap} = 2 + \max(0,\ \text{Online Mangem Players} - 1) \times
 
 - **Starting HP & inheritance**: starting Health scales with the source [芒芒的尸体]'s freshness; embalming via [尸体防腐核心] and [易燃易爆] upgrades persist cleanly when hibernating back into a corpse.
 - **Hibernation vs. death**: issuing Hibernate on the wheel or **haunting the token as a ghost** safely reverts the follower into a [芒芒的尸体] whose freshness matches remaining Health percentage at hibernation, and refunds [被囚禁的虚影] or [无主的先驱] plus standard gear, Mangmire's frozen weapon, and Mangelune's stored Celestial Jewels (hibernating Friendly Mangelune during timed melee destroys her equipped Glass Cutter or Brightshade Sword before dropping the rest, and worn Smuggled temporary armor dissolves when dropped). Dying at zero HP in combat drops basic loot plus recoverable carried equipment and inventory (including Mangelune's stored Celestial Jewels and Mangmire's frozen weapon, while worn Smuggled temporary armor dissolves when dropped), **does not refund the gestalt or herald**, and destroys the token.
-- **Safe revival**: reviving either friendly follower causes no knockback, no screen shake, no extinguishing nearby fires, and no Miasma.<!-- TODO: 先驱/光辉意志动画待补 -->
+- **Safe revival**: reviving either friendly follower causes no knockback, no screen shake, no extinguishing nearby fires, and no Miasma.
 
 ## Shared Commands & Protection Rules for Both Boss Followers {#common-command}
 
 <div class="section-lead">
 
-[光辉意志] and [先驱意志] now share unified targeting, owner-guard, stationing, and refusal logic; after learning [本源协调], followers no longer fight each other or harm allies with normal/melee attacks and Downgrade ripples (see the laser friendly-fire rule below).
+[光辉意志] and [先驱意志] share unified targeting, owner-guard, stationing, and refusal logic; after learning [本源协调], followers no longer fight each other or harm allies with normal/melee attacks and Downgrade ripples (see the laser friendly-fire rule below).
 
 </div>
 

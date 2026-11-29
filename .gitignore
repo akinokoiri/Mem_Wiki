@@ -38,6 +38,7 @@ dist-ssr
 /docs
 
 # Temporary workspace & drafts
+/.playwright-mcp/
 scratch/
 output/
 

@@ -1,12 +1,16 @@
 // The server renders a sized video without src. Activate it only when visible,
-// and distinguish our own pauses from a reader using the native controls.
+// respect prefers-reduced-motion, and distinguish our own pauses from a reader
+// using controls or a click toggle.
 export function observeVideo(video, src, {
   Observer = globalThis.IntersectionObserver,
   page = globalThis.document,
+  reducedMotion = typeof globalThis.matchMedia === 'function'
+    ? globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches
+    : false,
 } = {}) {
   let visible = false
   let activated = false
-  let manuallyPaused = false
+  let manuallyPaused = Boolean(reducedMotion)
   let pendingPauses = 0
   let disposed = false
 
@@ -23,7 +27,7 @@ export function observeVideo(video, src, {
       return
     }
     if (!activated) {
-      video.src = src
+      if (!video.src) video.src = src
       activated = true
     }
     if (!manuallyPaused && video.paused) {

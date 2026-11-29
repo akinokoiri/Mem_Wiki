@@ -243,6 +243,135 @@
   }
 }
 
+/* ---------- 4. Interactive Near-Death Clue Shimmer & Slot Ring ---------- */
+@keyframes sp-idle-gleam {
+  0%,
+  58% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -150% 0;
+  }
+}
+
+@keyframes sp-slot-ring-lock {
+  0% {
+    opacity: 0;
+    transform: scale(1.22);
+    box-shadow: 0 0 0 1.5px var(--sp-shimmer-band), 0 0 12px var(--sp-voice-glow);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 1.5px var(--sp-voice), 0 0 10px var(--sp-voice-glow);
+  }
+  78% {
+    opacity: 0.92;
+    transform: scale(1);
+    box-shadow: 0 0 0 1px var(--sp-shimmer-edge), 0 0 6px var(--sp-voice-glow);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+    box-shadow: 0 0 0 1px transparent;
+  }
+}
+
+.sp-yue-trigger {
+  position: relative;
+  display: inline;
+  padding: 0 2px;
+  margin: 0 -1px;
+  border-radius: 3px;
+  border-bottom: 1px dashed var(--sp-shimmer-edge);
+  color: color-mix(in srgb, var(--ink-text) 62%, var(--sp-voice) 38%);
+  text-shadow: 0 0 10px var(--sp-voice-glow);
+  background-image: linear-gradient(
+    115deg,
+    transparent 24%,
+    var(--sp-shimmer-band) 50%,
+    transparent 76%
+  );
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  background-position: 150% 0;
+  animation: sp-idle-gleam 5.2s ease-in-out infinite;
+  cursor: pointer;
+  transition: color 180ms ease, border-bottom-color 180ms ease;
+}
+
+.sp-yue-trigger:hover,
+.sp-yue-trigger:focus-visible,
+.sp-yue-trigger.is-activated {
+  color: var(--sp-voice);
+  border-bottom-color: var(--sp-voice);
+}
+
+.sp-yue-trigger:focus-visible,
+.sp-yue-heimu:focus-visible {
+  outline: 1.5px solid var(--sp-shimmer-edge);
+  outline-offset: 2px;
+}
+
+.sp-yue-heimu-row {
+  margin: 10px 0 4px;
+}
+
+.heimu.sp-yue-heimu {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.heimu.sp-yue-heimu:not(:hover):not(.is-revealed),
+.heimu.sp-yue-heimu:not(:hover):not(.is-revealed) * {
+  color: transparent;
+}
+
+.heimu.sp-yue-heimu.is-revealed,
+.heimu.sp-yue-heimu.is-revealed:hover {
+  background-color: var(--sp-veil-bg);
+  color: var(--ink-text);
+  box-shadow: inset 0 0 0 1px var(--sp-shimmer-edge);
+}
+
+.sp-yue-target {
+  position: relative;
+  display: inline-block;
+  border-radius: 3px;
+  padding: 0 3px;
+  margin: 0 -1px;
+  transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.sp-yue-target.is-ringed {
+  background-color: color-mix(in srgb, var(--sp-veil-bg) 55%, transparent);
+  box-shadow: inset 0 0 0 1px var(--sp-shimmer-edge);
+}
+
+.sp-yue-target.is-ringing {
+  background-image: linear-gradient(
+    115deg,
+    transparent 20%,
+    var(--sp-shimmer-band) 50%,
+    transparent 80%
+  );
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  animation: sp-warm-sweep 1.75s ease-in-out 1;
+}
+
+.sp-yue-target.is-ringing::after {
+  content: '';
+  position: absolute;
+  inset: -2px -3px;
+  border-radius: 5px;
+  pointer-events: none;
+  animation: sp-slot-ring-lock 1.75s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sp-voice-slot,
   .sp-table-banner-voice {
@@ -250,7 +379,10 @@
   }
   .sp-shimmer-target,
   .sp-shimmer-inline,
-  .sp-aside-revealed {
+  .sp-aside-revealed,
+  .sp-yue-trigger,
+  .sp-yue-target.is-ringing,
+  .sp-yue-target.is-ringing::after {
     animation: none;
   }
 }

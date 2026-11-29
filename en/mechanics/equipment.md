@@ -11,6 +11,11 @@ next:
   link: /en/mechanics/items
 ---
 
+<script setup>
+import ChainsawBuilder from '../../.vitepress/theme/components/ChainsawBuilder.vue'
+import ItemSummary from '../../.vitepress/theme/components/ItemSummary.vue'
+</script>
+
 <span id="_3-装备" class="dst-anchor"></span>
 
 # Equipment {#核心装备}
@@ -41,7 +46,7 @@ Seal Collars use a dedicated equipment slot exclusive to Mangem without occupyin
 <span id="物品栏与装备继承" class="dst-anchor"></span>
 
 - **Dedicated slot**: shown only for Mangem and accepts [封印项圈] exclusively; other characters hold collars as ordinary items and cannot equip them.
-- **Inventory size**: Mangem's base inventory is adjusted to **14 slots** (any item left in slot 15 of an older save drops safely at your feet on load).
+- **Inventory size**: Mangem's base inventory has **14 slots** (any item left in slot 15 of an older save drops safely at your feet on load).
 - **Independent coexistence with headgear**: Enlightened Crown, Bone Helm, Miner Hat, Gardeneer Hat, goggles, and other hats equip directly in the native head slot with independent armor, lighting, and night vision without interfering with Seal Collars (legacy hats stored inside old collar containers are extracted automatically on load or equip).
 - **Beast Form equipment whitelist**: the dedicated collar slot stays available in [兽化], while the native head slot continues to follow [Beast Form equipment rules](/en/mechanics/core#beast-equipment).
 - **Nine-slot equipment bar compatibility**: bridged for the nine-slot equipment bar mod (`workshop-3776018992`, verified on `v0.8.86`), covering Beast Form unequipping on extended slots, [暗影观察者] immunity, full-jewel Enlightened Crown checks, and Head Out equipment handoff.
@@ -50,7 +55,7 @@ Seal Collars use a dedicated equipment slot exclusive to Mangem without occupyin
 
 <div class="section-lead">
 
-[封印项圈] comes in three tiers across four models (Lv.I → Lv.II → [封印项圈-凝神] / [恐惧具象·封印项圈]). All models have **no durability**, never break, provide no armor / planar defense / faction reduction, and **cannot be repaired with [芒式修补]** (unlike the legacy version, collar defense and durability have been removed).
+[封印项圈] comes in three tiers across four models (Lv.I → Lv.II → [封印项圈-凝神] / [恐惧具象·封印项圈]). All models have **no durability**, never break, provide no armor / planar defense / faction reduction, and **cannot be repaired with [芒式修补]** (unlike the old version, collars provide no defense or durability).
 
 </div>
 
@@ -129,7 +134,7 @@ Crafted at [狐狸的凶宅], [电锯惊魂] combines fast chopping, meat and co
 
 - **Standard use**: hand equipment with **2.5×** chopping efficiency (same as Moon Glass Axe). Repairing with `Nightmare Fuel` restores **44** base durability per fuel (**66** after upgrading with `Shadow Atrium`).
 - **Corpse & meat dismantling**: while equipped or held on the cursor, dismantles [芒芒的尸体] (costs 10 durability; yields 1 [芒头], 2 [芒手], 1 [芒身], 2 [芒腿]), breaks down body parts (Head, Torso, Hand, Leg; costs 1 durability for a `Morsel`), or splits Meat / Raw Fish, Cooked Meat / Fish Steak, or Jerky / Fishy Jerky into **2** matching Morsels / Fish Morsels (raw / cooked / dried cost **3 / 1 / 2** durability respectively). Dismantling `Monster Meat`, `Cooked Monster Meat`, or `Monster Jerky` produces matching Monster Morsels only if a compatible mod such as `Uncompromising Mode` is enabled (without one, Dismantle still appears, spends saw durability, and consumes the meat for no output).
-- **Shadow Level Sanity exemption**: upgraded Dreadsaws carry [暗影等级] (up to level 6). Other characters suffer **−3 Sanity/min** per Shadow Level while holding it (up to −18/min); **Mangem is completely exempt from this Sanity drain**.
+- **Shadow Level & Sanity exemption**: base Dreadsaw already carries **Level 1** [暗影等级], stacking up to **Level 7** with all three upgrades (even an un-upgraded Dreadsaw can be given to [友善的荒尹沐] for Shadow Level inheritance while durability is **`> 0`**; a depleted `0%` Dreadsaw is skipped by inheritance). As a shadow item, its base Sanity drain is **−3 Sanity/min** per Shadow Level (−3/min base, up to −21/min maxed; other characters remain subject to vanilla shadow-item Sanity exemptions or reductions such as Maxwell or Wanda), while **Mangem herself is completely exempt from this Sanity drain**.
 
 ### Three Permanent Upgrades {#电锯升级}
 
