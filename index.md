@@ -17,7 +17,7 @@ import HomeStage from './.vitepress/theme/components/HomeStage.vue'
 <section class="mem-duel" aria-labelledby="mem-duel-title">
   <header class="mem-duel-head">
     <h2 id="mem-duel-title">你的尸体，可能成为下一个 Boss</h2>
-    <p>芒伊木死亡或灵魂出窍都会留下尸体。被月亮或暗影力量寄生时，尸体就会化作专属 Boss；击败她们拿到的掉落物，既能把尸体唤醒为友善随从，也能衍生出其他帮手。</p>
+    <p>芒伊木死亡或灵魂出窍都会留下尸体。一旦被月亮或暗影力量寄生，尸体就会化作专属 Boss；击败她们拿到的战利品，既能把尸体唤醒为友善随从，也能用来培育守卫或招募其他帮手。</p>
   </header>
   <div class="mem-duel-grid">
     <article class="mem-duel-side is-lunar">
@@ -27,8 +27,8 @@ import HomeStage from './.vitepress/theme/components/HomeStage.vue'
       </picture>
       <div class="mem-duel-text">
         <h3><a href="/mechanics/yue">芒伊月</a></h3>
-        <p>被虚影附身的月亮 Boss。机动凌厉、辅以激光打击，任何失误都会招致重创。</p>
-        <p class="mem-duel-follow">地表掉落的「被囚禁的虚影」能复活<a href="/mechanics/yue-pet">友善芒伊月</a>，也能寄生植物，养出照料农田的<a href="/mechanics/symbionts#共生亮茄">共生亮茄</a>。</p>
+        <p>被虚影附身的月亮 Boss。身法迅捷，配合多变的激光轰击，稍有失误就会遭到重创。</p>
+        <p class="mem-duel-follow">地表掉落的「被囚禁的虚影」能复活<a href="/mechanics/yue-pet">友善芒伊月</a>，也能植入植物，种出照料农田的<a href="/mechanics/symbionts#共生亮茄">共生亮茄</a>。</p>
       </div>
     </article>
     <article class="mem-duel-side is-shadow">
@@ -38,8 +38,8 @@ import HomeStage from './.vitepress/theme/components/HomeStage.vue'
       </picture>
       <div class="mem-duel-text">
         <h3><a href="/mechanics/shadowmem">荒尹沐</a></h3>
-        <p>被面具寄生的暗影 Boss。借影子与弹幕周旋自保，在拉扯中将玩家逐步耗尽。</p>
-        <p class="mem-duel-follow">洞穴掉落的「无主的先驱」能复活<a href="/mechanics/shadowmem-pet">友善荒尹沐</a>，也能把原版面具改造成<a href="/mechanics/symbionts#替身面具">替身面具</a>，让生物戴上作战。</p>
+        <p>被面具寄生的暗影 Boss。借影子与弹幕拉扯周旋，在消耗战中一步步拖垮对手。</p>
+        <p class="mem-duel-follow">洞穴掉落的「无主的先驱」能复活<a href="/mechanics/shadowmem-pet">友善荒尹沐</a>，也能把原版面具改造成<a href="/mechanics/symbionts#替身面具">替身面具</a>，让其他生物戴上助战。</p>
       </div>
     </article>
   </div>

@@ -1,6 +1,7 @@
 // Second Person meta guidance data & real in-game lines (synced with mem_plus main/strings.lua & strings_en.lua, 2026-11-22).
-// Tone rules (Mem-Lore 设定/第二人与终局Boss.md, updated 2026-11-22):
-// - Relaxed "previous Mangem" voice: natural player phrasing and light deadpan humor, never pushy or melodramatic.
+// Tone rules (Mem-Lore 设定/第二人与终局Boss.md, updated 2026-11-30):
+// - Relaxed "previous Mangem" voice on the player's side: natural player phrasing and light deadpan humor, never pushy or melodramatic.
+// - Zero first-person pronouns ("我" / "I" / "me" / "my") and no weak subjective hedges ("感觉" / "认为" / "I think" / "I feel").
 // - Never lies about mechanics; selectively omits costs and never defends itself when caught.
 // - Display font: ZCOOL QingKe HuangYou (--ink-display), borderless, fade-in/out + warm-white shimmer only.
 
@@ -9,18 +10,18 @@ export const SECOND_PERSON_META = {
   cues: {
     settings: {
       storageKey: 'cue_settings',
-      zh: '留着开就好，不占地方。',
-      en: 'Best to leave it on. It stays out of the way.',
+      zh: '并非那个唠唠叨叨的旁白，你不需要一直反着来。',
+      en: 'Not one of those chatty narrators -- no need to do the opposite every time.',
     },
     detach: {
       storageKey: 'cue_detach',
-      zh: '比起真死，自己出窍省事得多，复活也没负面减益的。',
-      en: 'Detaching yourself is far less trouble than dying for real, with no revival debuffs either.',
+      zh: '死前可以试试“紧急脱离”，总比被打得鼻青脸肿、还得满地捡东西强。',
+      en: 'Try an "emergency eject" before going down -- beats getting roughed up and picking all your stuff off the ground.',
     },
     yue: {
       storageKey: 'cue_yue',
-      zh: '要是赶上裂隙开着，那就不算“常规情况”了。天上那些“大人物”指不定在琢磨什么，再活过来一次的芒伊月，搞不好会被拿去当什么载体。',
-      en: 'Once the rifts are open, "usual" goes out the window. Who knows what those "big shots" up there are scheming -- let a Mangelune come back a second time, and she might end up as a vessel for something.',
+      zh: '前提是裂隙没开。要是顶着裂隙还帮它活过来……天上那帮“大人物”正盯着呢，它们肯定会做点什么的。',
+      en: 'Assuming the rifts are closed. Help it pull through while the rifts are open, though... Those "big shots" up there are watching, and they will definitely try something.',
     },
   },
   table: {
@@ -34,20 +35,20 @@ export const SECOND_PERSON_META = {
       en: 'Contains full dialogue spoilers',
     },
     voiceConcealed: {
-      zh: '这些本来就是给你看的，剩下的剧透先替你收起来了。',
-      en: 'These were meant for you. I put the rest of the spoilers aside.',
+      zh: '看一遍也记不住的，还是把精力放在更重要的地方更好。',
+      en: "You won't remember all this in one read anyway. Better save your energy for what actually matters.",
     },
     voiceRevealed: {
-      zh: '想看就看吧。',
-      en: 'Look if you like.',
+      zh: '买药也没几个人会盯着不良反应看的吧。',
+      en: 'Nobody actually reads the side effects on the label anyway, right?',
     },
     revealAll: {
-      zh: '显示被收起的细节',
-      en: 'Show what was put aside',
+      zh: '展开全部「未明说」',
+      en: 'Reveal all unsaid notes',
     },
     revealCellHint: {
-      zh: '已收起，点击查看',
-      en: 'Put aside — click to reveal',
+      zh: '点击查看',
+      en: 'Click to reveal',
     },
     replay: {
       zh: '重演第二人提示',

@@ -23,16 +23,16 @@ This guide is for players who already know vanilla Don't Starve Together and are
 
 ## How Does She Differ from Vanilla Characters? {#playstyle}
 
-**[兽化] offers high mobility and barehanded combat.** Shifting grants faster movement, innate damage reduction, terrain leaps, raw-meat eating, and rapid barehanded combos, while learning [野兽体质] adds barehanded chopping and mining; the trade-offs are faster Hunger drain, no held tools or torches, no regular armor defense, and Hunger/Sanity costs when shifting in or out.
+**[兽化] excels at high mobility and barehanded combat.** Shifting grants faster movement, innate damage reduction, terrain leaps, raw-meat eating, and rapid barehanded combos, while learning [野兽体质] adds barehanded chopping and mining; the trade-offs are faster Hunger drain, no held tools or torches, no ordinary defense from worn armor, and Hunger/Sanity costs when shifting in or out.
 
-**[灵魂出窍] lets you scout as a ghost and teleport across the map.** Voluntarily detaching turns you into a fast ghost without dropping gear (and cancels the vanilla "everyone dead world reset" timer while active), letting you right-click your [芒芒的尸体] or [狐狸的凶宅] on the map to teleport; the catch is a temporary max-Soul cut, and leaving a fresh corpse in the wild can trigger planar parasitism.
+**[灵魂出窍] lets you scout as a ghost and teleport across the map.** Voluntarily detaching turns you into a fast ghost without dropping gear (and cancels the vanilla "everyone dead world reset" timer while active), letting you right-click your [芒芒的尸体] or [狐狸的凶宅] on the map to teleport; the catch is a temporary max-Soul cut, and a corpse left in the wild can mutate into a boss if touched by lunar or shadow forces.
 
-**Exclusive structures, Dreadsaw dishes, and multi-path boss drops.** Haunting an ordinary Tent as a ghost converts it into [狐狸的凶宅], unlocking [电锯惊魂] (chopping, splitting large meat into morsels, and butchering corpses for **5** signature dishes) and upgraded collars; both exclusive bosses have zero planar entity resistance before world rifts open, and their core drops can revive [友善随从], grow [共生亮茄], craft [替身面具], or permanently upgrade the Dreadsaw.
+**Exclusive structures, Dreadsaw dishes, and versatile boss drops.** Haunting an ordinary Tent as a ghost converts it into [狐狸的凶宅], unlocking [电锯惊魂] (chopping, splitting large meat into morsels, and butchering corpses for **5** signature dishes) and upgraded collars; neither exclusive boss has planar entity resistance before world rifts open, so you can fight them without late-game gear, and their core drops revive [友善随从], grow [共生亮茄], craft [替身面具], or permanently upgrade the Dreadsaw.
 
-**Built-in Second Person guidance, a persistent keybar, and an ink status bar.** The bar above the top-left of your inventory updates skill keybinds for your current form, the ink status bar tracks buffs and cooldowns, and key mechanics display short hints (echoed to chat for review); customize keys, wheel tooltips, and audiovisuals locally anytime under `ESC → Options → Mangem Mod Settings` (see [Interface, Keys & Guide](/en/mechanics/interface)).
+**Built-in Second Person guidance, a persistent keybar, and an ink status bar.** The bar above the top-left of your inventory updates skill keybinds for your current form, the ink status bar tracks buffs and cooldowns, and key mechanics trigger short pop-up hints (echoed to chat for review); customize keys, wheel tooltips, and audiovisuals anytime under `ESC → Options → Mangem Mod Settings` (see [Interface, Keys & Guide](/en/mechanics/interface)).
 
 ::: tip Recommended settings for your first run
-When creating a world, consider the **Normal** preset: it enables the snappier Modern Beast combat cadence by default, disables low-Sanity [嘲讽], softens form-shift and death rift costs, and keeps [技能局内觉醒] and [潜伏恐惧]. For a relaxed learning run, **Casual** also turns off awakening and Lurking Terror while boosting character and follower sustain.
+When creating a world, consider the **Normal** preset: it enables the snappier Modern Beast combat cadence by default, disables low-Sanity [嘲讽], lowers form-shift costs and death penalties, and keeps [技能局内觉醒] and [潜伏恐惧]. For a relaxed learning run, **Casual** also turns off awakening and Lurking Terror while boosting character and follower sustain.
 
 "Normal" and "Default" are separate presets; see [Server Settings: Difficulty Presets](/en/mechanics/settings#难度预设) for the full comparison.
 :::
@@ -45,7 +45,7 @@ Mangem has a dedicated Collar slot so wearing a [封印项圈] never conflicts w
 
 </div>
 
-Default base caps are **75 Health, 150 Hunger, 200 Sanity, and 150 Soul** (**100 Health and 300 Soul** on Normal), paired with a **14-slot** inventory (vanilla characters have 15) and a dedicated [封印项圈] slot starting with a Lv.I collar. Wearing a collar suppresses [怨灵]; removing it deducts current Health and enters low-Sanity, high-damage, high-vulnerability [怨灵], so keeping the collar equipped lets you get comfortable switching between human form and [兽化] first.
+Default base caps are **75 Health, 150 Hunger, 200 Sanity, and 150 Soul** (**100 Health and 300 Soul** on Normal), paired with a **14-slot** inventory (vanilla characters have 15) and a dedicated [封印项圈] slot starting with a Lv.I collar. Wearing a collar suppresses [怨灵]; removing it deducts part of your current Health and enters [怨灵] (where lower Sanity raises both damage dealt and damage taken), so keeping the collar on lets you get comfortable switching between human form and [兽化] first.
 
 ### Beast Form Controls & Limits {#先试一次兽化}
 
@@ -55,24 +55,24 @@ Default base caps are **75 Health, 150 Hunger, 200 Sanity, and 150 Soul** (**100
 
 <div class="archive-copy">
 
-Press <kbd>V</kbd> to toggle [兽化], then press <kbd>R</kbd> to [跳跃] across terrain or reposition. Under the default "On (Adaptive)" habit, **standing still and pressing <kbd>R</kbd> leaps toward the cursor (guarded by "Strict" Safe Jump against ocean or void), whereas pressing <kbd>R</kbd> while moving performs a blind facing-direction leap with no landing check**—be mindful near coastlines or abyss edges (you can change jump habits or bind a dedicated cursor-jump key in local settings).
+Press <kbd>V</kbd> to toggle [兽化], then press <kbd>R</kbd> to [跳跃] across terrain or reposition. Under default "On (Adaptive)" controls, **standing still and pressing <kbd>R</kbd> leaps toward the cursor while automatically preventing accidental leaps into ocean or void, whereas pressing <kbd>R</kbd> while moving leaps straight forward in your facing direction with no landing check**—be mindful near coastlines or abyss edges (you can switch jump controls or bind a dedicated cursor-jump key in mod settings).
 
 Human form has a **0.5** attack multiplier, whereas [兽化] has a **1.0** multiplier and barehanded combos. The Normal preset defaults to the faster "Modern" Beast combat mode; Default uses "Classic" mode, which the host can switch in [Server Settings](/en/mechanics/settings#stats-and-beast).
 
 **[兽化] cannot use hand equipment, and worn armor provides no ordinary protection.** Even with **65%** base damage reduction (higher on Normal), a low Health pool cannot tank repeated heavy hits.
 
-Entering [兽化] costs [饱食度] and leaving costs [理智值]. Grouping scouting, gathering, or fighting into one [兽化] stretch reduces back-and-forth switching costs.
+Entering [兽化] costs Hunger and leaving costs Sanity. Grouping scouting, gathering, or fighting into one [兽化] stretch reduces back-and-forth switching costs.
 
 </div>
 </div>
 
 ### Food: Raw Meat, Prowling & Stashing {#食物-让打猎接上补给}
 
-Natural Hunger drain in [兽化] is **2×** default (**1.5×** on Normal). [兽化] can eat raw meat directly; pressing <kbd>X</kbd> toggles [捕猎姿态], letting you catch Rabbits and pounce birds barehanded with zero skill prerequisites (learning [隐藏本能] raises catch odds, avoids spooking critters, and at tier two auto-attempts catches when landing safely from a Prowl leap).
+Natural Hunger drain in [兽化] is **2×** normal (**1.5×** on Normal). [兽化] can eat raw meat directly; pressing <kbd>X</kbd> toggles [捕猎姿态], letting you catch Rabbits and pounce birds barehanded with zero skill prerequisites (learning [隐藏本能] raises catch odds, avoids spooking critters, and at tier two auto-attempts catches when landing safely from a Prowl leap).
 
-[兽化] ignores direct stat penalties on ordinary food, though eating negative-stat foods or mushrooms can still trigger brief [食物中毒] (stat drain, slowing, and visual filters).
+Eating ordinary food in [兽化] skips direct Health or Sanity losses, though eating negative-stat foods or mushrooms can still trigger brief [食物中毒] (stat drain, slowing, and a tinted screen).
 
-Hold spare food on the cursor and **right-click the ground** to [藏食物] in a [坑洞] with Salt Box-grade preservation (other Mangems can retrieve it directly; other characters must dig it up with a Shovel at a **25%** chance to destroy the contents). Holes last **1 day** by default, or **2 days** with [野兽体质], then eject their contents; shifting back to human form around camp or when food is scarce restores normal Hunger drain.
+Hold spare food on the cursor and **right-click the ground** to [藏食物] in a [坑洞] with Salt Box-grade preservation (other Mangems can retrieve it directly; other characters must dig it up with a Shovel at a **25%** chance to ruin the food inside). Holes last **1 day** by default, or **2 days** with [野兽体质], then pop the food back onto the ground; shifting back to human form around camp or when food is scarce restores normal Hunger drain.
 
 ### Light: Dedicated Collar Slot & Night Protection {#照明-夜晚扎营和试胆大会}
 
@@ -82,18 +82,18 @@ Hold spare food on the cursor and **right-click the ground** to [藏食物] in a
 
 <div class="archive-copy">
 
-**[兽化] cannot hold a Torch or Lantern.** On the first few nights, prep campfires to cook meat, craft tools, and prototype recipes for [理智值]; once you craft a **Miner Hat or Moggles, equip it directly in the head slot alongside your collar** for night or Cave [兽化] lighting (headgear still follows the [Beast headgear whitelist](/en/mechanics/core#beast-equipment)).
+**[兽化] cannot hold a Torch or Lantern.** On the first few nights, prep campfires to cook meat, craft tools, and prototype recipes for Sanity; once you craft a **Miner Hat or Moggles, equip it directly in the head slot alongside your collar** for night or Cave [兽化] lighting (headgear still follows the [Beast headgear whitelist](/en/mechanics/core#beast-equipment)).
 
-In the skill tree, [融魂术] → [彼世的光芒] adds dark protection: once active, it **blocks 1 Charlie attack every 40 seconds** and grants glowing [闪萤] so your [鬼火] and marks emit light (with [技能局内觉醒] enabled, bank **10 courage** first by stepping back into light after Charlie's warning; Casual activates it immediately—see [Skill Tree](/en/mechanics/skilltree), and combine [四象离魂] <kbd>G</kbd> for mobile light).
+In the skill tree, [融魂术] → [彼世的光芒] adds dark protection: once active, it **blocks 1 Charlie attack every 40 seconds** and grants glowing [闪萤] so your [鬼火] and marks emit light (with [技能局内觉醒] enabled, step back into light after hearing Charlie's night warning until you bank **10 courage** to activate it; Casual activates it immediately—see [Skill Tree](/en/mechanics/skilltree). Combine [四象离魂] <kbd>G</kbd> later for mobile light).
 
 </div>
 </div>
 
 ### Sanity & Recovery: Soul-to-Health Conversion {#理智和受伤-规划好每一步}
 
-Alongside picking flowers, prototyping recipes, and sleeping, killing shadow creatures restores [理智值] ([幽灵体质] increases Sanity gained from terror-type shadows). Low Sanity can spawn the **850-Health** exclusive shadow [潜伏恐惧], which will still attack if approached even before you cross into lunacy/insanity. The **Default** preset also periodically triggers [嘲讽] below **50%** normal Sanity to draw nearby aggro (**Normal** disables Taunt), and Pigs treat [兽化] as a monster until you learn [隐藏本能].
+Alongside picking flowers, prototyping recipes, and sleeping, killing shadow creatures restores Sanity ([幽灵体质] increases Sanity gained from terror-type shadows). Low Sanity can spawn the **850-Health** exclusive shadow [潜伏恐惧], which will still attack if approached even before you cross into insanity. The **Default** preset also periodically triggers [嘲讽] below **50%** Sanity to draw nearby aggro (**Normal** disables Taunt), and Pigs treat [兽化] as a monster until you learn [隐藏本能].
 
-Health recovery centers on [灵魂值]: [顷刻炼化] restores Soul on barehanded hits against souled foes, and [融魂术] restores Soul when killing souled targets above **150** max Health; out of combat and free of [灵魂震荡], Soul converts automatically into Health. Eating healing food at full Health sends a share of overflow into the [灵魂池], repairing death-induced [灵魂裂痕] **1:1** first before converting the remainder into Soul.
+Health recovery centers on [灵魂值]: [顷刻炼化] restores Soul on barehanded hits against souled foes, and [融魂术] restores Soul when killing souled targets above **150** max Health; out of combat and free of [灵魂震荡], Soul converts automatically into Health. Eating healing food at full Health stores a share of overflow in the [灵魂池], repairing death-induced [灵魂裂痕] **1:1** first before converting the remainder into Soul.
 
 ### Common Starter Skill Directions {#基础加点-先考虑这几个方向}
 
@@ -103,7 +103,7 @@ Health recovery centers on [灵魂值]: [顷刻炼化] restores Soul on barehand
 | :--- | :--- | :--- |
 | [顷刻炼化] | Restores Soul on barehanded hits against souled foes, sustaining [兽化] combat | No effect on soulless targets such as Clockworks |
 | [休养死息] | Raises two-way conversion efficiency between Health and Soul | Speeds up both out-of-combat healing and overflow Soul gain |
-| [逐渐麻木] | Softens continuous Sanity changes from monster auras, dusk, and night | Also weakens positive Sanity auras (instant food Sanity is unaffected); raises [怨灵] multipliers |
+| [逐渐麻木] | Softens continuous Sanity changes from monster auras, dusk, and night | Also weakens positive Sanity auras (instant food Sanity is unaffected); raises both damage dealt and damage taken in [怨灵] |
 | [精准度“优化”] | Speeds up [兽化] harvesting, raises barehanded damage, and unlocks [野兽体质] | Slows crafting speed; tier three saves a swing per ordinary Spider on default stats |
 | [野兽体质] | Unlocks barehanded chopping/mining in [兽化], shorter [跳跃] hang-time, and two-day stash holes | Barehanded chopping/mining runs at **40%** base efficiency—slower than tools, but hand-slot free |
 
@@ -130,22 +130,22 @@ None of these nodes require awakening challenges. After converting [狐狸的凶
 When scouting Lunar Island, swamps, or Cave Ruins branches, you can detach as a ghost:
 
 1. In a **safe, out-of-combat spot**, press <kbd>C</kbd> twice to confirm [灵魂出窍]: your items stay equipped, ghost speed doubles (**2×**), and you reveal map fog directly.
-2. When done, open the map and **right-click a valid [芒芒的尸体] (or an established [狐狸的凶宅] or [芒芒的坟墓]) and confirm to teleport there**.
+2. When done, open the map and **right-click your [芒芒的尸体] (or an established [狐狸的凶宅] or [芒芒的坟墓]) on the map and confirm to teleport straight there**.
 3. **Haunt your [芒芒的尸体] to revive**.
 
-Voluntary detachment adds no [灵魂震荡], though like normal death it adds [灵魂裂痕] that temporarily lowers max Soul (capped at **75%** from death sources and mended gradually via [灵魂池]; activating [魂墙(技能)] grants immunity to death rifts).
+Voluntary detachment adds no [灵魂震荡], though like normal death it adds [灵魂裂痕] that temporarily lowers max Soul (up to **75%** cumulative from deaths, mended gradually via [灵魂池]; activating [魂墙(技能)] prevents death-caused rifts).
 
 </div>
 </div>
 
-::: warning Watch ambient planar energy where you leave a corpse
-A newly created [芒芒的尸体] in high-affinity areas—such as the Ruins, Lunar Island, or during a Full or New Moon—can trigger [位面寄生] and transform into a boss. Detach on ordinary ground away from planar hotspots; see [parasitism factors](/en/mechanics/enemies#寄生概率因素).
+::: warning Avoid leaving corpses where lunar or shadow energy is active
+Leaving a new [芒芒的尸体] in the Ruins, on Lunar Island, or on a Full or New Moon night can trigger [位面寄生] and turn it directly into a boss. Detach on safe, ordinary ground when scouting; see [parasitism factors](/en/mechanics/enemies#寄生概率因素).
 :::
 
 <details class="archive-disclosure">
 <summary>Reviving and escaping after an accidental death</summary>
 
-Haunting your corpse directly after an accidental death applies [灵魂震荡], temporarily lowering stat caps, speed, and combat/work output; if your corpse is surrounded, you can right-click [狐狸的凶宅] or a [芒芒的坟墓] on the map to teleport home first.
+Haunting your corpse directly after an accidental death applies [灵魂震荡], temporarily lowering stat caps, movement speed, and attack/work efficiency; if your corpse is surrounded, you can right-click [狐狸的凶宅] or a [芒芒的坟墓] on the map to teleport home first.
 
 If [死亡回归] is off cooldown, press <kbd>X</kbd> as a ghost and revive within **10 seconds** to clear [灵魂震荡] and gain [再一次的机会] (**7-day** default cooldown, shorter on Normal). Eating a `Telltale Heart` also clears Shock immediately; see [Character Mechanics: Death & Revival](/en/mechanics/core#death-revival).
 
@@ -165,12 +165,12 @@ Haunting an unburnt ordinary `Tent` while a ghost converts it into [狐狸的凶
 
 | Gear | Station & Base Recipe | Function & Upgrade Paths |
 | :--- | :--- | :--- |
-| **Seal Collar Lv.II** | Science Machine: Lv.I Collar × **1** + Beefalo Wool × **2** + Silk × **2** + Bunny Puff × **1** | Never loses durability and **halves both Beast-exit Sanity loss and collar-removal Health loss**; upgrades at [狐狸的凶宅] with Lunar Island or Ruins materials into [封印项圈-凝神] (zero Beast-exit Sanity cost) or [恐惧具象·封印项圈] (zero collar-removal Health cost, spends Sanity to restore Soul) |
+| **Seal Collar Lv.II** | Science Machine: Lv.I Collar × **1** + Beefalo Wool × **2** + Silk × **2** + Bunny Puff × **1** | Never loses durability and **halves both Beast-exit Sanity cost and collar-removal Health loss**; upgrades further at [狐狸的凶宅] with Lunar Island or Ruins materials: [封印项圈-凝神] removes Beast-exit Sanity cost, while [恐惧具象·封印项圈] removes collar-removal Health loss and spends Sanity to restore Soul |
 | **[电锯惊魂]** | [狐狸的凶宅]: Electrical Doodad × **1** + Frazzled Wires × **2** + Scrap × **3** + Nightmare Fuel × **6** | Never vanishes at zero durability (mended with Nightmare Fuel): chops trees at **2.5×** efficiency, splits large Meat or Fish into **2** Morsels / Fish Morsels for flexible cooking, and butchers [芒芒的尸体] into limbs; can also be fed three boss drops for permanent stacked upgrades |
 
 </div>
 
-Raw limbs butchered from corpses cook into **5** exclusive Crock Pot dishes (all compatible with Warly seasonings): [红烧芒肘] for work efficiency, [热心肠血冻] to lock body temperature in winter and summer, [星期四特惠套餐] to carry heavy objects without slowing, [烤全芒] for heavy Soul and Hunger recovery, and [凉拌脑花] to invert Sanity rules (see [Items & Food](/en/mechanics/items#料理配方)). With Thulecite and a Purple Gem, you can also craft [芒芒的墓碑] to bury a corpse into [芒芒的坟墓]—preserving limbs and dishes long-term, offering a Shock-free revival anchor, and supplying shared boss-follower slots.
+Raw limbs butchered from corpses cook into **5** exclusive Crock Pot dishes (all compatible with Warly seasonings): [红烧芒肘] for work efficiency, [热心肠血冻] to lock body temperature in winter and summer, [星期四特惠套餐] to carry heavy objects without slowing, [烤全芒] for heavy Soul and Hunger recovery, and [凉拌脑花] to invert insanity and enlightenment checks (see [Items & Food](/en/mechanics/items#料理配方)). With Thulecite and a Purple Gem, you can also craft [芒芒的墓碑] to bury a corpse into [芒芒的坟墓]—preserving limbs and dishes long-term, offering a Shock-free revival anchor, and supplying shared boss-follower slots.
 
 ## Exclusive Bosses & Core Drops {#bosses-and-followers}
 
@@ -180,7 +180,7 @@ Both [芒伊月] and [荒尹沐] awaken when a [芒芒的尸体] undergoes [位�
 
 </div>
 
-Use [芒芒尸体的设计图] beforehand to read local parasitism color (purple-black favors shadow, icy white favors lunar, blue means zero chance); a lit `Queen's Torch` near a corpse prevents or aborts shadow parasitism, while right-clicking a corpse with a fully corrupted `King's Staff` starts the shadow parasitism countdown directly.
+Place [芒芒尸体的设计图] beforehand to read local parasitism tendency by its silhouette color (purple-black favors shadow, icy white favors lunar, blue will not parasitize); placing a lit `Queen's Torch` beside a corpse blocks or aborts shadow parasitism, while right-clicking a corpse with a fully corrupted `King's Staff` starts the shadow parasitism countdown directly.
 
 ::: warning Core drops depend on which shard you fight in
 - **[被囚禁的虚影]** drops only when defeating [芒伊月] on the **Surface (outside Caves)**.
@@ -197,11 +197,11 @@ Defeating either boss in the opposite shard drops extra `Nightmare Fuel` instead
 
 <div class="archive-copy">
 
-[芒伊月] is a pure lunar boss: Phase One zones with ground [虚影侵蚀区] and tracking [月能激光] (positioning can bait the laser into hurting her too; her randomized Phase One armor rerolls each new day), while emptying her HP transitions into Phase Two melee Triple Strikes, leaps, and [天基激光].
+[芒伊月] is a pure lunar boss: Phase One zones with ground [虚影侵蚀区] and tracking [月能激光] (positioning can bait the laser into hurting her too; her randomized Phase One armor rerolls at the start of each new day), while emptying her HP transitions into Phase Two melee Triple Strikes, leaps, and [天基激光].
 
-Keep two mechanics in mind on your first fight: **melee hits while she pauses to regroup or catches her breath can trigger a sweeping counterattack; emptying her Phase Two HP starts a 54-second near-death countdown—intercept incoming [修复型虚影] so her HP stays below 30% at the end to complete the standard execution.** Full guide: [Mangelune](/en/mechanics/yue#def-芒伊月).
+Keep two mechanics in mind on your first fight: **melee hits while she pauses to regroup or catches her breath can trigger a sweeping counterattack; emptying her Phase Two HP starts a 54-second near-death countdown—intercept incoming [修复型虚影] so her HP stays below 30% when the timer ends to defeat her.** Full guide: [Mangelune](/en/mechanics/yue#def-芒伊月).
 
-Surface kills always drop [被囚禁的虚影]. When used to revive [友善的芒伊月], she provides ranged wisp support and targeted lasers, and within **30 units** she can be stored inside [光辉意志] via [蒙召] for travel.
+Surface kills always drop [被囚禁的虚影]. Once used to revive [友善的芒伊月], she fires wisps from range and calls targeted laser support, and within **30 units** you can store her inside her token [光辉意志] via [蒙召] for travel.
 
 </div>
 </div>
@@ -214,18 +214,18 @@ Cave kills always drop [无主的先驱] (legacy [被侵蚀的虚影] remain com
 
 ### Core Drop Uses & Follower Rules {#打赢之后-怎样获得随从}
 
-Each core drop has two parallel uses beyond reviving a follower, differing in slot requirements, upkeep, and reversibility:
+Each core drop has two additional uses beyond reviving a follower, with different trade-offs in slot usage, upkeep, and whether you can reclaim it:
 
 <div class="archive-stack-table">
 
-| Drop | Available Uses | Slots, Upkeep & Reversibility |
+| Drop | Available Uses | Slots, Upkeep & Reclaimability |
 | :--- | :--- | :--- |
-| **[被囚禁的虚影]** | ① **Revive [友善的芒伊月]**<br>② **Grow [共生亮茄]**<br>③ **Upgrade [电锯惊魂] (` - Ascended`)** | • **Friendly Mangelune**: Uses a grave follower slot; fights from range so she takes less damage, healed with `Salt Crystals`, `Brightshade Husks`, or `Iridescent Gems`; **Hibernate refunds the gestalt intact, combat death loses it**.<br>• **Symbiotic Brightshade**: **Zero grave slots**; stationary guardian that tends farms, fights shadows, and slowly self-heals; **right-click reclaims the gestalt** (**1**–**2**-day cooldown; lost on combat death).<br>• **Dreadsaw Ascension**: Permanently adds max durability and planar damage (**one-way consumption**). |
-| **[无主的先驱]** | ① **Revive [友善的荒尹沐]**<br>② **Craft [替身面具]**<br>③ **Upgrade [电锯惊魂] (`Roar-Driven `)** | • **Friendly Mangmire**: Uses a grave follower slot; runs **12** work/combat orders, but active labor and combat drain HP via [暗影负载] (pausing labor at low HP), healed with `Salt Crystals` or `Dreadstone`; **Hibernate refunds the herald intact, combat death loses it**.<br>• **Understudy's Masque**: **Zero grave slots**; consumes the herald to convert a vanilla mask (**cannot revert to a herald**, though masques with spare uses can Infect other masks); grants planar buffs and daily self-healing with no healing items needed.<br>• **Dreadsaw Roar-Drive**: Converts physical damage to planar and boosts fuel charging (**one-way consumption**). |
+| **[被囚禁的虚影]** | ① **Revive [友善的芒伊月]**<br>② **Grow [共生亮茄]**<br>③ **Upgrade [电锯惊魂] (` - Ascended`)** | • **Friendly Mangelune**: Uses a grave follower slot; fights from range so she takes less damage, healed with `Salt Crystals`, `Brightshade Husks`, or `Iridescent Gems`; **Hibernate refunds the gestalt intact, combat death loses it**.<br>• **Symbiotic Brightshade**: **Zero grave slots**; stationary guardian that tends farms, fights shadows, and slowly self-heals; **right-click reclaims the gestalt** (**1**–**2**-day cooldown; lost on combat death).<br>• **Dreadsaw Ascension**: Permanently adds max durability and planar damage (**consumed permanently**). |
+| **[无主的先驱]** | ① **Revive [友善的荒尹沐]**<br>② **Craft [替身面具]**<br>③ **Upgrade [电锯惊魂] (`Roar-Driven `)** | • **Friendly Mangmire**: Uses a grave follower slot; runs **12** work/combat orders, but active labor and combat drain HP via [暗影负载] (pausing labor at low HP), healed with `Salt Crystals` or `Dreadstone`; **Hibernate refunds the herald intact, combat death loses it**.<br>• **Understudy's Masque**: **Zero grave slots**; consumes the herald to convert a vanilla mask (**cannot reclaim the herald**, though masques with spare uses can Infect other masks); grants planar buffs and daily self-healing with no healing items needed.<br>• **Dreadsaw Roar-Drive**: Converts physical damage to planar and boosts fuel charging (**consumed permanently**). |
 
 </div>
 
-When giving a drop to a ground [芒芒的尸体] to revive a follower (requiring a living [芒芒的坟墓] in that shard for a shared slot), note three common rules:
+When giving a drop to a ground [芒芒的尸体] to revive a follower (requiring an intact [芒芒的坟墓] in that shard for a shared slot), note three common rules:
 
 1. **Wheel tooltip detail**: Under `ESC → Options → Mangem Mod Settings`, switching Wheel Tooltips from Simple to **Detailed** shows full order costs and effects on hover; left-click the follower or token to inspect live HP and stance.
 2. **Hibernate refund vs. combat death**: Ordering "Hibernate" on the wheel (or haunting the token as a ghost) returns the follower to a corpse and refunds the gestalt/herald and worn gear; **if a follower's HP reaches zero in combat, both the core drop and bound token are permanently lost**.
@@ -244,7 +244,7 @@ Below is an overview of Mangem's high-risk form, deep gear interactions, and adv
 
 **[怨灵]: Low-Sanity Burst & Lethal-Hit Buffer**
 
-Removing your [封印项圈] enters Wraith Mode: lower Sanity scales both damage dealt and damage taken, and attacks spend Soul or Sanity to heal (pair [凉拌脑花] for [理智反转] control). Lethal hits hold you at **1 HP** by spending Soul and then Sanity to absorb overflow; the [怨灵光轮] (**1**–**4** wisps) tracks remaining buffer pools, though running empty is still fatal. See [Wraith Mode](/en/mechanics/core#def-怨灵).
+Removing your [封印项圈] enters Wraith Mode: lower Sanity scales both damage dealt and damage taken, and attacks spend Soul or Sanity to heal (pair [凉拌脑花] for [理智反转] control). Lethal hits hold you at **1 HP** by spending Soul and then Sanity to absorb overflow; the [怨灵光轮] behind you (**1**–**4** wisps) shows how many backup layers remain, and running empty is still fatal. See [Wraith Mode](/en/mechanics/core#def-怨灵).
 
 </div>
 <div>

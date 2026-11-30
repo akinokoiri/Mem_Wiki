@@ -17,7 +17,7 @@ import HomeStage from '../.vitepress/theme/components/HomeStage.vue'
 <section class="mem-duel" aria-labelledby="mem-duel-title">
   <header class="mem-duel-head">
     <h2 id="mem-duel-title">Your corpse may become the next boss</h2>
-    <p>When Mangem dies or leaves her body as a ghost, she leaves a corpse behind. If lunar or shadow forces parasitize it, it rises as an exclusive boss; what they drop can wake a corpse as a friendly follower or bring other allies to your side.</p>
+    <p>When Mangem dies or leaves her body as a ghost, she leaves a corpse behind. Once lunar or shadow forces parasitize it, the corpse rises as an exclusive boss; their drops can wake a corpse as a friendly follower, grow guardians, or recruit other allies.</p>
   </header>
   <div class="mem-duel-grid">
     <article class="mem-duel-side is-lunar">
@@ -27,8 +27,8 @@ import HomeStage from '../.vitepress/theme/components/HomeStage.vue'
       </picture>
       <div class="mem-duel-text">
         <h3><a href="/en/mechanics/yue">Mangelune</a></h3>
-        <p>A lunar boss possessed by a gestalt. Relentless mobility paired with laser strikes punishes any mistake.</p>
-        <p class="mem-duel-follow">Its surface drop, Imprisoned Gestalt, revives <a href="/en/mechanics/yue-pet">Friendly Mangelune</a>, or parasitizes a plant to grow a farm-tending <a href="/en/mechanics/symbionts#共生亮茄">Symbiotic Brightshade</a>.</p>
+        <p>A lunar boss possessed by a gestalt. Swift footwork paired with varied laser barrages punishes every slip-up.</p>
+        <p class="mem-duel-follow">Its surface drop, Imprisoned Gestalt, revives <a href="/en/mechanics/yue-pet">Friendly Mangelune</a>, or can be planted into flora to grow a farm-tending <a href="/en/mechanics/symbionts#共生亮茄">Symbiotic Brightshade</a>.</p>
       </div>
     </article>
     <article class="mem-duel-side is-shadow">
@@ -38,8 +38,8 @@ import HomeStage from '../.vitepress/theme/components/HomeStage.vue'
       </picture>
       <div class="mem-duel-text">
         <h3><a href="/en/mechanics/shadowmem">Mangmire</a></h3>
-        <p>A shadow boss parasitized by a masque. She commands shadows and barrages to stay out of reach, wearing you down over a drawn-out fight.</p>
-        <p class="mem-duel-follow">Its cave drop, Hostless Herald, revives <a href="/en/mechanics/shadowmem-pet">Friendly Mangmire</a>, or turns vanilla masks into <a href="/en/mechanics/symbionts#替身面具">Understudy's Masque</a> so creatures fight beside you.</p>
+        <p>A shadow boss parasitized by a masque. She kites behind shadows and projectile barrages, wearing opponents down in a war of attrition.</p>
+        <p class="mem-duel-follow">Its cave drop, Hostless Herald, revives <a href="/en/mechanics/shadowmem-pet">Friendly Mangmire</a>, or converts vanilla masks into <a href="/en/mechanics/symbionts#替身面具">Understudy's Masque</a> so other creatures fight beside you.</p>
       </div>
     </article>
   </div>

@@ -1,6 +1,5 @@
 ### Losing Soul in a Short Time {#短时间损失灵魂}
 
-- Lose 100% of your [灵魂值] within 5 seconds.
-- Maximum [灵魂值] lost for other reasons can **reduce** how much [灵魂值] must be spent.
-- For example, suppose a 100-point [灵魂值] pool loses 25% of its maximum [灵魂值] to [灵魂裂痕]/[灵魂震荡].
-- You then only need to lose 100 - (100 × 25%) = 75 [灵魂值] within 5 seconds to meet the condition.
+- Lose **100%** of your current maximum [灵魂值] within **5 seconds**.
+- Any reduction to your current maximum from [灵魂裂痕] or [灵魂震荡] lowers the actual amount required.
+- For example, with a base cap of **100**, losing **25%** of your maximum cap means you only need to lose `100 - (100 × 25%) = 75` Soul within **5 seconds** to complete the challenge.

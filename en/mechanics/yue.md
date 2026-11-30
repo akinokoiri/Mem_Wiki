@@ -19,15 +19,15 @@ import MoonP2MeleeDiagram from '../../.vitepress/theme/components/MoonP2MeleeDia
 
 # [#芒伊月]Mangelune {#芒伊月}
 
-[#月亮位面寄生]When [月亮位面寄生] triggers, an Incursive Gestalt enters [芒芒的尸体] and revives it as the boss **Mangelune**. See [Planar Parasitism](/en/mechanics/enemies#def-位面寄生) for trigger odds and cooldown blocks.
+[#月亮位面寄生]When [月亮位面寄生] triggers, an Incursive Gestalt enters [芒芒的尸体] and revives it as the boss **Mangelune**. See [Planar Parasitism](/en/mechanics/enemies#def-位面寄生) for trigger conditions and lockdown rules.
 
 <section class="yue-combat">
 
-Mangelune belongs to the **Lunar faction** across both phases. In P1, she restricts movement with [虚影侵蚀区] and calls [月能激光]; dropping to 1 HP envelops her in the "Moonlight" veil to enter the transition and spawn [修复型虚影]. After awakening, she enters P2: melee and rage.
+Mangelune belongs to the **Lunar faction** across both phases. In P1, she restricts movement with [虚影侵蚀区] and calls [月能激光]; dropping to 1 HP envelops her in the "Moonlight" veil to enter the transition and spawn [修复型虚影]. After awakening, she enters P2, shifting into high-speed melee with rage.
 
 **Reaching 1 HP does not kill her immediately in either phase.** Hitting 1 HP in P1 triggers the transition; hitting 1 HP again in P2 enters her **near-death phase** (lasting 54 seconds) — intercept incoming [修复型虚影] and dodge burrowing Brightshade Vines, and **keeping her HP below `30%` at the 54-second mark completes the standard moonlight execution**.
 
-Numbers below assume default settings; the [Optional Enhancement Settings](#moon-settings) at the end of this page (Orbit Drop, Total War, Scorched Earth, and Undeclared War) are off by default and can be skipped on a first-time clear (permanent numeric knobs for Health, Healing, and Laser Damage are also summarized there).
+Numbers below assume default settings; the [Optional Enhancement Settings](#moon-settings) at the end of this page (Orbit Drop, Total War, Scorched Earth, and Undeclared War) are off by default and can be skipped on a first-time clear (standard numeric settings for Health, Healing, and Laser Damage are also summarized there).
 
 <span id="def-月光灼烧" class="dst-anchor"></span><span id="def-位面实体降格" class="dst-anchor"></span><span id="def-月能灼烧伤害" class="dst-anchor"></span><span id="def-极限催眠" class="dst-anchor"></span>
 
@@ -68,7 +68,7 @@ Values shown as **A → B** represent **P1 → P2** changes.
 <div class="archive-rules">
 
 - **Lunar Rift bonuses** When no Lunar Rift is open, Mangelune carries **no Planar Entity Resistance** and **0** base planar defense; as soon as a Lunar Rift opens, these bonuses take effect immediately: she gains Planar Entity Resistance, **+10 planar defense**, **0.9×** damage taken from Lunar faction, and **1.1×** damage against Shadow faction, while **P1 [近战反击], P2 weakened [近战反击], and P2 [跳劈] landings all gain `+15` bonus planar damage**; active [位面实体降格] switches immediately to stripping Planar Entity Resistance instead of adding physical vulnerability (without resetting duration), supply pods switch to the **Lunar Rift equipment pool**, and P2 Leaping Cleave unlocks [月光灼烧] within its inner **2.5-unit** ring.
-- **Awakening light pillar** When rising from a corpse, a pillar of light drops down — the **< 5.5-unit** inner ring launches nearby players and their direct followers airborne and extinguishes all non-campfire flames and smoldering, while the **5.5–11-unit** middle ring inflicts a grounded slide-back knockback on players and their direct followers. The pillar retracts once her initial gear-equipping animation finishes (if a player opens the first pod early, she misses that gear and the pillar retracts once her initial equip timer finishes).
+- **Awakening light pillar** When rising from a corpse, a pillar of light drops down: as she rises, the **< 5.5-unit** inner ring launches nearby players and their direct followers airborne and extinguishes all non-campfire flames and smoldering, while the **5.5–11-unit** middle ring slides players and their direct followers back without knocking them down. Her initial [启迪陷阱空投仓] then drops along the pillar, and the pillar retracts once she finishes equipping that gear.
 
 </div>
 
@@ -171,7 +171,7 @@ Mangelune P2 (outside transition/near-death) and [友善的芒伊月] melee mode
 | :--- | :--- |
 | **Stack Sources** | ① Taking mid/long-range hits from **`≥ 4` units** while weakened always adds **1 stack**;<br>② Receiving [位面实体降格] during P2/melee has a **50% chance** to add **1 stack**. |
 | **Live Effects** | Each stack gained while weakened cuts **2.0 seconds** off remaining weakness;<br>each stack increases damage she takes by `1 + 0.1 × stacks`, multiplied independently by `1 + 0.1 × stacks` when hit by Lunar-faction sources (at 3 stacks: takes **1.3×** damage from normal targets, **1.69×** damage from Lunar-faction sources). |
-| **Spending Rage** | ① When a normal attack does not roll the 30% base Leaping Cleave, **25% chance** to spend 1 stack to switch to Leaping Cleave;<br>② When finishing Triple Strike, **25% chance** to spend 1 stack and **skip weakness entirely** (boss shows a **0.45-second** fist-clench telegraph before a refreshed leap). |
+| **Spending Rage** | ① When a normal attack does not roll the 30% base Leaping Cleave, **25% chance** to spend 1 stack to switch to Leaping Cleave;<br>② When finishing Triple Strike, **25% chance** to spend 1 stack and **skip weakness entirely** (if the boss follows up immediately with Leaping Cleave, she plays an extra **0.45-second** fist-clench telegraph before jumping). |
 
 ### Special Attack: Orbital Laser {#moon-p2-1}
 
@@ -188,7 +188,7 @@ Mangelune P2 (outside transition/near-death) and [友善的芒伊月] melee mode
 
 - **Damage**: both boss and player-called Orbital Lasers default to **100** base damage (controlled by [Server Settings: Orbital Laser: Damage](/en/mechanics/settings#芒伊月)); the following targets take half damage at **0.5×** (default 50): players, both bosses, [友善的芒伊月], [友善的荒尹沐] and body (excluding Friendly Erimgnam), and Mangem's body and head during Head Out; player-called Orbital Lasers additionally apply **0.2×** against their source, owner, or same-owner allied units; halved again in the Caves (**×0.5**), rolling **10% major quake / 25% minor quake / 65% no quake** whenever earthquake cooldown is ready.
 - **Boss P2 distribution (two variants)**: P2 periodic calls roll **66%** 7-column sweep array (**50% chance** to follow up **4.8 seconds** later with an unwarned instant sweep along the same path) and **34%** tracking spiral (for trimmed telegraphs see [Undeclared War](#moon-undeclared-war); for scorched trails see [Scorched Earth](#moon-scorched-earth)):
-  1. **Tracking Spiral**: locks onto players only, prioritizing a valid living player primary target (exempt from the 30-unit cap; if the boss's main aggro target is a non-player, the nearest eligible player within **30 units** is promoted to the **14-unit** primary spiral, skipping the spiral only if none is available). The primary spiral starts at **14 units**, shrinks across 3 outer-ring rounds to **11.5 / 9 / 6.5 units** (alternating with center strikes), tracks for up to **6 seconds**, converges over **1.8 seconds** down to **0.9 units**, and **drops 8 finale beams simultaneously, each resolving damage independently** (see [Total War](#moon-total-war) below for extra multi-player spirals).
+  1. **Tracking Spiral**: targets players only, locking onto her current living player target first (exempt from the 30-unit cap; if her current aggro target is not a player, locks onto the nearest living player within **30 units** for the **14-unit** primary spiral, skipping the spiral if no living player is within range). The primary spiral starts at **14 units**, shrinks across 3 outer-ring rounds to **11.5 / 9 / 6.5 units** (alternating with center strikes), tracks for up to **6 seconds**, converges over **1.8 seconds** down to **0.9 units**, and **drops 8 finale beams simultaneously, each resolving damage independently** (see [Total War](#moon-total-war) below for extra multi-player spirals).
   2. **7-Column Sweep Array**: 7 columns arranged in a V shape spanning `±7.5` units wide, **2.3-unit** beam radius, **0.4-second** hit interval per target; deals `-15` hull damage and can open leaks on boats.
   - For the fixed spiral variant used by player follower Broadcast Coordinates (converges at a fixed center without the 8 finale beams), see [Friendly Mangelune & Beacon](/en/mechanics/yue-pet#def-光辉意志).
 - **Destruction & healing**: boss beams destroy structures and plants along their path; player-called beams spare ordinary base structures and plants (though walls/fences can still be broken, and sweeps can still damage boats and open leaks). Hitting Celestial Champion, gestalts, and other lunar gestalt creatures deals no damage and instead **heals +100 HP** (does not heal Brightshade plants).
@@ -242,7 +242,7 @@ Dropping P2 to 1 HP enters a fixed 54-second near-death phase (countdown begins 
 
 <div class="section-lead">
 
-Mangelune calls a boss-exclusive [启迪陷阱空投仓] upon spawning to equip gear, and rerolls gear **at dawn each day during P1** (does not require being out of combat; deferred if busy mid-action, and stops once she enters P2). If a player **opens the pod before Mangelune does**, the pod shatters outright and she misses that round's gear.
+Mangelune calls a boss-exclusive [启迪陷阱空投仓] upon spawning to equip gear, and rerolls gear **at dawn each day during P1** (does not require being out of combat; deferred if busy mid-action, and stops once she enters P2).
 
 </div>
 
@@ -276,14 +276,14 @@ Base stats: **85%** physical reduction (halved to **42.5%** on the boss), **+5 p
   - **Standard 6 stacks**: charges for **1.0 second** then unleashes a **4-unit discharge wave** that heats nearby enemies up to **72°** (raises only, never cools) and applies wetness, entering a **12-second** discharge CD and active Overcharge;
   - **Reaching 6 stacks during discharge CD**: charges for just **0.5 seconds** straight into Overcharge (no discharge wave).
 - **Overcharge discharges**: while Overcharge is active, attacking spends **3 stacks** to fire a **28-unit** straight electric arc after a **0.55-second** ground-locked telegraph (half-width **0.8 units**, **50** base electric damage); taking **`≥ 20`** raw damage that actually deals HP loss spends **3 stacks** to unleash a **4-unit** counter shock ring (**25** base electric damage). See [Total War](#moon-total-war) below for the hostile boss's expanded radii and star-volley bonuses.
-- **3-stack melee shock**: at **`≥ 3`** total stacks outside charge-up (and not on the attack that just fired a 28-unit arc), melee attacks spend **2 stacks** (leaving a floor stack) to electrify the strike. When triggered by hostile Mangelune, [近战反击] **ignores insulation to force-ignite the target**, and non-insulated players suffer a **16-frame** (~0.53s) electrocution stun while sliding back (insulated targets skip the shock stun); an electrified swing of [三连击] skips knockback while keeping the in-place shock stun.
-- **Global shock chain & player protection**: any electrified hit above against a non-insulated target can start a chain, jumping every **0.08 seconds** to the nearest unhit non-insulated hostile within **4 units** (dealing **50% / 25% / 10%** of raw total damage on successive jumps); starts with **4 jumps**, rolling a free-jump chance equal to the source target's wetness ratio (0%–100%), with a hard cap of **10 jumps** per ability. Against players, the **bonus electric multiplier portion is halved** (**1.25×** dry, **1.75×** fully wet; base damage is not halved), and a qualifying player shock suppresses the **vanilla secondary fork-lightning visual effect** while the armor's own chain still operates.
+- **3-stack melee shock**: at **`≥ 3`** total stacks outside charge-up (and not on the attack that just fired a 28-unit arc), melee attacks spend **2 stacks** (leaving at least one stack) to electrify the strike. When triggered by hostile Mangelune, [近战反击] **ignores insulation to force-ignite the target**, and non-insulated players suffer a **16-frame** (~0.53s) electrocution stun while sliding back (insulated targets skip the shock stun); an electrified swing of [三连击] skips knockback while keeping the in-place shock stun.
+- **Chain lightning & player damage scaling**: any electrified hit above against a non-insulated target can start a chain, jumping every **0.08 seconds** to the nearest unhit non-insulated hostile within **4 units** (dealing **50% / 25% / 10%** of raw total damage on successive jumps); starts with **4 jumps**, rolling a chance equal to the current target's wetness ratio (0%–100%) to avoid spending a jump on each hop, up to **10 jumps** per ability. Against players, the **bonus electric multiplier is halved** (**1.25×** dry, **1.75×** fully wet; base damage is not halved).
 
 <details>
-<summary>Details: discharge wave temporary moisture drying &amp; electric arc width</summary>
+<summary>Details: discharge wave temporary moisture &amp; electric arc width</summary>
 
-- **Discharge wetness & temporary moisture**: native wetness units `+20`; pickable creatures use their own wetness `+40`; other non-player, non-Dragonfly creatures that are neither wet nor wet-immune gain **temporary moisture** **`+40`** (capped at **100**), drying linearly with ambient temperature at **1.2/s** at `≤ 0°C`, **2.0/s** at `25°C`, and **4.5/s** at `≥ 50°C`, plus **`+8/s`** while burning, pausing in rain or water, persisting positive moisture across saves, clearing at zero, and directly enabling game-wide electric wetness multipliers.
-- **28-unit arc width**: extends **0.8 units** on each side of the centerline plus target physics radius.
+- **Discharge wave wetness**: units with native wetness gain `+20` wetness; pickable small creatures gain `+40` on their own wetness; other non-player creatures that are neither wet nor wet-immune (excluding Dragonfly) gain **`+40` temporary moisture** (capped at **100**), which counts toward all electric wetness multipliers across the game. Temporary moisture dries linearly with ambient temperature (**1.2/s** at `≤ 0°C`, **2.0/s** at `25°C`, **4.5/s** at `≥ 50°C`, plus **`+8/s`** while burning), pauses drying in rain or while swimming, and clears at zero (persisting across saves until dry).
+- **28-unit arc hitbox width**: extends **0.8 units** on each side of the centerline plus the target's own hitbox radius.
 
 </details>
 
@@ -293,8 +293,8 @@ Base stats: **85%** physical reduction (halved to **42.5%** on the boss), **+5 p
 #### [月光龙鳞甲-碎晶] {#moonglass-shatter}
 
 - **Availability & base stats**: joins the armor pool only when Uncompromising Mode is installed and its Moonglass Mail exists; **70%** base physical reduction (halved to **35%** on the boss).
-- **Shard reload & piercing volley**: orbits up to **8** shards, reloading **1** shard every **3 seconds** in P1 or every **1.5 seconds** in P2 (pauses while under [位面实体降格]), and shattering **1** shard on hit (**0.3-second** debounce). Attacking consumes **1–2** shards to fire piercing **20-unit**-long, **1.5-unit**-wide linear moonglass shards dealing pure **30 planar damage** (in P1, launches roughly **0.33 seconds** after attack startup, advancing in three linear segments and hitting each target once; in P2, hovers **0.8 seconds** to lock aim then fires **0.4 seconds** later).
-- See [Total War](#moon-total-war) below for the hostile boss's multi-player reload, shatter-resistance, and leftover-shard distribution bonuses.
+- **Shard reload & piercing volley**: orbits up to **8** shards, reloading **1** shard every **3 seconds** in P1 or every **1.5 seconds** in P2 (pauses while under [位面实体降格]), and shattering **1** shard when hit (at most once every **0.3 seconds**). Attacking consumes **1–2** shards to fire piercing **20-unit**-long, **1.5-unit**-wide linear moonglass shards dealing **30** pure planar damage (in P1, launches roughly **0.33 seconds** after attack startup, advancing in three linear segments and hitting each target once; in P2, hovers **0.8 seconds** to lock aim then fires **0.4 seconds** later).
+- See [Total War](#moon-total-war) below for the hostile boss's faster reload, reduced on-hit shatter chance, and multi-target split-fire bonuses.
 
 ## Drops {#死亡掉落}
 
@@ -324,7 +324,7 @@ Non-stackable item obtained from: ① guaranteed 1 from defeating [芒伊月] on
 
 ### Reclaim Cooldown {#收回充能冷却与硬锁}
 
-An [被囚禁的虚影] reclaimed from [共生亮茄] enters a save-persistent recharge cooldown:
+An [被囚禁的虚影] reclaimed from [共生亮茄] enters a recharge cooldown:
 
 $$\text{Cooldown} = \bigl(2 - \text{Symbiotic Brightshade HP Ratio at Reclaim}\bigr) \times 480\text{ s}$$
 
@@ -409,14 +409,14 @@ Default chance is **0%** (**25%** on the Hard preset). When raised, each periodi
 <summary><span id="moon-total-war" class="dst-anchor"></span>Total War: Multi-Player Targeting &amp; Melee AOE<span class="disclosure-description">Scales lasers, vines, armor, and Restorative Gestalts for up to 4 players within 30 units · Off in all presets by default (manual opt-in)</span></summary>
 <div class="archive-disclosure-body">
 
-**Off** by default (not managed by difficulty presets; must be enabled manually). When enabled, multiplayer targeting unifies around **prioritizing a valid living player primary target (exempt from the 30-unit cap) and selecting additional living players within 30 units (up to 4 total)**:
+**Off** by default (not managed by difficulty presets; must be enabled manually). When enabled, multi-player targeting unifies around **always counting her current target first if it is a living player (exempt from the 30-unit cap), then adding other living players within 30 units of the boss (up to 4 players total)**:
 
-- **[虚影侵蚀区]**: primary target keeps all 3 zones; other secondary targets within 30 units keep zone 2 guaranteed, drop zone 1's chance to **50%**, and skip zone 3.
-- **[月能激光] & [天基激光]**: Lunar Laser and Orbital Laser sweeps follow the rule above to include a valid living player primary target and expand up to **4** players; Tracking Spiral targets players only, prioritizing a valid living player primary target for the **14-unit** primary spiral (when the boss's main aggro is a non-player, promotes the nearest eligible player within **30 units** to the **14-unit** primary spiral, skipping only if none is available), and adding an **8-unit** tracking spiral on up to **3** additional living players within 30 units (**up to 4 total**).
-- **Melee & Burrowing Brightshade Vines**: [近战反击] and [三连击] expand into a 180° frontal arc with a **3-unit** radius; transition/near-death burrowing Brightshade Vines independently select up to **4** living players within **30 units** of the boss, staggered by **0.4 seconds** each.
-- **[W.A.R.B.I.S.盔甲-过载]**: fixes both the discharge wave and counter shock ring at **5.5 units**; with a player or absent primary target, the 28-unit electric arc fires in a star volley — the valid living primary target enters first and additional living players within **30 units** are selected (**up to 4** total), deduplicating azimuth differences **`< 12°`**, with actual arc range remaining **28 units**; if the primary target is non-player, fires only **1** beam at the primary target.
-- **[月光龙鳞甲-碎晶]**: scales with up to **4** living players within **30 units** — each reload becomes `1 + players` shards, on-hit shatter probability decays as `100% / 50% / 25% / 12.5%`, and attacks supply the primary target first (**1–2** shards), splitting **only remaining shards** among other players (at most **1** shard each, with no guarantee when low on shards).
-- **[修复型虚影]**: scales interception thresholds and concurrent caps with living players within **30 units** of the boss (1 / 2 / 3 / 4 players) — close range requires **1 / 1 / 2 / 2 hits**, ranged requires **2 / 3 / 3 / 4 hits**, and concurrent cap gains **+0 / +1 / +1 / +2**.
+- **[虚影侵蚀区]**: primary target keeps all 3 zones; other secondary targets within 30 units always receive zone 2, have a **50%** chance to receive zone 1, and skip zone 3.
+- **[月能激光] & [天基激光]**: Lunar Laser and Orbital Laser sweeps follow the multi-player rule above up to **4** targets; Tracking Spiral targets players only, dropping the **14-unit** primary spiral on her current living player target (or, when her main aggro target is not a player, on the nearest living player within **30 units** for the **14-unit** primary spiral, skipping if none is in range), and adding an **8-unit** tracking spiral on up to **3** other living players within 30 units (**up to 4 players total**).
+- **Melee & Burrowing Brightshade Vines**: [近战反击] and [三连击] expand into a 180° frontal arc with a **3-unit** radius; transition and near-death burrowing Brightshade Vines select up to **4** living players within **30 units** of the boss, erupting **0.4 seconds** apart.
+- **[W.A.R.B.I.S.盔甲-过载]**: expands both the discharge wave and counter shock ring to **5.5 units**; when the primary target is a player or there is no primary target, the 28-unit electric arc fires in a star volley — counting the current primary target first and adding other living players within **30 units** (**up to 4** total), merging targets separated by **`< 12°`** into a single beam, each still reaching **28 units**; if the primary target is a non-player creature, fires only **1** beam at that target.
+- **[月光龙鳞甲-碎晶]**: scales with the number of living players within **30 units** (up to **4**) — each reload becomes `1 + players` shards, on-hit shatter chance drops as `100% / 50% / 25% / 12.5%`, and attacks fire **1–2** shards at the primary target first before sending **remaining shards** toward other players (at most **1** shard each, so not everyone receives one when shards are low).
+- **[修复型虚影]**: raises repulsion hit counts and concurrent caps based on living players within **30 units** of the boss (1 / 2 / 3 / 4 players) — close range requires **1 / 1 / 2 / 2 hits**, ranged requires **2 / 3 / 3 / 4 hits**, and the concurrent cap gains **+0 / +1 / +1 / +2**.
 
 This setting applies to the hostile boss only and does not buff player-called lasers or follower armor.
 
@@ -458,7 +458,7 @@ This setting applies to the hostile boss only and does not buff player-called la
 </details>
 
 <details class="archive-disclosure">
-<summary id="moon-health-settings">Permanent Numeric Knobs: Health, Healing &amp; Laser Damage<span class="disclosure-description">Server numeric knob reference (always active, not off-by-default switches)</span></summary>
+<summary id="moon-health-settings">Standard Numeric Settings: Health, Healing &amp; Laser Damage<span class="disclosure-description">Server multiplier reference (always active, not optional switches)</span></summary>
 <div class="archive-disclosure-body">
 
 <ComparisonTable label-id="moon-health-settings">

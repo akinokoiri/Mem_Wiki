@@ -8,4 +8,4 @@ When the player makes a kill and the target has a soul with maximum Health **gre
 - For Mangem's effects, all Clockworks are also treated as having no soul.
 - Lunar Bosses such as the **Celestial Champion** are not considered to have souls by the base game either. <span class="heimu" title="Behind the scenes">Does that mean the Celestial Champion is merely a puppet? Or is it just for so-called “game balance”?</span>
 - This effect also **ignores distance**: as long as the damage source is the player (or the detached body follower during standard Head Out), it can be checked, including some **damage-over-time effects**.
-- Conversely, even if a `Spider` dies right beside you, the effect does not trigger when **neither you nor your standard Head Out body follower killed it** and its maximum `Health` is below 150.
+- Conversely, even if a `Spider` dies right beside you, the effect does not trigger when **neither you nor your standard Head Out body follower killed it** and its maximum Health is below 150.

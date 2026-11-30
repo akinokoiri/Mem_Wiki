@@ -47,11 +47,11 @@ This page documents Mangem's exclusive structures, tools, corpse mechanics, and 
 
 <div class="archive-copy">
 
-Cannot be crafted directly: convert an **unburnt vanilla ordinary `Tent`** by haunting it as a ghost (burnt tents refuse conversion).
+Cannot be crafted directly: convert an **unburnt ordinary `Tent`** by haunting it as a ghost (burnt tents cannot be converted).
 
 - **Hint before converting a house**: a Mangem who has never converted a house sees unburnt ordinary Tents and 15 other vanilla shelters glow within **40 units** while a ghost, though only an unburnt ordinary Tent can convert into [狐狸的凶宅].
 - **Structure cap**: world limit is **$2 \times \text{Mangem players in world}$**.
-- **Tech & sleeping**: infinite durability; standing nearby opens the Fox's Murder House crafting tab. Emits a <DST icon="sanity">+26/min</DST> Sanity aura for Mangem (−26/min for others when empty, −3/min when occupied). Sleeping drains <DST icon="sanity">−2</DST> Sanity per sleep tick even at full Sanity until [落叶归根] is learned, after which it restores Sanity normally.
+- **Tech & sleeping**: infinite durability; standing nearby opens the Fox's Murder House crafting tab. Emits a **+26 Sanity/min** aura for Mangem (**−26/min** for others, or **−3/min** while occupied). Before learning [落叶归根], sleeping inside drains **2** Sanity per second (even at full Sanity); after learning it, sleeping restores Sanity normally (**+1/s**).
 - **Haunting revival & teleport**: haunting at ≥ 95% current [灵魂值] spends all Soul to revive; Mangem ghosts can right-click it on the map to teleport directly.
 
 </div>
@@ -83,12 +83,12 @@ Cannot be crafted directly: convert an **unburnt vanilla ordinary `Tent`** by ha
 
 - **Core uses**: functions identically to a corpse left on death; can be dismantled with a `Deconstruction Staff` or [电锯惊魂] into 1 [芒头], 2 [芒手], 1 [芒身], and 2 [芒腿]. Max-Soul lost from Recipe B counts as [灵魂裂痕] ([魂墙(技能)] does not block this crafting cost).
 - **Preservation & salting**: default spoilage time is **3 days** (extended to roughly 7 / 14 / 20 days by [参点防腐剂]). Feeding `Salt Crystals` to an un-embalmed corpse restores **20%** freshness; after embalming with [尸体防腐核心], salting restores **30%** freshness.
-- **Reviving followers**: give a **non-cooling** [被囚禁的虚影] to revive [友善的芒伊月] (cooling gestalts are rejected with a message); give `Hostless Herald` or [被侵蚀的虚影] to revive [友善的荒尹沐].
-- **Natural parasitism**: corpses inside a Moonstorm gain **+15 base Lunar Energy**; mixed shadow/lunar areas roll strictly by true energy share, and rolling shadow starts the 7-second transformation timer directly.
+- **Reviving followers**: give a non-cooling [被囚禁的虚影] to a grounded corpse to revive [友善的芒伊月]; give [无主的先驱] (compatible with legacy [被侵蚀的虚影]) to revive [友善的荒尹沐].
+- **Planar Parasitism**: corpses in areas with shadow or lunar energy (such as the Ruins, Lunar Island, Moonstorms, Full/New Moons, or active Rifts) may trigger [位面寄生] and awaken as [荒尹沐] or [芒伊月]; see [Planar Parasitism](/en/mechanics/enemies#def-位面寄生) for conditions and lockdown rules.
 - **King's Staff & Queen's Torch interactions**:
-  - **King's Staff**: a fully corrupted (100) King's Staff off cooldown can right-click an un-embalmed corpse not yet counting down while the world is not under [位面封锁] to force a **7-second shadow parasitism timer**, putting the staff on a **30-second** recharge cooldown (rejected attempts consume no cooldown).
-  - **Queen's Torch**: a held or grounded lit Queen's Torch blocks natural Shadow Parasitism and King's Staff triggers within **16 units**, and continuously checks during the 7-second shadow timer to abort transformation in real time; **does not block Lunar Parasitism**.
-- **Revival & detonation**: Mangem ghosts can map-teleport and haunt to revive; learning [落叶归根] leaves a [归途之花] on corpse revival; corpses crafted, assembled, or left at death while [易燃易爆] is active acquire explosive eligibility and can be ignited to detonate (existing ordinary corpses are unchanged and burn to ash).
+  - **King's Staff**: while the world is not under [位面封锁], holding a fully corrupted (100) `King's Staff` off cooldown and right-clicking an un-embalmed corpse not yet counting down directly starts a **7-second** shadow parasitism timer and puts the staff on a **30-second** recharge cooldown (if blocked by lockdown or a nearby torch, no cooldown is spent).
+  - **Queen's Torch**: a held or grounded lit `Queen's Torch` blocks natural Shadow Parasitism and `King's Staff` triggers within **16 units**; if the 7-second shadow timer has already started, bringing a lit torch into range aborts the transformation immediately (**does not block Lunar Parasitism**).
+- **Revival & detonation**: Mangem ghosts can right-click a corpse on the map to teleport and haunt to revive; learning [落叶归根] leaves a [归途之花] on corpse revival; corpses left on death, crafted, or assembled while [易燃易爆] is active become explosive and detonate when burned through (previously existing ordinary corpses still burn to ash).
 
 </div>
 </div>
@@ -112,8 +112,8 @@ Cannot be crafted directly: convert an **unburnt vanilla ordinary `Tent`** by ha
 
 - **Burial**: [#埋葬]right-click a [芒芒的尸体] while holding [芒芒的墓碑] to bury it into [芒芒的坟墓]<span id="def-maizang" class="dst-anchor"></span> (containing 1 Head, 2 Hands, 1 Torso, 2 Legs).
 - **Container & dish preservation**: 4-slot container accepting body parts (Head, Torso, Hand, Leg), **all 5 exclusive dishes and all 20 seasoning variants**, Salt Crystals / Desiccant Pouches / Desiccant Sacks, and Petals / Dark Petals. Base spoilage slowdown is **70%**; each slot holding Salt Crystals / Desiccant Pouch / Desiccant Sack adds +10% / +20% / +30% (up to 100% never-spoil). Upgrading with [尸体防腐核心] grants permanent freshness directly.
-- **Haunting revival**: counts as reviving during [死亡回归] (without using Death Return's cooldown), improving stat inheritance and adding **+25 percentage points** to [最低三维比例]. Without [落叶归根] the grave is destroyed; with it, the grave remains intact on a **1-day** shared cooldown on that grave.
-- **Follower slot cap**: total living graves in the current world shard (surface and Caves counted separately) equal the shared **follower slot cap** for [友善的芒伊月] and [友善的荒尹沐] (Ascended/stored followers still occupy 1 slot). If destroying a grave leaves followers over the cap, excess followers are removed by the overflow rule; see [Friendly Followers](/en/mechanics/followers).
+- **Haunting revival**: counts as reviving during [死亡回归] (without using Death Return's cooldown), improving stat inheritance and adding **+25 percentage points** to [最低三维比例]. Without [落叶归根] the grave is destroyed; after learning it, the grave remains intact and enters a **1-day** revival cooldown.
+- **Follower slot cap**: total living graves in the current world shard (surface and Caves counted separately) equal the shared **follower slot cap** for [友善的芒伊月] and [友善的荒尹沐] (a Mangelune stored in [光辉意志] via [蒙召] still occupies 1 slot). If a grave is destroyed and leaves followers over the cap, excess followers revert to corpses by rule; see [Friendly Followers](/en/mechanics/followers#follower-lifecycle).
 
 ### [#魂墙(物品)]<DSTIcon icon="soul_wall" />Soul Wall {#魂墙}
 
@@ -130,25 +130,25 @@ Unlocked after learning and activating [魂墙(技能)]: a fast-to-craft translu
 
 ### [#芒芒尸体的设计图]<DSTIcon icon="mem_corpse_site" />Mangem's Corpse Blueprint {#芒芒尸体的设计图}
 
-- Zero-cost, non-colliding temporary structure; insert `Torso × 1 → Hand × 2 + Leg × 2 → Head × 1` in order to assemble a [芒芒的尸体] with random freshness and default skin.
-- Color-codes local [位面寄生] affinity on placement: **Dark Purple** (higher shadow tendency, including nonzero ties between shadow and lunar), **Ice White** (higher lunar tendency), and **Blue** (zero Planar Parasitism chance).
-- Unfinished blueprints collapse after **60 seconds** (timer persists across saves).
+- Zero-cost, non-colliding temporary silhouette; insert `Torso × 1 → Hand × 2 + Leg × 2 → Head × 1` in order to assemble a [芒芒的尸体] with random freshness and default appearance.
+- Tints itself on placement to indicate local [位面寄生] energy: **Dark Purple** (favors shadow; also used when shadow and lunar energy are equal and nonzero), **Ice White** (favors lunar), and **Blue** (will not trigger Planar Parasitism). (The colors shown differ slightly from the current Workshop version and will align in an upcoming update.)
+- Collapses automatically and refunds inserted limbs if unfinished after **60 seconds** (timer continues across save/load).
 
 <div class="blueprint-colors">
-<figure class="is-black"><img src="/mechanics/corpse-blueprint-black.webp" alt="Dark-purple Mangem's Corpse Blueprint" width="300" height="200" loading="lazy" /><figcaption><strong>Dark Purple</strong>Higher Shadow tendency (incl. nonzero tie)</figcaption></figure>
-<figure class="is-white"><img src="/mechanics/corpse-blueprint-white.webp" alt="Ice-white Mangem's Corpse Blueprint" width="300" height="200" loading="lazy" /><figcaption><strong>Ice White</strong>Higher Lunar tendency</figcaption></figure>
-<figure class="is-blue"><img src="/mechanics/corpse-blueprint-blue.webp" alt="Blue Mangem's Corpse Blueprint" width="300" height="200" loading="lazy" /><figcaption><strong>Blue</strong>No Planar Parasitism</figcaption></figure>
+<figure class="is-black"><img src="/mechanics/corpse-blueprint-black.webp" alt="Dark-purple Mangem's Corpse Blueprint" width="300" height="200" loading="lazy" /><figcaption><strong>Dark Purple</strong>Favors Shadow (incl. tied shadow/lunar)</figcaption></figure>
+<figure class="is-white"><img src="/mechanics/corpse-blueprint-white.webp" alt="Ice-white Mangem's Corpse Blueprint" width="300" height="200" loading="lazy" /><figcaption><strong>Ice White</strong>Favors Lunar</figcaption></figure>
+<figure class="is-blue"><img src="/mechanics/corpse-blueprint-blue.webp" alt="Blue Mangem's Corpse Blueprint" width="300" height="200" loading="lazy" /><figcaption><strong>Blue</strong>Will not trigger Planar Parasitism</figcaption></figure>
 </div>
 
 ### [#归途之花]<DSTIcon icon="return_flower" />Homeward Bloom {#归途之花}
 
-Spawns on nearby open ground when reviving from [芒芒的尸体] after learning [落叶归根]: a Mangem ghost can map-teleport to it **1** time before it withers, and successful flower creation starts the creator's **480-second (1-day)** personal cooldown (shown as [花期未至] on the status bar).
+After learning [落叶归根], reviving from [芒芒的尸体] leaves a [归途之花] on nearby open ground: Mangem ghosts can right-click it on the map to teleport **1** time before it withers. Each bloom puts the character into [花期未至] for **1 day (480 seconds)**, during which reviving from corpses will not leave another flower.
 
 ## Items {#_2-物品}
 
 <div class="section-lead">
 
-[芒式修补] repairs durability and freshness across two modes; [尸体防腐核心] embalms graves, corpses, and followers; plus reclaim cooldown rules for [被囚禁的虚影] and how to use Dreadstone and Pure Brilliance.
+[芒式修补] repairs item durability, freshness, and cooldown charge; [尸体防腐核心] embalms graves, corpses, and followers; plus how to toggle Synergy with `Dreadstone` and `Pure Brilliance`. For boss drops [被囚禁的虚影] and [无主的先驱], see [Mangelune](/en/mechanics/yue#def-被囚禁的虚影) and [Mangmire](/en/mechanics/shadowmem#def-无主的先驱).
 
 </div>
 
@@ -163,7 +163,7 @@ Spawns on nearby open ground when reviving from [芒芒的尸体] after learning
   ]"
   :details="[
     { label: 'Tech Unlock', value: 'Fox\'s Murder House' },
-    { label: 'Special Target Rules', value: 'Seal Collars blocked; Understudy\'s Masque intercepted at zero cost; cooling Imprisoned Gestalt repairable to refill' }
+    { label: 'Restriction', value: 'Cannot repair Understudy\'s Masque (consumes no durability)' }
   ]"
 />
 
@@ -178,24 +178,20 @@ Spawns on nearby open ground when reviving from [芒芒的尸体] after learning
 
 <div class="repair-explanation">
 
-- **Repair scope, stack settlement & refilling**: repairs most items with durability, freshness, charge, or health. For **perishable stacks**, the entire stack shares a single roll; on success it batch-repairs as many items as remaining tool durability covers and updates the stack's freshness as a weighted average (single-item targets restore directly to full on success). Refill **5 / 10 / 20 / 100** durability using `Thulecite` / `Red, Blue, or Purple Gems` / `Yellow, Orange, or Green Gems` / `Iridescent Gem`.
-- **Three special target rules**:
-  - ① [封印项圈] (no durability): hides the repair action outright and cannot be repaired;
-  - ② [替身面具]: still shows the right-click repair option, but executing it intercepts before the full-durability check with a dedicated refusal line, **consuming zero durability**;
-  - ③ [被囚禁的虚影] (while cooling): **repairable with** [芒式修补] as a chargeable target; a successful repair immediately refills its charge and clears the reclaim cooldown.
+- **Repair scope & refilling**: repairs most items with durability, freshness, cooldown charge, or health (**except [替身面具]**, which cannot be targeted and spends no tool durability). Single-item targets restore directly to full on success; **perishable stacks** roll success once for the whole stack, batch-repairing as many items as remaining tool durability covers and updating stack freshness proportionally. Refill **5 / 10 / 20 / 100** durability using `Thulecite`, `Red / Blue / Purple Gems`, `Yellow / Orange / Green Gems`, or `Iridescent Gem`.
 
 #### Reverse (Default) {#反转术式-默认}
 
-- **Chance**: success rate equals one minus the fraction of durability remaining (`1 − remaining durability ratio`; more damaged items succeed more often).
-- **Durability cost & Soul reward**: closer to **30%** success rate lowers per-item durability cost (the 30% success point spends **0 durability**, though initiating still requires **≥ 1** remaining tool durability) and increases Soul restored on success (up to <DST icon="soul">+70</DST>; excess Soul converts to Sanity at 2×, then to Health at 0.5×).
-- **Failure penalty**: closer to **70%** success rate increases Soul lost on failure (up to <DST icon="soul">−70</DST>), deducts the single-item durability cost, and adds a brief stagger; missing Soul converts to `Sanity` at double rate, and missing Sanity converts to `Health` (**retains at least 1 HP, non-lethal**).
+- **Chance**: success rate equals the target's **missing durability ratio** (`1 − remaining ratio`; more worn items are easier to repair).
+- **Durability cost & Soul reward**: the closer success rate is to **30%**, the less tool durability a single item costs (hitting 30% exactly spends **0 durability**, though starting still requires **≥ 1** remaining tool durability) and the more Soul is restored on success (up to **+70** Soul; excess Soul converts to Sanity at 2×, then to Health at 0.5×).
+- **Failure penalty**: the closer success rate is to **70%**, the more Soul is lost on failure (up to **−70** Soul), along with spending the single-item durability cost and a brief stagger; missing Soul deducts Sanity at double rate, and missing Sanity deducts Health equally (**retains at least 1 HP, non-lethal**).
 
 #### Gambler (Alternate) {#顺向修补-备用}
 
 Non-default alternate mode: all difficulty presets default to **Reverse**; this mode takes effect only when manually switching "Mangem Repair Mode" to Gambler in [Server Settings](/en/mechanics/settings#common-switches).
 
-- **Chance & cost**: success rate equals remaining durability percentage and requires **≥ 10** remaining tool durability; single-item targets cost a flat **10** durability, while perishable stacks cost **10 × actual items repaired** on success (failure costs a flat **10**).
-- **Failure penalty**: deducts <DST icon="sanity">30</DST> Sanity with a brief stagger, and rolls (50% for 1, then another 50% for a 2nd) to summon lootless Shadow Creatures nearby.
+- **Chance & cost**: success rate equals the target's current remaining durability percentage and requires **≥ 10** remaining tool durability; single-item targets cost a flat **10** durability, while perishable stacks cost **10 × actual items repaired** on success (failure costs a flat **10**).
+- **Failure penalty**: deducts **30** Sanity with a brief stagger, and has a **50%** chance to spawn **1** lootless Shadow Creature nearby (rolling another **50%** chance for a **2nd** if the first spawns).
 
 </div>
 </div>
@@ -207,7 +203,7 @@ Non-default alternate mode: all difficulty presets default to **Reverse**; this 
   image="/mem_tomb_upgrader-0.webp"
   :stats="[
     { label: 'Recipe', value: '1 Blue Gem + 1 Salt Crystals + 1 Infused Moon Shard' },
-    { label: 'Edible Effect', value: '+66 Sanity; 0% penalty chance if Mangem is not yet self-embalmed, 30% chance if Mangem is already self-embalmed (70% chance for others) of −10 Health & −10 Sanity' }
+    { label: 'Edible Effect', value: '+66 Sanity; first eat grants Mangem self-embalming, repeat eat has 30% chance (70% for others) of −10 Health & −10 Sanity' }
   ]"
   :details="[
     { label: 'Skill Unlock', value: 'Corpse Mastery' }
@@ -222,16 +218,15 @@ Strictly restricted to upgrading [芒芒的坟墓] and embalming corpses/followe
 - **[芒芒的尸体]** preservation scales with world moisture (dramatically extended or permanent in dry weather); immune to [位面寄生]; salting freshness rises to **30%**; haunting revival adds an extra **+25 percentage points** to [最低三维比例] (does not change freshness-tier inheritance multipliers).
 - **Mangem herself** drying rate from wetness **+50%**.
 - **[友善随从]** increases healing received.
-- **Eating directly** restores **+66 Sanity**; if Mangem **does not yet have the self embalming upgrade**, eating grants it with **0% penalty**; if she already has it (including via reviving from an upgraded corpse), eating has a **30%** chance of **−10 Health and −10 Sanity**; other characters have a **70%** chance of **−10 Health and −10 Sanity**.
+- **Eating directly** restores **+66 Sanity**. If Mangem **does not yet have the self-embalming upgrade**, eating grants it directly with no downside; if she **already has it** (including via reviving from an upgraded corpse), eating again has a **30%** chance to lose **10 Health and 10 Sanity**; other characters have a **70%** chance to lose **10 Health and 10 Sanity**.
 
 </div>
 
 The embalming upgrade inherits seamlessly between player and corpse, follower and corpse, and across follower hibernation and revival.
 
-### Imprisoned Gestalt, Dreadstone & Pure Brilliance {#关键掉落与结晶道具联动说明}
+### Dreadstone & Pure Brilliance {#关键掉落与结晶道具联动说明}
 
-- **[被囚禁的虚影] reclaim cooldown**: reclaiming a planted Symbiotic Brightshade returns a [被囚禁的虚影] carrying a save-persistent cooldown of **$1 + (1 - \text{HP ratio})$ days** (full HP **1 day = 480s**, low HP up to **2 days = 960s**). While cooling, it refuses Brightshade implantation, [电锯惊魂] upgrades, and reviving [友善的芒伊月] from [芒芒的尸体]; however, it **is repairable with** [芒式修补] as a chargeable target, refilling immediately and clearing the cooldown on success. See [Mangelune](/en/mechanics/yue#def-被囚禁的虚影) for drop sources.
-- **Dreadstone & Pure Brilliance**: a living player with [本源协调] active right-clicks `Dreadstone` or `Pure Brilliance` in inventory or on the ground **without consuming it** to toggle or clear permanent team-wide [暗影协同] / [虚影协同] (unlike the old version, not triggered by eating).
+After learning [本源协调], a living player can right-click `Dreadstone` or `Pure Brilliance` in inventory or on the ground **without consuming it** to toggle or clear permanent team-wide [暗影协同] / [虚影协同] (unlike the old version, no longer triggered by eating); see [Status Effects: Shadow & Gestalt Synergy](/en/mechanics/statuses#def-暗影协同) for bonus values and follower sharing rules.
 
 ## [#食物]Body Parts & Exclusive Dishes {#_4-食物与料理}
 
@@ -295,8 +290,8 @@ Eating these 5 exclusive dishes in [兽化] avoids their direct negative basic-s
 | `Nightmare Fuel` | 0 | −15 | 0 | +30 | Directly restores Soul |
 | `Pure Horror` | 0 | −30 | 0 | +60 | Directly restores Soul |
 | `Telltale Heart` | 0 | +5 | 0 | 0 | Clears [灵魂震荡] and its cap penalties; does not clear [灵魂裂痕] |
-| `Shadow Atrium` | 0 | Full | Full | Missing + 60 (each halved in Head Out) | Clears [灵魂震荡], refills **Health and Sanity** to usable caps (**does not restore Hunger**); refills missing [灵魂值] first then adds **60** directly (both positive Soul gains halve during [分头行动], though small deficits may still top off), and also injects a full **60** into [灵魂池] (does not clear Soul Rift directly) |
-| `Possessed Shadow Atrium` | 0 | Full | Full | Missing + 120 (each halved in Head Out) | Clears [灵魂震荡], refills **Health and Sanity** to usable caps (**does not restore Hunger**); refills missing [灵魂值] first then adds **120** directly (both positive Soul gains halve during [分头行动], though small deficits may still top off), and also injects a full **120** into [灵魂池] (does not clear Soul Rift directly) |
-| `Pure Brilliance` / `Dreadstone` | — | — | — | — | **Inedible** (unlike the old version, not triggered by eating): with [本源协调] active, **right-click without consuming** in inventory or on the ground to toggle permanent [虚影协同] / [暗影协同] |
+| `Shadow Atrium` | 0 | Full | Full | Full (+60 Pool) | Clears [灵魂震荡] and refills **Health, Sanity, and [灵魂值]** to usable caps (**does not restore Hunger**; during [分头行动], halved Soul gain restores **half of missing Soul + 30**, up to full), plus injects **60** into [灵魂池] (does not clear Soul Rift directly) |
+| `Possessed Shadow Atrium` | 0 | Full | Full | Full (+120 Pool) | Clears [灵魂震荡] and refills **Health, Sanity, and [灵魂值]** to usable caps (**does not restore Hunger**; during [分头行动], halved Soul gain restores **half of missing Soul + 60**, up to full), plus injects **120** into [灵魂池] (does not clear Soul Rift directly) |
+| `Pure Brilliance` / `Dreadstone` | — | — | — | — | **Inedible** (unlike the old version, not triggered by eating): with [本源协调] active, **right-click the crystal (without consuming it)** in inventory or on the ground to toggle ongoing [虚影协同] / [暗影协同] |
 
 </ComparisonTable>

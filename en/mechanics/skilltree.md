@@ -13,13 +13,13 @@ The page lets you simulate learning skills marked `[Sealed]`: you can allocate p
 
 > [!WARNING]Sealed<DSTIcon icon="mod"/>
 > [#技能局内觉醒]<span id="def-技能觉醒" class="dst-anchor"></span>Some skills in Mangem's skill tree are marked `[Sealed]`.
-> - Learning these skills alone has no effect; you must meet specific conditions to activate them (*adjustable in Server Settings*).
-> - Inspect the lock icon before a skill to see whether it is marked `[Sealed]`.
-> - When [技能局内觉醒] is disabled in Server Settings, the `lock` no longer shows `[Sealed]`, and learning these skills makes them take effect immediately.
+> - Learning these skills alone does not activate them; you must meet specific conditions for them to take effect (*adjustable in Server Settings*).
+> - Hover over the lock icon before a skill to see whether it is marked `[Sealed]`.
+> - When [技能局内觉醒] is disabled in Server Settings, the `lock` icon no longer shows `[Sealed]`, and learning these skills activates them immediately.
 > - In the game, press `/` and enter **`mem`** to check progress for skills you have learned but not yet awakened.
 > - You can also enter **`/mem alias or initials`** (single-word) to check progress for a specific skill.
-> - For example, enter **`/mem loto`** or **`/mem bsdgm`** to check its current unlocking progress (Courage).
-> - Progress is preserved after changing characters at the `Celestial Portal` or resetting skill points.
+> - For example, enter **`/mem loto`** or **`/mem bsdgm`** to check your Courage progress.
+> - Awakening progress is preserved after changing characters at the `Celestial Portal` or resetting skill points.
 
 </details>
 

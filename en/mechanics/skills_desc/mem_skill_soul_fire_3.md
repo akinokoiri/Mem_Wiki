@@ -1,10 +1,10 @@
-### Glimmerflies Settlement & Recovery {#闪萤结算与恢复}
+### Glimmerflies Expiry & Overflow Recovery {#闪萤结算与恢复}
 
-When [闪萤] **expires naturally** or its **stacks overflow**, it restores [灵魂值] equal to configured [魂魄刻印] cost × settled stacks (even for stacks gained from hits or dodging Charlie; plus threshold bonuses below).
+When [闪萤] **expires naturally** or its **stacks overflow**, the dissipated stacks refund the [灵魂值] cost of applying that many [魂魄刻印] stacks (even for stacks gained from taking hits or blocking Charlie; plus the threshold bonuses below).
 
-- Settling **5–9 / 10 stacks** additionally restores **5% / 10%** of maximum [灵魂值].
-- Targets without [灵魂值] recover a small amount of `Health` instead (reduced to **0.25×** for followers in Soul Chessmaster mode).
-- Recovery from a duplicate is passed back to the player; when reattaching or when a duplicate disappears, its remaining [闪萤] stacks also merge back onto the main body.
+- Dissipating **5–9 / 10 stacks** additionally restores **5% / 10%** of maximum [灵魂值].
+- Units without [灵魂值] recover a small amount of Health instead (reduced to **0.25×** for followers in Soul Chessmaster mode).
+- Recovery triggered on a duplicate goes directly to the player; when reattaching or when a duplicate disappears, its remaining [闪萤] stacks also merge back onto the main body.
 
 See [闪萤] for complete rules on stacks, duration, marking attackers on dodge, and evasion.
 

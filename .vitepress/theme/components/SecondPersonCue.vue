@@ -61,7 +61,7 @@ function findTargets() {
     const row = rows.find(tr => {
       const firstCell = tr.querySelector('td')
       const text = firstCell?.textContent?.trim() || ''
-      return text.includes('第二人引导') || text.includes('Second Person Guidance')
+      return text.includes('第二人引导') || /second[- ]person guidance/i.test(text)
     })
     return row ? [{ el: row, cls: 'sp-shimmer-target' }] : []
   }

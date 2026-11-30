@@ -68,7 +68,7 @@ Every newly spawned [芒芒的尸体] evaluates local [位面能量] and makes a
 
 | Factor | <DSTIcon icon="shadowaligned" /> Shadow Energy | <DSTIcon icon="moonaligned" /> Lunar Energy | Effect |
 | :--- | :--- | :--- | :--- |
-| Turf | Shadow Ruins turf<span class="energy-exclusion">excludes Archive turf</span> | Lunar Island, Lunar Rift, Lunar Grotto turf<span class="energy-exclusion">excludes Moon Quay &amp; Shell Beach turf</span> | Weight ↑ (scales existing energy and suppresses the opposing faction's existing energy, modifying overall parasitism chance too — suppressing the only active faction to zero can prevent parasitism entirely; cannot activate a faction at zero base energy) |
+| Turf | Shadow Ruins turf<span class="energy-exclusion">excludes Archive turf</span> | Lunar Island, Lunar Rift, Lunar Grotto turf<span class="energy-exclusion">excludes Moon Quay &amp; Shell Beach turf</span> | Scales matching existing energy &amp; suppresses opposing energy<span class="energy-exclusion">cannot activate a faction at zero base energy; suppressing the only active energy to zero prevents parasitism</span> |
 | Biome / Region | Shadow Ruins &amp; Cave Fumarole regions<span class="energy-exclusion">excludes Archive region</span> | Lunar Island, Lunar Rift, Lunar Grotto regions<span class="energy-exclusion">excludes Moon Quay &amp; Hermit Island</span> | Weight ↑<br>Chance ↑ |
 | Moon Phase | New Moon | Full Moon | Weight ↑<br>Chance ↑ |
 | Special Environment | Nightmare Cycle in Nightmare phase | Inside a Moonstorm | Weight ↑<br>Chance ↑ |
@@ -89,9 +89,9 @@ Place [芒芒尸体的设计图] to preview local parasitism tendency and chance
 <div class="archive-rules">
 
 - **King's Staff forced corruption** a vanilla `King's Staff` can actively corrupt any [芒芒的尸体] not upgraded with [尸体防腐核心] and not yet counting down to start the Shadow Parasitism timer directly, putting the staff on a **30-second** cooldown.
-- **Queen's Torch block** a lit vanilla `Queen's Torch` within **16 units** of a corpse blocks Shadow Parasitism startup and dispels an active Shadow Parasitism countdown.
+- **Queen's Torch suppression** a lit vanilla `Queen's Torch` within **16 units** of a corpse prevents Shadow Parasitism from starting and dispels an active Shadow Parasitism countdown.
 - **Planar Lockdown** spawning a parasitic boss puts the current shard into a default **10-day** [位面封锁] (tracked separately for Forest and Caves). No new parasitism triggers during lockdown; if the shard is already in [位面封锁] at the moment an **Incursive Gestalt** enters a corpse or when the **7-second** Shadow Parasitism countdown finishes, parasitism fails — the corpse bursts and is destroyed, dropping `Nightmare Fuel ×1`, `Morsel ×1`, and `Bone Shards ×1` without spawning a boss. See [Planar Lockdown](/en/mechanics/statuses#def-位面封锁).
-- **Lock-in & cancellation** once parasitism starts, the [芒芒的尸体] can no longer be ignited (flames are extinguished by planar force). To halt awakening, destroy the corpse via explosion, upgrade it with [尸体防腐核心], dismantle it with Dreadsaw, or dispel a shadow countdown using `Queen's Torch`.
+- **Preventing & interrupting parasitism** once parasitism starts, the [芒芒的尸体] can no longer be ignited (flames are extinguished by planar force). To prevent boss revival, destroy the corpse via explosion, upgrade it with [尸体防腐核心], dismantle it with Dreadsaw, or dispel a Shadow Parasitism countdown using a lit `Queen's Torch`.
 
 </div>
 

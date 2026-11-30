@@ -1,10 +1,10 @@
 ### Corpse Explosions {#尸体爆炸}
 
-[芒芒的尸体] that you craft or leave behind on death gains the explosive upgrade. When ignited and detonated, it deals **500 damage** to targets within **3.5 units** and sets them on fire.
+While this skill is active, [芒芒的尸体] that you craft, assemble, or leave behind on death gains the explosive upgrade (existing ordinary corpses still burn to ash). When ignited and detonated, it deals **500 damage** to targets within **3.5 units** and sets them on fire.
 
 ### Throwing Limbs {#肢体投掷}
 
-Hold a limb (Mangem's Head, Torso, Hand, or Leg) on the cursor and perform <DSTIcon icon="key"/><u>Toss</u> to use it as a bomb: it deals **80 damage** to targets within **2.5 units** and sets them on fire. Both raw and cooked limbs work; setting a limb on fire does not make it explode.
+Hold a limb (Mangem's Head, Torso, Hand, or Leg) on the cursor and perform <DSTIcon icon="key"/><u>Toss</u> to throw it as a bomb: it deals **80 damage** to targets within **2.5 units** and sets them on fire. Both raw and cooked limbs work; igniting a limb on the ground does not make it explode.
 
 ### Materials Returned after Explosions {#爆炸后的材料返还}
 

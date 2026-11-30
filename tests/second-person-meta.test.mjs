@@ -50,6 +50,32 @@ test('Second Person meta copy keeps English free of Han characters and avoids ex
   for (const text of voiceStrings) {
     assert.equal(/[！!]/.test(text), false, `Second Person voice should stay calm without exclamation: ${text}`)
   }
+  const zhVoiceLines = [
+    SECOND_PERSON_META.cues.settings.zh,
+    SECOND_PERSON_META.cues.detach.zh,
+    SECOND_PERSON_META.cues.yue.zh,
+    SECOND_PERSON_META.table.voiceConcealed.zh,
+    SECOND_PERSON_META.table.voiceRevealed.zh,
+    ...SECOND_PERSON_NODES.flatMap(node => (node.variants ? node.variants.zh.map(v => v.text) : [node.line.zh])),
+  ]
+  for (const text of zhVoiceLines) {
+    assert.equal(/我/.test(text), false, `Second Person zh voice should avoid first-person "我": ${text}`)
+  }
+  const enVoiceLines = [
+    SECOND_PERSON_META.cues.settings.en,
+    SECOND_PERSON_META.cues.detach.en,
+    SECOND_PERSON_META.cues.yue.en,
+    SECOND_PERSON_META.table.voiceConcealed.en,
+    SECOND_PERSON_META.table.voiceRevealed.en,
+    ...SECOND_PERSON_NODES.flatMap(node => (node.variants ? node.variants.en.map(v => v.text) : [node.line.en])),
+  ]
+  for (const text of enVoiceLines) {
+    assert.equal(
+      /\b(?:I|I'm|I've|I'd|I'll|me|my|mine|myself)\b/.test(text),
+      false,
+      `Second Person en voice should avoid first-person pronouns: ${text}`
+    )
+  }
   const englishStrings = [
     SECOND_PERSON_META.cues.settings.en,
     SECOND_PERSON_META.cues.detach.en,

@@ -12,7 +12,7 @@ While this skill is active, coordinated combat protection applies to all your fo
 
 - **No faction infighting**: followers following you no longer attack each other over opposing factions (for example, your `Pigs` will not attack your `Merms` or `Spiders`).
 - **Follower AOE spares allies**: your followers' own area skills no longer harm allies (**excluding** [天基激光] and [月能激光] — both lasers still deal **0.2×** damage to **own-side units** (caster, owner, and followers of the same owner), while other players and their followers take normal target multipliers without the **0.2×** own-side reduction).
-- **Non-PvP external ally protection**: in non-PvP mode, protects external players, companions, `Abigail`, and other players' followers (note: Guidance Beacon tactical skills only protect the owner, the owner's followers, and duplicates, not other players or their followers).
+- **Non-PvP ally protection**: when PvP is off, this protection also covers other players, companions, `Abigail`, and other players' followers (note: Guidance Beacon tactical skills only protect the owner, the owner's followers, and duplicates, not other players or their followers).
 - **Mangelune downgrade exemption**: negative effects of [位面实体降格] do not apply to [友善的芒伊月] (melee rage buildup and splash mechanics remain).
 
 ### Shadow Synergy & Gestalt Synergy {#位面协调-常驻切换}

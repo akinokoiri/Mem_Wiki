@@ -2,8 +2,8 @@
 
 - While in [兽化], you can perform **`Chop / Mine / Hammer / Dig`** barehanded.
 - Each `Chop / Mine / Hammer` swing works at **40%** of normal effectiveness, independent of action frequency.
-- Every successful work action consumes `Hunger`; canceled or unsuccessful chops, mines, and hammers do not cost Hunger.
-- Chop: <DST icon="hunger">-0.05</DST>; Mine/Hammer: <DST icon="hunger">-0.25</DST>; Dig: <DST icon="hunger">-1</DST>.
+- Every successful work action consumes Hunger; canceled or unsuccessful chops, mines, and hammers do not cost Hunger.
+- Chop: **−0.05**; Mine/Hammer: **−0.25**; Dig: **−1**.
 - `Chop / Mine / Hammer` executes at a fixed **7-frame** interval (about **4.3 actions/sec**), unaffected by Classic/Modern combat mode.
 - Moving can cancel the current animation, but cannot bypass the **7-frame** interval to speed up work.
 - `Dig` remains a separate **2.0-second** action and does not use this cadence; picking and collecting are also unaffected.
@@ -18,7 +18,7 @@
 - The body's `Chop / Mine / Hammer` uses the same cadence as your main body; it is unaffected by Classic/Modern combat mode and cannot be accelerated by canceling. Digging, picking, and collecting use their own cadences.
 - Once ordered, it performs the same job on **matching** entities within range.
 - While the body is working, right-click yourself with [别捣鼓了，回来！] to cancel its task.
-- For commanded work, the body's **maximum operating radius** scaled by the player's `Sanity` is **twice** the default.
+- For commanded work, the body's **maximum operating radius** scaled by the player's Sanity is **twice** the default.
 
 ### Faster Jumps {#跳跃加速}
 

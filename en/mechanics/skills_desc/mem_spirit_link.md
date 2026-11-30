@@ -22,8 +22,8 @@ Use [身体力行] on yourself to separate your body and head. Like normal [分�
 
 #### Activation & Ongoing Costs {#开启与持续消耗}
 
-- Activation requires current [灵魂值] **≥ 15** and immediately costs <DST icon="soul">10 Soul</DST> and <DST icon="hunger">5 Hunger</DST>.
-- By default drains <DST icon="soul">0.5 Soul</DST> per second (adjustable in [Server Settings: Head Out Drain Rate](/en/mechanics/settings#灵魂与刻印); can be set to 0); also applies a **−60 Sanity/min (−1/s)** continuous modifier offset by a positive sanity aura from the grounded head within **10 units** (nearly lossless up close, approaching −60/min the farther away you move). All [灵魂值] recovery received during the state is halved.
+- Activation requires current [灵魂值] **≥ 15** and immediately costs **10** Soul and **5** Hunger.
+- By default drains **0.5** Soul per second (adjustable in [Server Settings: Head Out Drain Rate](/en/mechanics/settings#灵魂与刻印); can be set to 0); also applies a **−60 Sanity/min (−1/s)** continuous modifier offset by a positive sanity aura from the grounded head within **10 units** (nearly lossless up close, approaching −60/min the farther away you move). All [灵魂值] recovery received during the state is halved.
 - You cannot mount creatures during Hands-On; [怨灵光轮] is automatically hidden while active.
 
 #### Head & Body Roles {#头部与身体的分工}
@@ -33,9 +33,9 @@ Use [身体力行] on yourself to separate your body and head. Like normal [分�
 | Aspect | Body (Player) | Head (Follower) |
 | --- | --- | --- |
 | Control & movement | Controlled by the player | Stays in place; cannot move or attack |
-| Taking damage | Does not lose `Health` directly; damage deducts the player's [灵魂值] and benefits from the hit protection above | All damage transfers to the player's `Health`; the head itself takes no direct HP loss |
-| Headgear & collar | Native and supported headgear extensions plus the worn [封印项圈] transfer to the grounded head; clicking the player's collar-slot button with an empty cursor unequips remotely, while **clicking with a held collar swaps collars directly** (passive Soul regen on [恐惧具象·封印项圈] pauses during Hands-On) | Holds the player's native and supported headgear extensions plus the real collar; as long as the collar remains equipped, the player does not enter [怨灵] |
-| Gear & form effects | Keeps hand and body gear; transferred gear returns to its original empty slot first on reattach or true death | Fully inherits Mangem's form effects, such as [兽化] damage reduction and [怨灵] incoming-damage multiplier |
+| Taking damage | Does not lose Health directly; damage deducts the player's [灵魂值] and benefits from the hit protection above | All damage transfers to the player's Health; the head itself takes no direct HP loss |
+| Headgear & collar | Headgear and your equipped [封印项圈] transfer to the grounded head; clicking the collar-slot button with an empty cursor unequips remotely, while **clicking with a held collar swaps collars directly** (Sanity-draining Soul recovery on [恐惧具象·封印项圈] pauses during Hands-On) | Wears your headgear and [封印项圈] on your behalf; as long as the collar remains equipped, you do not enter [怨灵] |
+| Gear & form effects | Keeps hand and body gear; on reattach or full death, gear held by the head returns to its matching empty slot first | Fully inherits Mangem's form effects, such as [兽化] damage reduction and [怨灵] incoming-damage multiplier |
 | Eating & speech | The headless body cannot eat directly | You can feed the grounded head directly, counting as the player eating with no eating animation lock |
 
 </ComparisonTable>
@@ -64,7 +64,7 @@ Use [身体力行] on yourself to separate your body and head. Like normal [分�
 
 Right-click the **grounded head** or press the [灵魂出窍] key (default <kbd>C</kbd>) to end [身体力行] and reattach.
 
-- Voluntary reattachment costs <DST icon="soul">10 Soul</DST>; Soul must remain positive after payment (i.e. **> 10** before acting) to panic nearby creatures; having **exactly 10** depletes it completely and triggers a Soul-depletion forced reattach first.
+- Voluntary reattachment costs **10** Soul; Soul must remain positive after payment (i.e. **> 10** before acting) to panic nearby creatures; having **exactly 10** depletes it completely and triggers a Soul-depletion forced reattach first.
 - Failing to pay Soul, spending an exact 10 Soul down to empty, exceeding **25 units** of distance, or running out of [灵魂值] forces reattachment with a **10-point grogginess** penalty.
 - Remaining [闪萤] stacks on the duplicate merge back onto the main body on reattach; disconnecting or switching characters automatically reattaches and returns gear (ordinary disconnects resolve as forced/imperfect reattaches).
 
