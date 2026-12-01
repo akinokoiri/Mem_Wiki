@@ -19,6 +19,7 @@ import SecondPersonCue from './components/SecondPersonCue.vue'
 import CreatureDossier from './components/CreatureDossier.vue'
 import ComparisonTable from './components/ComparisonTable.vue'
 import DST from './components/DST.vue'
+import StatRate from './components/StatRate.vue'
 import MediaCard from './components/MediaCard.vue'
 import DSTIcon from './components/DSTIcon.vue'
 import ReturnCapsule from './components/ReturnCapsule.vue'
@@ -45,6 +46,7 @@ export default {
     app.component('CreatureDossier', CreatureDossier)
     app.component('ComparisonTable', ComparisonTable)
     app.component('DST', DST)
+    app.component('StatRate', StatRate)
     app.component('MediaCard', MediaCard)
     app.component('DSTIcon', DSTIcon)
     app.component('SectionRail', SectionRail)

@@ -8,4 +8,4 @@
 
 ### Small Animals in Beast Form {#兽化下的小动物}
 
-- Applies only to [兽化] outside [怨灵]; in human form or [怨灵], small animals such as `Rabbits` and `Birds` are still startled away.
+- Outside [怨灵], approaching small animals such as `Rabbits` and grounded `Birds` in [兽化] does not startle them into fleeing (human form and [怨灵] still startle small animals as normal).

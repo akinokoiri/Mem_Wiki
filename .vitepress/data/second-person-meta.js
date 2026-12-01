@@ -90,7 +90,7 @@ export const SECOND_PERSON_NODES = [
     repeat: false,
     trigger: {
       zh: '首次主动灵魂出窍化为鬼魂',
-      en: 'First time becoming a ghost if done via voluntary Out of Body Experience (mutually exclusive with first normal death)',
+      en: 'First time becoming a ghost via voluntary Out of Body Experience',
     },
     position: { zh: '屏幕上中主位', en: 'Upper-center main' },
     highlight: { zh: '鬼魂态限定', en: 'Ghost state only' },
@@ -100,7 +100,7 @@ export const SECOND_PERSON_NODES = [
     },
     unsaid: {
       zh: '主动出窍仍会留下灵魂裂痕（默认 +25%，按难度预设）。',
-      en: "Voluntary detachment still adds Soul Rift on death (+25% on default difficulty, subject to the Soul Wall skill's immunity and the 75% death-rift cap), even though reviving from it adds no new Soul Shock.",
+      en: 'Voluntary detachment still leaves a Soul Rift (+25% by default, based on difficulty preset).',
     },
   },
   {
@@ -108,7 +108,7 @@ export const SECOND_PERSON_NODES = [
     repeat: false,
     trigger: {
       zh: '首次常规死亡变成鬼魂',
-      en: 'First time becoming a ghost if done via normal death (mutually exclusive with first voluntary detachment)',
+      en: 'First time becoming a ghost via normal death',
     },
     position: { zh: '屏幕上中主位', en: 'Upper-center main' },
     highlight: { zh: '鬼魂态限定', en: 'Ghost state only' },
@@ -118,15 +118,15 @@ export const SECOND_PERSON_NODES = [
     },
     unsaid: {
       zh: '常规死亡复活后会附带灵魂震荡与灵魂裂痕。',
-      en: "Normal death adds Soul Rift (subject to the Soul Wall skill's immunity and the 75% death-rift cap), and reviving from it inflicts Soul Shock (Perfect Revival clears Shock, and grave revival adds no new Shock).",
+      en: 'Reviving after a normal death comes with Soul Shock and Soul Rift.',
     },
   },
   {
     id: 'revive_offer',
     repeat: false,
     trigger: {
-      zh: '变成鬼魂时由服务端发起，有效窗口 13 秒（单次展示上限 6 秒）；若同次变鬼先实际显示了首条鬼魂提示，则在其结束后顺延 0.6 秒出现；需已绑定复活键且尚未启动死亡回归',
-      en: 'Offered by the server on becoming a ghost with a 13s validity window (capped at 6s display); delayed 0.6s after the first ghost prompt finishes if that prompt actually displayed; requires a bound Revive key and Death Return not yet started',
+      zh: '变成鬼魂、已绑定复活键且尚未启动死亡回归时（若同次先弹出首次变鬼提示，则紧随其后出现）',
+      en: 'Becoming a ghost with a bound Revive key before starting Death Return (appears right after the first-ghost prompt if both trigger together)',
     },
     position: { zh: '按键栏上方', en: 'Above key bar' },
     highlight: { zh: '高亮复活键；入本地聊天', en: 'Highlights Revive key; logged to local chat' },
@@ -169,15 +169,15 @@ export const SECOND_PERSON_NODES = [
     },
     unsaid: {
       zh: '仍会增加灵魂裂痕；且始终不提裂痕可用灵魂池修补。',
-      en: 'Still adds Soul Rift on death (unless blocked by the Soul Wall skill or already at the 75% death-rift cap), and never mentions that rifts can be mended via the Soul Pool.',
+      en: 'Still adds Soul Rift, and never mentions that rifts can be mended via the Soul Pool.',
     },
   },
   {
     id: 'tent_haunt',
     repeat: false,
     trigger: {
-      zh: '从第 2 次变鬼起有资格触发，未成功展示前后续变鬼仍会重试',
-      en: 'Eligible from the 2nd time becoming a ghost onward; retries on subsequent ghost entries until actually shown',
+      zh: '第 2 次及之后变成鬼魂时（尚未展示过本条提示前）',
+      en: 'From the 2nd time becoming a ghost onward (until shown once)',
     },
     position: { zh: '屏幕上中次位', en: 'Upper-center sub' },
     highlight: { zh: '鬼魂态限定；未转化凶宅前配合 40 码房舍微光', en: "Ghost state only; pairs with 40-unit shelter shimmer until a Fox's Murder House is converted" },
@@ -215,15 +215,15 @@ export const SECOND_PERSON_NODES = [
       zh: '尸体正式触发月亮／暗影位面寄生转化',
       en: 'Corpse formally triggers Lunar/Shadow Planar Parasitism transformation',
     },
-    position: { zh: '固定目标槽 (400, −390)', en: 'Fixed target slot (400, −390)' },
+    position: { zh: '屏幕右侧固定位', en: 'Right-side fixed spot' },
     highlight: { zh: '40 码内目标微光／离屏边缘路标', en: 'Target shimmer (≤40 units) / off-screen edge indicator' },
     line: {
       zh: '尸体被寄生了。拆掉就可以，最好快一点。',
       en: 'Your corpse is infested. Dismantling it will do. Sooner would be better.',
     },
     unsaid: {
-      zh: '不及时处理会转化出敌对 Boss；升级后的尸体防腐核心也能驱散寄生。',
-      en: 'Shadow parasitism starts a 7-second interruptible countdown (if Planar Lockdown is active when it expires, the corpse is destroyed into Nightmare Fuel, a Morsel, and Bone Shards instead of reviving Mangmire), while on the Lunar path an Incursive Gestalt spawns and can infest the corpse as soon as it arrives (if Planar Lockdown is active on entry, it likewise destroys the corpse into Nightmare Fuel, a Morsel, and Bone Shards instead of spawning Mangelune); dismantle it or use a Corpse Embalming Core on the infested corpse to purge it.',
+      zh: '不及时处理会化作敌对 Boss；除了拆解尸体，用尸体防腐核心改造尸体也能直接驱散寄生（暗影寄生还可用点燃的女王火炬打断）。',
+      en: "Left unchecked, the corpse awakens as a hostile boss; besides dismantling it, embalming it with a Corpse Embalming Core also purges the infestation (and a lit Queen's Torch aborts Shadow Parasitism).",
     },
   },
   {
@@ -240,16 +240,16 @@ export const SECOND_PERSON_NODES = [
       en: 'Bad feng shui here — a corpse is likely to get infested.',
     },
     unsaid: {
-      zh: '寄生后会从尸体中孕育出月亮或暗影 Boss。',
-      en: 'Shadow parasitism starts a 7-second interruptible countdown (destroyed into Nightmare Fuel, a Morsel, and Bone Shards if Planar Lockdown is active at expiry) before reviving Mangmire, while on the Lunar path an Incursive Gestalt spawns and can infest the corpse on arrival (likewise destroying it into Nightmare Fuel, a Morsel, and Bone Shards if Planar Lockdown is active on entry) to revive Mangelune; parasitism confirmation or resolution for that same corpse dismisses this warning.',
+      zh: '一旦触发位面寄生，尸体就会化作月亮或暗影专属 Boss（位面封锁期间则会被直接炸毁）。',
+      en: 'Once Planar Parasitism triggers, the corpse awakens as the lunar or shadow boss (or is destroyed outright during Planar Lockdown).',
     },
   },
   {
     id: 'shade_pickup',
     repeat: false,
     trigger: {
-      zh: '首次将三种虚影／先驱材料之一拿起至鼠标（成为活动物品）',
-      en: 'First time picking up one of the three Gestalt/Herald materials onto the cursor (active item)',
+      zh: '首次将三种虚影／先驱材料之一拿起至鼠标',
+      en: 'First time picking up one of the three Gestalt/Herald materials onto the cursor',
     },
     position: { zh: '屏幕上中主位', en: 'Upper-center main' },
     highlight: { zh: '按物品分 3 变体；入本地聊天', en: '3 item variants; logged to local chat' },

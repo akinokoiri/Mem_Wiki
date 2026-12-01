@@ -1,24 +1,15 @@
 ### Working in Beast Form {#兽化工作效果}
 
-- While in [兽化], you can perform **`Chop / Mine / Hammer / Dig`** barehanded.
-- Each `Chop / Mine / Hammer` swing works at **40%** of normal effectiveness, independent of action frequency.
-- Every successful work action consumes Hunger; canceled or unsuccessful chops, mines, and hammers do not cost Hunger.
-- Chop: **−0.05**; Mine/Hammer: **−0.25**; Dig: **−1**.
-- `Chop / Mine / Hammer` executes at a fixed **7-frame** interval (about **4.3 actions/sec**), unaffected by Classic/Modern combat mode.
-- Moving can cancel the current animation, but cannot bypass the **7-frame** interval to speed up work.
-- `Dig` remains a separate **2.0-second** action and does not use this cadence; picking and collecting are also unaffected.
-- Holding Space prioritizes closer Chop, Mine, and Hammer targets within **3 units** (or **two units** while walking with directional controls), preventing farther pick-up or harvest targets from blocking work; ties keep vanilla priority.
+- While in [兽化], you can perform `Chop`, `Mine`, `Hammer`, and `Dig` barehanded.
+- `Chop`, `Mine`, and `Hammer` execute at a fixed **7-frame** interval (~**4.3 actions/s**, unaffected by Classic/Modern combat mode) at **40%** of normal tool effectiveness per swing; moving cancels the current animation without bypassing the **7-frame** interval.
+- Every successful action consumes Hunger (canceled or unsuccessful swings cost nothing): Chop **−0.05**; Mine / Hammer **−0.25**; Dig **−1** (`Dig` remains a separate **2.0-second** action, and picking or collecting are unaffected).
+- Holding Space prioritizes closer Chop, Mine, and Hammer targets within **3 units** (**2 units** while walking with directional controls) before farther pick-up or harvest targets; ties keep vanilla priority.
 
 ### Commanding the Body to Work in Beast Form {#兽化指挥身体工作}
 
-- While simultaneously in [兽化] and [分头行动] (*excluding the special Hands-On detachment*), you can command your body to work.
-- Hovering over a workable entity shows [去把这个当目标！].
-- Executing it orders the body to perform the matching job.
-- The body can perform **`Pick / Collect / Dig / Chop / Mine / Hammer`** tasks.
-- The body's `Chop / Mine / Hammer` uses the same cadence as your main body; it is unaffected by Classic/Modern combat mode and cannot be accelerated by canceling. Digging, picking, and collecting use their own cadences.
-- Once ordered, it performs the same job on **matching** entities within range.
-- While the body is working, right-click yourself with [别捣鼓了，回来！] to cancel its task.
-- For commanded work, the body's **maximum operating radius** scaled by the player's Sanity is **twice** the default.
+- While in both [兽化] and standard [分头行动] (excluding [身体力行]) with **current Sanity ≥ 15**, right-click a workable entity with [去把这个当目标！] to **spend 5 Sanity** (re-clicking the current target costs nothing) and send your detached body to work it, then automatically continue clearing **matching targets** in range.
+- Supports `Pick`, `Collect`, `Dig`, `Chop`, `Mine`, and `Hammer`: `Chop`, `Mine`, and `Hammer` use the same **7-frame** cadence (~**4.3 actions/s**, unaffected by combat mode or movement canceling), while digging, picking, and collecting keep their own cadences.
+- For commanded work, the body's Sanity-scaled maximum operating radius doubles to **10–30 units** (targets beyond that range cannot be ordered); right-click yourself with [别捣鼓了，回来！] at any time to cancel work and recall the body.
 
 ### Faster Jumps {#跳跃加速}
 

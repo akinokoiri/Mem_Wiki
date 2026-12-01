@@ -1,10 +1,9 @@
 ### Glimmerflies Expiry & Overflow Recovery {#闪萤结算与恢复}
 
-When [闪萤] **expires naturally** or its **stacks overflow**, the dissipated stacks refund the [灵魂值] cost of applying that many [魂魄刻印] stacks (even for stacks gained from taking hits or blocking Charlie; plus the threshold bonuses below).
+When [闪萤] **expires naturally** or its **stacks overflow**, resource recovery is settled by the number of dissipated stacks (stacks gained from taking hits or blocking night attacks count as well):
 
-- Dissipating **5–9 / 10 stacks** additionally restores **5% / 10%** of maximum [灵魂值].
-- Units without [灵魂值] recover a small amount of Health instead (reduced to **0.25×** for followers in Soul Chessmaster mode).
-- Recovery triggered on a duplicate goes directly to the player; when reattaching or when a duplicate disappears, its remaining [闪萤] stacks also merge back onto the main body.
+- **Mangem & duplicates**: each **1** dissipated stack restores **3** [灵魂值] (scales with the "Dreadsaw Mark Cost" server setting); dissipating **5–9 / 10 stacks** at once additionally restores **5% / 10%** of maximum [灵魂值]. Recovery triggered on a duplicate goes directly to the player, and remaining [闪萤] stacks merge back onto the main body on reattach or when the duplicate disappears.
+- [友善的芒伊月] (**while following you**): having no [灵魂值], she instead recovers **0.5% max Health** per **1** dissipated stack, plus an extra **3% / 5% max Health** when dissipating **5–9 / 10 stacks** at once. (Note: [友善的荒尹沐] has innate Glimmerflies healing and does not require this skill.)
 
 See [闪萤] for complete rules on stacks, duration, marking attackers on dodge, and evasion.
 

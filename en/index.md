@@ -38,7 +38,7 @@ import HomeStage from '../.vitepress/theme/components/HomeStage.vue'
       </picture>
       <div class="mem-duel-text">
         <h3><a href="/en/mechanics/shadowmem">Mangmire</a></h3>
-        <p>A shadow boss parasitized by a masque. She kites behind shadows and projectile barrages, wearing opponents down in a war of attrition.</p>
+        <p>A shadow boss parasitized by a mask. She kites behind shadows and projectile barrages, wearing opponents down in a war of attrition.</p>
         <p class="mem-duel-follow">Its cave drop, Hostless Herald, revives <a href="/en/mechanics/shadowmem-pet">Friendly Mangmire</a>, or converts vanilla masks into <a href="/en/mechanics/symbionts#替身面具">Understudy's Masque</a> so other creatures fight beside you.</p>
       </div>
     </article>

@@ -51,7 +51,7 @@ After entering a world, open **`ESC → Options → Mangem Mod Settings`**. All 
 | :--- | :--- | :--- | :--- |
 | **Wheel tooltips** | Simple (title only) / Detailed (description panel) | Simple (title only) | Adjusts hover tooltip detail across all four command wheels ([友善的芒伊月] standard/Guidance Beacon and [友善的荒尹沐] standard/Soul Chessmaster); tooltips flip inward near screen edges so they never clip off-screen. |
 | **Skill key hints** | Off / On | On | Shows or hides the skill key-hint bar at the bottom of the screen above the top-left of the inventory bar; stays visible as a ghost. |
-| **Second-person guidance** | Off / On | On | Turns Second Person on-screen text prompts and their companion target highlights / screen-edge markers on or off (ghost shelter shimmer and item inspect extra lines are unaffected by this switch); while off, **unseen prompts are never marked as read**, so they still trigger normally once re-enabled. |
+| **Second-person guidance** | Off / On | On | Toggles Second Person on-screen guidance text, target highlights, and screen-edge markers; unseen prompts are never marked as read while off (shelter shimmer and inspect clues are unaffected); see [Second Person Guidance](#second-person) below. |
 | **Soul floating text** | Off / On | On | Displays floating numbers above the character whenever [灵魂值] rises or falls. |
 | **Buff panel** | Off / On | On | Shows or hides the mod's custom ink status bar. |
 | **Buff timer format** | Smart (min/sec) / Seconds (120s) / Detailed (2m 5s) | Smart (min/sec) | Smart mode rounds up to minutes when remaining time is over **60 seconds**, and shows seconds at **60 seconds** or below (including exact `60s`); Detailed mode shows both minutes and seconds at `≥ 60s`. |
@@ -70,7 +70,7 @@ After entering a world, open **`ESC → Options → Mangem Mod Settings`**. All 
 | **[电锯轰鸣] sound** | Off / On | On | Toggles the chainsaw roar during [电锯轰鸣] on your device without affecting other players on the server. |
 | **[兽化状态] attack sound** | Off / On | Off | Toggles the claw-tearing hit sound for basic attacks in [兽化] on your device. |
 | **Boss battle music** | Off / On | On | Toggles the custom combat tracks for [芒伊月] and [荒尹沐]; turning it off restores vanilla combat music. |
-| **Visual interference** | Full / Reduced / Off | Full | **Adjusts both [荒尹沐]'s mental interference visuals and [食物中毒] filter intensity** ([暗影观察者] dark-border obstruction is unaffected): `Reduced` removes fleeting mask shadows, dark fog, and fake statuses and softens poisoning sway while keeping chat whispers; `Off` disables all of those effects and poisoning filters. When server setting "Mangmire: In Lockstep" is enabled, [寄生幻影] are active combat units and **cannot be turned off with this option**; see [Visual Interference & Audio-Visual Notes](#audio-visual) below. |
+| **Visual interference** | Full / Reduced / Off | Full | Adjusts both [荒尹沐]'s mental interference visuals and [食物中毒] filter intensity across three tiers (`Full` / `Reduced` / `Off`, without affecting [暗影观察者] or active-combat [寄生幻影]); see [Visual Interference & Audio-Visual Notes](#audio-visual) below. |
 
 </ComparisonTable>
 
@@ -110,7 +110,7 @@ All **6 skill keybinds** can be customized on the Controls tab of local mod sett
 | :--- | :--- | :---: | :--- |
 | **Beast Form** | `Beast Form` | <kbd>V</kbd> | Toggle between human form and [兽化]. |
 | **Soul Detachment / Rejoin** | `Soul Detachment / Rejoin` | <kbd>C</kbd> | Voluntarily leave your body as a ghost (opens a 5-second double-press confirmation window), or end ordinary [分头行动] and [身体力行] to rejoin. |
-| **Death Return / Hunting Stance** | `Death Return / Hunting Stance` | <kbd>X</kbd> | Cast [死亡回归] as a ghost (pressing in human form or Wraith Mode checks remaining cooldown); toggle [捕猎姿态] in [兽化]. |
+| **Death Return / Hunting Stance** | `Death Return / Hunting Stance` | <kbd>X</kbd> | Cast [死亡回归] as a ghost (pressing in human form or [怨灵状态] checks remaining cooldown); toggle [捕猎姿态] in [兽化] (labeled "Hunting Stance" in keybinds). |
 | **Jump!** | `Jump!` | <kbd>R</kbd> | [兽化]-exclusive [跳跃], following your Jump Habit setting above. |
 | **Jump! (towards cursor)** | `Jump! (towards cursor)` | `Unbound` | Separate second jump key that ignores Jump Habit and always jumps toward the cursor. |
 | **Soulfire Orbit** | `Soulfire Orbit` | <kbd>G</kbd> | Activate or manually dismiss orbiting Ghost Fires from [四象离魂]. |
@@ -147,11 +147,11 @@ All **6 clues** below run independently and are unaffected when the local "Secon
 
 | Clue | Behavior Before Trigger | When It Stops Appearing |
 | :--- | :--- | :--- |
-| **Food Stash Hint** | While alive and not in ordinary [分头行动], inspecting ordinary non-plantable, non-deployable food has a **25% chance** to append a food-stashing hint after the original line | After stashing food in a [坑洞] for the first time |
-| **Corpse Dismantle Clue** | While alive and inspecting [芒芒的尸体], checks whether the inspector has ever dismantled a corpse: appends a dismantling hint beforehand; after your first dismantling, inspecting any new corpse switches to the post-dismantle reflection line | Switches to the follow-up line after your first dismantling; the follow-up line stays permanently and does not stop after one read |
-| **Dreadsaw " - Ascended" Upgrade** | While alive and inspecting [被囚禁的虚影], appends a hint that it can upgrade the Dreadsaw to " - Ascended" | After feeding it to [电锯惊魂] for the first time to complete the " - Ascended" upgrade |
-| **Dreadsaw Heartstopper Modification** | While alive and inspecting `Shadow Atrium`, appends a hint that it can modify the Dreadsaw into Heartstopper | After feeding Shadow Atrium to [电锯惊魂] for the first time |
-| **Hostless Herald "Roar-Driven " Upgrade** | While alive and inspecting [无主的先驱], appends a hint after the original line that it can be fed to the chainsaw to upgrade it | After feeding it (or a legacy [被侵蚀的虚影] from an old save) to [电锯惊魂] for the first time to complete the "Roar-Driven " upgrade (using it to craft [替身面具] does not stop this hint) |
+| **Food Stash Hint** | Outside ordinary [分头行动], inspecting ordinary food (excluding plantable/deployable items such as seeds or butterflies) has a **25% chance** to append a food-stashing hint after the original line | After stashing food in a [坑洞] for the first time |
+| **Corpse Dismantle Clue** | Inspecting [芒芒的尸体] checks whether the inspector has ever dismantled a corpse: appends a dismantling hint beforehand; after your first dismantling, inspecting any new corpse switches to the post-dismantle reflection line | Switches to the follow-up line after your first dismantling; the follow-up line stays permanently and does not stop after one read |
+| **Dreadsaw " - Ascended" Upgrade** | Inspecting [被囚禁的虚影] appends a hint that it can upgrade the Dreadsaw to " - Ascended" | After feeding it to [电锯惊魂] for the first time to complete the " - Ascended" upgrade |
+| **Dreadsaw Heartstopper Modification** | Inspecting `Shadow Atrium` appends a hint that it can modify the Dreadsaw into Heartstopper | After feeding Shadow Atrium to [电锯惊魂] for the first time |
+| **Hostless Herald "Roar-Driven " Upgrade** | Inspecting [无主的先驱] appends a hint after the original line that it can be fed to the chainsaw to upgrade it | After feeding it (or a legacy [被侵蚀的虚影] from an old save) to [电锯惊魂] for the first time to complete the "Roar-Driven " upgrade (using it to craft [替身面具] does not stop this hint) |
 | **Murder House Shimmer** | While a ghost before unlocking Fox's Murder House, approaching any of **16** eligible shelter types within **40 units** (including ordinary Tents, Siesta Lean-tos, Portable Tents, and vanilla creature dwellings, excluding burnt structures, structures currently being haunted, and Walrus Camps without an igloo) adds a warm breathing shimmer indicating "hauntable" | After haunting an ordinary Tent into [狐狸的凶宅] for the first time |
 
 </div>
@@ -188,5 +188,5 @@ The four-color vertical bar categories, entry descriptions, and all 25 status va
   - **Reduced**: during Mangmire fights keeps only local chat whispers (removing fleeting mask shadows, dark fog, and fake status prompts) and softens Food Poisoning filters and screen sway.
   - **Off**: disables all of those chat whispers, purely visual anomalies, and Food Poisoning vision filters.
 - **Difference from "Mangmire: In Lockstep"**: when [Server Settings: Mangmire: In Lockstep](/en/mechanics/settings#荒尹沐) is enabled, client-side purely cosmetic fleeting mask shadows turn off automatically; the [寄生幻影] ground shadows and light-triggered materialization that take their place are active combat mechanics and **remain active even if local "Visual interference" is set to "Reduced" or "Off"**.
-- **Mangmire derivative visibility & "Mind Blockade"**: Phase Two [沐尹荒], [编织梦魇], and materialized [寄生幻影] all **fade smoothly in and out** with your current Sanity/Enlightenment state; if server setting "Mangmire: Mind Blockade" is also enabled, they no longer force-reveal when aggroed onto you, and lucid players (not insane, not wearing a Nightmare Amulet, not in high Enlightenment, and not wearing a fully jeweled Enlightened Crown) cannot click-attack, F-target, or Ctrl+F force-attack them. See [Mangmire: Optional Enhancement Settings](/en/mechanics/shadowmem#shadow-settings).
+- **Mangmire derivative visibility & "Mind Blockade"**: Phase Two [沐尹荒], [编织梦魇], and materialized [寄生幻影] all **fade smoothly in and out** with your current Sanity/Enlightenment state; if the host enables "Mangmire: Mind Blockade", lucid players will also be unable to see or attack them — see [Mangmire: Mind Blockade](/en/mechanics/shadowmem#shadow-cognitive-blockade) for counters.
 - **Mangmire mental interference & whisper details**: see [Mangmire: Whispers & World Impact](/en/mechanics/shadowmem#其他机制) for trigger conditions and effects.

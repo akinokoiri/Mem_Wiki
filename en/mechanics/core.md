@@ -56,12 +56,13 @@ In vanilla and near-vanilla environments, Mangem plays as a versatile survival c
 
 - **Skin**: character skin is "Phantom Apparition Mangem" (the matching Seal and Corpse skins are "Phantom Apparition Seal" and "Phantom Apparition Corpse").
 - **Inventory & equipment slots**: base inventory has **14 slots** (vanilla characters have 15), plus a **dedicated collar slot** for [封印项圈] only; the head slot equips hats normally. See [Equipment](/en/mechanics/equipment#collar-slot).
+- **Electrified knockback & insulation**: when knocked sliding back by an electrified hit (such as a melee counterattack from hostile [芒伊月] wearing [W.A.R.B.I.S.盔甲-过载]), uninsulated players take a **16-frame (~0.53 s)** electric shock stun during the slide; insulated gear prevents the shock stun.
 
 ## Core Stats {#core-stats}
 
 <div class="section-lead">
 
-Alongside Health, Hunger, and Sanity, Mangem carries [灵魂值] — replenished through overhealing, skills, and dishes, and converted back into Health out of combat. She also has innate Shadow Affinity and [嘲讽]s nearby creatures at low Sanity.
+Alongside Health, Hunger, and Sanity, Mangem carries [灵魂值] — replenished through overhealing, skills, and dishes, and converted back into Health out of combat. She also has innate Shadow Affinity and triggers [嘲讽] against nearby creatures at low Sanity.
 
 </div>
 
@@ -75,14 +76,13 @@ Mangem's unique energy resource, replenished by dishes, skills, or overflow heal
 
 [#灵魂池]**Soul Pool** stores overflow healing received at full Health: overflow enters the pool at the base conversion rate in the [conversion table](#conversion-label) below.
 
-[#灵魂值]Resources in the pool repair [灵魂裂痕] 1:1 first, then gradually release into active [灵魂值]. Release speed is **0.1 + Pool × 3%** per second — the fuller the pool, the faster it releases; around **30–40 points**, release reaches roughly **1 point/s**.
+[#灵魂值]Resources in the pool repair [灵魂裂痕] 1:1 first, then gradually release into active [灵魂值]. Release speed is **0.1 + Pool × 3%** per second — the fuller the pool, the faster it releases; at around **30–40 points** in the pool, <StatRate stat="soul">Soul recovers by about <strong>1</strong> point per second</StatRate> if the full released amount converts to Soul.
 
 #### Out-of-Combat Healing, Death Conversion & Invincibility Protection {#生命维持、死亡转换与无敌保护}
 
-- **Out-of-combat healing**: while out of combat and below max Health, spends **2** [灵魂值] per second to restore Health at the base conversion rate (disabled during [灵魂震荡]). Taking direct damage (excluding damage over time), reviving from a ghost, hitting a primary target yourself, or having your detached body land a hit resets the **10-second** cooldown. Starting healing requires Soul **> 2** (restoring from **0** above **2**, such as **2.5**, starts it immediately; if already holding a small amount below **2**, reaching **≥ 3** also starts it), and once active it keeps running until full Health or **0** Soul without stopping early below **2**.
+- **Out-of-combat healing**: when neither you nor your detached body holds an attack target, **10 seconds** have passed since taking direct damage (excluding damage over time), landing a hit, or reviving from a ghost, and Health is below max, <StatRate stat="soul"><DST term="灵魂值" repeat>Soul</DST> drains by <strong>2</strong> points per second</StatRate> to restore Health at the base conversion rate (disabled during [灵魂震荡]). Requires **> 2** Soul to start and then runs continuously until full Health or **0** Soul without stopping below **2** (note: if holding residual Soul below **2**, reaching **≥ 3** Soul is required to wake regeneration again).
 - **Death conversion**: on death, remaining Health converts into [灵魂值] at the base conversion rate.
 - **No Soul loss while invulnerable**: while invulnerable (including brief i-frames) or teleporting, direct Soul costs, ongoing Soul drain (such as [分头行动] and [四象离魂]), and new [灵魂裂痕] do not apply.
-- **Electrified knockback & insulation**: when knocked sliding back by an electrified hit (such as a melee counterattack from hostile [芒伊月] wearing [W.A.R.B.I.S.盔甲-过载]), uninsulated players take a **16-frame (~0.53 s)** electric shock stun during the slide; insulated gear prevents the shock stun.
 
 #### Health / Soul Conversion Reference {#conversion-label}
 
@@ -106,17 +106,17 @@ Mangem has innate `Shadow Affinity`: she sees the true names of creatures like I
 
 #### [#嘲讽]Low-Sanity Taunt {#低理智嘲讽}
 
-<p class="archive-rule-summary"><span>Sanity &lt; <strong>50%</strong></span><span>Rolls every <strong>15–30 s</strong></span><span><strong>40%</strong> insane, else <strong>20%</strong></span><span>Taunts within <strong>20 units</strong></span></p>
+<p class="archive-rule-summary"><span>Sanity &lt; <strong>50%</strong></span><span>Every <strong>15–30 s</strong></span><span><strong>20%</strong> sane / <strong>40%</strong> insane</span><span>Draws aggro within <strong>20 units</strong></span></p>
 
-Triggers checks whenever Sanity is **below 50%** (excluding **50%**); with [理智反转] active in normal Sanity state (without Enlightenment or forced insanity), this inverts to Sanity **above 50%**:
+While Sanity is **below 50%**, Mangem may blurt out a taunt every **15–30 seconds**, forcing nearby creatures to target her (with [理智反转] active outside Enlightenment or forced insanity, this inverts to Sanity **above 50%**):
 
-- **Frequency & chance**: rolls every **15–30 seconds**; **40%** chance to [嘲讽] while insane, otherwise **20%**.
-- **Radius**: creatures within **20 units**; shrinks to **8 units** with [幽灵体质], and halves again during [分头行动].
+- **Trigger chance**: **20%** while sane, rising to **40%** while insane.
+- **Radius & exclusions**: affects combat creatures within **20 units** (excluding allies, companions, small animals/birds/insects, and domesticated or bell-hitched Beefalo); shrinks to **8 units** with [幽灵体质], and halves again during [分头行动] (down to **4 units**).
 - **Paired spawn check**: each check also independently rolls whether [潜伏恐惧] can spawn; see [Spawn Conditions](/en/mechanics/enemies#terror-spawn-conditions).
 
-#### Darkness Pressure {#黑暗压力}
+#### Darkness Hallucinations {#黑暗压力}
 
-Standing in pitch darkness at night or in the Caves while the world is not under [位面封锁] gradually accumulates pressure, inducing auditory/visual hallucinations.
+At night or in the Caves, if most of the **18-unit** perimeter around Mangem lies in darkness while the world is not under [位面封锁] (even while standing beside a small light source), a brief eerie sound or fleeting dark silhouette may trigger once every **5–10 days** (suppressed for the first **3–5 days** on a new character). This is purely atmospheric and causes no stat loss or monster spawns.
 
 ## Death & Revival {#death-revival}
 
@@ -148,10 +148,12 @@ Ghost movement speed doubles to **2× (+100%)**, and ghosts can reveal unexplore
 
 When haunting [芒芒的尸体] to revive:
 
-- **Soul**: retains all [灵魂值] from death.
-- **Sanity & Hunger**: inherited from your pre-death values in tiers by corpse freshness (≥ 75% inherits 100%, ≥ 50% and below 75% inherits 75%, ≥ 25% and below 50% inherits 50%, < 25% inherits 25%), taking the higher value between that and [最低三维比例]; embalming a corpse with [尸体防腐核心] raises [最低三维比例] (**+25 percentage points**) rather than the freshness inheritance ratio.
-- [#最低三维比例]**Minimum Revival Stat Ratio**: any revival keeps at least **25%** of Health, Sanity, and Hunger, further increased by [死亡回归], grave revival, or [尸体防腐核心].
-- **Masked creatures & Inthralled Corpse**: if slain by a masked creature (parasitized by `Herald of Tenebrau` / `Void Masque`) into a vanilla `Inthralled Corpse` — or when haunting any player's `Inthralled Corpse` as a Mangem ghost — each haunt has a **40%** chance to revive; Hunger and Sanity restore to the higher of **50%** of your recorded death values or [最低三维比例] (being slain by a masked creature records no pre-death values, so revival uses the floor directly; corpse freshness tiers and embalming floors do not apply).
+- [#最低三维比例]**Minimum Revival Stat Ratio (revival floor)**: every revival restores at least **25%** of max Health, Sanity, and Hunger; [死亡回归], [芒芒的坟墓] revival, or embalming a corpse with [尸体防腐核心] each raise this floor by **+25 percentage points**.
+- **Soul**: retains all [灵魂值] held on death.
+- **Sanity & Hunger**: inherits pre-death values in tiers by corpse freshness (`≥ 75%`: **100%**, `50%–<75%`: **75%**, `25%–<50%`: **50%**, `< 25%`: **25%**), or [最低三维比例] whichever is higher.
+- **Haunting an `Inthralled Corpse`**: haunting any player's `Inthralled Corpse` (created when slain by a masked creature parasitized by `Herald of Tenebrau` / `Void Masque`) has a **40%** chance to revive per haunt, ignoring corpse freshness and embalming bonuses:
+  - If you were slain directly by a masked creature: revives at [最低三维比例] and clears existing [灵魂裂痕];
+  - If you died normally and haunt an existing `Inthralled Corpse`: restores Hunger and Sanity to the higher of **50%** of your recorded pre-death values or [最低三维比例].
 
 ### [#死亡复活惩罚]Death & Revival Penalties {#死亡复活惩罚}
 
@@ -164,11 +166,11 @@ This was added purely for supposed "game balance"; narratively it's quite forced
 
 <span id="def-灵魂震荡" class="dst-anchor"></span><span id="def-灵魂裂痕" class="dst-anchor"></span>
 
-- **[灵魂震荡]**: reviving from a normal death (not [灵魂出窍]) adds a combined **125%** cap reduction across Health, Sanity, and Soul (up to **225%** cumulative, keeping at least **25%** per stat) and lowers movement, attack, and work efficiency; fades over time or clears immediately when eating `Telltale Heart` or `Shadow Atrium`.
-- **[灵魂裂痕]**: except when slain by a masked creature into an `Inthralled Corpse` (reviving from which clears existing Rift), every death (including [灵魂出窍]) reduces max Soul — Casual **10%** / Normal **15%** / Default **25%** (unlike the old version, out-of-combat detachment no longer drops to **5%**), with **death-added Rift capped at 75%** (crafting [芒芒的尸体] with max Soul can push it to **90%**, and an existing **> 75%** Rift never drops back to **75%** on subsequent deaths); repaired 1:1 first by [灵魂池], while [魂墙(技能)] blocks only Rift from death and revival.
-- **[死亡回归]**: reviving during its active window prevents new shock and clears prior [灵魂震荡]; [魂墙(技能)] doubles shock recovery speed.
+- **[灵魂震荡]**: reviving from a normal death (not [灵魂出窍]) temporarily reduces Health, Sanity, and Soul caps (**−125%** combined per death), lowers movement, attack, and work efficiency, and blocks Soul recovery; fades over time or clears immediately when eating a `Telltale Heart` or `Shadow Atrium`.
+- **[灵魂裂痕]**: every death (including [灵魂出窍], except deaths to masked creatures) reduces max Soul by **10% / 15% / 25%** by difficulty (death cap **75%**; unlike the old version, out-of-combat detachment gets no discount), repaired 1:1 first by [灵魂池] or prevented on death by [魂墙(技能)].
+- **[死亡回归]**: reviving within its active window prevents new shock and clears existing [灵魂震荡]; awakened [魂墙(技能)] doubles natural shock recovery speed.
 
-See [Status Effects: Death & Revival](/en/mechanics/statuses#死亡与复活) for full ratios and cures.
+Full stacking caps, corpse-crafting limits, and cures are in [Status Effects: Death & Revival](/en/mechanics/statuses#死亡与复活).
 
 <span id="def-复生虚弱" class="dst-anchor"></span><span id="def-澎湃心核" class="dst-anchor"></span><span id="def-永恒心核" class="dst-anchor"></span>
 
@@ -184,7 +186,7 @@ Unlike the old version, `Resurrection Weakness`, `Surging Heart Core`, and `Eter
 
 #### [#灵魂出窍]Out of Body Experience {#灵魂出窍}
 
-Press <kbd>C</kbd> while alive to die voluntarily **without dropping items**. Reviving from detachment **adds no new [灵魂震荡]**, though it still adds [灵魂裂痕] per current difficulty (blocked by [魂墙(技能)]). During [分头行动], <kbd>C</kbd> instead **reattaches**.
+While alive and unmounted, **press <kbd>C</kbd> twice within 5 seconds** to confirm voluntary death (the first press only prompts confirmation) **without dropping items**. Reviving from detachment **adds no new [灵魂震荡]**, though it still adds [灵魂裂痕] per current difficulty (blocked by [魂墙(技能)]). During [分头行动], <kbd>C</kbd> instead **reattaches**.
 
 <SecondPersonCue scene="detach" />
 
@@ -192,7 +194,7 @@ Press <kbd>C</kbd> while alive to die voluntarily **without dropping items**. Re
 
 Press <kbd>X</kbd> as a ghost to open a **10-second** revival window (default cooldown **7 days**). Reviving by any method during this window clears [灵魂震荡], grants 30 seconds of [再一次的机会], and adds **+25 percentage points** to [最低三维比例].
 
-In human form or [怨灵] mode, pressing <kbd>X</kbd> reports remaining Death Return cooldown; in [兽化], <kbd>X</kbd> toggles [捕猎姿态].
+In human form or [怨灵], pressing <kbd>X</kbd> reports remaining Death Return cooldown; in [兽化], <kbd>X</kbd> toggles [捕猎姿态].
 
 <span id="def-再一次的机会" class="dst-anchor"></span>
 
@@ -226,10 +228,10 @@ Press <kbd>V</kbd> to enter Beast Form. Excels at mobility, barehanded combat, a
 
 Entering and leaving immediately deduct resources as a share of maximum (default 20%, configurable in Server Settings):
 
-| Timing | Cost | Reduction |
+| Timing | Default Cost | Collar Reduction (see [Seal Collar](/en/mechanics/equipment#seal-collar)) |
 | :--- | :--- | :--- |
 | Enter Beast Form | **20%** of max Hunger | None |
-| Leave Beast Form | **20%** of max Sanity | With [封印项圈] in the collar slot: Lv.II and [恐惧具象·封印项圈] ([暗项圈]) halve to **10%**, and [封印项圈-凝神] ([月项圈]) **removes it completely** (see [Equipment](/en/mechanics/equipment#seal-collar)) |
+| Leave Beast Form | **20%** of max Sanity | Lv.II and [恐惧具象·封印项圈] ([暗项圈]) halve to **10%**; [封印项圈-凝神] ([月项圈]) **removes it completely** |
 
 <span id="兽化数值强化"></span>
 
@@ -252,7 +254,7 @@ Entering and leaving immediately deduct resources as a share of maximum (default
 Unarmed damage, damage reduction (calculated separately from armor, also applying to most damage over time), and hunger rate are defaults and can be adjusted in [Server Settings](/en/mechanics/settings).
 
 - **Environment**: waterproofing **+20%**, winter insulation **+80** (shifts to **−80 overheating protection** in summer), wetness drying rate **−90%**.
-- **Sanity recovery**: **+3** per minute as a [理智值修正].
+- **Sanity recovery**: <StatRate stat="sanity">Sanity recovers by <strong>3</strong> points per minute</StatRate> as a [理智值修正].
 - **Creature attitude**: treated as a monster by neutral creatures like Pigs (removed after learning [隐藏本能] I).
 
 #### Barehanded Attack Cadence (Classic / Modern Modes) {#beast-combat}
@@ -292,7 +294,7 @@ Beast Form ignores direct negative basic-stat penalties on food itself (though s
 
 <span id="def-食物中毒" class="dst-anchor"></span>
 
-Poisoning lasts **10 seconds**, rolling one of **3** stat-drain symptoms, **1** of **5** screen filters, and grogginess; see [Status Effects: Food Poisoning](/en/mechanics/statuses#def-食物中毒).
+Poisoning lasts **10 seconds**, rolling one of **3** stat-drain symptoms alongside [极限催眠] slow and a poisoning screen filter; see [Status Effects: Food Poisoning](/en/mechanics/statuses#def-食物中毒).
 
 <span id="专属形态技能"></span>
 
@@ -343,12 +345,14 @@ $$t = \left(0.25 + 0.4 \times \frac{d}{d_{\max}}\right) \times k$$
 
 #### [#捕猎姿态]Hunting {#beast-hunt}
 
-Press <kbd>X</kbd> to enter **Prowl**, catching small animals, flying insects, birds, Frogs, Spiders, and more barehanded. Base success chance is **50%**:
+Press <kbd>X</kbd> to toggle **Prowl**, catching small animals, flying insects, birds, Frogs, Spiders, and other inventory-storable creatures barehanded. Base success chance is **50%**, with all modifiers below **added in percentage points** (clamped to **0%–100%**):
 
-- **Hunger modifier**: **+10% to −20%** by current Hunger percentage.
-- **Aggro modifier**: **+10%** if target has no aggro; **−50%** if it holds aggro on anyone.
-- **Rear sneak bonus**: after learning [隐藏本能] I, capturing in [捕猎姿态] from the target's **rear 180° semicircle** adds **+30 percentage points**.
-- **Concealment**: ordinary enemies not yet targeting you have a **40%** chance to ignore you when scanning for targets (see [索敌忽视]; ineffective against bosses); if your detection range is already shortened by [分头行动], [幽灵体质], or the first **10 seconds** of [再一次的机会], Prowl multiplies that range by **60%** (an extra **40%** reduction; without an active range cap, only the ignore chance applies).
+- **Hunger modifier**: `≥ 80%` Hunger **+10%**, `50%–<80%` **+5%**, `20%–<50%` **−10%**, `< 20%` **−20%**.
+- **Target aggro modifier**: **+10%** if the target holds no aggro; **−50%** if it holds aggro on anyone.
+- **Rear sneak bonus**: after learning [隐藏本能] I, capturing in [捕猎姿态] from the target's **rear 180° semicircle** adds **+30%** (on top of the skill's own **+10% / +20%** bonus; see [Skill Bonuses](#beast-talents)).
+- **Concealment while active**:
+  - **Targeting avoidance**: ordinary enemies not yet targeting you have a **40%** chance to ignore you when scanning for targets (ineffective against bosses; see [索敌忽视]).
+  - **Extra detection-range cut**: if your detection range is already shortened by [分头行动], [幽灵体质], or the first **10 seconds** of [再一次的机会], Prowl multiplies that shortened range by **0.6** (without an active range cap, only targeting avoidance applies).
 
 #### [#藏食物]Stashing Food & Holes {#beast-cache}
 
@@ -366,7 +370,7 @@ Hold food on the cursor and right-click the ground to bury it in a hole (reduces
 #### Beast Form Skill Bonuses {#beast-talents}
 
 - [野兽体质]: enables barehanded Chop, Mine, Hammer, and Dig in Beast Form (Dig **2.0 s**; Chop/Mine/Hammer **40%** base efficiency), lets you command the body to work during Head Out, cuts jump airtime by **40%**, and doubles food-hole duration.
-- [隐藏本能]: from Lv.I, neutral creatures like Pigs stop treating Beast Form as a monster, hunt success **+10 percentage points**, Prowl move speed **+20%**, rear bonus **+30 percentage points**, and targeting avoidance during Prowl rises to **50%**; from Lv.II, Beast Form outside [怨灵] no longer startles small animals, cumulative success **+20 percentage points**, Prowl speed **+40%**, avoidance rises to **60%**, and safe leap landings in [捕猎姿态] auto-attempt capturing the nearest huntable target within **3 units** (**1** target, excluding non-inventory flyers like Bee Queen or Grumble Bees).
+- [隐藏本能]: outside [怨灵], stops neutral creatures like Pigs from treating Beast Form as a monster (and stops startling small animals at Lv.II), raises [捕猎姿态] capture chance, move speed, and [索敌忽视], and unlocks Lv.I rear-sneak bonuses plus Lv.II auto-capture on safe leap landings; see [Skill Tree: Hiding Instinct](/en/mechanics/skilltree#mem_skill_instinct_hide_1).
 - [精准度“优化”]: greatly boosts Beast Form gathering and harvesting speed (while slowing crafting); Lv.I / II / III add cumulative **+5% / +10% / +15%** Beast unarmed damage, syncing live to the body follower in standard Head Out.
 
 </section>
@@ -383,7 +387,10 @@ Remove [封印项圈] from the collar slot to enter Wraith Mode. Lower Sanity in
 
 </nav>
 
-**Collar-removal cost**: removing a collar to enter Wraith Mode deducts current Health as a share of max Health (default **20%**, adjustable in Server Settings; retains at least **1** HP without lowering max Health, and if removed remotely during [身体力行], that HP cost converts into an equal [灵魂值] cost instead). By default, Lv.I deducts **20%**, Lv.II and [封印项圈-凝神] (Lunar Collar) halve it to **10%**, and [恐惧具象·封印项圈] (Shadow Collar) reduces it by **100%** (no HP loss, leaving only the transformation stagger); with Safe Collar Swap enabled, directly swapping to another Seal Collar costs no HP.
+**Collar-removal cost**: removing a collar to enter Wraith Mode deducts current Health equal to **20% of max Health** by default (configurable in Server Settings; retains at least **1** Health without lowering max Health):
+
+- **Collar reductions**: Lv.I deducts **20%**; Lv.II and [月项圈] halve it to **10%**; [暗项圈] **waives the HP cost** (keeping only the transformation stagger).
+- **Swapping & remote removal**: with Safe Collar Swap enabled, directly replacing a collar with another [封印项圈] costs no Health; when removing a collar remotely during [身体力行], the Health cost instead deducts an equal amount of [灵魂值].
 
 #### Wraith Stats & Passive Scaling {#怨灵数值与被动变化}
 
@@ -406,7 +413,7 @@ $$M = 1 + (0.5 + 0.15L) \times (1 - p)$$
 | Level II | ×1.00 | **×1.40** | ×1.80 |
 | Level III | ×1.00 | **×1.475** | ×1.95 |
 
-**Continuous Sanity drain**: base **−1 Sanity/s (−60/min)** as a [理智值修正], unaffected by Bee Queen Crown's aura inversion and softened by [逐渐麻木]; neutral creatures treat you as a monster.
+**Continuous Sanity drain**: <StatRate stat="sanity">Sanity drops by <strong>1</strong> point per second</StatRate> at base rate (60 points per minute) as a [理智值修正], unaffected by Bee Queen Crown's aura inversion and softened by [逐渐麻木]; neutral creatures treat you as a monster.
 
 **Human-form damage & shared mount vulnerability**: in Wraith Mode, human form directly uses the damage multiplier above and is **no longer subject** to the standard human `×0.5` damage penalty; while riding a Beefalo or other mount, the mount's incoming damage is also multiplied by the current Wraith multiplier.
 
@@ -430,8 +437,9 @@ Shows **1** wisp at base; current Health **> 1**, current Soul **> 0**, and curr
 
 <div class="archive-rules">
 
-- **Trigger** every time an attack hits an enemy (area attacks hitting multiple targets are capped by [Body: Effect Limit](/en/mechanics/settings#灵魂与刻印); when "Body: Cost Mode" stays on its default Once/Attack setting, secondary targets hit in the same swing also trigger healing for free once the primary target pays).
-- **Deduction order** ① spend **1** [灵魂值] to heal **1 Health**; ② if Soul is insufficient, spend **2 Sanity** to heal **1 Health**; ③ if both are insufficient, lose **1 Health** directly (can be lethal).
+- **Core effect** every attack hitting a non-wall, non-structure target heals **1 Health**, paying its cost in order:
+  ① spend **1** [灵魂值]; ② if Soul is insufficient, spend **2 Sanity**; ③ if both are insufficient, **lose 1 Health directly as backlash** (can be lethal).
+- **Area hits on multiple targets** when one swing hits multiple enemies under default settings, paying the cost once on the primary target lets secondary targets in that swing (up to [Body: Effect Limit](/en/mechanics/settings#灵魂与刻印)) heal you for free.
 
 </div>
 
@@ -449,12 +457,9 @@ Shows **1** wisp at base; current Health **> 1**, current Soul **> 0**, and curr
 
 <div class="archive-rule-note">
 
-This effect covers only the overflow portion of a lethal hit rather than acting as general damage reduction, with no discount against heavy single hits; once Soul and Sanity run out or cannot be deducted, remaining damage penetrates the 1-HP lock.
+This mechanic covers only the lethal overflow past **1 Health** ($\text{Overflow} = D - \max(0,\; H - 1)$ for actual damage $D$ and pre-hit Health $H$) rather than acting as general damage reduction, with no extra discount against heavy single hits.
 
 </div>
-
-- **Overflow damage** from a lethal hit is $D - \max(0,\; H - 1)$, where *D* is the actual damage taken and *H* is Health before the hit.
-- **Damage blocked by Soul** is the Soul actually deducted divided by **2.5**. **Damage blocked by Sanity** is the Sanity actually deducted divided by **5.0**.
 
 | Overflow Damage | Priority Cost (Soul 2.5×) | Overflow Fallback (Sanity 5.0×) | Notes |
 | ---: | ---: | ---: | :--- |
@@ -478,7 +483,7 @@ This effect covers only the overflow portion of a lethal hit rather than acting 
 
 <div class="archive-copy">
 
-Shadow Watchers gradually thicken vision obstruction when your head and body are **8–20 units** apart during [身体力行], or pulse with your heartbeat in Wraith Mode (light pulse at `< 60%` Sanity, heavy pulse at `< 20%`); when both apply, the stronger effect is shown. It only obstructs vision and has no real mind control.
+Shadow Watchers are a **purely visual screen obstruction** (dealing no damage and applying no mind control): they gradually thicken as head-body distance spans **8–20 units** during [身体力行], or pulse with your heartbeat in Wraith Mode (light pulse at `< 60%` Sanity, heavy pulse at `< 20%`); when both apply, the stronger effect is shown.
 
 Ways to gain immunity:
 
@@ -503,7 +508,7 @@ Ways to gain immunity:
 - **Bounce rules**: barehanded casts have **0 bounces (single target)** by default; learning [灵魂实体专精一级] grants **10 extra bounces** after the first hit. Each bounce raises the next flight speed and search radius by **+10%** of initial values (search radius expands from **10** to **11**, **12**, **13**…).
 - **Skill interactions**:
   - [彼世的光芒]: Ghost Fire and [魂魄刻印] emit light.
-  - [本源协调]: when no valid enemy is in range and bounces remain, bounces **harmlessly** across players and allies as relays (dealing no damage and never detonating marks; see [Allied Bounce Targets](/en/mechanics/skilltree#mem_skill_body_medicine--友军跳板)).
+  - [本源协调]: **allows firing barehanded directly at players or allies**; and when no valid enemy is in range while bounces remain, Ghost Fire bounces harmlessly across players and allies as relays (dealing no damage and never detonating marks; see [Allied Bounce Targets](/en/mechanics/skilltree#mem_skill_body_medicine--友军跳板)).
   - [魂魄逸散]: after cumulatively losing **30** [灵魂值], your next attack hitting a primary target fires **1** extra Ghost Fire.
 
 </div>

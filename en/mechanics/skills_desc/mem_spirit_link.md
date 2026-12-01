@@ -18,12 +18,12 @@ While this skill is active, every actual point of [灵魂值] lost is accumulate
 
 ### Hands-On {#意识转移}
 
-Use [身体力行] on yourself to separate your body and head. Like normal [分头行动], it reclaims [闪萤] on reattach and automatically reattaches and returns gear on disconnect (ordinary disconnects resolve as forced/imperfect reattaches), except you control the **body**.
+Right-click yourself with [身体力行] to leave your head behind and pilot the headless body directly (see [Equipment: Head Out](/en/mechanics/equipment#head-out) for shared detachment and gear-transfer rules).
 
 #### Activation & Ongoing Costs {#开启与持续消耗}
 
 - Activation requires current [灵魂值] **≥ 15** and immediately costs **10** Soul and **5** Hunger.
-- By default drains **0.5** Soul per second (adjustable in [Server Settings: Head Out Drain Rate](/en/mechanics/settings#灵魂与刻印); can be set to 0); also applies a **−60 Sanity/min (−1/s)** continuous modifier offset by a positive sanity aura from the grounded head within **10 units** (nearly lossless up close, approaching −60/min the farther away you move). All [灵魂值] recovery received during the state is halved.
+- By default, <StatRate stat="soul">Soul drains <strong>0.5</strong> per second</StatRate> (adjustable in [Server Settings: Head Out Drain Rate](/en/mechanics/settings#灵魂与刻印); can be set to 0). <StatRate stat="sanity">Sanity drops <strong>60</strong> points per minute</StatRate> (1 point per second). The grounded head's positive Sanity aura offsets this drain within **10 units** (nearly lossless up close, approaching a loss of 60 points per minute farther away). All [灵魂值] recovery received during the state is halved.
 - You cannot mount creatures during Hands-On; [怨灵光轮] is automatically hidden while active.
 
 #### Head & Body Roles {#头部与身体的分工}
@@ -36,7 +36,7 @@ Use [身体力行] on yourself to separate your body and head. Like normal [分�
 | Taking damage | Does not lose Health directly; damage deducts the player's [灵魂值] and benefits from the hit protection above | All damage transfers to the player's Health; the head itself takes no direct HP loss |
 | Headgear & collar | Headgear and your equipped [封印项圈] transfer to the grounded head; clicking the collar-slot button with an empty cursor unequips remotely, while **clicking with a held collar swaps collars directly** (Sanity-draining Soul recovery on [恐惧具象·封印项圈] pauses during Hands-On) | Wears your headgear and [封印项圈] on your behalf; as long as the collar remains equipped, you do not enter [怨灵] |
 | Gear & form effects | Keeps hand and body gear; on reattach or full death, gear held by the head returns to its matching empty slot first | Fully inherits Mangem's form effects, such as [兽化] damage reduction and [怨灵] incoming-damage multiplier |
-| Eating & speech | The headless body cannot eat directly | You can feed the grounded head directly, counting as the player eating with no eating animation lock |
+| Eating & speech | The headless body cannot eat directly and does not speak character lines | You can feed the stationary head directly (counts as the player eating with no eating animation lock) |
 
 </ComparisonTable>
 
@@ -50,7 +50,7 @@ Use [身体力行] on yourself to separate your body and head. Like normal [分�
 
 - The body **cannot be hit-stunned**, and its attack multiplier is halved.
 - Beast Form unarmed attacks use [the player's attack cadence](/en/mechanics/core#beast-combat) rather than the body's auto-attack cadence from normal Head Out; barehanded work uses [Beastly Constitution's work cadence](/en/mechanics/skilltree#mem_skill_instinct_beastly).
-- Landing a hit creates a splash radius matching the hit range upon entering [身体力行] (**2.0 units** normally; in Beast Form unarmed, **2.6 units** in Classic mode / **2.1 units** in Modern mode); the primary target must be hit first for area damage to trigger.
+- Hitting a primary target deals equal splash damage to surrounding enemies (sparing allies; splash radius locks to your attack hit range upon entering [身体力行]: **2.0 units** in human form, or **2.6 units** in Classic mode / **2.1 units** in Modern mode for unarmed Beast Form).
 - When hitting multiple targets, the number receiving special effects is capped by [Body: Effect Limit](/en/mechanics/settings#灵魂与刻印) (default 1; for example, set to 3, hitting 5 targets applies [魂魄刻印] to only 3 of them).
 - The body's [嘲讽] range is halved.
 
@@ -64,9 +64,8 @@ Use [身体力行] on yourself to separate your body and head. Like normal [分�
 
 Right-click the **grounded head** or press the [灵魂出窍] key (default <kbd>C</kbd>) to end [身体力行] and reattach.
 
-- Voluntary reattachment costs **10** Soul; Soul must remain positive after payment (i.e. **> 10** before acting) to panic nearby creatures; having **exactly 10** depletes it completely and triggers a Soul-depletion forced reattach first.
-- Failing to pay Soul, spending an exact 10 Soul down to empty, exceeding **25 units** of distance, or running out of [灵魂值] forces reattachment with a **10-point grogginess** penalty.
-- Remaining [闪萤] stacks on the duplicate merge back onto the main body on reattach; disconnecting or switching characters automatically reattaches and returns gear (ordinary disconnects resolve as forced/imperfect reattaches).
+- **Voluntary safe reattachment**: costs **10** [灵魂值]; you must have more than **10** Soul before acting (so Soul remains positive after paying) to panic panicable creatures within **10 units** for **3 seconds** on reattach.
+- **Forced reattachment penalty**: acting with **10** or less Soul (under **10** spends no Soul; an exact **10** empties Soul first), running out of Soul, exceeding **25 units** between head and body, or an ordinary disconnect triggers forced reattachment and inflicts **10 grogginess**. Remaining [闪萤] stacks merge back onto the main body on reattach, and gear held by the head returns automatically.
 
 ### Calculating the Awakening Condition {#觉醒条件的计算}
 

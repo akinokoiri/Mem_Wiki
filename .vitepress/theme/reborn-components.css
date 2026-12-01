@@ -300,14 +300,20 @@
 /* ---------- 2. Command Wheel Workbench (Opus Fixes #1, #2, #3) ---------- */
 .cmd-workbench {
   display: grid;
-  grid-template-columns: minmax(300px, 376px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   align-items: start;
   margin: 16px 0 24px;
 }
 
-.cmd-workbench.has-icons {
-  grid-template-columns: minmax(360px, 452px) minmax(0, 1fr);
+@container wiki-content (min-width: 760px) {
+  .cmd-workbench {
+    grid-template-columns: minmax(300px, 376px) minmax(0, 1fr);
+  }
+
+  .cmd-workbench.has-icons {
+    grid-template-columns: minmax(360px, 452px) minmax(0, 1fr);
+  }
 }
 
 .cmd-wheel-panel {
@@ -340,6 +346,7 @@
 }
 
 .cmd-wheel-stage.has-icons {
+  container-type: inline-size;
   width: min(100%, 420px);
   margin-bottom: 12px;
 }
@@ -465,9 +472,9 @@
 
 /* Game-asset radial nodes (Scheme 1: static idle + animated focus on active/hover) */
 .cmd-wheel-node.has-icon {
-  min-width: 0;
+  min-width: 44px;
   max-width: none;
-  min-height: 0;
+  min-height: 44px;
   width: max-content;
   height: auto;
   padding: 0;
@@ -590,7 +597,12 @@
   font-size: 11px;
   font-weight: 700;
   line-height: 1.3;
-  white-space: nowrap;
+  width: max-content;
+  max-width: min(30cqi, 140px);
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
@@ -671,44 +683,49 @@
 }
 
 @container wiki-content (max-width: 440px) {
+  /* Leave room for the beacon's labels at the far left and right of the ring. */
+  .cmd-wheel-stage.set-yue-tactics {
+    width: 94%;
+  }
+
   .cmd-wheel-stage.set-yue-normal .cmd-wheel-node.has-icon .cw-sprite {
-    width: 74px;
-    height: 100px;
+    width: min(74px, 20cqi);
+    height: min(100px, 27cqi);
   }
 
   .cmd-wheel-stage.set-yue-tactics .cmd-wheel-node.has-icon .cw-sprite {
-    width: 66px;
-    height: 66px;
+    width: min(66px, 17cqi);
+    height: min(66px, 17cqi);
   }
 
   .cmd-wheel-stage.set-yue-tactics .cmd-wheel-node.has-icon.is-center .cw-sprite {
-    width: 56px;
-    height: 76px;
+    width: min(56px, 16cqi);
+    height: min(76px, 21cqi);
   }
 
   .cmd-wheel-stage.set-shadow-pioneer .cmd-wheel-node.has-icon .cw-sprite-box {
-    width: 66px;
-    height: 56px;
+    width: min(66px, 18cqi);
+    height: min(56px, 15.3cqi);
   }
 
   .cmd-wheel-stage.set-shadow-pioneer .cmd-wheel-node.has-icon .cw-sprite {
-    width: 66px;
+    width: min(66px, 18cqi);
   }
 
   .cmd-wheel-stage.has-icons.is-dense .cmd-wheel-node.has-icon .cw-sprite {
-    width: 74px;
-    height: 74px;
+    width: min(74px, 18cqi);
+    height: min(74px, 18cqi);
   }
 
   .cmd-wheel-stage.has-icons.is-dense .cmd-wheel-node.has-icon.is-center .cw-sprite {
-    width: 82px;
-    height: 82px;
+    width: min(82px, 22cqi);
+    height: min(82px, 22cqi);
   }
 
   .cmd-wheel-stage.has-icons.is-dense .cmd-wheel-node.has-icon .cw-name {
     top: calc(100% - 10px);
     padding: 1px 5px;
-    font-size: 10px;
+    font-size: 11px;
   }
 }
 
@@ -1204,6 +1221,15 @@
   margin-top: 10px;
 }
 
+.bc-head .bc-presets,
+.bc-presets .bc-channel-toggle {
+  max-width: 100%;
+}
+
+.bc-presets .bc-channel-toggle .bc-select {
+  min-width: 0;
+}
+
 .bc-preset {
   min-height: 36px;
   padding: 0 11px;
@@ -1389,12 +1415,6 @@
   margin: 5px 0;
   font-size: 13px;
   color: var(--ink-secondary);
-}
-
-@media (max-width: 1024px) {
-  .cmd-workbench {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 760px) {

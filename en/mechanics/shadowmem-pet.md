@@ -33,7 +33,7 @@ const pioneerWheelSlots = [
       { label: 'Damage Transfer', value: 'Shadow damage does not affect Mangmire' },
     ],
     details: [
-      'Dismissing a shadow refunds floor(25 × remaining HP ratio) × summon cost mult Soul (full HP refunds 25 × mult).',
+      'Dismissing a shadow refunds 25 × remaining HP ratio (rounded down) × summon cost mult Soul (full HP refunds 25 × mult).',
     ],
   },
   {
@@ -49,7 +49,7 @@ const pioneerWheelSlots = [
       { label: 'Head Ghost Fire', value: '~7s first shot, then every 6s · locks onto current target' },
     ],
     details: [
-      'Swapping helmets or body armor while Headed Out does not recall the body; swapping hand gear returns the stored weapon and stores the new one while the body stays on the field (only equipping Sage\'s Masque or using Regroup recalls the body).',
+      'Recalling the body automatically dismisses shadows above the normal cap of 2, refunding Soul by remaining HP ratio. Swapping helmets or body armor while Headed Out does not recall the body; swapping hand gear returns the stored weapon and stores the new one while the body stays on the field (only equipping Sage\'s Masque or using Regroup recalls the body).',
     ],
   },
   {
@@ -58,7 +58,7 @@ const pioneerWheelSlots = [
     name: 'Dismiss',
     meta: 'Within 14u · 3u circle',
     tag: 'Inner Ring',
-    summary: 'Click within 14 units using a 3-unit circle to dismiss shadows inside (can dismiss multiple at once), refunding floor(25 × remaining HP ratio) × summon cost mult Soul each.',
+    summary: 'Click within 14 units using a 3-unit circle to dismiss shadows inside (can dismiss multiple at once), refunding Soul by remaining HP ratio (full HP refunds 25 × mult).',
     metrics: [
       { label: 'Order Radius', value: '14 units / 3-unit circle' },
     ],
@@ -67,12 +67,15 @@ const pioneerWheelSlots = [
     id: 'fight',
     angle: 150,
     name: 'Combat (Standby) / Combat (Alert)',
-    meta: 'Standby / Alert / Focus',
+    meta: '14u · Standby / Alert / Focus',
     tag: 'Outer Combat',
-    summary: 'Click an enemy inside the 3-unit circle to focus fire (keeps lock up to 5s if the target turns temporarily untargetable from blinking or invincibility); click at your own feet (≤2 units) to prioritize a 4s cease-fire, or on the follower (≤2 units) when no enemy is in the circle or the reticle is closer to the follower; click empty ground to switch between Combat (Standby) and Combat (Alert) (dropping the token deploys a 14-unit Alert ring).',
+    summary: 'Within 14 units (3-unit circle): click an enemy to focus fire, click yourself or Mangmire to clear aggro and hold fire for 4s, or click empty ground to toggle Combat (Standby) and Combat (Alert).',
     metrics: [
       { label: 'Alert Stance', value: '16-unit follow / 14-unit stationed; defends self & guards owner, clears hostile monsters & lunar creatures (ignores neutrals)' },
       { label: 'Standby Stance', value: 'No auto-guard, no initiation, no chase when hit (attacks manually selected targets only); still fires 1 counter Ghost Fire when hit from >4 units (1s CD)' },
+    ],
+    details: [
+      'Focus-fire lock holds up to 5s if the target turns temporarily untargetable from blinking or invincibility; if the reticle is near both Mangmire and an enemy, whichever is closer takes priority (clicking within ≤2 units of your own feet always prioritizes cease-fire); dropping the token stations her in place under her current stance (Alert displays a 14-unit ring).',
     ],
   },
   {
@@ -85,11 +88,11 @@ const pioneerWheelSlots = [
     metrics: [
       { label: 'Work Scope', value: '14-unit radius · 9-slot inventory' },
       { label: 'Low-HP Halt', value: 'Auto-stops at ≤25% HP' },
-      { label: 'Fully Corrupted King\'s Staff', value: '1.5× work per swing on Chop/Mine/Dig/Hammer; short pick/harvest animation, 1.5× speed on pick/harvest/pickup' },
+      { label: 'Fully Corrupted King\'s Staff', value: '1.5× work per swing on Chop/Mine/Dig/Hammer; Pick/Harvest skip long channeling, 1.5× speed on Pick/Harvest/pickup' },
     ],
     details: [
       '"Pick" gathers plants, collects finished Drying Rack and Crock Pot items, and harvests Bee Boxes and Sea Weed without aggro or pulling player-planted flowers; the wheel\'s "Collect" command picks up standard ground gear (skipping irreplaceables, heavies, bundles, traps, backpacks, etc.), whereas incidental pickup during other jobs skips gear, table decor, and critters.',
-      'Idle waiting triggers zero Shadow Overload; working drains 0.5 HP/s per active unit from Mangmire and automatically stops at ≤25% HP.',
+      'Idle waiting or having no available tasks triggers zero Shadow Overload; while working, Mangmire’s Health drops by 0.45 per second for each unit actively working. Work stops automatically at ≤25% Health.',
     ],
   },
   {
@@ -109,7 +112,7 @@ const sageWheelSlots = [
   {
     id: 'summon',
     slotType: 'center',
-    wheelLabel: 'Summon / Dismiss (All Shadows)',
+    wheelLabel: 'Summon / Dismiss',
     name: 'Summon / Dismiss (All Shadows)',
     meta: '40s × CD mult',
     tag: 'Center Slot',
@@ -129,12 +132,15 @@ const sageWheelSlots = [
     angle: -90,
     wheelLabel: 'Target',
     name: 'Target',
-    meta: '35 units',
+    meta: '35u · 3u circle',
     tag: 'Slot 1',
-    summary: 'Click an enemy within 35 units to lock onto it and deploy the chessboard (preserving lock up to 5s if the target turns temporarily untargetable); click empty ground to clear the target and recall on-field wisps (patrolling wisps finish their current leg, rerouting to the nearest Mangmire or shadow if the destination becomes invalid; "Check" charging wisps reach their target spot first before returning nearby, all refunding Health to Mangmire upon arrival).',
+    summary: 'Click an enemy within 35 units (3-unit circle) to lock onto it and deploy the diamond chessboard; click empty ground to clear the target and recall on-field wisps to refund Health.',
     metrics: [
-      { label: 'Order Radius', value: '35 units' },
+      { label: 'Order Radius', value: '35 units / 3-unit circle' },
       { label: 'Recall HP Refund', value: '100% if never applied a mark / remaining bounce ratio if marked' },
+    ],
+    details: [
+      'Preserves lock up to 5s if the target turns temporarily untargetable from blinking, etc.; cannot switch to another enemy during Long Think. On recall, patrolling wisps finish their current leg (rerouting to the nearest Mangmire or shadow if the node becomes invalid), while "Check" charging wisps reach their target spot first before returning nearby.',
     ],
   },
   {
@@ -161,13 +167,13 @@ const sageWheelSlots = [
     name: 'Check',
     meta: '10s × mult · 35u',
     tag: 'Slot 3 · Focused Surge',
-    summary: 'Orders all airborne wisps and any wisps in the current salvo not yet launched to lock their current state (clean or Mark) and charge together toward a chosen spot within 35 units (airborne wisps accelerate to 1.5× = speed 10.5; unlaunched salvo wisps still fly at speed 7.0 once fired).',
+    summary: 'Orders airborne wisps on the field (and unlaunched wisps in the current salvo) to lock their current clean or Mark state and charge together toward a chosen spot within 35 units, boosting airborne wisp flight speed to 1.5×.',
     metrics: [
       { label: 'Cooldown', value: '10.0s × CD mult (unaffected by growth CDR)' },
       { label: 'Surge Speed', value: 'Airborne 10.5 / salvo awaiting launch 7.0' },
     ],
     details: [
-      'During combat, wisps dissipate upon reaching the charge spot; if combat ends along the way (target dies/vanishes or you click empty ground to clear the target), wisps finish flying to the charge spot first and then return to the nearest Mangmire or shadow to refund Health. Keeps the current combat target; wisps in reserve or created afterward do not join.',
+      'Already-airborne wisps accelerate to 10.5, while unlaunched wisps in the salvo queue still fly at 7.0 once fired. During combat, wisps dissipate upon reaching the charge spot; if combat ends along the way (target dies/vanishes or you click empty ground to clear the target), wisps finish flying to the charge spot first and then head to the nearest Mangmire or shadow to refund Health. Keeps the current combat target; wisps in reserve or created afterward do not join.',
     ],
   },
   {
@@ -183,7 +189,7 @@ const sageWheelSlots = [
       { label: 'Mark Cost', value: '5 bounces per stack (<5 spends 2 bounces to pass through harmlessly)' },
     ],
     details: [
-      'At Revenant Compendium effective count ≥20, applied Soul Marks carry planar damage; click "Promote: Takeback" again to switch back to cyan detonation mode.',
+      'Once Resurrected Types reaches 20, applied Soul Marks carry planar damage; click "Promote: Takeback" again to switch back to cyan detonation mode.',
     ],
   },
   {
@@ -212,7 +218,7 @@ const sageWheelSlots = [
     tag: 'Slot 6',
     summary: 'Reverts into a matching-freshness Mangem\'s Corpse, refunding Hostless Herald ×1, Sage\'s Masque, and all carried gear and items.',
     metrics: [
-      { label: 'Compendium Saved', value: 'Revenant Compendium count is permanently kept after hibernation & skill resets' },
+      { label: 'Progress Saved', value: 'Slain Resurrected Types are permanently kept after hibernation & skill resets' },
     ],
   },
   {
@@ -222,13 +228,13 @@ const sageWheelSlots = [
     name: 'Sacrifice',
     meta: '3s × mult toggle',
     tag: 'Slot 7 · Wisp Guard',
-    summary: 'While guarding, incoming hits consume airborne wisps on the field (including patrolling, Check charging, and returning wisps) before armor to block physical and planar damage: 20 per wisp normally, doubled to 40 per wisp when pre-hit Health is ≤25%.',
+    summary: 'While guarding, incoming hits consume airborne wisps on the field before armor to block physical and planar damage: 20 per wisp normally, doubling to 40 when pre-hit Health is ≤25%.',
     metrics: [
       { label: 'Toggle CD', value: '3.0s × CD mult' },
       { label: 'Block / Wisp', value: '20 (40 at ≤25% HP)' },
     ],
     details: [
-      'Spends on-field wisps with the fewest remaining bounces first (including Check charging and returning wisps, rounded up); fully blocked hits cost zero mask or armor durability; unlaunched reserve wisps cannot block.',
+      'Patrolling, "Check" charging, and auto-returning wisps can all block, spending the wisp with the fewest remaining bounces first (rounded up; unlaunched reserve wisps do not participate); fully blocked hits cost zero mask or armor durability.',
     ],
   },
   {
@@ -284,9 +290,9 @@ When a free [芒芒的坟墓] follower slot is available in the current world (o
     { label: 'Health', value: '1000 (configurable in server settings)', icon: '/icons/icon_health.webp' },
     { label: 'Standard Speed', value: 'Walk 2.4 / Run 4.0 (1.3× for all units while holding an unbroken King\'s Staff)' },
     { label: 'Gear Inheritance', value: '8% per Shadow Level, reaching the 100% cap at level 13' },
-    { label: 'Head Ghost Fire', value: 'When Headed Out + Alert or holding a target, fires at current target: ~7s first shot, then every 6s, 5 bounces (10 with Mastery II), plus extra at Shadow Level >12' },
+    { label: 'Head Ghost Fire', value: 'While Headed Out in combat: every 6s (~7s first shot), 5 base bounces (boosted by Mastery II & high Shadow Level)' },
     { label: 'Ranged Counterattack', value: 'Hit from >4 units (1.0s CD): fires speed-24.5 high-speed Ghost Fire (30-unit range)' },
-    { label: 'Shadow Overload', value: 'Idle or out of combat: 0 drain; fighting or working: 0.5 HP/s per active unit' },
+    { label: 'Shadow Overload', value: 'Idle or out of combat: 0 drain; fighting or working: loses 0.45 Health per second per active unit', icon: '/icons/icon_health.webp' },
     { label: 'Sanity Aura', value: 'Mangem owner +6.25/min · Other owner 0 · Non-owner -25/min', icon: '/icons/icon_sanity.webp' },
     { label: 'Faction', value: 'Shadow', icon: '/icons/icon_shadowaligned.webp' },
   ]"
@@ -306,15 +312,15 @@ When a free [芒芒的坟墓] follower slot is available in the current world (o
 | Aspect | Standard Form (Default) | Soul Chessmaster (Wearing `Sage's Masque`) |
 | :--- | :--- | :--- |
 | **Unlock Requirement** | Ready upon revival | Owner must learn [死体精通] (mask un-equips automatically if the skill is lost on reset) |
-| **Wheel & Units** | [先驱意志] wheel (**12 commands**); can deploy body + 2–4 damageable shadows and perform 7 jobs | Automatically recalls body, dismisses normal shadows with Soul refund, and switches to the **Soul Chessmaster wheel (10 commands)**; summons 4 **permanently invincible, untargetable** shadows, unable to do labor |
-| **Head Out & Drain** | Supports Head Out; fighting or working triggers 0.5 HP/s Shadow Overload per active unit | **No Head Out, no Shadow Overload**, and no weapon stat inheritance; instead spends own Health to create patrolling wisps |
-| **Mask Healing & Damage Type** | Wearing `Halfwit's Masque` or `Toady's Masque` heals every 5s (unlike the old version, `Sage's Masque` no longer grants disguise aggro immunity or mask healing) | **No play-mask healing**; once Revenant Compendium effective count reaches **20**, marks and bonus damage turn into planar damage |
+| **Wheel & Units** | [先驱意志] wheel (**12 commands**); can deploy body + 2–4 damageable shadows and perform 7 jobs | Automatically recalls body, dismisses normal shadows with Soul refund, and switches to the **Soul Chessmaster wheel (10 commands)**; summons 4 **permanently invincible, untargetable** shadows into formation, **locks onto enemies only via manual Target**, unable to do labor |
+| **Head Out & Drain** | Supports Head Out. In combat or at work, <StatRate stat="health">Health drops by <strong>0.45</strong> per second</StatRate> per active unit due to Shadow Overload | **No Head Out, no Shadow Overload**, and no weapon stat inheritance; **Mangmire stays on-field and takes damage in person** (mitigated via wisp guard or Transpose), spending own Health to create patrolling wisps |
+| **Mask Healing & Damage Type** | Wearing `Halfwit's Masque` or `Toady's Masque` heals every 5s (unlike the old version, `Sage's Masque` no longer grants disguise aggro immunity or mask healing) | **No play-mask healing**; once `Resurrected Types` reaches **20**, marks and bonus damage turn into planar damage |
 
 </ComparisonTable>
 
 ## [#先驱意志]Pioneer Will Wheel {#先驱意志}
 
-[先驱意志] is bound to [友善的荒尹沐] — **right-click to open the Pioneer Will wheel (12 commands)**; left-click inspect the follower or token directly for current Health, Shadow Level, inheritance rate, and stance (unlike the old version, the wheel no longer has a separate "Status Info" slot). Give gear with [暗影等级] (including play masks and `Sage's Masque`) or `Dreadstone` directly to the token to remotely "Warp" them to Mangmire, returning replaced gear to your inventory (the token refuses `Salt Crystals` and `Queen's Torch`; feed `Salt Crystals` to Mangmire in person).
+[先驱意志] is bound to [友善的荒尹沐] — **right-click to open the Pioneer Will wheel (12 commands)**; left-click inspect the follower or token directly for current Health, Shadow Level, inheritance rate, and stance (unlike the old version, the wheel no longer has a separate "Status Info" slot). Give gear with [暗影等级] (including play masks and `Sage's Masque`), `Dreadstone`, or [尸体防腐核心] directly to the token to remotely "Warp" them to Mangmire, returning replaced gear to your inventory (the token refuses `Salt Crystals` and `Queen's Torch`; feed `Salt Crystals` to Mangmire in person).
 
 <span id="轮盘菜单-1" class="dst-anchor"></span><span id="def-解散" class="dst-anchor"></span><span id="def-工作命令" class="dst-anchor"></span><span id="def-战斗(友善的荒尹沐)" class="dst-anchor"></span>
 
@@ -330,14 +336,14 @@ When a free [芒芒的坟墓] follower slot is available in the current world (o
 
 ### Summoning, Head Out & Safe Gear Swaps {#shadow-pet-summon}
 
-- **Summon Shadow**: costs `25 × summon cost multiplier` Soul per shadow (default 25); cap **2** normally, **4** while Headed Out; dismissing refunds `floor(25 × remaining HP ratio) × summon cost multiplier` Soul (full refund at full HP; the 3-unit circle can dismiss multiple shadows inside at once).
-- **Head Out & Regroup**: "Head Out" costs `50 × multiplier` Soul and requires Mangmire to hold an unbroken [暗影等级] weapon (stored with zero durability loss while detached); "Regroup" recalls the body and refunds the Soul cost in full regardless of weapon state. **Swapping gear while Headed Out does not recall the body**: giving helmets or body armor does not release the stored weapon, and giving a new hand item returns the previously stored weapon and stores the new one while the body remains on the field (only equipping `Sage's Masque` or using "Regroup" recalls the body).
+- **Summon Shadow**: costs `25 × summon cost multiplier` Soul per shadow (default 25); cap **2** normally, **4** while Headed Out; dismissing refunds `25 × remaining HP ratio (rounded down) × summon cost multiplier` Soul (full refund at full HP; the 3-unit circle can dismiss multiple shadows inside at once).
+- **Head Out & Regroup**: "Head Out" costs `50 × multiplier` Soul and requires Mangmire to hold an unbroken [暗影等级] weapon (stored with zero durability loss while detached); "Regroup" recalls the body and refunds `50 × multiplier` Soul in full regardless of weapon state (if more than **2** shadows are on the field, excess shadows are dismissed automatically with Soul refunded by remaining HP ratio). **Swapping gear while Headed Out does not recall the body**: giving helmets or body armor does not release the stored weapon, and giving a new hand item returns the previously stored weapon and stores the new one while the body remains on the field (only equipping `Sage's Masque` or using "Regroup" recalls the body).
 
 ### [#暗影负载]Shadow Overload & Damage Transfer {#shadow-pet-feedback}
 
-- **Shadow Overload (no drain while idle)**: **idle waiting and non-combat states drain zero HP** (unlike the old version, no longer draining continuously whenever summons exist); only while **fighting** or **working**, each fighting or working derivative drains **`0.5`** HP per second from Mangmire (pauses when leaving player loading range and sleeping).
+- **Shadow Overload (no drain while idle)**: idle waiting, out-of-combat states, and having no available tasks drain zero HP (unlike the old version, no longer draining continuously whenever summons exist). Only while **fighting** (counting all living on-field shadows and body) or **working** (counting only units actively performing a job), Mangmire’s <StatRate stat="health">Health drops by <strong>0.45</strong> per second</StatRate> for each active unit. The drain pauses outside player loading range.
 - **Automatic low-HP work halt**: if work drain drops Mangmire to **`≤ 25%`** of max HP, she **automatically stops working**, and new labor commands cannot be issued while at `≤ 25%` HP; combat Shadow Overload has no HP floor and can be fatal.
-- **Damage transfer**: [友善的沐尹荒] (250 HP) takes damage independently and **never transfers damage to Mangmire** (unlike the old version, no longer transferring 100%); only [身体(友善的荒尹沐)] (1000 HP) loses no HP itself and transfers **50%** of damage taken to Mangmire (multiplied by Mangmire's current HP ratio, minimum **25%**, capped at **250** HP lost per hit; if multiple transfer hits land on the same game tick, only the single largest hit applies).
+- **Damage transfer**: [友善的沐尹荒] (default 250 HP) takes damage independently and **never transfers damage to Mangmire** (unlike the old version, no longer transferring 100%). [身体(友善的荒尹沐)] loses no HP itself (still benefiting from inherited armor and planar defense) and transfers `post-mitigation damage × 50% × Mangmire's current HP ratio` to Mangmire — **50%** when Mangmire is at full HP, using a **25%** HP ratio floor once she is at `≤ 25%` HP for a minimum **12.5%** transfer (capped at **250** HP lost per hit; only the largest single hit applies on the same tick).
 
 ### Shadow Level Inheritance {#人偶武装·收集}
 
@@ -370,7 +376,7 @@ After you select a work spot, Mangmire stations there while her body and shadows
 
 - **Gathering & collection rules**: besides picking plants, "Pick" automatically collects finished Drying Rack and Crock Pot items and safely harvests Bee Boxes and Sea Weed (without drawing aggro or pulling player-planted flowers). Incidental pickup of drops within **6 units** during other jobs skips gear, table decor, live critters, and bundles so they never grab random ground weapons; issuing the dedicated wheel "Collect" command picks up standard ground gear as well (still skipping irreplaceables, heavies, bundles, traps, backpacks, etc.).
 - **Right-click retrieval & un-equip confirmation**: right-clicking Mangmire retrieves stored loot first, and un-equips worn gear only once her inventory is empty. While wearing `Sage's Masque` in Soul Chessmaster form, right-clicking an empty-inventory Mangmire removes other gear before `Sage's Masque`; once only `Sage's Masque` remains, the first right-click prompts a confirmation line, and right-clicking again within **5 seconds** removes the masque.
-- **King's Staff bonuses**: while Mangmire holds an unbroken `King's Staff`, **Mangmire, her body, and her shadows all gain 1.3× move speed**; if the held `King's Staff` is **fully corrupted**, **work output per swing across the 4 destructive jobs (Chop, Mine, Dig, and Hammer) rises to 1.5×** (swing speed unchanged), while **Pick and Harvest switch to a short fast animation and Pick, Harvest, Collect, and incidental pickup animations speed up to 1.5×**.
+- **King's Staff bonuses**: while Mangmire holds an unbroken `King's Staff`, **Mangmire, her body, and her shadows all gain 1.3× move speed**; if the held `King's Staff` is **fully corrupted**, **work output per swing across the 4 destructive jobs (Chop, Mine, Dig, and Hammer) rises to 1.5×** (swing speed unchanged), while **Pick and Harvest skip long channeling (using a quick grab) and all Pick, Harvest, and pickup animations speed up to 1.5×**.
 
 </div>
 </div>
@@ -402,12 +408,12 @@ After you select a work spot, Mangmire stations there while her body and shadows
 <span id="尸骸修复-1" class="dst-anchor"></span><span id="面具生物" class="dst-anchor"></span><span id="-3" class="dst-anchor"></span><span id="shadow-pet-upgrades" class="dst-anchor"></span><span id="同源继承-1" class="dst-anchor"></span>
 
 - **Feeding to heal**: giving `Salt Crystals` in person, or giving/warping `Dreadstone`, restores **20%** max HP normally, rising to **30%** after [尸体防腐核心] upgrading.
-- **Play-mask regen (excludes Sage's Masque)**: wearing `Halfwit's Masque` or `Toady's Masque` while below full HP spends **5** mask durability every **5.0 seconds** to restore **2** HP (**3** HP after Corpse Preservative Core upgrading; unlike the old version, `Sage's Masque` no longer grants this healing or disguise aggro immunity).
+- **Play-mask regen (excludes Sage's Masque)**: wearing `Halfwit's Masque` or `Toady's Masque` while below full HP means <StatRate stat="health">Health recovers by <strong>2</strong> every 5.0 seconds</StatRate> at a cost of **5** mask durability per tick (**3** Health after a Corpse Embalming Core upgrade; unlike the old version, `Sage's Masque` no longer grants this healing or disguise aggro immunity).
 - **Token-holder skill inheritance**:
   - [灵魂实体专精] II / III: tier II raises standard head Ghost Fire bounces from `5 → 10` and Sage Wisp initial bounces from `10 → 20` (detonating marks to gain [闪萤] is a base mechanic requiring no skill); tier III lets [闪萤] restore Health to Mangmire upon natural expiry or overflow (scaled by **0.25×** in Soul Chessmaster form as noted below).
   - [彼世的光芒]: Ghost Fire and marks emit light (preventing Charlie's night attacks in Soul Chessmaster form too).
   - [本源协调]: Ghost Fire can bounce via allies, prevents infighting among your followers, and shares [暗影协同] and [虚影协同] bonuses.
-  - [死体精通]: unlocks Corpse Preservative Core upgrading (feeding heal `20% → 30%`) and enables equipping `Sage's Masque` to enter Soul Chessmaster form.
+  - [死体精通]: unlocks Corpse Embalming Core upgrading (feeding heal `20% → 30%`) and enables equipping `Sage's Masque` to enter Soul Chessmaster form.
 
 <span id="shadow-pet-settings" class="dst-anchor"></span>
 
@@ -418,7 +424,7 @@ After you select a work spot, Mangmire stations there while her body and shadows
 | Friendly Mangmire: Cost | `1×` | Soul cost & refund multiplier for summoning normal shadows, Head Out, and Soul Chessmaster shadow summons |
 | Friendly Mangmire: CD | `1×` | Scales all 7 Soul Chessmaster board commands and the 40-second shadow re-summon cooldown (does not affect single-wisp crafting time or "Long Think"'s fixed 29-second duration) |
 | Friendly Mangmire: Planar | No Bonus | Optional +10 Planar Defense, Planar Entity Resistance, or both (applies simultaneously to Mangmire, body, and shadows) |
-| Tactics: Growth Rate | `1×` | Scales base unique species slain in the Revenant Compendium (multiplied first, before adding +3 from a fully corrupted King's Staff) |
+| Tactics: Growth Rate | `1×` | Scales base slain Resurrected Types count (multiplied first, before adding +3 from a fully corrupted King's Staff) |
 
 ### Death & Drops {#死亡-1}
 
@@ -438,6 +444,7 @@ Dying in combat drops `Nightmare Fuel ×1`, `Bone Shards ×1`, `Pure Horror ×1`
     { label: 'Physical / Planar Dmg', value: 'Weapon Phys × Inheritance (min 20) / Weapon Planar × Inheritance' },
     { label: 'Physical / Planar Def', value: 'Highest Armor × Inheritance / Sum Planar × Inheritance + Server Setting' },
     { label: 'Move Speed', value: 'Walk 3.0 / Run 4.0 (1.3× while Mangmire holds King\'s Staff)' },
+    { label: 'Range / Period', value: '2.5 – 3.0 · 4.0 s' },
     { label: 'Sanity Aura', value: '-6.25/min to non-owner players (owner unaffected; same for body)', icon: '/icons/icon_sanity.webp' },
   ]"
   :details="[
@@ -450,20 +457,20 @@ Dying in combat drops `Nightmare Fuel ×1`, `Bone Shards ×1`, `Pure Horror ×1`
 
 <span id="shadow-pet-body-behavior" class="dst-anchor"></span>
 
-(In-game name: `Friendly Mangmire's Body`; detached into battle by [友善的荒尹沐] during Head Out, loses no HP itself while transferring damage proportionally to Mangmire, and its sanity drain aura likewise leaves the owner unaffected.)
+Displayed in-game as "Friendly Mangmire's Body"; detaches during Head Out to handle melee and labor while transferring a portion of damage taken to Mangmire (its sanity drain aura does not affect the owner).
 
 <CreatureDossier 
   title="Friendly Mangmire's Body"
   image="/shadowmem_pet_body.webp"
   :stats="[
-    { label: 'Health', value: '1000 (loses no HP itself, transfers 50% damage to Mangmire)', icon: '/icons/icon_health.webp' },
+    { label: 'Health', value: 'Loses no HP itself (benefits from inherited armor & planar defense; transfers damage proportionally to Mangmire)', icon: '/icons/icon_health.webp' },
     { label: 'Melee Moveset', value: 'Sweep / Dash / Triple Slash (+0/+12/+24 bonus planar damage)' },
     { label: 'Move Speed', value: 'Walk 3.0 / Run 4.0 (1.3× while Mangmire holds King\'s Staff)' },
     { label: 'Sanity Aura', value: '-6.25/min to non-owner players (owner unaffected)', icon: '/icons/icon_sanity.webp' },
     { label: 'Combat / Work Blink', value: 'Work blink 3s CD · Combat blink 6s CD' },
   ]"
   :details="[
-    { label: 'Transfer Formula', value: 'Transfers 50% of damage taken to Mangmire, multiplied by Mangmire\'s current HP ratio (min 25%), up to 250 HP lost per hit (highest single hit applies per tick)' },
+    { label: 'Damage Transfer', value: 'Post-mitigation damage × 50% × Mangmire\'s HP ratio (50% at full HP, down to 12.5% at ≤25% HP, max 250 HP per hit; largest hit per tick)' },
   ]"
 />
 
@@ -479,24 +486,28 @@ After the owner learns [死体精通], equipping vanilla `Sage's Masque` on [友
 
 </div>
 
-### Revenant Compendium Count & Wisp Creation (Calculator) {#复生生物图鉴有效计数与生命整备试算}
+### Resurrected Types Growth & Wisp Crafting (Calculator) {#复生生物图鉴有效计数与生命整备试算}
 
-Records unique **lunar-mutated creatures**, **shadow-parasite (masked) creatures**, and **mod boss followers** slain by the player and owned followers (a creature's lunar-mutated and parasitized forms are recorded separately, though a single kill satisfying both counts at most **+1**; permanently kept after hibernation and skill resets):
+Permanently tracks unique slain **Resurrected Types** across the player and owned followers (shown directly as `Resurrected Types` when left-click inspecting Soul Chessmaster; never cleared by hibernation or skill resets), covering **lunar-mutated creatures** (including [芒伊月] and [共生亮茄]), **masked creatures**, **understudy creatures**, and [友善随从] (including [友善的沐尹荒]; a species' lunar-mutated form and masked/understudy form count separately, while a single kill satisfying both counts at most **+1**):
 
-- **Effective count**: `recorded base species × Tactics: Growth Rate`, plus an extra **+3** while Mangmire holds a **fully corrupted** `King's Staff` (multiplied by Growth Rate first, then adding the fully corrupted staff's **+3**).
-- **Wisp reserve cap**: starts at **1**, gaining **1** wisp for every **4** effective count (up to **9** displayed UI slots).
-- **Board cooldown reduction & scale**: every **1** point of effective count shortens "Initiative", "Fall Back", and "Transpose" cooldowns by **2%**, capping at **−40%** at **20** points; Server Settings: "Friendly Mangmire: CD" scales all **7** board commands and the **40-second** shadow re-summon cooldown (without affecting single-wisp crafting time or "Long Think"'s fixed **29-second** duration).
-- **Planar damage at 20 points**: once effective count reaches **20**, Soul Marks applied by "Promote: Mark", bonus damage by wisp count, and the "Long Think" finisher bonus all turn into planar damage.
-- **Direct-hit bonus past 20 points**: past **20** effective count, every extra **1** point grants **+16%** direct-hit damage to Sage Wisps and ranged counterattacks (for example, holding a fully corrupted `King's Staff` at **20**+ immediately grants **+48%** direct-hit damage).
-- **King's Staff bonuses**: holding **any unbroken `King's Staff`** (including uncorrupted) grants Mangmire and all **4** shadows **1.3×** move speed and adds a flat **+5** initial bounces to newly fired Sage Wisps (`10 → 15`, or `20 → 25` with Mastery II); only the **fully corrupted** state additionally grants **+3** Revenant Compendium effective count.
-- **Faster, cheaper wisps at low HP**: crafting a single wisp takes **3.0 s × current HP ratio** (fastest **0.75 s** at `≤ 25%` HP; unaffected by the skill CD multiplier) and costs **10.0 HP × current HP ratio** (lowest **2.5 HP** at `≤ 25%` HP; pauses and waits when remaining HP cannot cover the cost, never killing herself).
+- **Wisp reserve cap**: starts at **1**, gaining **1** wisp for every **4** `Resurrected Types` (up to **9** displayed UI slots).
+- **Command cooldown reduction**: every **1** `Resurrected Type` shortens "Initiative", "Fall Back", and "Transpose" cooldowns by **2%** (**40%** cap at **20 `Resurrected Types`**).
+- **Planar damage at 20**: once `Resurrected Types` reaches **20** (max cooldown reduction), [魂魄刻印] applied by "Promote: Mark", bonus damage by participating wisp count, and "Long Think" bonus damage **all turn into planar damage**.
+- **8× overflow CDR into direct-hit damage**: **overflow cooldown reduction** past the **40%** cap converts at **8×** into **direct-hit damage bonus** for Sage Wisps and ranged counter-wisps (past **20** `Resurrected Types`, every extra **1** grants **+16%** direct-hit damage with no cap).
+- **King's Staff & Growth Rate**: while Mangmire holds **any unbroken** `King's Staff` (including ordinary state), she and all **4** shadows gain **1.3×** move speed, and newly fired Sage Wisps gain a flat **+5** initial bounces (`10 → 15`, or `20 → 25` with Mastery II); holding a **fully corrupted** `King's Staff` adds **+3** to `Resurrected Types`. *If Server Settings: "Tactics: Growth Rate" is adjusted, base slain types are multiplied by that rate first before adding the fully corrupted staff's `+3` (for example, holding a fully corrupted staff at **20**+ adds `+3` for **+48%** direct-hit damage).*
+- **Faster, cheaper wisps at low HP**: crafting a single wisp takes **3.0 s × current HP ratio** (fastest **0.75 s** at `≤ 25%` HP; unaffected by the skill CD multiplier) and also scales its Health cost by her current HP ratio. The base <StatRate stat="health">Health cost is <strong>10.0</strong> per wisp</StatRate> (minimum **2.5** Health at `≤ 25%` HP; pauses and waits when remaining HP cannot cover the cost, never killing herself).
 - **Automatic recall & HP refund out of combat**: once the target dies/vanishes or you click empty ground to clear the target, on-field wisps automatically return and refund Health to Mangmire — wisps patrolling the formation finish their current leg (rerouting to the nearest Mangmire or shadow if the destination becomes invalid), while wisps executing a "Check" charge finish flying to the charge spot first and then head to the nearest Mangmire or shadow. Wisps that never **successfully applied a mark** refund **100%** of paid Health; wisps that successfully applied a mark refund proportionally by remaining bounces (merely toggling Mark mode without landing a mark still refunds in full).
 
 <SageGrowthCalc />
 
 ### Soul Chessmaster Wheel {#sage-wheel}
 
-Once a target is set, **4** permanently invincible, untargetable shadows form a **14-unit** radius diamond chessboard around the enemy; whenever `Sage's Masque` is newly equipped (including re-equipping after removal), all **7** board commands and the **40-second** shadow re-summon cooldown enter their full cooldown first. Stored Sage Wisps charge for **1 second** before firing into the formation one by one, patrolling in a loop across the **4** shadows at speed **7.0** (hit radius `target physics radius + 1.5`). When Mangmire is hit by an enemy from `> 4` units away (**1.0-second** CD), she likewise fires a straight speed-**24.5** counter-wisp: in clean state it deals `base damage × growth multiplier` and triggers/registers into delayed detonation below; in Mark state it deals `base damage × growth multiplier × 0.5` and applies **1** stack of Soul Mark.
+Whenever `Sage's Masque` is equipped (including re-equipping after removal), all **7** board commands and the **40-second** shadow re-summon cooldown enter their full cooldown first. Once shadows are summoned and a target is set, **4** permanently invincible, untargetable shadows form a **14-unit** radius diamond chessboard around the target:
+
+- **Formation patrol & two projectile states**: stored Sage Wisps charge for **1 second** before firing into the chessboard one by one, looping across the 4 shadows at speed **7.0** (grazing within **1.5 units** of an enemy's edge registers a hit; each turn at a shadow spends **1** bounce, dissipating when bounces run out or a single leg exceeds **15 seconds**):
+  - **Cyan standard state**: deals `base Ghost Fire damage × direct-hit multiplier` on hit, registers the target's marks into **delayed detonation** below, and **dissipates immediately**;
+  - **Magenta Mark state** ("Promote: Mark" active): **pierces enemies to keep patrolling**, dealing **0.5×** direct-hit damage and spending **5** bounces to apply **1** stack of [魂魄刻印] (without detonating; spends **2** bounces to pass through harmlessly when fewer than 5 remain; hits the same target at most 1 time per leg, able to hit again after reaching the next shadow or redirecting via "Fall Back").
+- **Ranged counterattack**: when Mangmire is hit by an enemy from **`> 4` units** away (**1.0-second** CD), she fires a straight speed-**24.5** counter-wisp that likewise follows the current standard or Mark state for direct damage, mark stacking, or delayed detonation registration.
 
 <MediaCard position="center"
   src="/mechanics/sage-wheel-10.webp"
@@ -522,15 +533,16 @@ Once a target is set, **4** permanently invincible, untargetable shadows form a 
 
 <div class="archive-copy">
 
-When a clean-state Sage Wisp hits a non-immune target carrying [魂魄刻印], the marks do not detonate immediately; instead they enter **delayed detonation** — settling together after **3.0 seconds** by default, or **6.0 seconds** if Mangmire is in "Long Think" on that target when triggered. During the countdown, as long as marks remain on the target, subsequent wisp hits keep adding half mark damage and participating wisp count into the same settlement:
+When a standard-state Sage Wisp (or ranged counter-wisp) first hits a target carrying [魂魄刻印], it does not detonate the marks immediately; instead it opens a fixed **3.0-second** **delayed detonation window** (extended to **6.0 seconds** if Mangmire is in "Long Think" on that target when opened; **subsequent hits do not refresh the timer**). Throughout the window, as long as marks remain on the target, each subsequent standard wisp hit adds its damage and participating wisp count into the same burst:
 
-1. **Early detonation does not interrupt settlement**: once delayed detonation begins, even if Dreadsaw or player bouncing Ghost Fires detonate and clear the target's marks early, recorded settlement damage stays intact and explodes in full when the countdown finishes.
-2. **Three-part burst damage (accumulated separately into Physical & Planar pools)**:
-   - **Half mark damage**: each hit adds `0.5 × [tier base damage (10 stacks: 15 / 5–9 stacks: 5 / 1–4 stacks: 0) + scaled missing HP × 0.02 (default, adjustable in Server Settings: "Soul Mark: HP Factor") × current stacks]`, routed into the physical or planar pool depending on whether that mark carried planar damage; when Mangmire's effective max HP **`> 1000`**, missing HP in the formula uses the scaled cap **`missing HP × 2000 ÷ (effective max HP + 1000)`** (using actual missing HP directly when effective max HP `≤ 1000`);
-   - **Bonus damage by participating wisp count** (counted once on each wisp's first hit, locked as physical or planar depending on whether effective count had reached **20** at that moment): wisps **1–5 add `+5`/wisp**, wisps **6–10 add `+10`/wisp**, and wisp **11+ adds `+15`/wisp**;
-   - **Long Think settlement bonus**: if still in "Long Think" on that target when the countdown settles, each participating wisp adds another **`+10`/wisp** into its locked damage pool.
-3. **Settlement healing & Glimmerflies**:
-   - Whenever Mangmire is alive at settlement, each participating wisp grants [闪萤] equal to the mark stacks recorded on its first hit (granted even if the target survives; with inherited Mastery III, [闪萤] expiry or overflow healing in Soul Chessmaster form scales by **0.25×**); if the settlement kills the target directly, Mangmire also heals `max recorded stacks × base max HP × 2%` Health (**fixed at 1×, unaffected by the "Mangmire: Healing" multiplier**).
+1. **Early detonation does not clear recorded damage**: once the delayed detonation window opens, even if Dreadsaw or player bouncing Ghost Fires detonate and clear the target's marks early, damage already recorded inside the window is preserved, settles normally when the timer ends, and clears any new marks stacked during the window.
+2. **Three-part burst damage (accumulated separately in Physical & Planar, settled together when the timer ends)**:
+   - **50% standard mark damage (added per hit)**: based on mark stacks at hit time and Mangmire's own missing Health, adds **50%** of standard [魂魄刻印] detonation damage (applying the same [high-HP scaling rule](/en/mechanics/shadowmem#特殊机制-灵魂驾驭) when Mangmire's max HP is `> 1000`), counted as planar or physical depending on whether that mark is planar;
+   - **Tiered bonus damage by participating wisp count (each wisp counted at most 1 time)**: wisps **1–5** add **`+5`** each, wisps **6–10** add **`+10`** each, and wisp **11**+ adds **`+15`** each (counted as planar or physical based on whether `Resurrected Types` has reached **20** when registered);
+   - **Long Think bonus damage**: if still holding "Long Think" on that target the moment the timer ends, each participating wisp adds another **`+10`** damage (matching the damage type locked when that wisp registered).
+3. **Settlement Glimmerflies & kill healing**:
+   - As long as Mangmire is alive when the timer settles, each participating wisp grants [闪萤] equal to the stacks recorded on its first hit (granted even if the target survives; once the owner learns Mastery III, [闪萤] expiry or overflow healing in Soul Chessmaster form scales by **0.25×**);
+   - If this settlement kills the target directly, Mangmire additionally heals `peak recorded stacks in window × max HP × 2%` Health (fixed at **1×**, unaffected by the "Mangmire: Healing" multiplier).
 
 </div>
 </div>

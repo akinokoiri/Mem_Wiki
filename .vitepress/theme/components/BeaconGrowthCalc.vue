@@ -127,10 +127,10 @@ const sampleCds = computed(() => [
       <div class="bc-slider-top">
         <label for="bc-craft-slider" class="bc-slider-label">
           {{ t('累计制作种类') }} <strong>{{ count }}</strong>
-          <small v-if="stats.growthMult !== 1" style="margin-left: 6px; opacity: 0.78;">({{ t('有效') }} {{ fmtNum(stats.effectiveCount) }})</small>
+          <small v-if="stats.growthMult !== 1" style="margin-left: 6px; opacity: 0.78;">({{ t('等效') }} {{ fmtNum(stats.effectiveCount) }} {{ t('种') }})</small>
         </label>
         <span class="bc-stage-pill" :class="`is-s${stats.stage}`">
-          {{ stats.stage === 1 ? t('有效 ≤80：冷却缩减段') : stats.stage === 2 ? t('有效 >80～160：耗魂减免段') : t('有效 >160：威力增幅段') }}
+          {{ stats.stage === 1 ? t('累积冷却缩减（上限 40%）') : stats.stage === 2 ? t('溢出转化为耗魂减免（上限 40%）') : t('继续溢出转化为伤害与援军加成') }}
         </span>
       </div>
 
@@ -175,17 +175,17 @@ const sampleCds = computed(() => [
       <div :class="{ 'is-active': stats.stage === 1 }">
         <dt>{{ t('冷却缩减') }}</dt>
         <dd>{{ formatReduction(stats.cdrPct) }}</dd>
-        <small>{{ t('有效 0～80，每点 −0.5%，上限 −40%') }}</small>
+        <small>{{ t('每制作 1 种 −0.5%（×成长速率），上限 −40%') }}</small>
       </div>
       <div :class="{ 'is-active': stats.stage === 2 }">
         <dt>{{ t('耗魂减免') }}</dt>
         <dd>{{ formatReduction(stats.costRedPct) }}</dd>
-        <small>{{ t('有效 >80～160，每点 −0.5%，上限 −40%') }}</small>
+        <small>{{ t('溢出的冷却缩减等额转化，上限 −40%') }}</small>
       </div>
       <div :class="{ 'is-active': stats.stage === 3 }">
-        <dt>{{ t('威力增幅') }}</dt>
+        <dt>{{ t('伤害与援军加成') }}</dt>
         <dd>{{ stats.damageMult.toFixed(2) }}×</dd>
-        <small>{{ t('有效 >160 起，每点 +0.5%，无上限') }}</small>
+        <small>{{ t('继续溢出的部分等额转化，无上限') }}</small>
       </div>
     </dl>
 
@@ -234,9 +234,9 @@ const sampleCds = computed(() => [
     <details class="bc-formula">
       <summary>{{ t('完整公式与作用范围') }}</summary>
       <div class="bc-formula-body">
-        <p><strong>{{ t('有效成长值：') }}</strong>{{ t('累计制作种数 × 随从战术成长速率；三阶战术（常态／启迪／天启）的充能缩减、省魂与威力增幅均按有效成长值结算；品质权重仅作用于常态与天赐-启迪。') }}</p>
+        <p><strong>{{ t('溢出转化与成长速率：') }}</strong>{{ t('每制作 1 种装备提供 0.5% × 成长速率的成长进度：先累积冷却缩减（上限 40%），溢出部分等额转为灵魂消耗减免（上限 40%），继续溢出部分等额转为伤害与耀斑援军加成（无上限）；常态、启迪、天启三阶战术共用同一加成。') }}</p>
         <p><strong>{{ t('单层充能耗时：') }}</strong>{{ t('基础冷却 × 友善的芒伊月再充能倍率 × (1 − 冷却缩减) ÷ 充能倍速（站定引导态为 2 倍，移动或蒙召后台为 1 倍）。') }}</p>
-        <p><strong>{{ t('天赐品质权重：') }}</strong>{{ t('按有效成长值在 0～160 间线性过渡：常态 T1 70%→10%、T2 25%→35%、T3 5%→55%；天赐-启迪排除 T1，T2 60%→20%、T3 40%→80%；天赐-天启不走成长权重，在可用专属护甲中等概率选取（两件可用时各 50%）。') }}</p>
+        <p><strong>{{ t('天赐品质权重：') }}</strong>{{ t('随累计制作种数在 0～160 种（按成长速率折算）间线性过渡：常态 T1 70%→10%、T2 25%→35%、T3 5%→55%；天赐-启迪排除 T1，T2 60%→20%、T3 40%→80%；天赐-天启不按权重抽取，以各 50% 概率投送两件专属护甲之一。') }}</p>
       </div>
     </details>
   </section>

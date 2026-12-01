@@ -51,7 +51,7 @@ Cannot be crafted directly: convert an **unburnt ordinary `Tent`** by haunting i
 
 - **Hint before converting a house**: a Mangem who has never converted a house sees unburnt ordinary Tents and 15 other vanilla shelters glow within **40 units** while a ghost, though only an unburnt ordinary Tent can convert into [狐狸的凶宅].
 - **Structure cap**: world limit is **$2 \times \text{Mangem players in world}$**.
-- **Tech & sleeping**: infinite durability; standing nearby opens the Fox's Murder House crafting tab. Emits a **+26 Sanity/min** aura for Mangem (**−26/min** for others, or **−3/min** while occupied). Before learning [落叶归根], sleeping inside drains **2** Sanity per second (even at full Sanity); after learning it, sleeping restores Sanity normally (**+1/s**).
+- **Tech & sleeping**: infinite durability; standing nearby opens the Fox's Murder House crafting tab; while within the aura, Mangem's <StatRate stat="sanity">Sanity recovers by <strong>26</strong> points per minute</StatRate>. Other characters lose **26** points per minute, or **3** per minute while someone sleeps inside. When sleeping inside before learning [落叶归根], <StatRate stat="sanity">Sanity drops by <strong>2</strong> points per second</StatRate> (even at full Sanity). After learning it, sleeping restores **1** point per second.
 - **Haunting revival & teleport**: haunting at ≥ 95% current [灵魂值] spends all Soul to revive; Mangem ghosts can right-click it on the map to teleport directly.
 
 </div>
@@ -182,9 +182,9 @@ After learning [落叶归根], reviving from [芒芒的尸体] leaves a [归途�
 
 #### Reverse (Default) {#反转术式-默认}
 
-- **Chance**: success rate equals the target's **missing durability ratio** (`1 − remaining ratio`; more worn items are easier to repair).
-- **Durability cost & Soul reward**: the closer success rate is to **30%**, the less tool durability a single item costs (hitting 30% exactly spends **0 durability**, though starting still requires **≥ 1** remaining tool durability) and the more Soul is restored on success (up to **+70** Soul; excess Soul converts to Sanity at 2×, then to Health at 0.5×).
-- **Failure penalty**: the closer success rate is to **70%**, the more Soul is lost on failure (up to **−70** Soul), along with spending the single-item durability cost and a brief stagger; missing Soul deducts Sanity at double rate, and missing Sanity deducts Health equally (**retains at least 1 HP, non-lethal**).
+- **Chance**: success rate equals the target's **missing durability or freshness percentage** (`100% − current remaining percentage`; more worn items are easier to repair).
+- **Cost & Soul reward (best at 70% remaining)**: the closer the target's remaining percentage is to **70%** (**30%** success rate), the less tool durability a single item costs and the more Soul a successful repair restores — **at 70% remaining, a single item spends 0 tool durability** (starting still requires `≥ 1` remaining tool durability) and restores up to **+70 Soul**; further from that point costs more (up to **30** durability per single item). Once Soul is full, excess converts to Sanity at `2×`, then to Health at `0.5×` once Sanity is also full.
+- **Failure backlash (heaviest at 30% remaining)**: a failed repair still spends the single-item tool durability cost and causes a brief stagger; the closer the target's remaining percentage is to **30%** (**70%** success rate), the more Soul is lost on failure (up to **−70 Soul**). Any shortfall deducts Sanity at `2×`, and if Sanity is still short, deducts Health `1:1` (**retains at least 1 HP, non-lethal**).
 
 #### Gambler (Alternate) {#顺向修补-备用}
 
@@ -210,14 +210,14 @@ Non-default alternate mode: all difficulty presets default to **Reverse**; this 
   ]"
 />
 
-Strictly restricted to upgrading [芒芒的坟墓] and embalming corpses/followers under [死体精通] (cannot be used on Chests or Scaled Chests):
+Craftable after learning and activating [死体精通]; can be applied to the following targets or eaten directly:
 
 <div class="archive-rules">
 
 - **[芒芒的坟墓]** permanent freshness; haunting to revive grants an extra **+25 percentage points** to [最低三维比例].
-- **[芒芒的尸体]** preservation scales with world moisture (dramatically extended or permanent in dry weather); immune to [位面寄生]; salting freshness rises to **30%**; haunting revival adds an extra **+25 percentage points** to [最低三维比例] (does not change freshness-tier inheritance multipliers).
+- **[芒芒的尸体]** preservation scales with world moisture (dramatically extended or permanent in dry weather); grants immunity to [位面寄生] (and immediately purges active shadow or lunar parasitism when applied); salting freshness rises from 20% to **30%**; haunting revival adds **+25 percentage points** to [最低三维比例] (without changing freshness-tier inheritance multipliers).
 - **Mangem herself** drying rate from wetness **+50%**.
-- **[友善随从]** increases healing received.
+- **[友善随从]** raises direct healing from `Salt Crystals`, `Brightshade Husks`, or `Dreadstone` from 20% to **30%** max Health. With Friendly Mangelune holding a `Brightshade Sword`, <StatRate stat="health">Health rises <strong>4.5</strong> points every <strong>5</strong> seconds</StatRate> (up from **3**). Friendly Mangmire's healing mask restores **3** Health per **5** durability spent (up from **2**).
 - **Eating directly** restores **+66 Sanity**. If Mangem **does not yet have the self-embalming upgrade**, eating grants it directly with no downside; if she **already has it** (including via reviving from an upgraded corpse), eating again has a **30%** chance to lose **10 Health and 10 Sanity**; other characters have a **70%** chance to lose **10 Health and 10 Sanity**.
 
 </div>
@@ -261,7 +261,7 @@ After learning [易燃易爆], body parts (Head, Torso, Hand, Leg) can be thrown
 
 ### Crock Pot Recipes {#料理配方}
 
-Eating these 5 exclusive dishes in [兽化] avoids their direct negative basic-stat losses, but still checks [食物中毒] against each dish's original attributes — [热心肠血冻] and [星期四特惠套餐] have negative base stats and still carry a **10%** chance to trigger poisoning.
+Eating these 5 exclusive dishes in [兽化] avoids their direct negative Health or Sanity losses, but still checks [食物中毒] against each dish's original stats — [热心肠血冻] (−30 Sanity) and [星期四特惠套餐] (−5 Health) have negative base stats and still carry a **10%** chance to trigger poisoning.
 
 <ComparisonTable label-id="料理配方" class="recipe-table">
 
@@ -269,7 +269,7 @@ Eating these 5 exclusive dishes in [兽化] avoids their direct negative basic-s
 |------|------|:----:|:----:|:----:|:----:|:----:|----------|
 | [#红烧芒肘][红烧芒肘] | Hand/Leg + Meat > 0 + Raw Garlic/Raw Onion (40s) | 75 | +55 | +30 | — | 15 days | [工作高效] (same effect as vanilla work efficiency buff, no extra downsides) |
 | [#热心肠血冻][热心肠血冻] | Torso + Nightmare Fuel + Ice + Sweetener (40s) | 100 | −30 | +40 | — | 15 days | **300s** [体温恒定] (locks body temp to 20°–50°) |
-| [#凉拌脑花][凉拌脑花] | Head + Ice + Raw Pepper + Bone Shards (40s) | 37.5 | +33 | +10 | — | 3 days | **300s** [理智反转] (−1 Sanity/s, inverts insanity/enlightenment and shadow spawns; see [Status Effects](/en/mechanics/statuses#def-理智反转)) |
+| [#凉拌脑花][凉拌脑花] | Head + Ice + Raw Pepper + Bone Shards (40s) | 37.5 | +33 | +10 | — | 3 days | **300s** [理智反转]. <StatRate stat="sanity">Sanity drops <strong>1</strong> point per second</StatRate>, and the checks for insanity, enlightenment, and shadow spawns flip. See [Status Effects](/en/mechanics/statuses#def-理智反转). |
 | [#星期四特惠套餐][星期四特惠套餐] | Hand/Leg + Raw Drumstick + Raw/Roasted Potato + Raw Koalefant Trunk / Raw Winter Koalefant Trunk (40s) | 150 | +74 | −5 | — | 3 days | **480s (1 day)** [强壮搬运] (no speed penalty carrying heavy items) |
 | [#烤全芒][烤全芒] | Head + Torso + Hand + Leg (60s) | 255 | 0 | +5 | +70 | 10 days | Restores **70** Soul immediately and adds **70** pending Soul to [灵魂池]; 30% chance of −15 Sanity |
 
@@ -281,7 +281,7 @@ Eating these 5 exclusive dishes in [兽化] avoids their direct negative basic-s
 
 <span id="芒伊木特殊可食用物品" class="dst-anchor"></span>
 
-[兽化]'s immunity to ordinary negative food stats **does not negate** Sanity penalties from the special items below:
+[兽化]'s immunity to negative Health or Sanity stats on ordinary food **does not negate** Sanity costs from the special items below:
 
 <ComparisonTable label-id="芒伊木特殊可食用物品" class="effects-table">
 

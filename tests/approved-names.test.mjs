@@ -61,7 +61,7 @@ test('all skill tree titles, descriptions, awakenings, and branch names have Eng
   }
   assert.equal(uiTranslations['灵魂脉络'], 'Soul Veins')
   assert.equal(uiTranslations['本能异化'], 'Instinct Alienation')
-  assert.equal(uiTranslations['刻印 / 弃子（β）'], 'Promote: Mark / Sacrifice (β)')
+  assert.equal(uiTranslations['升变：刻印 / 弃子'], 'Promote: Mark / Sacrifice')
 })
 
 test('final boss family names and specialized equipment preserve canonical keys', () => {

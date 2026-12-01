@@ -9,4 +9,4 @@
 
 ### Neutral Creatures in Beast Form {#兽化下的中立生物}
 
-- Only works in [兽化]; creatures such as `Pig Men` still attack you in [怨灵].
+- Outside [怨灵], entering [兽化] no longer applies the monster aggro tag, so neutral creatures such as `Pig Men` and `Bunnymen` do not turn hostile on sight (human form never carries the monster tag; in [怨灵], neutral creatures still attack you on sight).

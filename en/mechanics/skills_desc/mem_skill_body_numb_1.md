@@ -1,13 +1,13 @@
 ### Sanity Effects {#理智值效果}
 
-- For example, after learning this skill, a `Sanity aura` of **60** Sanity per 60 seconds affects Mangem at only **51** Sanity per 60 seconds.
-- Affects continuous **Sanity auras and [理智值修正]**; both **positive recovery and negative drain** are reduced.
-- Does not affect **instant changes** (*such as Sanity restored by food*).
+- Reduces all continuous **Sanity auras** and [理智值修正] by **15%**; both **positive recovery and negative drain** are scaled down proportionally.
+- For example, if a `Sanity aura` would change Sanity by **60** points per minute, Mangem's <StatRate stat="sanity">Sanity shifts <strong>51</strong> points per minute</StatRate>.
+- Does not affect **instant Sanity changes** (such as eating dishes that restore Sanity immediately).
 
 ### Damage-Taken & Attack Multipliers {#承伤和攻击倍率效果}
 
-- For example, before learning the skill, the damage-taken and attack multipliers in [怨灵] at 50% Sanity are: 1 + (0.5 × 0.5) = 1.25 times.
-- After learning it, they become: 1 + (0.65 × 0.5) = 1.325 times.
+- Raises the maximum low-Sanity attack and damage-taken multipliers in [怨灵] (at **0** Sanity) from **1.5×** to **1.65×** (interpolated linearly by missing Sanity ratio).
+- For example, at **50%** Sanity, both multipliers rise from `1 + 0.5 × 0.5 = 1.25×` (unlearned) to `1 + 0.65 × 0.5 = 1.325×`.
 
 ### Interaction with Highly Flammable and Explosive {#与易燃易爆的联动}
 

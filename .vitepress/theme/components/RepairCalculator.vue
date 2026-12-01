@@ -35,8 +35,8 @@
           :aria-label="t('目标物品剩余耐久百分比')"
         />
         <div class="slider-labels">
-          <span>{{ t("0% (破损)") }}</span>
-          <span>{{ t("100% (完好)") }}</span>
+          <span>{{ targetType === 'stack' ? t("0% (腐烂边缘)") : t("0% (破损)") }}</span>
+          <span>{{ targetType === 'stack' ? t("99% (接近满鲜)") : t("99% (接近完好)") }}</span>
         </div>
       </div>
 
@@ -78,7 +78,7 @@
           </span>
         </div>
         <div v-if="!isStack && mode === 'new' && singleToolCost === 0" class="calc-hint">
-          {{ t("30% 成功率点实际耗 0 耐久，但发动仍需工具剩余耐久 ≥ 1。") }}
+          {{ t("剩余 70%（30% 成功率）时实际耗 0 耐久，但发动仍需工具剩余耐久 ≥ 1。") }}
         </div>
         <div v-if="isStack" class="result-row border-dash">
           <span class="result-label">{{ t("成功批量结果") }}</span>
@@ -97,7 +97,7 @@
           <div class="detail-card success-card">
             <div class="card-title text-success">{{ t("修补成功奖励") }}</div>
             <div>{{ t("灵魂值:") }} <span class="text-soul">+{{ rewardSoul }}</span></div>
-            <div class="card-desc">{{ t("(满溢出时转换为理智值与生命值)") }}</div>
+            <div class="card-desc">{{ t("（灵魂满后溢出依次转为理智与生命）") }}</div>
           </div>
           <div class="detail-card failure-card">
             <div class="card-title text-danger">{{ t("修补失败代价") }}</div>
@@ -109,12 +109,12 @@
         <div v-else class="details-section" :class="{ 'is-preview': isStack && !canInitiate }">
           <div class="detail-card success-card">
             <div class="card-title text-success">{{ t("修补成功奖励") }}</div>
-            <div class="card-desc">{{ isStack ? t("无属性改变，按工具剩余耐久批量修补（消耗 10 × 实际件数）并加权刷新整组新鲜度。") : t("无属性改变，目标直接恢复 100% 耐久（消耗 10 点耐久）。") }}</div>
+            <div class="card-desc">{{ isStack ? t("不回复灵魂；按工具剩余耐久批量修补（消耗 10 × 实际件数）并按比例折算整组新鲜度。") : t("不回复灵魂；目标直接恢复至 100%（消耗 10 点耐久）。") }}</div>
           </div>
           <div class="detail-card failure-card">
             <div class="card-title text-danger">{{ t("修补失败代价") }}</div>
             <div>{{ t("扣除理智:") }} <span class="text-danger">-30</span> · {{ t("固定耗耐久 10 点") }}</div>
-            <div class="card-desc">{{ t("概率在身边召唤无掉落的恶梦生物") }}</div>
+            <div class="card-desc">{{ t("50% 概率在身边刷出 1～2 只无掉落的暗影生物") }}</div>
           </div>
         </div>
       </div>

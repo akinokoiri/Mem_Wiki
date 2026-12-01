@@ -44,7 +44,7 @@ const normalWheelSlots = [
     name: 'Ascension / Advent',
     meta: '60s × mult CD after Advent',
     tag: 'Store & Summon',
-    summary: 'Store Friendly Mangelune inside Radiant Will, or select a spot within 14 units for her to return via Advent (~2.4s holy-light transition).',
+    summary: 'Store Friendly Mangelune inside Radiant Will, or select a spot within 14 units for her to return via Advent (~2.4s transition; invincible and non-interactable during the animation).',
     metrics: [
       { label: 'Ascension Range', value: '30 units (no CD of its own, but unavailable for 60s × mult after Advent)' },
       { label: 'Advent Range', value: '14 units' },
@@ -52,7 +52,7 @@ const normalWheelSlots = [
     ],
     details: [
       'While stored in the token, she still occupies 1 shared follower slot and keeps her current Standby/Alert stance.',
-      'Ascending pauses remaining duration on timed melee, Godsend temporary gear on her (worn or in inventory), and worn Smuggled temporary armor.',
+      'Ascending pauses remaining duration on timed melee, Godsend temporary gear on the follower, and worn Smuggled temporary armor.',
     ],
   },
   {
@@ -61,15 +61,16 @@ const normalWheelSlots = [
     name: 'Combat (Standby / Alert)',
     meta: '14-unit target',
     tag: 'Stance & Focus',
-    summary: 'Place the 3-unit reticle on an enemy to focus fire (holds lock for 5s if the target briefly becomes untargetable); click at the owner\'s feet (≤ 2 units) to prioritize a 4s cease-fire, or at the follower\'s feet (≤ 2 units, when no eligible enemy is nearby or the reticle is closer to the follower) for the same 4s cease-fire; click empty ground to toggle between Combat (Standby) and Combat (Alert).',
+    summary: 'Click an enemy to focus fire, click at your own or the follower\'s feet for a 4s cease-fire, or click empty ground to toggle between Standby and Alert stances.',
     metrics: [
-      { label: 'Order Radius', value: '14 units' },
-      { label: 'Target Reticle', value: '3 units' },
-      { label: 'Engagement Range', value: 'Stationed within 14 units of token (chases up to 18 units before returning); Follow within 18 units of owner' },
+      { label: 'Order Radius', value: '14 units (3-unit reticle)' },
+      { label: 'Keep Range', value: 'Stationed 14 u · Follow 18 u from owner' },
+      { label: 'Cease-Fire', value: '4s (click feet ≤ 2 units)' },
     ],
     details: [
-      'Combat (Standby): assists the owner\'s target and retaliates against enemies attacking the owner or allied followers while following; defends herself only when Radiant Will is placed on the ground to station her, and proactively clears Shadow Creatures only.',
-      'Combat (Alert): likewise assists and guards the owner while following; when stationed on the ground, deploys a 14-unit guard ring and proactively clears hostile mobs and Shadow Creatures inside without provoking neutral creatures.',
+      'Combat (Standby): assists and guards the owner while following, and otherwise proactively clears Shadow Creatures only; when stationed on the ground, only defends herself and clears Shadow Creatures.',
+      'Combat (Alert): assists and guards the owner while following; when stationed on the ground, deploys a 14-unit guard ring to proactively clear hostile monsters and Shadow Creatures inside (without provoking neutral creatures).',
+      'Holds focus lock for 5s if the target briefly becomes untargetable; clicking at your own feet always prioritizes cease-fire, while clicking at the follower\'s feet with an enemy also inside the reticle resolves to cease-fire or focus fire based on which is closer to the reticle.',
     ],
   },
   {
@@ -82,11 +83,11 @@ const normalWheelSlots = [
     metrics: [
       { label: 'Soul Cost', value: '20 Soul' },
       { label: 'Base Cooldown', value: '120s × mult' },
-      { label: 'Base Damage', value: 'Default 100 Lunar (configurable; 0.5× vs specific targets, 0.5× again in Caves)' },
+      { label: 'Base Damage', value: 'Default 100 Lunar Burn Damage (configurable, 0.5× in Caves)' },
     ],
     details: [
-      'Ignores armor and applies Planar Entity Downgrade (heals lunar Gestalt creatures for 100 HP instead without applying Downgrade; 0.2× friendly fire to the owner and their followers/clones). The spiral converges at the target spot and dissipates upward with no 8-beam finale.',
-      'Never places Lunar Energy Tiles even with "Mangelune: Scorched Earth" enabled. Has a 5% chance after 0.5s to add up to 10 hostile meteors (50% ceiling block per meteor in the Caves, skips impassable tiles; the laser itself still fires normally, unlike Orbital Reinforcement where meteors replace the pod).',
+      'Ignores armor and applies Planar Entity Downgrade; deals half damage (0.5×) vs players (including Head Out parts) and hostile/friendly Mangelune or Mangmire bodies (excluding Erimgnam), settles friendly fire at 0.2× for own-side units (owner and their followers/clones), and heals lunar Gestalt creatures (excluding Brightshades) for 100 HP instead without applying Downgrade. The spiral converges at the target spot and dissipates upward with no 8-beam finale.',
+      'Never places Lunar Energy Tiles even with "Mangelune: Scorched Earth" enabled. Also has a 5% mishap chance on cast: the laser fires normally, and after 0.5s drops 10 extra meteors within 14 units around the target spot (Enlightened Strike Arrays spawning 1–4 indiscriminate Standard Inimical Gestalt - Flares, with the rest becoming Enlightened Traps; 50% ceiling block per meteor in the Caves).',
       'Removing Enlightened Crown to return from Guidance Beacon to standard mode resets this cooldown to at least 120s × mult.',
     ],
   },
@@ -103,10 +104,11 @@ const normalWheelSlots = [
       { label: 'Armor Duration', value: '240s (pod lasts 120s)' },
     ],
     details: [
-      'Separate from the wild Mangelune boss\'s Enlightened Supply Drop Pod, so wild bosses never steal it. Regardless of lunar rift status, always draws randomly from Brambleshade Armor and W.A.R.B.I.S. Armor - Overcharge (plus Moonglass Mail - Shatter with Uncompromising Mode); if the follower is dead or invalid when opened, the pod is consumed with no armor granted.',
-      'Temporary armor is indestructible, cannot be repaired with Brightshade Repair Kits, dissolves immediately if unequipped or replaced, and disappears after 240s (Ascending while wearing it pauses the timer; unopened pods on the ground do not pause); any replaced regular armor is handed to the player who opened the pod. Calling has a 5% mishap chance to drop up to 10 hostile meteors instead of a pod (50% ceiling block per meteor in the Caves, skips impassable tiles).',
-      'Removing Enlightened Crown to return from Guidance Beacon to standard mode resets this cooldown to at least 480s × mult.',
+      'Regardless of lunar rift status, always draws randomly from Brambleshade Armor and W.A.R.B.I.S. Armor - Overcharge (plus Moonglass Mail - Shatter with Uncompromising Mode); temporary armor cannot be repaired and dissolves immediately if unequipped or replaced (Ascending while wearing it pauses the timer).',
+      'Has a 5% mishap chance on cast to drop no pod and instead rain 10 indiscriminate meteors (Enlightened Strike Arrays). Removing Enlightened Crown to return from Guidance Beacon to standard mode resets this cooldown to at least 480s × mult.',
     ],
+    jumpTarget: '走私空投仓',
+    jumpLabel: 'View Smuggled Pod details',
   },
   {
     id: 'hibernate',
@@ -148,7 +150,7 @@ const beaconWheelSlots = computed(() => [
       { label: 'Advent Cooldown', value: '60s × mult' },
     ],
     details: [
-      'Ascension itself adds no cooldown, but cannot be used again within 60s × mult after Advent (this shared cooldown is unaffected by removing the crown); while stored, Godsend temporary gear on her (worn or in inventory) and worn Smuggled temporary armor pause their timers.',
+      'Ascension itself adds no cooldown, but cannot be used again within 60s × mult after Advent (this shared cooldown is unaffected by removing the crown); while stored, Godsend temporary gear on the follower and worn Smuggled temporary armor pause their timers.',
     ],
   },
   {
@@ -166,7 +168,7 @@ const beaconWheelSlots = computed(() => [
     ],
     details: [
       'Casting and maintaining Channeling both require the owner within ≤ 14 units of the follower, and the target spot must be on passable ground within 25 units away from sinkholes; ending or interrupting Channeling removes the active suppression zone immediately.',
-      'Fixed Star - Enlightened drops 10 extra support meteors; Fixed Star - Revelation also summons a tracking spiral Orbital Laser with an 8-beam converging finale (locks onto the nearest enemy within 3 units of the reticle edge on cast, with a 7-unit center scan for large targets; tracks through the first three strike rounds and up to 6s in the final phase).',
+      'Fixed Star - Enlightened drops 10 extra meteors; Fixed Star - Revelation also summons a tracking spiral Orbital Laser with an 8-beam converging finale (locks onto the nearest enemy within the 3-unit aiming circle on cast; tracks through the first three strike rounds and up to 6s in the final phase).',
     ],
     jumpTarget: 'tier-row-gamma',
     jumpLabel: 'Compare Fixed Star Tiers',
@@ -181,10 +183,10 @@ const beaconWheelSlots = computed(() => [
     metrics: [
       { label: 'Effective CD', value: `${effCd(70)}s (max 3)` },
       { label: 'Soul Cost', value: `${effCost(20)} Soul` },
-      { label: 'Point Burst', value: `${effDmg(100)} Lunar` },
+      { label: 'Point Burst', value: `${effDmg(100)} Lunar Burn Damage` },
     ],
     details: [
-      'Starts at 0 charges when first equipping (or re-equipping) Enlightened Crown; a Hostile Flare detonation immediately refills 3/3 charges.',
+      'Starts at 0 charges when first equipping (or re-equipping) Enlightened Crown; a Hostile Flare detonation immediately refills all 3 charges.',
       'The paired sweep travels a fixed 24 units from point 1 toward point 2 without leaving Lunar Energy Tiles; requires the owner within ≤ 14 units of the follower and passable ground within 25 units away from sinkholes.',
     ],
     jumpTarget: 'tier-row-alpha',
@@ -196,14 +198,14 @@ const beaconWheelSlots = computed(() => [
     name: 'Godsend',
     meta: `${effCost(40)} Soul · ${effCd(480)}s`,
     tag: '1 Charge',
-    summary: 'Drops a temporary gear pod (must be opened manually within 120s); Godsend - Revelation picks equally among available exclusive armors (50% each when both are available, lasting 480s).',
+    summary: 'Drops a temporary gear pod (must be opened manually within 120s); Godsend - Revelation delivers either exclusive armor at 50% odds each (lasting 480s).',
     metrics: [
       { label: 'Effective CD', value: `${effCd(480)}s (max 1)` },
       { label: 'Soul Cost', value: `${effCost(40)} Soul` },
       { label: 'Gear Duration', value: 'Std/Enl 240s · Rev 480s' },
     ],
     details: [
-      'Standard (items carry the " - Notional" suffix) draws by weight from a 72-item vanilla pool across Low, Mid, and High tiers (T1/T2/T3); Godsend - Enlightened (" - Enlightened" suffix) excludes Low tier (T1) and makes armor indestructible and weapons infinite.',
+      'Standard draws by weight from a 72-item vanilla pool across Low, Mid, and High tiers (T1/T2/T3, named with " - Notional"); Godsend - Enlightened excludes Low tier (T1) and makes armor indestructible and weapons infinite (named with " - Enlightened").',
       'Temporary gear cannot be bundled or used as crafting ingredients; timers pause only while stored on an Ascended Friendly Mangelune.',
     ],
     jumpTarget: 'tier-row-supply',
@@ -219,11 +221,11 @@ const beaconWheelSlots = computed(() => [
     metrics: [
       { label: 'Effective CD', value: `${effCd(105)}s (max 3)` },
       { label: 'Soul Cost', value: `${effCost(25)} Soul` },
-      { label: 'Lunar Laser', value: 'Default 50/s (configurable; 0.5× vs specific targets, 0.5× again in Caves, 0.2× own-side)' },
+      { label: 'Lunar Laser', value: 'Default 50/s Lunar Burn Damage (configurable, 0.5× in Caves)' },
     ],
     details: [
       'Paired points ≤ 6 units apart hold a stationary beam at their midpoint, while > 6 units sweeps evenly from point 1 to point 2; when wearing a jewel-socketed Enlightened Crown, each 1 true-damage tick from the erosion zone also extends existing Downgrade on targets by 0.4 × jewels s (capped at 18s).',
-      'A Hostile Flare detonation immediately refills 3/3 charges.',
+      'A Hostile Flare detonation immediately refills all 3 charges.',
     ],
     jumpTarget: 'tier-row-beta',
     jumpLabel: 'Compare Halo Tiers',
@@ -291,9 +293,9 @@ const beaconTierRows = computed(() => [
       { label: 'Soul', value: `${effCost(20)}`, base: '20' },
       { label: 'Burst', value: `${effDmg(100)}` },
     ],
-    tier1: `After a 0.8s warning, deals ${effDmg(100)} lunar burst damage in a 2.5-unit radius (scales with "Orbital Laser: Damage"; 0.5× vs specific targets, 0.5× again in Caves, 0.2× friendly fire to own-side units) and applies Planar Entity Downgrade; heals lunar Gestalt creatures (including vanilla gestalts and allied Flares) for 100 HP instead without applying Downgrade.`,
-    tier2: `Zenith - Enlightened: keeps the single-point strike; selecting a 2nd spot within 3.0s (spending a 2nd charge and Soul) adds a 7-row Orbital Laser sweep from point 1 toward point 2 (2.8s warning, sweeps a fixed 24 units over 3.0s; ${effDmg(100)} base damage per beam, 0.5× vs players & specific targets, 0.5× again in Caves, heals lunar Gestalt creatures without Downgrade, leaves no Lunar Energy Tiles).`,
-    tier3: 'Revelation tier keeps the "Zenith - Enlightened" button and paired sweep (no "- Revelation" suffix); the difference is that Hostile Flare detonation immediately refills 3/3 charges.',
+    tier1: `After a 0.8s warning, deals ${effDmg(100)} Lunar Burn Damage in a 2.5-unit radius (ignores armor and applies Planar Entity Downgrade; 0.5× vs players (including Head Out parts) and hostile/friendly Mangelune or Mangmire bodies (excluding Erimgnam), 0.5× again in Caves, 0.2× friendly fire to own-side units; heals lunar Gestalt creatures for 100 HP instead without Downgrade).`,
+    tier2: `Zenith - Enlightened: keeps the first single-point strike; recasting on a 2nd spot within 3.0s (spending a 2nd charge and Soul) adds a 7-row Orbital Laser sweep from point 1 toward point 2 (2.8s warning, sweeps a fixed 24 units over 3.0s; ${effDmg(100)} base damage per beam, same target, Cave, friendly-fire, and Gestalt-healing rules as Standard, leaves no Lunar Energy Tiles).`,
+    tier3: 'Entering Revelation immediately refills all 3 charges; otherwise works the same as Zenith - Enlightened, with no other special effects.',
     notes: 'Requires the owner within ≤ 14 units of the follower and a target spot on passable ground within 25 units away from sinkholes; Orbital Laser friendly fire scales to 0.2× only for own-side units (owner and their followers/clones) rather than granting full immunity.',
   },
   {
@@ -306,10 +308,10 @@ const beaconTierRows = computed(() => [
       { label: 'Soul', value: `${effCost(25)}`, base: '25' },
       { label: 'Zone', value: '3.5 u / 3s' },
     ],
-    tier1: 'After a ~1.2s warning, opens a 3.5-unit, 3.0s Gestalt Erosion Zone that applies Lunar Burn and deals 1 true damage every 1.5s to interrupt actions; when her Enlightened Crown holds Celestial Jewels, each true-damage tick also extends existing Planar Entity Downgrade on targets by 0.4 × jewels s (capped at 18s).',
-    tier2: 'Halo - Enlightened: selecting a 2nd spot within 3.0s adds a 6.0s, 3.0-unit-radius Lunar Laser (base DPS follows "Lunar Laser: Base DPS", default 50/s; 0.5× vs players & specific targets, 0.5× again in Caves; continuously heals lunar Gestalt creatures, applies Lunar Burn to other combat units hit, and reduces both laser and burn damage to 0.2× for own-side units). Holds at the midpoint if ≤ 6 units apart, or moves evenly from point 1 to point 2 if > 6 units.',
-    tier3: 'Revelation tier keeps the "Halo - Enlightened" button and paired beam (no "- Revelation" suffix); the difference is that Hostile Flare detonation immediately refills 3/3 charges.',
-    notes: 'When hit from > 4 units in Guidance Beacon mode (5.0s CD), automatically predicts the attacker\'s position 0.8s ahead (up to a 5.0-unit offset) to place 1 ally-safe Gestalt Erosion Zone; if stationary Channeling and the hit reaches a break threshold, Channeling is still interrupted with a 3s cooldown.',
+    tier1: 'After a ~1.2s warning, opens a 3.5-unit, 3.0s Gestalt Erosion Zone that applies Lunar Burn and deals 1 true damage every 1.5s (interrupts non-player actions); when wearing a jewel-socketed Enlightened Crown, each true-damage tick also extends existing Planar Entity Downgrade on targets by 0.4 × jewels s (capped at 18s).',
+    tier2: 'Halo - Enlightened: recasting Halo on a 2nd spot within 3.0s (spending a 2nd charge and Soul) opens the 2nd erosion zone and adds a 6.0s, 3.0-unit-radius Lunar Laser (default 50 Lunar Burn Damage/s, continuously refreshing Lunar Burn; 0.5× vs players (including Head Out parts) and hostile/friendly Mangelune or Mangmire bodies (excluding Erimgnam), 0.5× again in Caves, 0.2× laser and burn damage for own-side units, continuously heals lunar Gestalt creatures instead). Holds at the midpoint if ≤ 6 units apart, or moves evenly from point 1 to point 2 if > 6 units.',
+    tier3: 'Entering Revelation immediately refills all 3 charges; otherwise works the same as Halo - Enlightened, with no other special effects.',
+    notes: 'When hit from > 4 units in Guidance Beacon mode (5.0s CD), automatically predicts the attacker\'s position 0.8s ahead (up to a 5.0-unit offset) to place 1 ally-safe Gestalt Erosion Zone; if stationary Channeling and the hit meets an interrupt condition, Channeling is still interrupted with a 3s cooldown.',
   },
   {
     id: 'reinforce',
@@ -322,8 +324,8 @@ const beaconTierRows = computed(() => [
       { label: 'Duration', value: '240s' },
     ],
     tier1: `Summons 1 allied Reinforcement Inimical Gestalt - Flare (base 600 HP and all-range damage multiplied by ×${beaconStats.value.damageMult.toFixed(2)}, with a 0.4–1.0s startup readiness delay cleared immediately if hit); meteor impact deals 30 damage within 3 units (spares allies and Lunar-aligned mobs).`,
-    tier2: 'Heavenly Host - Enlightened: drops 5 extra support meteors within 3–6 units that become Enlightened Traps (pulsing every 6s to drowse and slow enemies without affecting allies); in the Caves each support meteor has a 50% default chance to be blocked by the ceiling, or 100% penetration with a 5-jewel Enlightened Crown.',
-    tier3: 'Heavenly Host - Revelation: drops 10 more support meteors on top of Heavenly Host - Enlightened (with the same Cave block and 5-jewel penetration rule), spawning 1–2 extra Flare allies while the remaining 8–9 become Enlightened Traps.',
+    tier2: 'Heavenly Host - Enlightened: drops 5 extra meteors within 3–6 units that become Enlightened Traps (pulsing every 6s to drowse and slow enemies without affecting allies); in the Caves each extra meteor has a 50% default chance to be blocked by the ceiling, or 100% penetration with a 5-jewel Enlightened Crown.',
+    tier3: 'Heavenly Host - Revelation: drops 10 more meteors on top of Heavenly Host - Enlightened (with the same Cave block and 5-jewel penetration rule), spawning 1–2 extra Flare allies while the remaining 8–9 become Enlightened Traps.',
     notes: 'Allied Flares follow the owner (keeping 1–8 units away), skip allies with ranged triple shots, and drop no loot.',
   },
   {
@@ -336,9 +338,9 @@ const beaconTierRows = computed(() => [
       { label: 'Soul', value: `${effCost(40)}`, base: '40' },
       { label: 'Pod Window', value: '120s' },
     ],
-    tier1: 'Standard (temporary items carry the " - Notional" suffix): draws 1 temporary item (lasting 240s) from a 72-item vanilla pool weighted across Low tier (T1: basic tools and simple armor), Mid tier (T2: standard combat, gathering, and seasonal gear), and High tier (T3: strong combat and rare utility gear). As effective growth rises from 0 to 160, Low tier (T1) shifts from 70% to 10%, Mid tier (T2) from 25% to 35%, and High tier (T3) from 5% to 55% (check live odds in the calculator above).',
-    tier2: 'Godsend - Enlightened (items carry the " - Enlightened" suffix, lasting 240s, excludes Low tier T1): armor is indestructible with +5 planar def & 0.9× Lunar-aligned damage taken; weapons have infinite uses/fuel/freshness with +5 planar dmg & 1.1× damage vs Shadow. As effective growth rises from 0 to 160, Mid tier (T2) shifts from 60% to 20% and High tier (T3) from 40% to 80%.',
-    tier3: 'Godsend - Revelation (lasting 480s): ignores growth weights and instead delivers W.A.R.B.I.S. Armor - Acceleration or Brightshade Armor - Invasion with equal odds among available armors (50% each when both exist).',
+    tier1: 'Randomly delivers 1 temporary item lasting 240s from a 72-item vanilla pool across three weighted tiers (named with the " - Notional" suffix). As unique crafted equipment rises from 0 to 160 types (scaled by Growth Rate), Low tier (T1: basic tools and simple armor) shifts from 70% to 10%, Mid tier (T2: standard combat, gathering, and seasonal gear) from 25% to 35%, and High tier (T3: strong combat and rare gear) from 5% to 55%.',
+    tier2: 'Godsend - Enlightened: excludes Low tier (T1) and delivers upgraded 240s temporary gear (named with the " - Enlightened" suffix) — armor is indestructible with +5 planar def & 0.9× Lunar-aligned damage taken; weapons have infinite uses/fuel/freshness with +5 planar dmg & 1.1× damage vs Shadow. As unique crafted equipment rises from 0 to 160 types, Mid tier (T2) shifts from 60% to 20% and High tier (T3) from 40% to 80%.',
+    tier3: 'Godsend - Revelation: no longer draws from the vanilla pool, delivering 480s W.A.R.B.I.S. Armor - Acceleration or Brightshade Armor - Invasion at 50% odds each.',
     notes: 'Temporary gear cannot be bundled or used as crafting ingredients; timers pause only while stored on an Ascended Friendly Mangelune.',
   },
   {
@@ -352,8 +354,8 @@ const beaconTierRows = computed(() => [
       { label: 'Volley', value: `${effDmg(60)}` },
     ],
     tier1: `Deploys up to a 15.0s, 14-unit suppression zone firing a Greater Gestalt every 0.4s for ${effDmg(60)} damage (each Celestial Jewel socketed in her Enlightened Crown converts 20% of damage to planar, reaching full planar damage at 5 jewels).`,
-    tier2: 'Fixed Star - Enlightened: drops 10 extra support meteors alongside the zone (spawning 1–4 Reinforcement Inimical Gestalt - Flares, with the rest becoming Enlightened Traps; in the Caves each has a 50% default chance to be blocked by the ceiling, or 100% penetration with a 5-jewel Enlightened Crown).',
-    tier3: 'Fixed Star - Revelation: also summons a tracking spiral Orbital Laser on top of Fixed Star - Enlightened — locks onto the nearest enemy within 3 units of the reticle edge on cast (7-unit center scan for large targets), tracks through the first three strike rounds and up to 6s in the final phase, then converges 8 beams at once that resolve independently (0.2× friendly fire to own-side units; heals lunar Gestalt creatures without applying Downgrade).',
+    tier2: 'Fixed Star - Enlightened: drops 10 extra meteors alongside the zone (spawning 1–4 Reinforcement Inimical Gestalt - Flares, with the rest becoming Enlightened Traps; in the Caves each has a 50% default chance to be blocked by the ceiling, or 100% penetration with a 5-jewel Enlightened Crown).',
+    tier3: 'Fixed Star - Revelation: also summons a tracking spiral Orbital Laser on top of Fixed Star - Enlightened — locks onto the nearest enemy within the 3-unit aiming circle on cast, tracks through the first three strike rounds and up to 6s in the final phase, then converges 8 beams at once that resolve independently (0.2× friendly fire to own-side units; heals lunar Gestalt creatures without applying Downgrade).',
     notes: 'Requires the owner within ≤ 14 units and active Channeling (target spot on passable ground away from sinkholes); ending or interrupting Channeling removes the active Fixed Star zone immediately.',
   },
 ])
@@ -381,7 +383,7 @@ Values shown as **A → B** represent **Standard Ranged → Timed Melee**.
   image="/mem_yue_pet.webp"
   :stats="[
     { label: 'Health', value: '1000 (configurable in Server Settings)', icon: '/icons/icon_health.webp' },
-    { label: 'Physical / Planar Dmg', value: 'Standard 3-shot Ghost Fire, 0.5× base each (default 5) → Melee by held weapon' },
+    { label: 'Physical / Planar Dmg', value: 'Standard 3-shot Ghost Fire, 0.5× base Ghost Fire damage each (default 5) → Melee by held weapon' },
     { label: 'Defense', value: 'Determined by worn armor (wears any head/body armor)' },
     { label: 'Move Speed', value: 'Fixed 6.0 standard → 11.0 melee run (weakened 0.4×, i.e. 4.4)' },
     { label: 'Attack Range', value: '12 → 2.5–3 (Triple Strike) / 10–12 (Leaping Cleave)' },
@@ -402,16 +404,16 @@ Values shown as **A → B** represent **Standard Ranged → Timed Melee**.
 
 | Item | Standard Follower (Default / Armed Melee) | [引导信标] (Wearing `Enlightened Crown`) |
 | :--- | :--- | :--- |
-| **Unlock & Return** | Ready upon revival | Owner must learn [死体精通] (losing the skill or handing her to a player without it automatically unequips and returns the crown); removing the crown to return resets Broadcast Coordinates and Orbital Reinforcement to at least full cooldown, while re-equipping starts all 5 tactics from 0 charges |
+| **Unlock & Return** | Ready upon revival | Owner must learn [死体精通] (auto-unequips the crown without it); removing or re-equipping the crown resets each mode's exclusive commands to full cooldown |
 | **Weapons & Melee** | Give `Glass Cutter` or `Brightshade Sword` for timed melee | **Immediately destroys any held weapon and refuses all weapons** (unlike the old version, armed leaping cleaves are no longer allowed), keeping distance from enemies |
 | **Wheel Layout** | [光辉意志] standard **5-slot** command wheel | Automatically switches to the **8-slot Guidance Beacon wheel** (5 rechargeable tactics + Channel + Ascension + Hibernate) |
-| **Ranged Hit Counter** | When hit from `> 4` units (5s cooldown), fires 3 Ghost Fires at 0.25s intervals | When hit from `> 4` units (5s cooldown), predicts the attacker's position 0.8s ahead (up to a 5-unit offset) to spawn 1 [虚影侵蚀区] (if stationary Channeling and the hit reaches a break threshold, Channeling is still interrupted with a 3s cooldown) |
+| **Ranged Hit Counter** | When hit from `> 4` units (5s cooldown), fires 3 Ghost Fires at 0.25s intervals | When hit from `> 4` units (5s cooldown), predicts the attacker's movement to spawn 1 ally-safe [虚影侵蚀区] |
 
 </ComparisonTable>
 
 ## [#光辉意志]Radiant Will: Standard Wheel {#光辉意志}
 
-[光辉意志] is bound to [友善的芒伊月]: **right-click to open the wheel** and issue commands, or **left-click inspect the follower or token** to view current Health, fed Celestial Jewels, and Standby/Alert/Stationed status (unlike the old version, there is no separate Status Info button on the wheel). You can also give [月亮装备], `Brightshade Repair Kit`, `Brightshade Husk`, or `Celestial Jewels` directly to the token to warp them remotely to the follower (any replaced regular Lunar Equipment or `Enlightened Crown` returns directly to your inventory; `Salt Crystals` cannot be warped through the token and must be handed directly to the follower).
+[光辉意志] is bound to [友善的芒伊月]: **right-click to open the wheel** and issue commands, or **left-click inspect the follower or token** to view current Health, fed Celestial Jewels, and Standby/Alert/Stationed status (unlike the old version, there is no separate Status Info button on the wheel). Except for `Salt Crystals` (which must be handed directly to the follower), any item she accepts — head/body armor, `Glass Cutter` / `Brightshade Sword`, `Enlightened Crown`, `Brightshade Repair Kit`, `Brightshade Husk`, `Celestial Jewels`, [尸体防腐核心], and flares while Channeling — can be **given directly to the token to warp to her remotely**.
 
 <span id="轮盘菜单" class="dst-anchor"></span><span id="def-收回" class="dst-anchor"></span><span id="def-蒙召" class="dst-anchor"></span><span id="def-战斗" class="dst-anchor"></span><span id="yue-pet-orbital" class="dst-anchor"></span><span id="yue-pet-supply" class="dst-anchor"></span>
 
@@ -429,7 +431,7 @@ Summoned by standard Orbital Reinforcement (costs **50 Soul**, cooldown **`480 s
 
 - **Independent armor pool (no lunar rift required)**: the pod remains on the ground for **120 seconds**, and **any player can open it**. If the bound follower is still alive when opened, it teleports her over and equips **240-second** temporary armor (if she is dead or invalid, opening simply consumes the pod with no armor granted). Unlike the wild boss requiring open lunar rifts for its upgraded pool, Smuggled Supply Drop Pods **always draw randomly** from `Brambleshade Armor` and [W.A.R.B.I.S.盔甲-过载] (adding [月光龙鳞甲-碎晶] when Uncompromising Mode is installed); see [Mangelune: Enlightened Upgrades](/en/mechanics/yue#启迪强化) for full Overcharge and Shatter mechanics.
 - **Temporary armor rules**: Smuggled temporary armor is **indestructible** and **cannot be repaired with `Brightshade Repair Kit`**; unequipping or replacing it with a new drop dissolves it immediately in light, and it disappears automatically after **240 seconds** (Ascending while wearing it pauses the remaining timer; unopened pods on the ground do not pause). Any regular armor she was wearing is handed automatically to the **player who opened the pod**.
-- **Mishap risk on call**: **casting Orbital Reinforcement** has a **5%** chance of a mishap that drops no pod and instead rains **up to 10** hostile meteors within **14 units** around the target spot after **1 second** (in the Caves each meteor has a **50%** chance to be blocked by the ceiling, and impassable tiles are skipped; normal **240-second** armor expiry simply dissolves cleanly without triggering meteors).
+- **Mishap risk on call**: casting Orbital Reinforcement has a **5%** chance of a mishap that drops no pod and instead rains **10** meteors within **14 units** around the target spot after **1 second** (part of [启迪袭击阵列], spawning **1–4** indiscriminate [常规型敌意虚影-耀斑] with the rest becoming [启迪陷阱]; in the Caves each meteor has a **50%** chance to be blocked by the ceiling). Normal **240-second** armor expiry simply dissolves cleanly without triggering a meteor strike.
 
 ## Standard Combat: Ranged Ghost Fire & Timed Melee {#yue-pet-combat}
 
@@ -455,22 +457,22 @@ Summoned by standard Orbital Reinforcement (costs **50 Soul**, cooldown **`480 s
 Give `Glass Cutter` (lasts **480 seconds** by default, adjustable in [Server Settings: Friendly Mangelune: Melee](/en/mechanics/settings#随从相关)) or `Brightshade Sword` (**2×** duration) to enter timed melee. During melee the weapon loses no durability and cannot be disarmed, but is destroyed automatically when timed melee ends or if she hibernates early (**Ascending pauses remaining melee duration**):
 
 - **Moveset & weakness**: run speed rises to **11.0**, with super armor while targeting outside weakness. Entering melee (or re-engaging after **8 seconds** out of combat) always readies [跳劈] first, and **melee kills immediately refresh [跳劈]**; otherwise she rolls **70%** for [三连击] (**3**rd hit has a **30%** chance to apply [月光灼烧]) and **30%** for [跳劈] (damages within **3.5 units**, applies [月光灼烧] within **2.5 units**, and grants a **2.0-second `×1.5`** speed boost on landing). Triple Strike puts her into an **8.0-second** weakness state (speed drops to `0.4×`, i.e. `4.4`; spending **1 stack** of Rage skips this weakness).
-- **Brightshade Sword sustain**: while wielding `Brightshade Sword`, auto-heals **+3** HP every **5 seconds** (**+4.5** HP after [尸体防腐核心] upgrade); each kill of a souled creature also restores **20%** total durability across worn regular [月亮装备] head/body armor (excluding temporary armor and `Enlightened Crown`), prioritizing the piece with the lower durability percentage before splitting any remainder evenly.
-- **[近战反击]**: when hit within `< 4` units during melee weakness, has an **80%** chance to perform a sweeping counterattack (independent **3.0-second** cooldown; hits a **180°**, **3.0-unit** front arc with knockback and a **5.0-second 60%** slow).
-- **Shared Mangelune rage**: during timed melee, shares the wild boss's **3-stack** rage mechanic (taking `≥ 4`-unit ranged hits while weakened or receiving Downgrade builds Rage, shortening weakness and giving a chance to spend Rage to force a Leaping Cleave or skip weakness, while raising damage taken up to `×1.3` from ordinary sources and `×1.69` from Lunar-aligned sources); see [Mangelune Rage](/en/mechanics/yue#yue-rage) for trigger odds and cooldown details.
+- **Brightshade Sword sustain**: while wielding `Brightshade Sword`, <StatRate stat="health">Health recovers by <strong>3</strong> every 5 seconds</StatRate> (**4.5** per tick after a [尸体防腐核心] upgrade); each kill of a souled creature also restores **20%** total durability across worn regular [月亮装备] head/body armor (excluding temporary armor and `Enlightened Crown`), prioritizing the piece with the lower durability percentage before splitting any remainder evenly.
+- **[近战反击]**: when hit within `< 4` units during melee weakness, has an **80%** chance to perform a sweeping counterattack (independent **3.0-second** cooldown; hits a **180°**, **3.0-unit** front arc, launching targets airborne and applying a **5.0-second 60%** slow).
+- **Shared Mangelune rage**: during timed melee, shares the wild boss's **3-stack** rage mechanic — taking ranged attacks while weakened or receiving Downgrade builds Rage, shortening weakness and giving a chance to spend Rage to skip weakness or force a Leaping Cleave while increasing her own damage taken per stack; see [Mangelune: Rage Mechanic](/en/mechanics/yue#yue-rage) for full values.
 
 </div>
 </div>
 
 ### Planar Entity Ripple {#位面实体涟漪}
 
-While carrying [位面实体降格], melee hits clear her own Downgrade and spread it within **8 units** around the target (**Planar Entity Ripple**). Once the owner learns [本源协调], neither Planar Entity Ripple nor [近战反击] affects the owner, teammates, or non-PvP players and followers, and the follower herself becomes **completely immune to Downgrade's vulnerability and planar entity resistance loss** (retaining visuals, rage buildup, and melee spreading).
+While carrying [位面实体降格], melee hits clear her own Downgrade and spread it within **8 units** around the target (**Planar Entity Ripple**; can pass to other [友善的芒伊月] for relay spreading). See [Skill Inheritance](#yue-pet-upgrades) below for ally protection and Downgrade immunity once the owner learns [本源协调].
 
 ## Gear, Care, Skills & Settings {#yue-pet-care}
 
 <span id="人偶武装" class="dst-anchor"></span><span id="-2" class="dst-anchor"></span>
 
-- **[#月亮装备]Equipping & retrieving gear**: wears any head/body armor, and accepts only `Brightshade Sword` or `Glass Cutter` as weapons (refuses all weapons in Guidance Beacon mode). Right-clicking the follower retrieves her worn armor (without removing fed `Celestial Jewels`); in Guidance Beacon mode, if body armor is also worn, right-clicking removes only the body armor first — once `Enlightened Crown` is the sole remaining piece, right-clicking twice within **5 seconds** removes the crown. Regular [月亮装备] armors that can be warped through the token and repaired by `Brightshade Repair Kit` or `Brightshade Sword` kills are: `Bramble Husk`, `Brightshade Armor`, `Brightshade Helm`, `Brambleshade Armor`, `W.A.R.B.I.S. Head Gear`, `W.A.R.B.I.S. Armor`, and Uncompromising Mode's `Moonglass Mail` (**excludes temporary armors and `Enlightened Crown`**).
+- **[#月亮装备]Equipping, retrieving & Lunar Equipment scope**: wears any head/body armor, and accepts only `Brightshade Sword` or `Glass Cutter` as weapons (refuses weapons in Guidance Beacon mode). Right-clicking the follower retrieves her worn armor (without removing fed `Celestial Jewels`); in Guidance Beacon mode, if body armor is also worn, right-clicking removes the body armor first, and once `Enlightened Crown` is the sole remaining piece, right-clicking twice within **5 seconds** removes the crown. The 7 regular [月亮装备] armors are `Bramble Husk`, `Brightshade Armor`, `Brightshade Helm`, `Brambleshade Armor`, `W.A.R.B.I.S. Head Gear`, `W.A.R.B.I.S. Armor`, and Uncompromising Mode's `Moonglass Mail` (**excludes temporary armors and `Enlightened Crown`**) — these armors can be repaired by `Brightshade Repair Kit` or `Brightshade Sword` kills, and return directly to your inventory when replaced (just like `Enlightened Crown`), whereas replaced non-lunar regular armors drop at the follower's feet.
 - **Refused items**: refuses `Queen's Torch`; her body accepts up to **5** fed `Celestial Jewels` and refuses from the **6**th onward.
 
 ### Healing & Repair {#尸骸修复}
@@ -479,7 +481,7 @@ While carrying [位面实体降格], melee hits clear her own Downgrade and spre
 
 | Method | Recovery Effect | Notes |
 | :--- | :--- | :--- |
-| Feed `Celestial Jewels` (up to 5) | Heals **`1 × jewels`** HP every **5.0 seconds** while on the field (`+5` HP / 5s at 5 jewels; pauses while Ascended) | Not removed when right-clicking to retrieve armor; drops all stored jewels onto the ground upon Hibernate or death |
+| Feed `Celestial Jewels` (up to 5) | While on the field, <StatRate stat="health">Health recovers by <strong>1</strong> every 5.0s</StatRate> per jewel (5 every 5s with 5 jewels; pauses while Ascended) | Not removed when right-clicking to retrieve armor; drops all stored jewels onto the ground upon Hibernate or death |
 | Give `Salt Crystals` / `Brightshade Husk` | Restores **20%** max Health normally; **30%** after [尸体防腐核心] upgrade | `Brightshade Husk` can be warped via the token; `Salt Crystals` must be handed directly to the follower |
 | Give `Brightshade Repair Kit` | Restores **100%** total durability: prioritizes the worn regular [月亮装备] head/body armor (excluding `Enlightened Crown`) with the lower durability percentage, then splits any remainder evenly | Can be warped via the token; cannot repair Smuggled or Godsend temporary armor |
 
@@ -501,9 +503,9 @@ While carrying [位面实体降格], melee hits clear her own Downgrade and spre
 | Friendly Mangelune: HP | `1000` | Maximum Health |
 | Friendly Mangelune: CD | `1×` | Proportionally scales cooldowns across regular wheel commands and all **5** Guidance Beacon tactics (does not affect the fixed **3-second** Channel toggle cooldown) |
 | Friendly Mangelune: Melee | `480 s` | Glass Cutter timed melee duration (Brightshade Sword is **2×**) |
-| Tactics: Growth Rate | `1×` | Proportionally scales Guidance Beacon's effective growth converted from crafted equipment types (affects bonus calculations only, without altering saved counts) |
-| Orbital Laser: Damage | `100` | Base damage for Broadcast Coordinates, Zenith (first point strike and Zenith - Enlightened sweep), and Fixed Star - Revelation Orbital Laser (`0.5×` vs specific targets, `0.5×` again in Caves; `0.2×` own-side friendly fire; heals lunar Gestalt creatures without applying Downgrade) |
-| Lunar Laser: Base DPS | `50` | Base damage per second for Halo - Enlightened Lunar Laser (`0.5×` vs specific targets, `0.5×` again in Caves; `0.2×` own-side friendly fire; continuously heals lunar Gestalt creatures instead) |
+| Tactics: Growth Rate | `1×` | Proportionally scales Guidance Beacon's growth progress per crafted equipment type (affecting overflow conversion, Godsend quality weights, and periodic owner recovery caps without altering saved counts) |
+| Orbital Laser: Damage | `100` | Base damage for Broadcast Coordinates, Zenith (point strike and sweep), and Fixed Star - Revelation Orbital Laser; see [Mangelune: Orbital Laser](/en/mechanics/yue#def-天基激光) for target multipliers |
+| Lunar Laser: Base DPS | `50` | Base damage per second for Halo - Enlightened Lunar Laser; see [Mangelune: Lunar Laser](/en/mechanics/yue#def-月能激光) for target multipliers |
 
 ### Death & Drops {#死亡}
 
@@ -515,19 +517,19 @@ Drops `Nightmare Fuel ×1`, `Bone Shards ×1`, `Pure Brilliance ×1`, and `Morse
 
 <div class="section-lead">
 
-Once the owner has learned [死体精通], equipping vanilla `Enlightened Crown` on [友善的芒伊月] switches her into **Guidance Beacon mode**: her capabilities grow permanently across three stages with unique equipment types crafted by the player, can be empowered by feeding ordinary or Hostile Flares, and use the **8-slot** Guidance Beacon wheel for precision strikes, zone suppression, gestalt reinforcements, and temporary gear drops.
+Once the owner has learned [死体精通], equipping vanilla `Enlightened Crown` on [友善的芒伊月] switches her into **Guidance Beacon mode**: her capabilities grow permanently with unique equipment types crafted by the player, can be empowered by feeding ordinary or Hostile Flares, and use the **8-slot** Guidance Beacon wheel for precision strikes, zone suppression, gestalt reinforcements, and temporary gear drops.
 
 </div>
 
 ### Passive Effects, Crown Cooldown Resets & Celestial Jewels {#常态反哺与天体珠宝皇冠联动}
 
 - **Cooldown resets on removing or re-equipping the crown**: removing `Enlightened Crown` while she is alive to return to standard mode resets both Broadcast Coordinates (**120 seconds**) and Orbital Reinforcement (**480 seconds**) on the standard wheel to **at least full duration** (multiplied by "Friendly Mangelune: CD"; any longer remaining cooldown is not shortened), leaving the shared Ascension / Advent cooldown untouched. Re-equipping the crown to enter Guidance Beacon mode likewise starts all **5** tactics from **0 charges and full cooldown**.
-- **Sanity aura & periodic owner recovery**: Sanity aura becomes **1.5×** standard. Exactly **60 seconds** after first equipping the crown, she triggers her first owner recovery (requires her on the field with the owner within `≤ 14` units; pauses while Ascended, and if beyond **14 units** or off-field when ready, holds the roll and grants it once conditions are met again). Each trigger has an equal **50%** chance either to restore **1** to `effective growth ÷ 4` (rounded down, minimum **1**) Health, or to restore **1** to `effective growth ÷ 2` (rounded down, minimum **1**) Soul (if the owner has no Soul mechanic, a Soul roll yields no benefit); after resolving, the next interval scales linearly with the owner's distance at that moment, from **60 seconds** up close to **180 seconds** at the **14-unit** edge.
+- **Sanity aura & periodic owner recovery**: Sanity aura rises to **1.5×** standard. While on the field with the owner within **14 units**, she periodically restores either Health or Soul at random (**50%** chance each; if the owner has no Soul mechanic, rolling Soul has no effect): <StatRate stat="health">Health recovers by at least <strong>1</strong></StatRate>, up to "crafted types ÷ 4", or <StatRate stat="soul">Soul recovers by at least <strong>1</strong></StatRate>, up to "crafted types ÷ 2", per trigger (both upper limits are rounded down, with a floor of **1**; scaled proportionally by "Tactics: Growth Rate"). Triggers for the first time **60 seconds** after first equipping the crown, after which the interval scales linearly between **60–180 seconds** with owner distance at resolution (**60 seconds** up close, **180 seconds** at the **14-unit** edge; pauses while Ascended, and if beyond **14 units** when ready, holds the trigger and grants it immediately upon moving closer).
 - **Socketed Celestial Jewel bonuses** (items **1–4** require all **5** `Celestial Jewels` in the crown; item **5** applies from the **1**st socketed jewel):
-  1. **Constant Enlightenment zone**: while on the field, treats the surrounding **14 units** as an Enlightenment zone that places players inside into Enlightenment (even without **5** jewels, flare empowerment also creates an Enlightenment zone — **14 units** at Tier **1** (Enlightened), expanding to **28 units** at Tier **2** (Revelation), using the larger radius when both apply);
-  2. **Vanilla wild Gestalt protection**: protects the owner within **14 units** — vanilla ordinary wild Gestalts on the surface and in the Caves will not proactively attack the owner, and vanilla Greater Gestalt guards will not proactively attack or approach to observe the owner; when **15-unit** pack aggro triggers, vanilla wild Gestalts and Greater Gestalt guards within **15 units** will not join aggro either (hostile [常规型敌意虚影-耀斑] are unaffected and still aggro normally);
+  1. **Constant Enlightenment zone**: while on the field (including mobile support), treats the surrounding **14 units** as an Enlightenment zone that places players inside into Enlightenment. Even without **5** jewels, flare empowerment while stationary Channeling also opens an Enlightenment zone (**14 units** during Enlightened, **28 units** during Revelation, using the larger radius when both apply);
+  2. **Vanilla wild Gestalt protection**: protects the owner within **14 units** from being proactively attacked or approached by vanilla surface and Cave wild Gestalts or Greater Gestalt guards, and prevents **15-unit** pack aggro from pulling them in (hostile mod [常规型敌意虚影-耀斑] still aggro the owner normally);
   3. **Lunar Burn immunity**: any player or follower wearing an `Enlightened Crown` socketed with **5** `Celestial Jewels` immediately dispels and stays immune to [月光灼烧] (does not grant immunity to [位面实体降格] or Lunar Energy Tiles [月夷焦土]);
-  4. **Guaranteed Cave support meteors**: in the Caves, extra **support meteors** dropped by higher tiers of Heavenly Host and Fixed Star have a **50%** default chance each to be blocked by the ceiling; wearing a **5**-`Celestial Jewel` `Enlightened Crown` raises them to **100%** penetration (flare detonation itself is unaffected by the **50%** Cave block);
+  4. **Guaranteed Cave extra meteors**: in the Caves, extra **meteors** dropped by higher tiers of Heavenly Host and Fixed Star have a **50%** default chance each to be blocked by the ceiling; wearing a **5**-`Celestial Jewel` `Enlightened Crown` raises them to **100%** penetration;
   5. **Extended Downgrade duration (from 1 jewel)**: when the follower wears a jewel-socketed `Enlightened Crown`, each **1** true-damage tick from [虚影侵蚀区] she creates herself (via Halo or ranged hit counterfire) extends existing [位面实体降格] on targets by **`+0.4 × jewels` seconds** based on her jewel count at cast time (capped at **18 seconds**; see [Enlightened Crown & Celestial Jewel Interactions](/en/mechanics/equipment#启迪之冠与天体珠宝联动) for player-worn crown rules).
 
 ### 14-Unit Command Range, Channel Interrupts & Shadow Taunt {#beacon-command-chain}
@@ -548,7 +550,7 @@ Once the owner has learned [死体精通], equipping vanilla `Enlightened Crown`
   1. A single hit dealing **`> 0` actual HP loss** whose pre-armor, pre-planar-defense **raw physical + planar damage sum is `> 40`**;
   2. Losing **`> 100`** cumulative Health within any **5-second** window (including direct HP loss effects);
   3. Being forced by external effects into control states such as **freeze, sleep, or stun** (the follower is normally immune to regular freeze and sleep).
-  Whether ended manually, broken by stepping outside **14 units**, or interrupted by the hits/control above, Channel enters a **fixed 3-second cooldown** (preserved across reloads and unaffected by "Friendly Mangelune: CD" or any cooldown reduction; loading an older save with more than **3 seconds** of legacy cooldown finishes the remaining time first).
+  Whether ended manually, broken by stepping outside **14 units**, or interrupted by the hits/control above, Channel enters a **fixed 3-second cooldown** (preserved across reloads and unaffected by "Friendly Mangelune: CD" or any cooldown reduction).
 - **Shadow taunt & aggro routing** While stationary Channeling, the follower automatically taunts **Shadow-aligned** enemies within **14 units** every **4 seconds** (expanding to **28 units** during flare empowerment, plus an immediate extra taunt upon flare detonation) if they are not already targeting the owner or follower. In addition, when unaggroed enemies are hit by Guidance Beacon tactics: non-Channeling casts draw aggro toward the owner, whereas Channeling casts draw aggro toward whichever of the owner or follower is closer to that enemy (defaulting to the follower on a tie or when ownerless).
 
 </div>
@@ -558,11 +560,12 @@ Once the owner has learned [死体精通], equipping vanilla `Enlightened Crown`
 
 ### Crafted Equipment Types & Growth (Calculator) {#装备制作三阶永久成长试算}
 
-Tracks the number of unique wearable equipment types personally crafted by the player (hand, head, body, back, and neck slots, excluding temporary airdrop gear; **never cleared by skill resets, follower hibernation, or character swaps**), multiplied by Server Setting "Tactics: Growth Rate" to obtain **effective growth**, granting **0.5%** per point across three sequential stages:
+Permanently records the number of unique wearable equipment types personally crafted by the player (hand, head, body, back, and neck slots, excluding temporary airdrop gear; **never cleared by skill resets, follower hibernation, or character swaps**):
 
-1. **Effective growth `≤ 80`**: shortens tactic recharge cooldowns by **0.5%** per point, capping at **−40%** at **80**;
-2. **Effective growth `> 80–160`**: reduces tactic Soul costs by **0.5%** per point past **80**, capping at **−40%** at **160**;
-3. **Effective growth `> 160`**: boosts damage and reinforcement stats (uncapped) by **+0.5%** per point past **160** (proportionally scaling Zenith strikes and sweeps, Fixed Star volleys and Fixed Star - Revelation's tracking laser, and [增援型敌意虚影-耀斑] Health and all-range damage).
+- Each **1** unique equipment type crafted grants **0.5% tactic Cooldown Reduction** (capped at **40%**, **80 types** by default);
+- **Overflow Cooldown Reduction** converts point-for-point into **tactic Soul-Cost Reduction** (capped at **40%**, **160 types** by default);
+- **Any further overflow** converts point-for-point into **skill damage and Flare reinforcement stat bonuses** (uncapped, applying to Zenith point strikes and sweeps, Fixed Star volleys and Fixed Star - Revelation's tracking laser, and [增援型敌意虚影-耀斑] Health and all-range damage).
+- *If Server Setting "Tactics: Growth Rate" is adjusted, the growth progress granted per crafted equipment type (along with Godsend quality weight transitions and periodic owner recovery caps) scales proportionally by that multiplier.*
 
 Adjust the slider and Stationary Channeling / server multiplier controls below to update live effective cooldowns, Soul costs, and damage values across both the **Guidance Beacon wheel** and the **three-tier comparison table of the five tactics**:
 
@@ -577,12 +580,12 @@ Adjust the slider and Stationary Channeling / server multiplier controls below t
 While stationary Channeling, feed a flare to Friendly Mangelune (or warp it through [光辉意志]) to activate higher tactical tiers:
 
 - **Refund during fuse**: flares have a ~**0.9-second** fuse after feeding; if Channeling ends or is interrupted before detonation — whether ended manually, broken by leaving the **14-unit** range, or interrupted by hits/control — the unexploded flare is automatically refunded to the feeder (if saving and reloading mid-fuse, a burning pending flare is not restored).
-- **Retention & clearing after interrupts**: once a flare detonates, ending Channeling manually, stepping out of range, getting interrupted, or reloading **does not clear empowerment** — its remaining duration continues counting down in the background (providing no bonus outside Channeling, and resuming immediately upon re-channeling); it clears early only when removing `Enlightened Crown`, Ascending, using wheel Hibernate, entering off-screen entity sleep, or dying.
+- **Retention & clearing after interrupts**: once a flare detonates, ending Channeling manually, stepping out of range, getting interrupted, or reloading **does not clear empowerment** — its remaining duration continues counting down in the background (providing no bonus outside Channeling, and resuming immediately upon re-channeling); it clears early only when removing `Enlightened Crown`, Ascending, using wheel Hibernate, unloading off-screen far from players, or dying.
 
-| Tier | Fed Item | Duration & Range | Cave Support Meteor Penetration | Special Effect |
+| Empowerment | Fed Item | Duration & Range | Cave Extra Meteor Penetration | Special Effect |
 | :--- | :--- | :--- | :--- | :--- |
-| **Tier 1 · Enlightened** | `Flare` | **60 s** · **14-unit** Enlightenment zone (Shadow taunt expands to **28 units**) | **50%** default per extra support meteor (**100% with 5-jewel crown**; flare detonation itself **100%** reliable) | Unlocks the " - Enlightened" upgraded version of all **5** tactics; triggers an immediate **28-unit** Shadow taunt on detonation |
-| **Tier 2 · Revelation** | `Hostile Flare` | **180 s** (with **180 s** feeding cooldown) · **28-unit** Enlightenment zone (**28-unit** Shadow taunt) | Same as above (**50%** default, **100%** with **5** jewels; flare detonation **100%** reliable) | **Detonation immediately refills Zenith (3/3) and Halo (3/3) charges** and triggers an immediate **28-unit** Shadow taunt; unlocks " - Revelation" forms for Heavenly Host, Godsend, and Fixed Star (Zenith and Halo keep their " - Enlightened" buttons); refuses ordinary `Flares` while active |
+| **-Enlightened** | `Flare` | **60 s** · **14-unit** Enlightenment zone (Shadow taunt expands to **28 units**) | **50%** default (**100%** with **5**-jewel crown) | Unlocks the "-Enlightened" upgraded version of all **5** tactics; triggers an immediate **28-unit** Shadow taunt on detonation |
+| **-Revelation** | `Hostile Flare` | **180 s** (with **180 s** feeding cooldown) · **28-unit** Enlightenment zone (**28-unit** Shadow taunt) | Same as above | **Entering Revelation immediately refills all 3 charges of Zenith and Halo** and triggers an immediate **28-unit** Shadow taunt; unlocks "-Revelation" upgrades for Heavenly Host, Godsend, and Fixed Star (Zenith and Halo keep their "-Enlightened" effects); refuses ordinary `Flares` while active |
 
 <MediaCard position="center"
   src="/mechanics/beacon-wheel-8.webp"
@@ -604,7 +607,7 @@ While stationary Channeling, feed a flare to Friendly Mangelune (or warp it thro
 <TierComparison
   :rows="beaconTierRows"
   :active-id="selectedBeaconCmd"
-  :live-hint="`Live preview: ${beaconCount} equipment types${(beaconStats.growthMult ?? 1) !== 1 ? ` (eff. ${Number((beaconStats.effectiveCount ?? beaconCount).toFixed(2))})` : ''} · ${beaconChanneling ? 'Channeling ×2' : 'Standard ×1'}${(beaconStats.cdMult ?? 1) !== 1 ? ` · CD ×${beaconStats.cdMult}` : ''}`"
+  :live-hint="`Live preview: ${beaconCount} equipment types${(beaconStats.growthMult ?? 1) !== 1 ? ` (Growth Rate ×${beaconStats.growthMult}, equiv. ${Number((beaconStats.effectiveCount ?? beaconCount).toFixed(2))} types)` : ''} · ${beaconChanneling ? 'Channeling ×2' : 'Standard ×1'}${(beaconStats.cdMult ?? 1) !== 1 ? ` · CD ×${beaconStats.cdMult}` : ''}`"
   left-column-label="Tactic & Live Stats"
   @select="id => { selectedBeaconCmd = id }"
 />
@@ -618,7 +621,7 @@ While stationary Channeling, feed a flare to Friendly Mangelune (or warp it thro
 
 <MediaCard position="inline" manual
   src="/videos/beacon-fixed-star.webm"
-  caption="Fixed Star - Revelation: 14-unit Greater Gestalt suppression zone, support meteors, and 8-beam converging spiral Orbital Laser"
+  caption="Fixed Star - Revelation: 14-unit Greater Gestalt suppression zone, meteors, and 8-beam converging spiral Orbital Laser"
   width="100%" :intrinsic-width="640" :intrinsic-height="360" />
 
 </div>
@@ -627,13 +630,13 @@ While stationary Channeling, feed a flare to Friendly Mangelune (or warp it thro
 
 <span id="def-W.A.R.B.I.S.盔甲-加速" class="dst-anchor"></span><span id="def-亮茄盔甲-侵袭" class="dst-anchor"></span><span id="def-侵袭型虚影" class="dst-anchor"></span>
 
-Casting Godsend under Tier **2** (Revelation) drops a supply pod that opens with equal odds (**50%** each when both are available) into one of the following two **480-second**, **indestructible** exclusive temporary armors (likewise unbundlable and unusable as crafting ingredients):
+Casting Godsend under **-Revelation** empowerment drops a supply pod that opens at **50% odds each** into either of the following two **480-second**, **indestructible** exclusive temporary armors (likewise unbundlable and unusable as crafting ingredients):
 
 <ComparisonTable label-id="天启专属护甲">
 
 | Exclusive Armor | Defense & Lifetime | Core Mechanics & Triggers |
 | :--- | :--- | :--- |
-| **[W.A.R.B.I.S.盔甲-加速]** | **80%** physical reduction · **5** planar def · electric immune · indestructible · **480 s** | • **Combat stacks**: launching an attack puts you in combat for **12 seconds** (ranged attacks count on launch even if they miss). Grants **1 stack** on the first attack and **+1 stack** every **12 seconds** of sustained combat up to **3 stacks**; stopping attacks for **12 seconds** immediately drops **1 stack**, then **−1 stack** every **6 seconds**.<br>• **Directional speed & attack burst**: moving toward the **most recently attacked target while it stays alive** (`≤ 90°`) grants **+12%** speed per stack, and moving away (`> 90°`) grants **+6%** per stack (if that target dies or disappears, this stack speed stops applying); each attack also grants **+50%** omnidirectional burst speed for **1.0 second** (unaffected by target death, reaching up to **+86%** at max stacks while facing the target).<br>• **No collision at max stacks**: at **3 stacks**, ignores collision with regular obstacles and creature bodies (passes through trees, structures, characters, and bosses, though still cannot walk onto ocean water). |
-| **[亮茄盔甲-侵袭]** (summons [侵袭型虚影]) | **85%** physical reduction · **15** planar def (`10 + 5`) · **0.85×** Lunar-aligned damage taken · keeps vanilla Brightshade thorns · indestructible · **480 s** | • **Counter trigger**: when hit by an enemy (excluding ordinary lunar Gestalts; melee hits from **Brightshades** and hostile [常规型敌意虚影-耀斑] can trigger it when conditions are met), if pre-armor **raw physical damage `> 20`** and **actual HP loss `> 0`** (**6.0-second** internal cooldown), summons an [侵袭型虚影] that arcs in and dashes at high speed through the attacker across three cases:<br>1. **Nightmare / terror shadow creatures**: deals **30** planar damage and applies [月光灼烧] and [位面实体降格] (no spikes, no knockback);<br>2. **Lunar-mutatable or lunar-mutated non-boss creatures / lunar followers** (non-epic, without health-lock or invincibility, and current HP `≤ 1000`): **attempts instant execution** (lethal execution leaves no secondary-mutatable corpse and causes no knockback; if the target survives via damage transfer or per-hit damage caps, it resolves under case **3** instead);<br>3. **All other targets** (bosses, current HP `> 1000`, non-mutatable creatures, or targets surviving execution): deals **50** physical + **15** planar damage and knocks back other enemies within **4 units** of the target (only this branch causes area knockback). |
+| **[W.A.R.B.I.S.盔甲-加速]** | **80%** physical reduction · **5** planar def · electric immune · indestructible · **480 s** | • **Attack stacking**: your first attack immediately grants **1 stack** (ranged weapons count on launch even if they miss); as long as you do not stop attacking for **12 seconds**, gain **+1 stack** every **12 seconds** up to **3 stacks**. Stopping attacks for **12 seconds** drops **1 stack**, then **−1 stack** every **6 seconds**.<br>• **Attack burst speed**: each attack grants **+50%** move speed in any direction for **1 second** (stays active even if the hit kills the target, making it easy to disengage).<br>• **Chase & kite speed**: while your most recently attacked target stays alive, moving toward it grants **+12%** speed per stack, and moving away grants **+6%** per stack (up to **+86%** total when chasing at **3 stacks** during the **1s** attack burst; target death does not clear stacks, and attacking a new target immediately restores this bonus).<br>• **No collision at max stacks**: at **3 stacks**, ignores collision with trees, structures, creatures, and bosses (still blocked by ocean water and cave void). |
+| **[亮茄盔甲-侵袭]** (summons [侵袭型虚影]) | **85%** physical reduction · **15** planar def (`10 + 5`) · **0.85×** Lunar-aligned damage taken · keeps vanilla Brightshade thorns · indestructible · **480 s** | • **Counter trigger**: when taking an attack with pre-mitigation physical damage `> 20` that causes actual HP loss (**6-second** cooldown; excludes vanilla lunar Gestalts), summons an [侵袭型虚影] to strike back with effects based on target type:<br>1. **Nightmare / terror shadow creatures**: deals **30** planar damage and applies [月光灼烧] and [位面实体降格];<br>2. **Lunar-mutated creatures, or targets that can mutate into lunar creatures** (non-bosses at `≤ 1000` current HP): **executes outright**, leaving no corpse that can mutate again;<br>3. **All other targets**: deals **50** physical + **15** planar damage and launches other enemies within **4 units** airborne. |
 
 </ComparisonTable>

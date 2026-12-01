@@ -1,9 +1,5 @@
 ### Detection Range & Shadow Creatures {#察觉范围与影怪}
 
-- Reduces the **maximum range** at which **enemies can notice you** to 8 units.
-- During [分头行动], this **maximum range** becomes 5 units.
-- [捕猎姿态] applies a further ×60% multiplier.
-- Reduces the maximum range of your [嘲讽] to 8 units.
-- Separating during [分头行动]/[身体力行] makes nearby **terror-type and nightmare-type shadow creatures** currently targeting you lose aggro and briefly flee (voluntary reattachment already panics nearby haunt-panicable creatures without this skill, though ordinary Crawling Horrors and Terrorbeaks lack haunt-panic; forced reattachment inflicts grogginess instead). These two actions have different check ranges and target conditions.
-- **Sanity recovery** from killing **terror-type shadow creatures** (the shadows that appear at low Sanity) increases by +50%.
-- For example, killing a `Terrorbeak` normally gives **+33 Sanity**; after learning the skill, killing a `Terrorbeak` gives **+49.5 Sanity**.
+- Caps enemy detection range and your own [嘲讽] range at **8 units**, or **5 units** during [分头行动] or [身体力行]; enabling [捕猎姿态] multiplies those distances by **60%** on top.
+- At the moment of activating [分头行动] or [身体力行], **terror-type and nightmare-type shadow creatures** and [潜伏恐惧] within **30 units** currently targeting you drop aggro and flee in panic for **5 seconds**. (Voluntary safe reattachment panicking panicable creatures within **10 units** for **3 seconds** is a base Head Out effect that requires no skill and does not affect ordinary shadow creatures.)
+- Personally killing **terror-type shadow creatures** (such as `Crawling Horrors` and `Terrorbeaks`) and [潜伏恐惧] grants **+50%** Sanity recovery (for example, `Terrorbeak` rises from **+33** to **+49.5** Sanity).

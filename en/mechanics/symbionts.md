@@ -38,7 +38,7 @@ Hold an off-cooldown [被囚禁的虚影] and use "Parasitize" on an unburnt eli
 
 | Unit | Health & Defense | Attack Stats | Special Rules |
 | :--- | :--- | :--- | :--- |
-| **Symbiotic Brightshade (Core)** | **1000** HP · Innate Planar Entity Resistance | Melee **100 Physical + 30 Planar** | Controls at most **1** Symbiotic Vine at a time; self-heals every 5s: base `+1` HP, Spring `+2`, Full Moon night `+5` (Spring Full Moon peak **`+8 HP / 5s`**) |
+| **Symbiotic Brightshade (Core)** | **1000** HP · Innate Planar Entity Resistance | Melee **100 Physical + 30 Planar** | Controls at most **1** Symbiotic Vine at a time; normally, <StatRate stat="health">Health recovers <strong>1</strong> point every 5s</StatRate>, with **2** extra in spring and **5** on Full Moon nights (up to **8** every 5s on a spring Full Moon) |
 | **Symbiotic Vine** | **200** HP | **65 Physical + 10 Planar** (**2.0s** period) | Emerging from underground does not knock grounded items flying |
 
 </ComparisonTable>
@@ -55,9 +55,11 @@ Hold an off-cooldown [被囚禁的虚影] and use "Parasitize" on an unburnt eli
 <div class="archive-copy">
 <div class="archive-rules">
 
-- **Growth light & morning watering and fertilizing** emits constant growth light within **8.0 units**, and waters and fertilizes nearby farm plots each morning — normally **`+35` moisture and `+4` to all three nutrients**; doubled the morning after a Full Moon, Cave Full Moon, or Celestial Champion night to **`+70` moisture and `+8` to all three nutrients** (if the world is saved and reloaded mid-watering at dawn, any remaining plots finish receiving their water and nutrients after loading).
-- **Moon Moth spawning** spawns 1 `Moon Moth` nearby every **35 seconds** during Full Moon, or whenever it kills a souled creature (**12-second** internal cooldown), pausing once 5 moths exist within **15 units**.
-- **Targeting** **12.0-unit** search radius (drops lock beyond 22 units). When multiple Symbiotic Brightshades fight side by side, **acquiring a new target** prioritizes spreading fire — favoring enemies within 15 units targeted by fewer than **3** allied plants, and choosing the nearest target only if all of them already have 3 (plants already in combat do not switch mid-fight to spread fire, though they still retarget when hit in melee by another enemy while their retarget cooldown is ready). Automatically attacks Lord of the Fruit Flies and hostile Fruit Flies, Shadow Thralls and corporeal rift shadows, Ruins nightmare creatures, monsters attacking players or allies, and **manifested sanity shadow creatures aggroed on players or allies**; ignores non-aggroed sanity hallucinations and Bone Helm neutral hallucinations, and **slain shadow creatures drop `Nightmare Fuel` normally**.
+- **Growth light & morning watering and fertilizing** emits constant growth light within **8.0 units**, and waters and fertilizes nearby farm plots each morning — normally **`+35` moisture and `+4` to all three nutrients**; doubled the morning after a Full Moon, Cave Full Moon, or Celestial Champion night to **`+70` moisture and `+8` to all three nutrients**.
+- **Moon Moth spawning** spawns 1 `Moon Moth` nearby every **35 seconds** on a Full Moon night, or whenever it kills a souled creature with **`> 150` max Health** (**12-second** internal cooldown), pausing once **5** moths exist within **15 units**.
+- **Guard targeting & multi-plant fire spreading** **12-unit** search radius (drops lock beyond **22 units**):
+  - **Auto-aggro targets**: Lord of the Fruit Flies and hostile Fruit Flies, Shadow Thralls and corporeal rift shadows, Ruins nightmare creatures, monsters attacking players or allies, and **manifested sanity shadow creatures aggroed on players or allies**; ignores non-aggroed sanity hallucinations and `Bone Helm` neutral shadow creatures, and **slain shadow creatures drop** `Nightmare Fuel` **normally**.
+  - **Multi-plant fire spreading**: when acquiring a new target, prioritizes enemies within **15 units** targeted by fewer than **3** allied plants, choosing the nearest target only once all of them already have 3 (plants already in combat do not switch mid-fight to spread fire, retargeting only when hit in melee by another enemy while their retarget cooldown is ready).
 
 </div>
 </div>
@@ -65,9 +67,7 @@ Hold an off-cooldown [被囚禁的虚影] and use "Parasitize" on an unburnt eli
 
 ### Reclaim Cooldown & Combat Death {#收回冷却-vs-战死损失}
 
-- **Right-click "Recall Gestalt"**: interaction reach is extended by **1.0 unit** (making it easy to reclaim past adjacent crops without plant hitboxes blocking the way). Reclaiming restores the original plant intact and ejects a cooling [被囚禁的虚影] (cooldown persists across saves):
-  $$\text{Cooldown} = \bigl(2 - \text{Remaining HP Ratio at Reclaim}\bigr) \times 480\text{ s}$$
-  Reclaiming at full HP cools for **480 seconds (1 day)**, up to **960 seconds (2 days)** near zero HP. While cooling, it cannot parasitize plants, revive [芒芒的尸体], or upgrade Dreadsaw, but **it can be repaired with [芒式修补] based on its current recharge progress** — a successful repair immediately clears the cooldown.
+- **Right-click "Recall Gestalt"**: interaction reach is extended by **1.0 unit** (making it easy to reclaim past adjacent crops). Reclaiming restores the original plant intact and returns [被囚禁的虚影] on a **480–960-second** recharge cooldown — lower remaining HP means a longer cooldown, which [芒式修补] can clear early; see [Reclaim Cooldown](/en/mechanics/yue#收回充能冷却与硬锁) for the exact formula and restrictions.
 - **Death at zero HP**: restores the original plant and drops `Brightshade Husk ×2 + Leafy Meat ×2`, **without refunding [被囚禁的虚影]**.
 
 ---
@@ -92,7 +92,7 @@ Whenever a wild `Deadly Brightshade` exists or emerges within **12 units** of a 
 | **Physical Attack** | Core and vine physical damage **`×0.5`** (planar damage unchanged) |
 | **Vine Health** | Vine and weak-point segment max HP **`×0.5`** (`200 → 100`) |
 | **Extended Recovery** | Tired and wake-up stun durations **`×1.5`** |
-| **Continuous HP Drain** | Drains Health every **30 seconds** over **4 days (1920 seconds)** from full HP, evenly draining **90%** of max HP down to a **10% floor (100 HP)** (already-injured plants lose the same amount per tick and reach the floor sooner), then stops and remains withered without recovering |
+| **Continuous HP Drain** | <StatRate stat="health">Health drops every <strong>30</strong> seconds</StatRate>. At full Health, it steadily loses **90%** of max Health over **4 days (1920 seconds)**. At the **10% floor (100 HP)**, the plant stops losing Health and remains withered without recovering (injured plants lose the same amount per tick and reach the floor sooner) |
 
 </ComparisonTable>
 
@@ -110,7 +110,7 @@ Hold [无主的先驱] and right-click any of **18 unequipped vanilla masks** to
 
 - **Transformation**: [无主的先驱] + any eligible vanilla mask → 1 full-durability (**10 uses**) [替身面具].
 - **Infecting another mask**: hold an [替身面具] with **`≥ 2`** uses remaining and right-click another eligible vanilla mask to "Infect" it, dividing durability onto it — the new mask takes half the remaining durability (rounded down) while the original keeps the rest (for example, 10 divides into 5 + 5, 5 divides into 3 + 2; cannot infect at **1** use remaining).
-- **Durability & repair limits**: players cannot wear it; understudy creatures taking combat damage **never drain masque durability**; **Sewing Kit, Trusty Tape, and [芒式修补] cannot repair it** (using [芒式修补] on [替身面具] is refused outright, consuming **zero tool durability** and triggering no failure penalty). Normally, when an understudy creature dies in combat, or when the owner approaches within **2 units** and right-clicks "Remove Mask" (killing the understudy creature on the spot), masque durability takes **−1** and drops back onto the ground; **exception**: if an understudy creature is slain by an eligible hostile creature from the list below, there is a **25%** chance to possess the killer directly with **zero masque durability lost** (see Understudy Creatures below). Cracks appear at **1** use remaining, and reaching zero shatters it permanently.
+- **Durability & repair limits**: players cannot wear it; masque durability is spent **per taming cycle** — understudy creatures taking combat hits **never drain masque durability**, spending **1** use and dropping onto the ground only when the creature dies in combat or when the owner approaches within **2 units** and right-clicks "Remove Mask" (killing the creature on the spot; if slain by an eligible hostile creature from the list below, there is a **25%** chance to possess the killer directly with **zero durability spent**). Cracks appear at **1** use remaining, and reaching zero shatters it permanently; **Sewing Kit, Trusty Tape, and [芒式修补] cannot repair it** (using [芒式修补] on it is refused outright, spending no tool durability and triggering no failure penalty).
 
 ### Eligible Masks & Creatures {#understudy-whitelists}
 
@@ -129,15 +129,18 @@ Hold [无主的先驱] and right-click any of **18 unequipped vanilla masks** to
 
 <MediaCard position="inline" manual
   src="/videos/understudy-mask-squad.webm"
-  caption="In the ordinary drop shown here, when an understudy creature dies, the masque drops to the ground and can be picked up and given to another creature right away (see the possession and shatter rules below)"
+  caption="When an understudy creature dies with durability remaining (and without triggering possession), the masque drops and can immediately be placed on another creature"
   width="420px" :intrinsic-width="640" :intrinsic-height="360" />
 
 <div class="archive-copy">
 <div class="archive-rules">
 
 - **Cap** each player can lead up to **10** understudy creatures at once in the same shard by default (adjustable in Server Settings: "Understudy: Max Hosts"; setting it to `0` prevents placing masks on new creatures), using no [芒芒的坟墓] follower slots.
-- **Planar enhancement & base traits** understudy creatures immediately gain **Planar Entity Resistance**, and **creatures without innate planar damage gain `+5` base planar damage** (creatures that already deal planar damage keep their original values); regenerate steadily (**full 100% HP per 1 game day**, roughly **1%** every **5 seconds**); stay awake all day; and will not turn into Werepigs on a Full Moon or undergo lunar or Hallowed Nights mutations.
-- **Siege positioning, tethered kiting & injured yielding** when surrounding one enemy, at most **2** understudy creatures step up to claim melee slots. When an injured understudy creature tries to claim a **new melee slot**, if a standby ally under the same owner targeting the same enemy is combat-ready with a **higher remaining HP ratio**, it yields the claim with **`(1 − current HP ratio) × 80%`** probability (leaving the opening for allies to contest; creatures already holding a melee slot do not step back mid-fight). Standby understudy creatures without a melee slot **kite around the owner** to keep a safe distance: base safe distance **8 units**, expanding against ranged enemies with **`> 4`-unit** attack range to **`min(12, range + 2)` units** (retreating only once an enemy closes **1.5 units** inside the safe distance, and stopping once back at safe distance); after kiting stops, if still **`> 12` units** from the owner, they automatically return within **6 units** of the owner (without interrupting an active kite retreat). Rock Lobsters and Cave Spiders keep shell hiding, and Spitters keep ranged kiting.
+- **Planar enhancement & base traits** understudy creatures immediately gain **Planar Entity Resistance**, and **creatures without innate planar damage gain `+5` base planar damage** (creatures that already deal planar damage keep their original values). Their <StatRate stat="health">Health rises about <strong>1%</strong> every 5 seconds</StatRate> (reaching full 100% Health in 1 game day). They stay awake all day and will not turn into Werepigs on a Full Moon or undergo lunar or Hallowed Nights mutations.
+- **Siege rotation & tethered kiting**:
+  - **Dual melee slots & injured yielding**: when surrounding one enemy, at most **2** understudy creatures step up to claim melee slots; when an injured understudy creature contests a **newly opened melee slot**, if a combat-ready standby ally under the same owner targeting that enemy has a **higher remaining HP ratio**, it yields the claim with `(1 − current HP ratio) × 80%` probability (creatures already holding a melee slot do not step back mid-fight).
+  - **Standby tethered kiting**: understudy creatures without a melee slot kite enemies around the owner — base safe distance is **8 units**, increasing against enemies with `> 4`-unit attack range to **enemy range + 2 units** (up to **12 units**); they start retreating once an enemy closes within "safe distance − 1.5 units" (**6.5 units** by default) and stop once back at safe distance; after stopping, if still more than **12 units** from the owner, they automatically run back within **6 units** of the owner.
+  - **Native combat habits preserved**: Rock Lobsters and Cave Spiders keep shell hiding, and Spitters keep ranged kiting.
 - **Possession on death (25% free transfer)** when an understudy creature dies in combat, if the killer is an unparasitized hostile creature from the eligible list above, [替身面具] has a **25%** chance to fly directly onto the killer's head and possess it, immediately converting it into a new understudy creature and clearing mutual aggro with **zero masque durability consumed** (any headgear the killer was wearing pops off; if possession does not trigger or the killer cannot be parasitized, the mask loses 1 durability and drops onto the ground as usual).
 - **Muting & chorus echo** while wearing [替身面具], the creature no longer speaks its native voice lines; whenever the owner speaks or chats, all understudy creatures following nearby share a **20%** chance to simultaneously echo a broken, stuttering version of the owner's line in unison (when an echo triggers, there is also a 10% chance they chant vanilla Herald of Tenebrau prayers in unison instead).
 - **Follows after switching characters** understudy creatures bind to the owner's account; after switching characters at the Celestial Portal, walking within **40 units** of your previous understudy creatures automatically makes them follow again (if you are already at your cap, excess understudy creatures immediately die, losing 1 masque durability and dropping the mask onto the ground).

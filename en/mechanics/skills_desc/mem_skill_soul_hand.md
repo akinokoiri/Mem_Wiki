@@ -1,6 +1,6 @@
 ### Unarmed Soul Recovery {#空手回魂}
 
-An unarmed hit on an enemy with a soul restores [灵魂值] equal to **3%** of the damage dealt. Unarmed hits landed by the detached body follower during standard [分头行动] also credit its living owner while Instant Refinement is active (all Soul recovery during Head Out is halved before other modifiers).
+An unarmed hit on an enemy with a soul restores [灵魂值] equal to **3%** of the damage dealt. Unarmed hits landed by your detached body during standard [分头行动] also restore Soul to you while you are alive (subject to Head Out halving all Soul recovery).
 
 ### Units without Souls {#无灵魂-的单位}
 

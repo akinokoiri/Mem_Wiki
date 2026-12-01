@@ -30,8 +30,8 @@ const stats = computed(() => {
   const baseNameEn = h ? 'Heartstopper' : 'Dreadsaw'
   const fullNameEn = `${v ? 'Roar-Driven ' : ''}${baseNameEn}${p ? ' - Ascended' : ''}`
 
-  const installedZh = [p && '升格', h && '惊心', v && '轰鸣驱动'].filter(Boolean)
-  const installedEn = [p && 'Ascended', h && 'Heartstopper', v && 'Roar-Driven'].filter(Boolean)
+  const installedZh = [p && '升格', h && '暗影心房', v && '轰鸣驱动'].filter(Boolean)
+  const installedEn = [p && 'Ascended', h && 'Shadow Atrium', v && 'Roar-Driven'].filter(Boolean)
   const moduleSummary = isEnglish.value
     ? (installedEn.length ? installedEn.join(' + ') : 'Base Form')
     : (installedZh.length ? installedZh.join(' + ') : '初始形态')
@@ -70,7 +70,7 @@ const applyPreset = (p, h, v) => {
     <header class="cb-head">
       <div>
         <h4>{{ t('电锯 8 形态组合器') }}</h4>
-        <p>{{ t('勾选已喂食的永久升级材料，查看对应形态名称、耐久上限、伤害构成与充能修补变化。') }}</p>
+        <p>{{ t('勾选已给予的永久升级材料，查看对应形态名称、耐久上限、伤害构成与充能修补变化。') }}</p>
       </div>
       <div class="cb-presets">
         <button type="button" class="cb-preset" :class="{ 'is-active': !hasP && !hasH && !hasV }" @click="applyPreset(false, false, false)">{{ t('初始形态') }}</button>
@@ -88,8 +88,8 @@ const applyPreset = (p, h, v) => {
           <span class="cb-toggle-title">{{ t('被囚禁的虚影升级') }}</span>
           <input v-model="hasP" type="checkbox" />
         </span>
-        <span class="cb-toggle-mat">{{ t('材料：未冷却的被囚禁的虚影') }}</span>
-        <span class="cb-toggle-eff">{{ t('耐久 +50 · 位面 +10 · 连击转位面 · 暗影等级 +2') }}</span>
+        <span class="cb-toggle-mat">{{ t('材料：未处于冷却的被囚禁的虚影') }}</span>
+        <span class="cb-toggle-eff">{{ t('耐久 +50 · 位面 +10 · 连击与刻印引爆转位面 · 暗影等级 +2') }}</span>
       </label>
 
       <label class="cb-toggle" :class="{ 'is-on': hasH }">
@@ -101,20 +101,20 @@ const applyPreset = (p, h, v) => {
           <input v-model="hasH" type="checkbox" />
         </span>
         <span class="cb-toggle-mat">{{ t('材料：暗影心房') }}</span>
-        <span class="cb-toggle-eff">{{ t('耐久 +100 · 解锁刻印形态 · 修补基数 44→66 · 暗影等级 +3') }}</span>
+        <span class="cb-toggle-eff">{{ t('耐久 +100 · 解锁刻印形态 · 噩梦燃料修补 44→66 · 暗影等级 +3') }}</span>
       </label>
 
       <label class="cb-toggle" :class="{ 'is-on': hasV }">
         <span class="cb-toggle-head">
           <span class="cb-mat-icons is-pair" aria-hidden="true">
-            <span class="cb-mat-badge"><img class="cb-mat-icon" :src="withBase('/icons/icon_mem_shadow_gestalt.webp')" alt="" width="24" height="24" /></span>
-            <span class="cb-mat-or">/</span>
             <span class="cb-mat-badge"><img class="cb-mat-icon" :src="withBase('/icons/icon_mem_herald.webp')" alt="" width="24" height="24" /></span>
+            <span class="cb-mat-or">/</span>
+            <span class="cb-mat-badge"><img class="cb-mat-icon" :src="withBase('/icons/icon_mem_shadow_gestalt.webp')" alt="" width="24" height="24" /></span>
           </span>
           <span class="cb-toggle-title">{{ t('无主的先驱升级') }}</span>
           <input v-model="hasV" type="checkbox" />
         </span>
-        <span class="cb-toggle-mat">{{ t('材料：被侵蚀的虚影 或 无主的先驱') }}</span>
+        <span class="cb-toggle-mat">{{ t('材料：无主的先驱（兼容旧版被侵蚀的虚影）') }}</span>
         <span class="cb-toggle-eff">{{ t('耐久 +50 · 26 物理转位面 · 充能翻倍并回 44 耐久 · 暗影等级 +1') }}</span>
       </label>
     </div>
@@ -147,7 +147,7 @@ const applyPreset = (p, h, v) => {
         <div>
           <dt>{{ t('暗影等级') }}</dt>
           <dd>{{ stats.shadowLevel }}</dd>
-          <small>{{ t('他角手持') }} −{{ stats.otherSanityDrain }}/min ({{ t('芒伊木豁免') }})</small>
+          <small>{{ isEnglish ? 'Sanity drain for other wearers:' : '其他角色装备时，理智每分钟流失' }} <strong>{{ stats.otherSanityDrain }}</strong>{{ isEnglish ? '/min' : ' 点' }} ({{ t('芒伊木豁免') }})</small>
         </div>
         <div>
           <dt>{{ t('纯粹恐惧充能') }}</dt>
@@ -155,9 +155,9 @@ const applyPreset = (p, h, v) => {
           <small>{{ t('上限') }} {{ stats.fuelCap }}s{{ stats.fuelRepair ? ` · ${t('回耐久')} +${stats.fuelRepair}` : '' }}</small>
         </div>
         <div>
-          <dt>{{ t('噩梦燃料修补 / 刻印') }}</dt>
+          <dt>{{ t('噩梦燃料修补') }}</dt>
           <dd>+{{ stats.repairBase }}</dd>
-          <small>{{ stats.unlocksMark ? t('可右键开关刻印形态') : t('未解锁刻印形态') }}</small>
+          <small>{{ stats.unlocksMark ? t(hasP ? '右键开关刻印形态（引爆转位面）' : '右键开关刻印形态') : t('未解锁刻印形态') }}</small>
         </div>
       </dl>
     </div>

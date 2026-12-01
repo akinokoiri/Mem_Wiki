@@ -75,22 +75,22 @@ The status bar uses a single-column ink layout with four-color left accent bars.
 
 <MediaCard position="right" manual src="/videos/lunar-burning-damage.webm" caption="Lunar Burn damage over time" width="160px" :intrinsic-width="80" :intrinsic-height="104" />
 
-- **Duration & damage**: lasts **3.0 seconds**, dealing **10 Lunar Burn damage/s** at base (halved to `0.5×` in the Caves). Timers track independently per damage source and use the highest active multiplier, so low-multiplier (`0.2×`) friendly-fire burns never overwrite full enemy damage.
-- **Slow & Sanity recovery**: restores roughly **+15 Sanity/s** to players while active and applies [极限催眠] heavy slow (drowsiness clears on expiry); non-player creatures slow to **0.6×** speed and panic for **1 second**.
-- **Maxed crown cleanse & immunity**: wearing an `Enlightened Crown` socketed with 5 Celestial Jewels immediately cleanses and continuously blocks this debuff; see [Equipment: Enlightened Crown Interactions](/en/mechanics/equipment#启迪之冠与天体珠宝联动) for slot rules across forms and followers.
+A **3.0-second** lunar fire debuff dealing **10** base [月能灼烧伤害]/s (halved to `0.5×` in the Caves), with distinct effects on players and creatures:
+
+- **Against players**: <StatRate stat="sanity">Sanity recovers <strong>15</strong> points per second</StatRate>, and the burn continuously applies [极限催眠] heavy slow (clears drowsiness on expiry).
+- **Against non-player creatures**: slows movement speed to **0.6×**; panicable creatures and shadow creatures panic throughout the burn (recovering ~**1 second** after it ends; hostile [荒尹沐]'s faction breaks free after at most **3 seconds** with brief immunity).
+- **Multi-source priority**: timers track independently per source and apply the highest active multiplier, preventing low-multiplier (`0.2×`) friendly burns from overwriting full enemy damage.
+- **Maxed crown cleanse & immunity**: wearing an `Enlightened Crown` socketed with **5** Celestial Jewels immediately cleanses and continuously blocks this debuff; see [Equipment: Enlightened Crown Interactions](/en/mechanics/equipment#启迪之冠与天体珠宝联动).
 
 Sources: [芒伊月]'s [虚影侵蚀区], [月能激光], certain melee attacks, [常规型敌意虚影-耀斑], etc.
 
 </section>
 
-<section class="status-entry" data-cat="debuff" data-ui="debuff">
+<section class="status-entry" data-cat="debuff" data-ui="none">
 
 ### [#月夷焦土]Lunar Scorched Earth {#月夷焦土}
 
-This effect is **not a default mechanic** — off by default, and only left behind by Boss [天基激光] strikes when Server Setting "Mangelune: Scorched Earth" is enabled (on in the Hard preset; see [Mangelune: Scorched Earth](/en/mechanics/yue#moon-scorched-earth)). Standing on the scorched ground deals continuous burn damage independent from [月光灼烧]:
-
-- **Damage rate**: base **25 Lunar Burn damage/s** (halved to `0.5×` in the Caves).
-- **Immunity rule**: a 5-Celestial-Jewel `Enlightened Crown` **cannot block** this effect; step out of the scorched zone to stop taking damage.
+**Not a default mechanic** (off by default, enabled in the Hard preset; **does not occupy an ink status-bar slot**, showing only the blue lunar-burn ring on the Health badge): when "Mangelune: Scorched Earth" is enabled, Boss [芒伊月]'s [天基激光] leaves **45-second** `Lunar Energy Tiles` that deal **25** base [月能灼烧伤害]/s (halved in the Caves; burns rider and mount simultaneously) and continuously apply [极限催眠] slow (bosses and lunar gestalts are immune; **not blocked** by a 5-jewel `Enlightened Crown`). Full details in [Mangelune: Scorched Earth](/en/mechanics/yue#moon-scorched-earth).
 
 </section>
 
@@ -100,8 +100,10 @@ This effect is **not a default mechanic** — off by default, and only left behi
 
 <MediaCard position="right" manual src="/videos/planar-downgrade-effect.webm" caption="Planar Entity Downgrade visual effect" width="240px" :intrinsic-width="400" :intrinsic-height="400" />
 
+A combat debuff that strips planar resistance or amplifies damage taken:
+
+- **Core effect**: removes planar entity resistance (vanilla square-root mitigation against non-planar damage); targets without planar entity resistance instead take **+20% (1.20×)** damage.
 - **Duration**: base **12.0 seconds** (non-stacking; extends to **18.0 seconds** if the target's innate + gear planar defense is **≥ 20**). When a player wears a socketed `Enlightened Crown`, vanilla crown gestalt hits extend an existing Downgrade on the target — see [Equipment: Enlightened Crown Interactions](/en/mechanics/equipment#启迪之冠与天体珠宝联动).
-- **Effect**: removes planar entity resistance (vanilla square-root reduction against non-planar damage); targets without planar entity resistance instead take **1.20× (+20%)** damage.
 - **Not blocked by Enlightened Crown**: a 5-Celestial-Jewel `Enlightened Crown` **neither blocks nor cleanses** this debuff.
 - **Origin Coordination exemption**: while [本源协调] is active, [友善的芒伊月] is exempt from the resistance-strip and vulnerability penalties (still keeps the 50% chance to gain Rage when Downgraded, plus the ripple spread below).
 - **Planar Entity Ripple**: when Mangelune or [友善的芒伊月] carries this debuff, melee hits clear their own Downgrade and spread [位面实体降格] to units within **8 units** of the struck target (when triggered by [友善的芒伊月], players and ordinary allies are excluded, hitting hostile or neutral targets and other [友善的芒伊月] within 8 units).
@@ -141,7 +143,7 @@ Stackable mark on a target detonated by damaging [鬼火].
 </section>
 </div>
 
-<p class="archive-table-note"><strong>High-Cap Scaling</strong>: when the detonator's usable max Soul <em>M</em> &gt; 150 (baseline <em>R</em> = 150) or usable max Health <em>M</em> &gt; 1000 (baseline <em>R</em> = 1000), missing Soul or Health is scaled by <code>missing × 2R / (M + R)</code> before applying the formula so high-HP or high-Soul units do not deal runaway burst; at or below the baseline, actual missing values apply directly.</p>
+<p class="archive-table-note"><strong>High-Cap Scaling</strong>: at default max Soul (<strong>150</strong>) or max Health <strong>≤ 1000</strong>, actual missing values apply directly; only when usable max Soul <em>M</em> &gt; 150 (baseline <em>R</em> = 150) or usable max Health <em>M</em> &gt; 1000 (baseline <em>R</em> = 1000) is missing value scaled by <code>missing × 2R / (M + R)</code> (approaching at most <strong>300</strong> missing Soul or <strong>2000</strong> missing Health).</p>
 
 <table class="imprint-bonus-table">
 <thead><tr><th scope="col">Detonated Stacks</th><th scope="col">Flat Bonus Damage (non-cumulative)</th></tr></thead>
@@ -153,11 +155,11 @@ Stackable mark on a target detonated by damaging [鬼火].
 </table>
 
 - **Planar mark damage**: if a mark was applied by a planar source (such as a ` - Ascended` Dreadsaw upgraded with [被囚禁的虚影]), detonations by players and friendly followers convert fully into **planar damage**; when hostile [荒尹沐]'s faction detonates a planar mark, damage splits **50% physical + 50% planar** (determined solely by whether that mark itself carries the planar upgrade, and unaffected if rifts close mid-fight).
-- **Hostile Mangmire attribution**: when hostile [荒尹沐]'s shadows or body detonate a mark, missing Health and kill healing always use **the living Boss that summoned them** (her Phase One body or Phase Two floating head); it falls back to the unit that fired the wisp only if that Boss is already dead or unlinked, and never transfers to a second Boss on the field.
+- **Hostile Mangmire attribution**: when hostile [荒尹沐]'s shadows or body detonate a mark, missing Health and kill healing always apply to **the living Boss that summoned them** (her Phase One body or Phase Two floating head; falling back to the unit that fired the wisp only if that Boss is already dead or unlinked).
 
 #### Kill Recovery & Glimmerflies Gain {#击杀恢复与返层}
 
-- **Kill recovery**: if detonation damage directly kills the target, Soul users recover `mark cost × stacks × 2` Soul (default mark cost 3); non-Soul users recover `max Health × stacks × 2%` Health (hostile [荒尹沐]'s faction attributes this to its living Boss as above, and Boss kill healing is scaled by the healing multiplier and then **halved to ×0.5**).
+- **Kill recovery**: if detonation damage directly kills the target, Soul users recover `mark cost × stacks × 2` Soul (default single cost **3**); non-Soul users recover `max Health × stacks × 2%` Health (hostile [荒尹沐]'s own kill healing is halved to **×0.5**).
 - **Glimmerflies on detonation**: players, friendly followers, split bodies, and Mangmire's faction automatically gain equal stacks of [闪萤] upon detonating [魂魄刻印] (unlike the old version, this does not require learning [灵魂实体专精]).
 
 </section>
@@ -170,7 +172,7 @@ Stackable mark on a target detonated by damaging [鬼火].
 
 <section class="imprint-reference">
 
-Detonating [魂魄刻印] grants equal stacks of [闪萤] (unlike the old version, no skill is required); gaining more stacks adds onto the count and refreshes **10.0 seconds**, while overflow past 10 stacks triggers expiry recovery immediately.
+A timed evasion buff that also preserves [电锯轰鸣] combos: detonating [魂魄刻印] grants equal stacks of [闪萤] (unlike the old version, no skill is required); gaining more stacks adds to the count and refreshes **10.0 seconds**, while overflow past **10 stacks** immediately triggers expiry recovery below.
 
 <dl class="imprint-facts">
 <div><dt>Max Stacks</dt><dd>10 stacks</dd></div>
@@ -260,9 +262,9 @@ Normal deaths leave [灵魂震荡] and [灵魂裂痕]; [灵魂出窍] adds no So
 <div class="archive-rules">
 
 - **Trigger & stacking** reviving from a normal death (not [灵魂出窍]) reduces Health, Sanity, and Soul caps by a combined 125 percentage points split randomly across the three (each keeps at least 25%); unrecovered penalty carries into the next revival up to 225% total. Reviving via [死亡回归] or [芒芒的坟墓] grants [再一次的机会], adding no new shock and clearing prior shock.
-- **Active penalties** movement speed, attack, and work efficiency each **−20%**; blocks [灵魂值] recovery and rejects new overhealing — **resources already in [灵魂池] do not pause, but continue draining and evaporating at their normal rate** (converting neither to Soul nor to [灵魂裂痕] repair) — and disables out-of-combat Soul-to-Health healing and crafting-bar exchanges.
+- **Active penalties** movement speed, attack, and Chop/Mine/Hammer/Dig efficiency each **−20%**, with slowed picking and harvesting animations; blocks [灵魂值] recovery and rejects new overhealing — **resources already in [灵魂池] do not pause, continuing to drain and evaporate at their normal rate** (converting neither to Soul nor to [灵魂裂痕] repair) — while disabling out-of-combat healing and crafting-bar exchanges.
 - **Natural recovery** every 5 seconds each of the three stats recovers up to 2.5 percentage points; awakened [魂墙(技能)] doubles recovery to 5 percentage points every 5 seconds (unlike the old version, it does not grant shock immunity).
-- **Instant removal** eating a `Telltale Heart` clears Soul Shock; `Shadow Atrium` and `Possessed Shadow Atrium` also refill Health, Sanity, and [灵魂值] to usable caps (do not restore Hunger; during [分头行动], halved Soul gain restores half of missing Soul + 30 / 60, up to full) and inject 60 / 120 into [灵魂池] (none clear [灵魂裂痕] directly).
+- **Instant removal** eating a `Telltale Heart`, `Shadow Atrium`, or `Possessed Shadow Atrium` clears Soul Shock immediately (none clear [灵魂裂痕] directly; see [Special Edible Items](/en/mechanics/items#special-edibles) for Atrium refill and Soul Pool values).
 
 </div>
 
@@ -310,8 +312,8 @@ Eating certain foods in [兽化] rolls [食物中毒]; timed buffs from exclusiv
 
 **Sole trigger**: rolled only when Mangem eats a non-exempt food in [兽化] — **20%** chance from raw/cooked mushrooms, **10%** chance from any food with a negative base stat (checked against the food's original attributes, so [热心肠血冻] and [星期四特惠套餐], which carry negative base stats, also have a **10%** chance to trigger it).
 
-- **Duration & symptom (1 of 3)**: lasts **10.0 seconds**, ticking once per second for one effect — **−1 Sanity/s**, **−0.5 Health/s** (true damage), or **−1 Hunger/s** (20% chance to drop Manure on expiry).
-- **Drowsiness & filter**: applies max grogginess slow (does not clear prior grogginess on expiry) and picks **1 of 5** poisoning screen filters; re-triggering refreshes duration.
+- **Duration & symptom (1 of 3)**: lasts **10.0 seconds**, with one of three effects — <StatRate stat="sanity">Sanity drops <strong>1</strong> point per second</StatRate>, <StatRate stat="health">Health drops <strong>0.5</strong> points per second</StatRate> (true damage), or <StatRate stat="hunger">Hunger drops <strong>1</strong> point per second</StatRate> (20% chance to drop Manure on expiry).
+- **Slow & screen filter**: continuously applies [极限催眠] heavy slow (does not clear prior drowsiness on expiry) with a random poisoning screen filter; re-triggering refreshes duration.
 
 </section>
 
@@ -331,8 +333,11 @@ Granted by eating [热心肠血冻] for **300 seconds (5 minutes)**, locking bod
 
 Granted by eating [凉拌脑花] for **300 seconds (5 minutes)**:
 
-- **Continuous Sanity drain**: **−1 Sanity/s (−60/min)** as a [理智值修正], unaffected by `Bee Queen Crown`'s aura inversion.
-- **Sanity state inversion**: keeps the displayed Sanity number unchanged while inverting insanity, enlightenment, and shadow checks across **two threshold pairs**: ① **Shadow creatures & taunt** (active only in normal Sanity mode without forced insanity/enlightenment): true Sanity **≥ 50%** begins spawning vanilla shadow creatures (**< 50%** dismisses them), while Mangem's [潜伏恐惧] spawns and low-Sanity [嘲讽] require true Sanity **> 50%** (**≤ 50%** dismisses them and suppresses taunts); ② **Insanity / enlightenment entry & exit thresholds**: in normal mode, true Sanity **≥ 85%** enters insanity and dropping to **≤ 82.5%** restores sanity (in Enlightenment mode, this inverts to true Sanity **≤ 15%** entering enlightenment and rising to **≥ 17.5%** leaving enlightenment).
+- **Continuous Sanity drain**: <StatRate stat="sanity">Sanity drops <strong>1</strong> point per second</StatRate> (60 points per minute) as a [理智值修正], unaffected by `Bee Queen Crown`'s aura inversion.
+- **Sanity state inversion**: the displayed Sanity number stays unchanged, but **high Sanity acts as insane and low Sanity acts as sane** (reversed inside Enlightenment zones):
+  - **Normal Sanity mode**: enters insanity at **≥ 85%** Sanity and returns to sanity at **≤ 82.5%**.
+  - **Enlightenment mode**: enters enlightenment at **≤ 15%** Sanity and leaves enlightenment at **≥ 17.5%**.
+  - **Shadow spawns & taunt** (normal Sanity mode without forced insanity/enlightenment only): vanilla shadow creatures spawn at **≥ 50%** Sanity (**< 50%** dismisses them), while Mangem's [潜伏恐惧] and low-Sanity [嘲讽] trigger at **> 50%** Sanity (**≤ 50%** dismisses them and suppresses taunts).
 - **Refresh & scope**: eating again refreshes the 300-second timer (unlike the old version, it does not grant shadow neutrality or [暗影观察者] immunity).
 
 </section>
@@ -362,10 +367,10 @@ After learning and activating [本源协调], right-click `Dreadstone` or `Pure 
 
 ### [#三个灵魂]Three Souls {#三个灵魂}
 
-Granted by eating a legacy [被侵蚀的虚影] from an older save (no new drop source), lasting **480 seconds (1 day)** (debuff mechanically; shows a **purple bar**):
+A special debuff (**purple bar** on the status bar) that grants dual alignment and obstacle phasing alongside intermittent loss-of-control quirks: obtained only by eating a legacy [被侵蚀的虚影] from an older save (no new drop source), lasting **480 seconds (1 day)**.
 
-- Grants both <DSTIcon icon="moonaligned" />**Lunar faction** and <DSTIcon icon="shadowaligned" />**Shadow faction** tags, allowing you to **pass through walls, trees, rocks, and creatures** (keeps world-edge and ground collision, so you still cannot cross ocean or void).
-- Upon gaining this state, picks a fixed interval between **10–20 seconds**; each time it triggers while you are alive and neither attacking nor performing an action (including while walking normally), it causes a brief quirk: **25%** chance to speak to yourself, **25%** chance to emote, or **20%** chance to take a few random steps (30% chance nothing happens; random steps and emotes can be interrupted immediately by moving or acting).
+- **Dual alignment & phasing**: grants both <DSTIcon icon="moonaligned" />**Lunar faction** and <DSTIcon icon="shadowaligned" />**Shadow faction** tags, allowing you to **pass through walls, trees, rocks, and creatures** (keeps world-edge and ground collision, so you still cannot cross ocean or void).
+- **Intermittent quirks**: every **10–20 seconds** while you are neither attacking nor performing an action (including while walking), a parasitic voice may speak up, or your character may briefly emote or wander a few steps; moving or acting interrupts it immediately.
 
 </section>
 
@@ -392,7 +397,7 @@ These entries are live status-bar indicators (**purple bar**) tracking ongoing f
 
 ### [#分头行动状态]Head Out {#分头行动}
 
-Ongoing (`∞`), covering both standard [分头行动] and [身体力行]. Drains 0.5 Soul/s by default with halved Soul recovery, and loses Sanity faster the farther you move from your body; ends on reattach, exceeding range, or empty Soul; see [Equipment: Head Out](/en/mechanics/equipment#head-out).
+Ongoing (`∞`), covering both standard [分头行动] and [身体力行]. By default, <StatRate stat="soul">Soul drains <strong>0.5</strong> points per second</StatRate>. Soul recovery is halved, and Sanity drops faster the farther you move from your body. Head Out ends when you reattach, exceed its range, or run out of Soul. See [Equipment: Head Out](/en/mechanics/equipment#head-out).
 
 </section>
 
@@ -467,7 +472,7 @@ This mod's Lunar Burn damage is **halved in the Caves (×0.5)**; continuous burn
 
 ### [#极限催眠]Near-Sleep Drowsiness {#极限催眠}
 
-Pushes a target's drowsiness to the threshold right before falling asleep, causing heavy slowing so any further drowsiness puts the target to sleep immediately. Both [月光灼烧] (clears drowsiness on expiry) and [食物中毒] (does not clear prior grogginess on expiry) apply this effect.
+Pushes a target's drowsiness to the threshold right before falling asleep, causing heavy slowing so any further drowsiness puts the target to sleep immediately. [月光灼烧] (clears drowsiness on expiry), [月夷焦土], and [食物中毒] (the latter two do not clear prior drowsiness on expiry) all apply this effect.
 
 </section>
 
@@ -475,7 +480,7 @@ Pushes a target's drowsiness to the threshold right before falling asleep, causi
 
 ### [#索敌忽视]Targeting Avoidance {#索敌忽视}
 
-Mod effect: while [捕猎姿态] is active, ordinary monsters that do not already have aggro on you have a chance to ignore you when scanning for targets (does not drop existing aggro; ineffective against bosses and epic creatures): **40%** at base [捕猎姿态], rising to **50%** with [隐藏本能] I and **60%** with II.
+When an ordinary monster that does not already hold aggro on you scans for targets, it has a chance to skip you (**does not drop existing aggro**, and is ineffective against bosses). Granted by Beast Form's [捕猎姿态] (**40%** at base, further increased by [隐藏本能]; see [Character Mechanics: Hunting](/en/mechanics/core#beast-hunt)).
 
 </section>
 
@@ -483,7 +488,7 @@ Mod effect: while [捕猎姿态] is active, ordinary monsters that do not alread
 
 ### [#理智值修正]Sanity Modifier {#理智值修正}
 
-Continuous Sanity change applied directly to the character with no distance falloff like sanity auras, **not inverted by `Bee Queen Crown`**. Examples include [兽化] (+3/min), [怨灵] (−60/min), and [理智反转] (−60/min).
+Continuous Sanity change applied directly to the character with no distance falloff like sanity auras, **not inverted by `Bee Queen Crown`**. For example, in [兽化], <StatRate stat="sanity">Sanity recovers <strong>3</strong> points per minute</StatRate>. Under each of [怨灵] and [理智反转], <StatRate stat="sanity">Sanity drops <strong>60</strong> points per minute</StatRate>.
 
 </section>
 
@@ -491,6 +496,6 @@ Continuous Sanity change applied directly to the character with no distance fall
 
 ### [#暗影等级]Shadow Level {#暗影等级}
 
-A level value on shadow equipment tracked separately from Sanity drain: buffs Maxwell's Shadow Duelists (+4 base damage per level) and governs [友善的荒尹沐]'s equipment inheritance and mitigation. [电锯惊魂] starts at **Level 1** and reaches up to **Level 7** Shadow Level when fully upgraded (Mangem is exempt from its −3/min per-level Sanity drain); [恐惧具象·封印项圈] (Shadow Collar) carries **Level 3** Shadow Level.
+A level value on shadow equipment tracked separately from Sanity drain: buffs Maxwell's Shadow Duelists (+4 base damage per level) and governs [友善的荒尹沐]'s equipment inheritance and mitigation. [电锯惊魂] starts at **Level 1** and reaches up to **Level 7** Shadow Level when fully upgraded, and [恐惧具象·封印项圈] (Shadow Collar) carries **Level 3** Shadow Level. While holding the Dreadsaw, <StatRate stat="sanity">Sanity drops <strong>3</strong> points per minute</StatRate> for each Shadow Level. Mangem is exempt from this drain.
 
 </section>

@@ -311,7 +311,7 @@ onBeforeUnmount(() => {
     </div>
 
     <template v-if="tab === 'leap'">
-      <svg viewBox="0 0 640 340" role="img" :aria-label="t('跳劈动画：前摇 13 帧按出招距离分段前滑（≥6 码 10 速、4～6 码 4 速、<4 码不前滑），起跳时锁定目标位置，第 12 帧落地，3.5 码内造成伤害、裂隙开启时 2.5 码内附加月光灼烧。')">
+      <svg viewBox="0 0 640 340" role="img" :aria-label="t('跳劈动画：前摇 13 帧按出招距离分段前滑（≥6 码 10 码/秒、4～6 码 4 码/秒、<4 码不前滑），起跳时锁定目标位置，第 12 帧落地，3.5 码内造成伤害、裂隙开启时 2.5 码内附加月光灼烧。')">
         <defs>
           <pattern id="moon-leap-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="md-hatch" /></pattern>
           <marker id="moon-leap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="md-ink-fill" /></marker>
@@ -371,7 +371,7 @@ onBeforeUnmount(() => {
         </div>
         <button type="button" class="ml-play" @click="togglePlay">{{ playing ? t('暂停演示') : t('播放演示') }}</button>
       </div>
-      <figcaption>{{ t('按游戏内节奏放慢 3 倍播放。前摇 13 帧按初始距离分段前滑（≥6 码 10 速、4～6 码 4 速、<4 码不前滑，会被身体挡住）；起跳距离 <6 码时按落点前移 0.5 码且最短跳 2.4 码。飞行仅 0.4 秒，常规跑速只够跑 2.4 码；裂隙开启时中心 2.5 码附加月光灼烧。') }}</figcaption>
+      <figcaption>{{ t('按游戏内节奏放慢 3 倍播放。前摇 13 帧按初始距离分段前滑（≥6 码 10 码/秒、4～6 码 4 码/秒、<4 码不前滑，碰到目标即停）；起跳距离 <6 码时落点向回收缩 0.5 码（最短仍跳 2.4 码）。空中飞行仅 0.4 秒，常规跑速只够跑开 2.4 码；裂隙开启时中心 2.5 码附加月光灼烧。') }}</figcaption>
     </template>
 
     <template v-else>

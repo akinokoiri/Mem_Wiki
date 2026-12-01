@@ -42,7 +42,7 @@ const searchCopy = [
 
 function createFireStages() {
   const stages = [
-    { kind: 'ready', bounces: 0, title: '本源协调 · 友军接力', description: '已学一级弹射与本源协调。芒伊木朝友军 B 发射，A、B 可以反复作为跳板。' },
+    { kind: 'ready', bounces: 0, title: '本源协调 · 友军接力', description: '已学灵魂实体专精一级与本源协调。芒伊木直接朝友军 B 起手发射，A、B 可反复作为跳板。' },
     { kind: 'flight', bounces: 0, from: 'caster', to: 'b', title: '发射 → 友军 B', description: '先追踪指定目标 B。C 在最初的索敌范围外，D 尚未入场。' }
   ]
   const health = { ...initialFireHealth }

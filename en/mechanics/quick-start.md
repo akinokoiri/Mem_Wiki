@@ -23,7 +23,7 @@ This guide is for players who already know vanilla Don't Starve Together and are
 
 ## How Does She Differ from Vanilla Characters? {#playstyle}
 
-**[兽化] excels at high mobility and barehanded combat.** Shifting grants faster movement, innate damage reduction, terrain leaps, raw-meat eating, and rapid barehanded combos, while learning [野兽体质] adds barehanded chopping and mining; the trade-offs are faster Hunger drain, no held tools or torches, no ordinary defense from worn armor, and Hunger/Sanity costs when shifting in or out.
+**[兽化] excels at high mobility and barehanded combat.** Shifting grants faster movement, innate damage reduction, terrain leaps, raw-meat eating, and rapid barehanded combos, while learning [野兽体质] adds barehanded chopping and mining; the trade-offs are faster Hunger drain, no held tools or torches, no armor damage reduction from worn gear, and Hunger/Sanity costs when shifting in or out.
 
 **[灵魂出窍] lets you scout as a ghost and teleport across the map.** Voluntarily detaching turns you into a fast ghost without dropping gear (and cancels the vanilla "everyone dead world reset" timer while active), letting you right-click your [芒芒的尸体] or [狐狸的凶宅] on the map to teleport; the catch is a temporary max-Soul cut, and a corpse left in the wild can mutate into a boss if touched by lunar or shadow forces.
 
@@ -59,7 +59,7 @@ Press <kbd>V</kbd> to toggle [兽化], then press <kbd>R</kbd> to [跳跃] acros
 
 Human form has a **0.5** attack multiplier, whereas [兽化] has a **1.0** multiplier and barehanded combos. The Normal preset defaults to the faster "Modern" Beast combat mode; Default uses "Classic" mode, which the host can switch in [Server Settings](/en/mechanics/settings#stats-and-beast).
 
-**[兽化] cannot use hand equipment, and worn armor provides no ordinary protection.** Even with **65%** base damage reduction (higher on Normal), a low Health pool cannot tank repeated heavy hits.
+[兽化] **cannot use hand equipment, and allowed headgear or clothing provides no armor damage reduction** (lighting and special effects still work). Even with **65%** innate damage reduction (higher on Normal), a low Health pool cannot tank repeated heavy hits.
 
 Entering [兽化] costs Hunger and leaving costs Sanity. Grouping scouting, gathering, or fighting into one [兽化] stretch reduces back-and-forth switching costs.
 
@@ -84,7 +84,7 @@ Hold spare food on the cursor and **right-click the ground** to [藏食物] in a
 
 **[兽化] cannot hold a Torch or Lantern.** On the first few nights, prep campfires to cook meat, craft tools, and prototype recipes for Sanity; once you craft a **Miner Hat or Moggles, equip it directly in the head slot alongside your collar** for night or Cave [兽化] lighting (headgear still follows the [Beast headgear whitelist](/en/mechanics/core#beast-equipment)).
 
-In the skill tree, [融魂术] → [彼世的光芒] adds dark protection: once active, it **blocks 1 Charlie attack every 40 seconds** and grants glowing [闪萤] so your [鬼火] and marks emit light (with [技能局内觉醒] enabled, step back into light after hearing Charlie's night warning until you bank **10 courage** to activate it; Casual activates it immediately—see [Skill Tree](/en/mechanics/skilltree). Combine [四象离魂] <kbd>G</kbd> later for mobile light).
+In the skill tree, [融魂术] → [彼世的光芒] adds dark protection: once active, it **blocks 1 Charlie attack every 40 seconds** and makes your [鬼火] and [魂魄刻印] emit light (pair with [四象离魂] <kbd>G</kbd> later for orbiting mobile light). By default it requires escaping Charlie's night warnings to complete [技能局内觉醒]; see [Skill Tree](/en/mechanics/skilltree).
 
 </div>
 </div>
@@ -180,7 +180,7 @@ Both [芒伊月] and [荒尹沐] awaken when a [芒芒的尸体] undergoes [位�
 
 </div>
 
-Place [芒芒尸体的设计图] beforehand to read local parasitism tendency by its silhouette color (purple-black favors shadow, icy white favors lunar, blue will not parasitize); placing a lit `Queen's Torch` beside a corpse blocks or aborts shadow parasitism, while right-clicking a corpse with a fully corrupted `King's Staff` starts the shadow parasitism countdown directly.
+Place [芒芒尸体的设计图] beforehand to read local parasitism tendency by its silhouette color (dark purple favors shadow, ice white favors lunar, blue will not parasitize); placing a lit `Queen's Torch` beside a corpse blocks or aborts shadow parasitism, while right-clicking a corpse with a fully corrupted `King's Staff` starts the shadow parasitism countdown directly.
 
 ::: warning Core drops depend on which shard you fight in
 - **[被囚禁的虚影]** drops only when defeating [芒伊月] on the **Surface (outside Caves)**.
@@ -197,7 +197,7 @@ Defeating either boss in the opposite shard drops extra `Nightmare Fuel` instead
 
 <div class="archive-copy">
 
-[芒伊月] is a pure lunar boss: Phase One zones with ground [虚影侵蚀区] and tracking [月能激光] (positioning can bait the laser into hurting her too; her randomized Phase One armor rerolls at the start of each new day), while emptying her HP transitions into Phase Two melee Triple Strikes, leaps, and [天基激光].
+[芒伊月] is a pure lunar boss: Phase One zones with ground [虚影侵蚀区] and tracking [月能激光] (which you can bait into hurting her too); once her Phase One HP bottoms out, she becomes invincible inside a suppression field to recover before rising into Phase Two with rapid melee ([三连击] and [跳劈]) and [天基激光].
 
 Keep two mechanics in mind on your first fight: **melee hits while she pauses to regroup or catches her breath can trigger a sweeping counterattack; emptying her Phase Two HP starts a 54-second near-death countdown—intercept incoming [修复型虚影] so her HP stays below 30% when the timer ends to defeat her.** Full guide: [Mangelune](/en/mechanics/yue#def-芒伊月).
 
@@ -206,9 +206,9 @@ Surface kills always drop [被囚禁的虚影]. Once used to revive [友善的�
 </div>
 </div>
 
-### Cave Boss: Mangmire (Masterless Herald) {#想要兼顾劳作与战斗的随从-荒尹沐}
+### Cave Boss: Mangmire (Hostless Herald) {#想要兼顾劳作与战斗的随从-荒尹沐}
 
-[荒尹沐] awakens from a shadow ritual circle: Phase One flanks with shadows and blinks away invincibly after taking several direct hits; Phase Two splits head and body (**victory depends on the floating head's HP—hitting the body transfers half damage to the head**), firing charged head volleys to stack marks on you so wisps relaying between body and shadows detonate them for heavy burst. A lit `Queen's Torch` within **10 units** directly burns incoming healing [编织梦魇]. Full guide: [Mangmire](/en/mechanics/shadowmem#def-荒尹沐).
+[荒尹沐] awakens from a shadow ritual circle: Phase One flanks with shadows and blinks away invincibly after taking several direct hits; Phase Two splits head and body (**victory depends on the floating head's HP—hitting the body transfers half damage to the head**), firing charged head volleys to stack [魂魄刻印] on you so [鬼火] relaying between the head, body, and shadows detonate them for heavy burst. A lit `Queen's Torch` within **10 units** directly burns incoming healing [编织梦魇]. Full guide: [Mangmire](/en/mechanics/shadowmem#def-荒尹沐).
 
 Cave kills always drop [无主的先驱] (legacy [被侵蚀的虚影] remain compatible). When used to revive [友善的荒尹沐], her **12-order** [先驱意志] wheel directs body and shadows to chop, mine, harvest, collect, or fight.
 
@@ -220,8 +220,8 @@ Each core drop has two additional uses beyond reviving a follower, with differen
 
 | Drop | Available Uses | Slots, Upkeep & Reclaimability |
 | :--- | :--- | :--- |
-| **[被囚禁的虚影]** | ① **Revive [友善的芒伊月]**<br>② **Grow [共生亮茄]**<br>③ **Upgrade [电锯惊魂] (` - Ascended`)** | • **Friendly Mangelune**: Uses a grave follower slot; fights from range so she takes less damage, healed with `Salt Crystals`, `Brightshade Husks`, or `Iridescent Gems`; **Hibernate refunds the gestalt intact, combat death loses it**.<br>• **Symbiotic Brightshade**: **Zero grave slots**; stationary guardian that tends farms, fights shadows, and slowly self-heals; **right-click reclaims the gestalt** (**1**–**2**-day cooldown; lost on combat death).<br>• **Dreadsaw Ascension**: Permanently adds max durability and planar damage (**consumed permanently**). |
-| **[无主的先驱]** | ① **Revive [友善的荒尹沐]**<br>② **Craft [替身面具]**<br>③ **Upgrade [电锯惊魂] (`Roar-Driven `)** | • **Friendly Mangmire**: Uses a grave follower slot; runs **12** work/combat orders, but active labor and combat drain HP via [暗影负载] (pausing labor at low HP), healed with `Salt Crystals` or `Dreadstone`; **Hibernate refunds the herald intact, combat death loses it**.<br>• **Understudy's Masque**: **Zero grave slots**; consumes the herald to convert a vanilla mask (**cannot reclaim the herald**, though masques with spare uses can Infect other masks); grants planar buffs and daily self-healing with no healing items needed.<br>• **Dreadsaw Roar-Drive**: Converts physical damage to planar and boosts fuel charging (**consumed permanently**). |
+| **[被囚禁的虚影]** | ① **Revive [友善的芒伊月]**<br>② **Grow [共生亮茄]**<br>③ **Upgrade [电锯惊魂] (adds planar damage)** | • **Friendly Mangelune**: Uses a grave follower slot; fights from range so she takes less damage, healed directly with `Salt Crystals` or `Brightshade Husks` (and can be fed up to **5** `Celestial Jewels` for passive regen); **Hibernate refunds the gestalt intact, combat death loses it**.<br>• **Symbiotic Brightshade**: **Zero grave slots**; stationary guardian that tends farms, fights shadows, and slowly self-heals; **right-click reclaims the gestalt** (**1**–**2**-day cooldown; lost on combat death).<br>• **Dreadsaw Ascension**: Permanently adds max durability and planar damage (**consumed permanently**). |
+| **[无主的先驱]** | ① **Revive [友善的荒尹沐]**<br>② **Craft [替身面具]**<br>③ **Upgrade [电锯惊魂] (converts to planar)** | • **Friendly Mangmire**: Uses a grave follower slot; runs **12** work/combat orders, but active labor and combat drain HP via [暗影负载] (pausing labor at low HP), healed with `Salt Crystals` or `Dreadstone`; **Hibernate refunds the herald intact, combat death loses it**.<br>• **Understudy's Masque**: **Zero grave slots**; consumes the herald to convert a vanilla mask (**cannot reclaim the herald**, though masques with spare uses can Infect other masks); grants planar buffs and daily self-healing with no healing items needed.<br>• **Dreadsaw Roar-Drive**: Converts physical damage to planar and boosts fuel charging (**consumed permanently**). |
 
 </div>
 
@@ -265,7 +265,7 @@ Activate [死体精通] and equip `Enlightened Crown` on [友善的芒伊月] to
 
 **[魂魄棋手]: Sage's Masque Shadow Formation**
 
-Activate [死体精通] and equip `Sage's Masque` on [友善的荒尹沐] to command **4** invincible shadows across **10** orders—stacking marks, volleying, swapping positions, and chain-detonating (preparing wisps faster at low HP); scales with your revenant kill compendium to cut cooldowns and unlock planar damage. See [Friendly Mangmire & Soul Chessmaster](/en/mechanics/shadowmem-pet#def-魂魄棋手).
+Activate [死体精通] and equip `Sage's Masque` on [友善的荒尹沐] to command **4** invincible shadows across **10** orders—stacking marks, volleying, swapping positions, and chain-detonating (preparing wisps faster at low HP); scales with unique Resurrected Types defeated (such as lunar-mutated and shadow-parasitized creatures) to cut cooldowns and unlock planar damage. See [Friendly Mangmire & Soul Chessmaster](/en/mechanics/shadowmem-pet#def-魂魄棋手).
 
 </div>
 <div>

@@ -231,7 +231,10 @@ body:has(.ink-archive) { background: var(--ink-paper); }
 .ink-archive .vp-doc .dst-noun.is-repeat { font-weight: inherit; white-space: normal; }
 .ink-archive .vp-doc .dst-noun.has-link.is-repeat { color: inherit !important; text-decoration-style: dotted; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
 .ink-archive .vp-doc .dst-noun.has-link.is-repeat:is(:hover, :focus-visible) { color: var(--ink-reading-link) !important; text-decoration-style: solid; text-decoration-color: currentColor; }
-.ink-archive .vp-doc .dst-noun .noun-icon { display: inline-block; width: 1.05em; height: 1.05em; margin-inline: .15em; vertical-align: -.16em; transform: none; }
+.ink-archive .vp-doc .stat-rate { display: inline-block; max-inline-size: 100%; white-space: nowrap; }
+/* Keep the reading together when it fits, including in narrow English columns. */
+.ink-archive .vp-doc .stat-rate:lang(en) { white-space: normal; }
+.ink-archive .vp-doc :is(.dst-noun, .stat-rate) .noun-icon { display: inline-block; width: 1.05em; height: 1.05em; margin-inline: .15em; vertical-align: -.16em; transform: none; }
 .dark .ink-archive .vp-doc .noun-icon { filter: drop-shadow(0 0 1px rgb(236 233 225 / .75)) drop-shadow(0 0 2px rgb(236 233 225 / .3)); }
 /* Preserve pale lunar/ghost-fire icons on light paper without muddying dark mode. */
 .ink-archive .vp-doc :is(.noun-icon, .dst-inline-icon)[src$="/icon_yuebeam.webp"] { background: #3b5358; border-radius: 50%; filter: none; }

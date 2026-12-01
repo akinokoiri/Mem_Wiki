@@ -116,7 +116,7 @@ onBeforeUnmount(() => {
   <section id="鬼火弹射演示" ref="root" class="ghost-fire-demo" :aria-label="t('鬼火发射与弹射演示')">
     <header class="fire-header">
       <div>
-        <p class="fire-eyebrow">{{ t("一级弹射＋本源协调") }}</p>
+        <p class="fire-eyebrow">{{ t("灵魂实体专精一级＋本源协调") }}</p>
         <p class="fire-title">{{ t("友军接力，够到远处敌人") }}</p>
       </div>
       <div class="fire-controls">

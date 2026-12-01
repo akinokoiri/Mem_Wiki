@@ -50,7 +50,7 @@ When [芒芒的尸体] spawns, local shadow or lunar energy determines parasitis
 
 <div class="archive-copy">
 
-Every newly spawned [芒芒的尸体] evaluates local [位面能量] and makes a single parasitism roll from combined energy, choosing one outcome between [暗影位面寄生] and [月亮位面寄生] in proportion to their respective weights when both are present:
+Every newly spawned [芒芒的尸体] evaluates local [位面能量]: higher faction energy raises the overall parasitism chance, and when both Shadow and Lunar energy are present, the outcome between [暗影位面寄生] and [月亮位面寄生] is chosen in proportion to each faction's share:
 
 - **[月亮位面寄生]**: on success, spawns a natural **Incursive Gestalt** (uninspectable) nearby that enters the corpse to revive [芒伊月]. Incursive Gestalts represent genuine Lunar Parasitism exclusively (unlike the old version, there is no Shadow Affinity inversion or disguised gestalt).
 - **[暗影位面寄生]**: on winning the roll (or forced corruption via vanilla `King's Staff`), begins a **7-second** parasitism countdown followed by a roughly **31-second** shadow awakening ritual that revives [荒尹沐].
@@ -60,7 +60,7 @@ Every newly spawned [芒芒的尸体] evaluates local [位面能量] and makes a
 
 ### Parasitism Probability Factors {#寄生概率因素}
 
-[#位面能量]Parasitism odds and affinity depend on local [位面能量]. Each bonus below feeds its respective faction:
+[#位面能量]Geographic and celestial factors first provide **base energy** for their respective faction, and **turf** underfoot then amplifies or suppresses existing energy:
 
 <span id="暗影能量" class="dst-anchor"></span><span id="def-暗影能量" class="dst-anchor"></span><span id="-1"></span><span id="月亮能量" class="dst-anchor"></span><span id="def-月亮能量" class="dst-anchor"></span>
 
@@ -68,11 +68,11 @@ Every newly spawned [芒芒的尸体] evaluates local [位面能量] and makes a
 
 | Factor | <DSTIcon icon="shadowaligned" /> Shadow Energy | <DSTIcon icon="moonaligned" /> Lunar Energy | Effect |
 | :--- | :--- | :--- | :--- |
-| Turf | Shadow Ruins turf<span class="energy-exclusion">excludes Archive turf</span> | Lunar Island, Lunar Rift, Lunar Grotto turf<span class="energy-exclusion">excludes Moon Quay &amp; Shell Beach turf</span> | Scales matching existing energy &amp; suppresses opposing energy<span class="energy-exclusion">cannot activate a faction at zero base energy; suppressing the only active energy to zero prevents parasitism</span> |
-| Biome / Region | Shadow Ruins &amp; Cave Fumarole regions<span class="energy-exclusion">excludes Archive region</span> | Lunar Island, Lunar Rift, Lunar Grotto regions<span class="energy-exclusion">excludes Moon Quay &amp; Hermit Island</span> | Weight ↑<br>Chance ↑ |
-| Moon Phase | New Moon | Full Moon | Weight ↑<br>Chance ↑ |
-| Special Environment | Nightmare Cycle in Nightmare phase | Inside a Moonstorm | Weight ↑<br>Chance ↑ |
-| Rifts | Shadow Rift stage &amp; proximity<span class="energy-exclusion">excludes Nightmare Fissures</span> | Lunar Rift stage &amp; proximity<span class="energy-exclusion">excludes Lunar Island Celestial Fissures</span> | Weight ↑<br>Chance ↑ |
+| Biome / Region | Shadow Ruins &amp; Cave Fumarole regions<span class="energy-exclusion">excludes Archive region</span> | Lunar Island, Lunar Rift, Lunar Grotto regions<span class="energy-exclusion">excludes Moon Quay &amp; Hermit Island</span> | Adds base energy (raises trigger chance &amp; faction share) |
+| Moon Phase | New Moon night | Full Moon night | Adds base energy (raises trigger chance &amp; faction share) |
+| Special Environment | Nightmare Cycle in Nightmare phase | Inside a Moonstorm | Adds base energy (raises trigger chance &amp; faction share) |
+| Rifts | Shadow Rift stage &amp; proximity<span class="energy-exclusion">excludes Nightmare Fissures</span> | Lunar Rift stage &amp; proximity<span class="energy-exclusion">excludes Lunar Island Celestial Fissures</span> | Adds base energy (raises trigger chance &amp; faction share) |
+| Turf | Shadow Ruins turf<span class="energy-exclusion">excludes Archive turf</span> | Lunar Island, Lunar Rift, Lunar Grotto turf<span class="energy-exclusion">excludes Moon Quay &amp; Shell Beach turf</span> | Scales matching existing energy &amp; heavily suppresses opposing energy<span class="energy-exclusion">cannot trigger parasitism on its own at zero base energy; laying opposing turf to suppress active energy to zero prevents parasitism</span> |
 
 </ComparisonTable>
 
@@ -88,10 +88,10 @@ Place [芒芒尸体的设计图] to preview local parasitism tendency and chance
 
 <div class="archive-rules">
 
-- **King's Staff forced corruption** a vanilla `King's Staff` can actively corrupt any [芒芒的尸体] not upgraded with [尸体防腐核心] and not yet counting down to start the Shadow Parasitism timer directly, putting the staff on a **30-second** cooldown.
+- **King's Staff forced corruption** a **fully corrupted**, off-cooldown vanilla `King's Staff` can actively corrupt any [芒芒的尸体] not upgraded with [尸体防腐核心] and not yet counting down, starting the **7-second** Shadow Parasitism countdown directly and putting the staff on a **30-second** cooldown (cannot start while the shard is under [位面封锁] or while a lit `Queen's Torch` is within **16 units**).
 - **Queen's Torch suppression** a lit vanilla `Queen's Torch` within **16 units** of a corpse prevents Shadow Parasitism from starting and dispels an active Shadow Parasitism countdown.
 - **Planar Lockdown** spawning a parasitic boss puts the current shard into a default **10-day** [位面封锁] (tracked separately for Forest and Caves). No new parasitism triggers during lockdown; if the shard is already in [位面封锁] at the moment an **Incursive Gestalt** enters a corpse or when the **7-second** Shadow Parasitism countdown finishes, parasitism fails — the corpse bursts and is destroyed, dropping `Nightmare Fuel ×1`, `Morsel ×1`, and `Bone Shards ×1` without spawning a boss. See [Planar Lockdown](/en/mechanics/statuses#def-位面封锁).
-- **Preventing & interrupting parasitism** once parasitism starts, the [芒芒的尸体] can no longer be ignited (flames are extinguished by planar force). To prevent boss revival, destroy the corpse via explosion, upgrade it with [尸体防腐核心], dismantle it with Dreadsaw, or dispel a Shadow Parasitism countdown using a lit `Queen's Torch`.
+- **Preventing & interrupting parasitism** once a [芒芒的尸体] enters Shadow Parasitism countdown or is targeted by an **Incursive Gestalt**, it can no longer be ignited (flames are extinguished by planar force). To prevent boss revival, hammer it, dismantle it with Dreadsaw, destroy it via explosion, or upgrade it with [尸体防腐核心]; an active Shadow Parasitism countdown can also be dispelled directly using a lit `Queen's Torch`.
 
 </div>
 
@@ -138,15 +138,15 @@ Place [芒芒尸体的设计图] to preview local parasitism tendency and chance
 
 <p class="archive-rule-summary"><span>Sanity &lt; <strong>50%</strong> (&gt; 50% when inverted)</span><span>Rolls every <strong>15–30 s</strong></span><span>Base <strong>40%</strong></span><span><strong>15 units</strong> away</span><span>Max <strong>1</strong> active</span></p>
 
-While Mangem is alive with Sanity below **50%**, a spawn roll runs every 15–30 seconds (under [理智反转] in normal Sanity mode with no forced insanity or enlightenment, it checks `1 − Sanity ratio` instead, triggering spawns at Sanity **> 50%**). Each Mangem maintains at most 1 non-despawning Lurking Terror at a time; on success, it spawns on passable ground 15 units away from the player.
+While Mangem is alive with Sanity below **50%**, a spawn roll runs every **15–30 seconds**; each Mangem maintains at most **1** non-despawning Lurking Terror at a time, spawning on passable ground **15 units** from the player on success. (Under [理智反转] in normal Sanity areas with no forced insanity or enlightenment, this inverts to spawning at Sanity **`> 50%`**.)
 
 Base spawn chance is **40%**, scaled by local [位面能量]: higher [暗影能量] than [月亮能量] raises odds (up to 2.5×), while higher lunar lowers them (down to 0.2×), capped within 5%–95%. If no valid spot exists, the spawn skips.
 
 ##### Visibility & Enlightenment Zones {#terror-visibility}
 
-Out of combat it wanders close to its target without keeping the usual distance of ordinary shadow creatures and may brush past you. It is more translucent than normal shadows: while not locked onto you, its visibility fades along a Sanity curve (scaling with `(1 − Sanity ratio)²` in normal mode and `Sanity ratio²` in Enlightenment mode), switching to maximum visibility once it locks onto you.
+Out of combat, it wanders close by instead of keeping its distance like ordinary shadow creatures, and may even brush right past you. Its silhouette is fainter than normal shadows: once it locks onto you it becomes fully visible, while unaggroed its visibility scales with Sanity (`(1 − Sanity ratio)²` in normal Sanity areas, `Sanity ratio²` in Enlightenment zones).
 
-**Enlightenment does not prevent spawning**: checks still read Sanity percentage (affected by [理智反转] as described above, and not blocked by the Enlightenment state itself). While enlightened, a Lurking Terror not yet targeting you still appears as a faint silhouette and becomes clearly visible once it locks onto you.
+**Still spawns in Enlightenment zones — and is nearly invisible at low Sanity**: in **Enlightenment zones** such as Lunar Island, Lurking Terror still spawns whenever Sanity is **`< 50%`** ([理智反转] does not invert this threshold inside Enlightenment zones). Because unaggroed visibility in Enlightenment zones drops sharply at low Sanity, a lurking individual is almost transparent until you step within **3 units** and trigger its aggro.
 
 <span class="heimu" title="Behind the scenes">Redesigned around the word "lurking" in its name; even in Enlightenment zones it manifests the shadow power inside Mangem.</span>
 
@@ -197,7 +197,7 @@ Enhanced individuals gain **25 planar damage**, Planar Entity Resistance, speed 
 
 #### Loot & Sanity Recovery {#terror-loot}
 
-Settled by the Lurking Terror's state at death on normal player kills (a killing blow from a qualifying non-player creature such as giant Bernie replaces either table below with a single Nightmare Fuel):
+Settled by the Lurking Terror's state at death on normal player kills (as with vanilla shadow creatures, if a shadow-attacking non-player creature such as giant Bernie or [芒伊月] lands the killing blow, it always drops just 1 `Nightmare Fuel` regardless of state):
 
 <ComparisonTable label-id="terror-loot">
 

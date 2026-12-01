@@ -13,8 +13,8 @@ const props = defineProps({
     type: Array,
     default: () => [
       { key: 'tier1', label: '常态' },
-      { key: 'tier2', label: '阶位 1 · 启迪' },
-      { key: 'tier3', label: '阶位 2 · 天启' },
+      { key: 'tier2', label: '-启迪' },
+      { key: 'tier3', label: '-天启' },
     ],
   },
   activeId: { type: String, default: '' },

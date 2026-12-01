@@ -1,12 +1,12 @@
 ### Preserving Items & Food Holes {#物品与坑洞保鲜}
 
 - The [腐烂速率] of carried items becomes **70%** of normal; applies to both the main inventory and backpacks.
-- Preservation containers stack **multiplicatively** with the skill. For example, with a preserving backpack that gives a 50% spoilage rate: `50% × 70% = 35%`, which is the final spoilage rate.
+- Preservation containers stack **multiplicatively** with the skill. For example, a preserving backpack with a **50%** spoilage rate stacks to a final rate of `50% × 70% = 35%`.
 - [藏食物] holes also multiply their existing Salt Box-level preservation by this factor; the effect is determined by the skill rank **when the hole is dug**.
 
 ### Corpse Decay Time {#尸体腐烂时间}
 
-- Under normal surface conditions, [芒芒的尸体]'s [腐烂时间] increases to approximately **20 days** (about 3 days without the skill; environmental factors such as temperature and moisture affect the actual time). This is the duration, not 20 times the original duration.
+- Under normal surface conditions, [芒芒的尸体]'s [腐烂时间] extends from about **3 days** to about **20 days** (affected by temperature, moisture, and other environmental factors).
 
 ### Interaction with Highly Flammable and Explosive {#与易燃易爆的联动}
 

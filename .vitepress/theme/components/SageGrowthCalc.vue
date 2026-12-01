@@ -81,7 +81,7 @@ const stats = computed(() => {
 const presets = computed(() => [
   { label: growthMult.value === 1 ? '0 种（起步）' : '0 种', value: 0 },
   { label: '12 种', value: 12 },
-  { label: growthMult.value === 1 ? '20 种（位面升格）' : '20 种', value: 20 },
+  { label: growthMult.value === 1 ? '20 种（转为位面）' : '20 种', value: 20 },
   { label: growthMult.value === 1 ? '26 种（溢出增伤）' : '26 种', value: 26 },
 ])
 </script>
@@ -90,9 +90,9 @@ const presets = computed(() => [
   <section class="beacon-calc" aria-labelledby="sage-calc-heading">
     <div class="bc-head">
       <div>
-        <h3 id="sage-calc-heading">{{ t('魂魄棋手复生图鉴成长与生命整备试算') }}</h3>
+        <h3 id="sage-calc-heading">{{ t('魂魄棋手复生种类成长与鬼火制造试算') }}</h3>
         <p class="bc-desc">
-          {{ t('按累计击杀的不重复月亮变异体与暗影寄生体/替身种数、国王魔杖状态，以及随从战术成长速率与技能冷却倍率实时推算。') }}
+          {{ t('按累计击杀的不重复月亮变异生物、面具生物、替身生物与友善随从种数，结合国王魔杖状态、成长速率与技能冷却倍率实时推算。') }}
         </p>
       </div>
       <div class="bc-presets" style="margin-top: 0;">
@@ -101,7 +101,7 @@ const presets = computed(() => [
           <select v-model="caneMode" class="bc-select" :aria-label="t('国王魔杖状态')">
             <option value="none">{{ t('未手持') }}</option>
             <option value="normal">{{ t('普通（+5 弹射）') }}</option>
-            <option value="corrupted">{{ t('满腐化（+5 弹射 / +3 成长）') }}</option>
+            <option value="corrupted">{{ t('满腐化（+5 弹射 / +3 复生种类）') }}</option>
           </select>
         </label>
         <label class="bc-channel-toggle">
@@ -129,13 +129,13 @@ const presets = computed(() => [
     <div class="bc-slider-box">
       <div class="bc-slider-top">
         <label for="sage-growth-slider" class="bc-slider-label">
-          {{ t('图鉴有效计数') }} <strong>{{ fmtNum(stats.effective) }}</strong>
+          {{ t('面板复生种类') }} <strong>{{ fmtNum(stats.effective) }}</strong>
           <small v-if="stats.mult !== 1 || stats.isCorruptedCane" style="margin-left: 6px; opacity: 0.78;">
             ({{ stats.baseGrowth }}<template v-if="stats.mult !== 1"> × {{ stats.mult }}</template><template v-if="stats.isCorruptedCane"> + 3</template>)
           </small>
         </label>
         <span class="bc-stage-pill" :class="stats.effective > 20 ? 'is-s3' : stats.planarUnlocked ? 'is-s2' : 'is-s1'">
-          {{ stats.effective > 20 ? t('有效 >20：位面升格 + 溢出转伤') : stats.planarUnlocked ? t('有效 20：满冷却减免 + 位面升格') : t('有效 <20：常规冷却成长段') }}
+          {{ stats.effective > 20 ? t('位面伤害 · 溢出 8 倍转直击增伤') : stats.planarUnlocked ? t('满冷却缩减 · 转为位面伤害') : t('累积冷却缩减（上限 40%）') }}
         </span>
       </div>
 
@@ -161,7 +161,7 @@ const presets = computed(() => [
         </div>
       </div>
 
-      <div class="bc-presets" role="group" :aria-label="t('常用复生图鉴预设')">
+      <div class="bc-presets" role="group" :aria-label="t('常用复生种类预设')">
         <button
           v-for="p in presets"
           :key="p.value"
@@ -181,7 +181,7 @@ const presets = computed(() => [
           {{ t('荒尹沐当前生命比例') }} <strong>{{ hpPercent }}%</strong>
         </label>
         <span class="bc-stage-pill" :class="hpPercent <= 25 ? 'is-s3' : 'is-s1'">
-          {{ hpPercent <= 25 ? t('残血极限：整备最快 · 弃子格挡翻倍') : t('常规整备区间') }}
+          {{ hpPercent <= 25 ? t('残血极限：造火最快最省 · 弃子格挡翻倍') : t('常规造火区间') }}
         </span>
       </div>
       <input
@@ -206,17 +206,17 @@ const presets = computed(() => [
       <div :class="{ 'is-active': stats.effective <= 0 }">
         <dt>{{ t('鬼火库存上限') }}</dt>
         <dd>{{ stats.capacity }} <small v-if="stats.capacity > 9">({{ t('视觉槽') }} 9)</small></dd>
-        <small>{{ t('基础 1 + 每满 4 计数 +1') }} · {{ t('初始弹射') }} {{ stats.baseBounces }}</small>
+        <small>{{ t('基础 1 + 每满 4 种 +1') }} · {{ t('初始弹射') }} {{ stats.baseBounces }}</small>
       </div>
       <div :class="{ 'is-active': stats.effective > 0 && stats.effective <= 20 }">
         <dt>{{ t('棋局冷却缩减') }}</dt>
         <dd>{{ stats.cdrPct <= 0 ? '0%' : `−${stats.cdrPct}%` }}</dd>
-        <small>{{ stats.planarUnlocked ? t('已解锁【位面升格】') : t('未满 20：物理魂印池') }}</small>
+        <small>{{ stats.planarUnlocked ? t('已转为位面伤害') : t('未满 20：物理伤害') }}</small>
       </div>
       <div :class="{ 'is-active': stats.effective > 20 }">
         <dt>{{ t('鬼火直击倍率') }}</dt>
         <dd>{{ stats.overflowMult.toFixed(2) }}×</dd>
-        <small>{{ stats.overflowPct > 0 ? `+${stats.overflowPct}%` : t('有效计数 > 20 后每点 +16%') }}</small>
+        <small>{{ stats.overflowPct > 0 ? `+${stats.overflowPct}%` : t('超过 20 后每多 1 点 +16%') }}</small>
       </div>
     </dl>
 
@@ -225,24 +225,24 @@ const presets = computed(() => [
         <h4>{{ t('有效指令与重召冷却') }}</h4>
         <ul class="bc-cd-list">
           <li>
-            <span>{{ t('争先（γ）') }}</span>
+            <span>{{ t('争先') }}</span>
             <span><strong>{{ stats.initiativeCd }}s</strong> <small>/ 15s</small></span>
             <span>{{ t('最多补至') }} {{ stats.capacity + 1 }}</span>
           </li>
           <li>
-            <span>{{ t('回防（α）') }}</span>
+            <span>{{ t('回防') }}</span>
             <span><strong>{{ stats.fallbackCd }}s</strong> <small>/ 10s</small></span>
-            <span>{{ t('在途普通巡回鬼火 −1 弹射') }}</span>
+            <span>{{ t('棋阵巡回鬼火 −1 弹射（不含冲锋/返程）') }}</span>
           </li>
           <li>
             <span>{{ t('易位') }}</span>
             <span><strong>{{ stats.transposeCd }}s</strong> <small>/ 10s</small></span>
-            <span>26f {{ t('无敌') }}</span>
+            <span>{{ t('全程无敌（约 0.9s）') }}</span>
           </li>
           <li>
-            <span>{{ t('刻印 / 弃子（β）') }}</span>
+            <span>{{ t('升变：刻印 / 弃子') }}</span>
             <span><strong>{{ stats.markBetaCd }}s</strong> <small>/ 3s</small></span>
-            <span>{{ t('仅吃冷却倍率') }}</span>
+            <span>{{ t('仅随技能冷却倍率缩放') }}</span>
           </li>
           <li>
             <span>{{ t('将军 / 长考 / 重召') }}</span>
@@ -253,15 +253,15 @@ const presets = computed(() => [
       </div>
 
       <div class="bc-panel">
-        <h4>{{ t('当前血量整备与弃子格挡') }}</h4>
+        <h4>{{ t('鬼火制造与弃子格挡（轮盘显示为整备）') }}</h4>
         <ul class="bc-cd-list">
           <li>
-            <span>{{ t('单颗整备耗时') }}</span>
+            <span>{{ t('单颗制造耗时') }}</span>
             <span><strong>{{ stats.prepTime }}s</strong> <small>/ 3.0s</small></span>
-            <span>{{ t('最低 0.75s（不吃冷却倍率）') }}</span>
+            <span>{{ t('最快 0.75s（不受技能冷却倍率影响）') }}</span>
           </li>
           <li>
-            <span>{{ t('单颗整备耗血') }}</span>
+            <span>{{ t('单颗制造耗血') }}</span>
             <span><strong>{{ stats.prepHp }} HP</strong> <small>/ 10 HP</small></span>
             <span>{{ t('最低 2.5 HP') }}</span>
           </li>
@@ -277,10 +277,10 @@ const presets = computed(() => [
     <details class="bc-formula">
       <summary>{{ t('完整规则与国王魔杖加成') }}</summary>
       <div class="bc-formula-body">
-        <p><strong>{{ t('有效计数：') }}</strong>{{ t('累计击杀种数 × 随从战术成长速率 + 满腐化国王魔杖额外 +3；满 20 自动解锁【位面升格】并达到 −40% 冷却上限。') }}</p>
-        <p><strong>{{ t('国王魔杖加成：') }}</strong>{{ t('手持任意可用国王魔杖（含普通态）均提供 +5 初始弹射（10/20 → 15/25）；仅满腐化额外提供 +3 有效计数。') }}</p>
-        <p><strong>{{ t('冷却倍率作用域：') }}</strong>{{ t('「友善的荒尹沐：技能冷却」缩放全部 7 项棋盘指令与 40s 重召影子冷却；不缩放单颗整备耗时与「长考」29s 持续时间。') }}</p>
-        <p><strong>{{ t('溢出转伤：') }}</strong>{{ t('有效计数超过 20 后，每高 1 点使贤者鬼火与远程反狙直击伤害 +16%。') }}</p>
+        <p><strong>{{ t('面板复生种类：') }}</strong>{{ t('累计击杀种数 × 随从战术成长速率 + 满腐化国王魔杖额外 +3；满 20 达到 −40% 冷却缩减上限，并将刻印与附加伤害转为位面伤害。') }}</p>
+        <p><strong>{{ t('国王魔杖加成：') }}</strong>{{ t('手持任意可用国王魔杖（含普通态）均提供 +5 初始弹射（10/20 → 15/25）；仅满腐化额外提供 +3 复生种类。') }}</p>
+        <p><strong>{{ t('冷却倍率作用域：') }}</strong>{{ t('「友善的荒尹沐：技能冷却」缩放全部 7 项棋盘指令与 40s 重召影子冷却；不缩放单颗鬼火制造耗时与「长考」29s 持续时间。') }}</p>
+        <p><strong>{{ t('溢出转化增伤：') }}</strong>{{ t('超过 40% 上限的溢出冷却缩减按 8 倍转化为直击伤害加成（即复生种类超过 20 后，每多 1 点使贤者鬼火与远程反击鬼火直击伤害 +16%）。') }}</p>
       </div>
     </details>
   </section>

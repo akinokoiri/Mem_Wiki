@@ -1,7 +1,7 @@
 ### Allied Bounce Targets {#友军跳板}
 
-- [鬼火] only tries to bounce to an ally when there are **no other attackable hostile targets** nearby and bounces remain.
-- Hitting an allied relay deals no damage, draws no aggro, and does not detonate [魂魄刻印], so it also grants no [闪萤] from detonation.
+- **Direct allied launch & relay**: you can right-click a living ally barehanded to launch [鬼火] off them directly; while bounces remain, [鬼火] fired by you or [友善的荒尹沐] also automatically bounces to nearby allies whenever **no attackable enemies** are in search range (enemies always take priority over allies).
+- **Harmless relay**: hitting an ally deals no damage, draws no aggro, and does not detonate [魂魄刻印] (so it grants no [闪萤] either).
 - Automatic bounces can relay off living allies including **all players**, followers and companions, tamed or hitched creatures, mod [友善随从] and their derivatives, plus `Abigail` and `Glommer` (**they do not need to belong to you**).
 - Beefalo in domestication and other neutral allies are still protected from friendly fire during manual targeting and Ghost Fire hits, but may not be selected as automatic bounce relays.
 - When only a single hostile creature is present, you can relay through allies to keep expanding the search radius of later bounces.
@@ -11,7 +11,7 @@
 While this skill is active, coordinated combat protection applies to all your followers and their derivative units (automatically removed if you reset skills or a follower moves to an owner without this skill):
 
 - **No faction infighting**: followers following you no longer attack each other over opposing factions (for example, your `Pigs` will not attack your `Merms` or `Spiders`).
-- **Follower AOE spares allies**: your followers' own area skills no longer harm allies (**excluding** [天基激光] and [月能激光] — both lasers still deal **0.2×** damage to **own-side units** (caster, owner, and followers of the same owner), while other players and their followers take normal target multipliers without the **0.2×** own-side reduction).
+- **Follower AOE spares allies**: your followers' own area attacks no longer harm allies (excluding [天基激光] and [月能激光], whose friendly-fire multipliers remain unchanged; see [Guidance Beacon](/en/mechanics/yue-pet#guiding-beacon)).
 - **Non-PvP ally protection**: when PvP is off, this protection also covers other players, companions, `Abigail`, and other players' followers (note: Guidance Beacon tactical skills only protect the owner, the owner's followers, and duplicates, not other players or their followers).
 - **Mangelune downgrade exemption**: negative effects of [位面实体降格] do not apply to [友善的芒伊月] (melee rage buildup and splash mechanics remain).
 
