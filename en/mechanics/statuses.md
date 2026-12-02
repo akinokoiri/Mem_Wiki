@@ -106,7 +106,7 @@ A combat debuff that strips planar resistance or amplifies damage taken:
 - **Duration**: base **12.0 seconds** (non-stacking; extends to **18.0 seconds** if the target's innate + gear planar defense is **≥ 20**). When a player wears a socketed `Enlightened Crown`, vanilla crown gestalt hits extend an existing Downgrade on the target — see [Equipment: Enlightened Crown Interactions](/en/mechanics/equipment#启迪之冠与天体珠宝联动).
 - **Not blocked by Enlightened Crown**: a 5-Celestial-Jewel `Enlightened Crown` **neither blocks nor cleanses** this debuff.
 - **Origin Coordination exemption**: while [本源协调] is active, [友善的芒伊月] is exempt from the resistance-strip and vulnerability penalties (still keeps the 50% chance to gain Rage when Downgraded, plus the ripple spread below).
-- **Planar Entity Ripple**: when Mangelune or [友善的芒伊月] carries this debuff, melee hits clear their own Downgrade and spread [位面实体降格] to units within **8 units** of the struck target (when triggered by [友善的芒伊月], players and ordinary allies are excluded, hitting hostile or neutral targets and other [友善的芒伊月] within 8 units).
+- **Planar Entity Ripple**: when Mangelune or [友善的芒伊月] carries this debuff, melee hits clear their own Downgrade and spread [位面实体降格] to units within **8 units** of the struck target (when triggered by [友善的芒伊月], players, companions, and mod allies are skipped by default, hired followers are also skipped while [本源协调] is active, and hostile or neutral targets plus other [友善的芒伊月] within 8 units are always affected; see [Planar Entity Ripple](/en/mechanics/yue-pet#位面实体涟漪)).
 
 Sources: [天基激光], [常规型敌意虚影-耀斑], etc.
 
@@ -278,7 +278,7 @@ Normal deaths leave [灵魂震荡] and [灵魂裂痕]; [灵魂出窍] adds no So
 
 <div class="archive-rules">
 
-- **Trigger** every death (including [灵魂出窍]) reduces max Soul according to [Server Settings: Death Soul Rift](/en/mechanics/settings#death-penalties) — Casual **10%**, Normal **15%**, Default **25%**; **death-added rift caps at 75%** (crafting [芒芒的尸体] via the max-Soul recipe can stack up to **90%**, and an existing > 75% rift never drops back to 75% on subsequent deaths).
+- **Trigger** every death (including [灵魂出窍]) reduces max Soul according to [Server Settings: Death Soul Rift](/en/mechanics/settings#death-penalties) — Casual **10%**, Normal **15%**, Default **25%**; **death-added rift caps at 75%** (crafting [芒芒的尸体] via the max-Soul recipe can stack up to **90%**, and an existing > 75% rift never drops back to 75% on subsequent deaths) (unreleased change note: the current Steam Workshop build does not yet include the mask-parasitism rift fix, so dying to mask parasitism yourself temporarily adds no rift and clears existing rift upon revival).
 - **Repair & immunity** repaired 1:1 first by [灵魂池] or via Booster Shot; awakened [魂墙(技能)] blocks Soul Rift only from death and revival, not from crafting [芒芒的尸体].
 
 </div>

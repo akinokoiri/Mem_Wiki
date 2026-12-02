@@ -88,132 +88,161 @@ const presets = computed(() => [
 
 <template>
   <section class="beacon-calc" aria-labelledby="sage-calc-heading">
-    <div class="bc-head">
-      <div>
-        <h3 id="sage-calc-heading">{{ t('魂魄棋手复生种类成长与鬼火制造试算') }}</h3>
-        <p class="bc-desc">
-          {{ t('按累计击杀的不重复月亮变异生物、面具生物、替身生物与友善随从种数，结合国王魔杖状态、成长速率与技能冷却倍率实时推算。') }}
-        </p>
-      </div>
-      <div class="bc-presets" style="margin-top: 0;">
-        <label class="bc-channel-toggle">
-          <span>{{ t('国王魔杖') }}</span>
+    <header class="bc-head">
+      <p id="sage-calc-heading" class="bc-title">{{ t('魂魄棋手复生种类成长与鬼火制造试算') }}</p>
+      <p class="bc-desc">
+        {{ t('按累计击杀的不重复月亮变异生物、面具生物、替身生物与友善随从种数，结合国王魔杖状态、成长速率与技能冷却倍率实时推算。') }}
+      </p>
+    </header>
+
+    <div class="bc-toolbar">
+      <div class="bc-toolbar-group">
+        <label class="bc-field">
+          <span class="bc-field-label">{{ t('国王魔杖') }}</span>
           <select v-model="caneMode" class="bc-select" :aria-label="t('国王魔杖状态')">
             <option value="none">{{ t('未手持') }}</option>
             <option value="normal">{{ t('普通（+5 弹射）') }}</option>
             <option value="corrupted">{{ t('满腐化（+5 弹射 / +3 复生种类）') }}</option>
           </select>
         </label>
-        <label class="bc-channel-toggle">
+        <label class="bc-check">
           <input v-model="hasMastery2" type="checkbox" />
-          <span>{{ t('灵魂实体专精二级') }}</span>
+          <span class="bc-switch" aria-hidden="true"></span>
+          <span class="bc-check-label">{{ t('灵魂实体专精二级') }}</span>
+        </label>
+      </div>
+
+      <div class="bc-toolbar-group">
+        <label class="bc-field">
+          <span class="bc-field-label">{{ t('随从战术：成长速率') }}</span>
+          <select v-model.number="growthMult" class="bc-select" :aria-label="t('随从战术：成长速率')">
+            <option v-for="step in growthMultSteps" :key="step" :value="step">×{{ step }}</option>
+          </select>
+        </label>
+        <label class="bc-field">
+          <span class="bc-field-label">{{ t('友善的荒尹沐：技能冷却') }}</span>
+          <select v-model.number="cdScale" class="bc-select" :aria-label="t('友善的荒尹沐：技能冷却')">
+            <option v-for="step in cdScaleSteps" :key="step" :value="step">×{{ step }}</option>
+          </select>
         </label>
       </div>
     </div>
 
-    <div class="bc-config-row">
-      <label class="bc-channel-toggle">
-        <span>{{ t('随从战术：成长速率') }}</span>
-        <select v-model.number="growthMult" class="bc-select" :aria-label="t('随从战术：成长速率')">
-          <option v-for="step in growthMultSteps" :key="step" :value="step">×{{ step }}</option>
-        </select>
-      </label>
-      <label class="bc-channel-toggle">
-        <span>{{ t('友善的荒尹沐：技能冷却') }}</span>
-        <select v-model.number="cdScale" class="bc-select" :aria-label="t('友善的荒尹沐：技能冷却')">
-          <option v-for="step in cdScaleSteps" :key="step" :value="step">×{{ step }}</option>
-        </select>
-      </label>
-    </div>
-
-    <div class="bc-slider-box">
-      <div class="bc-slider-top">
-        <label for="sage-growth-slider" class="bc-slider-label">
-          {{ t('面板复生种类') }} <strong>{{ fmtNum(stats.effective) }}</strong>
-          <small v-if="stats.mult !== 1 || stats.isCorruptedCane" style="margin-left: 6px; opacity: 0.78;">
-            ({{ stats.baseGrowth }}<template v-if="stats.mult !== 1"> × {{ stats.mult }}</template><template v-if="stats.isCorruptedCane"> + 3</template>)
-          </small>
-        </label>
-        <span class="bc-stage-pill" :class="stats.effective > 20 ? 'is-s3' : stats.planarUnlocked ? 'is-s2' : 'is-s1'">
-          {{ stats.effective > 20 ? t('位面伤害 · 溢出 8 倍转直击增伤') : stats.planarUnlocked ? t('满冷却缩减 · 转为位面伤害') : t('累积冷却缩减（上限 40%）') }}
-        </span>
-      </div>
-
-      <div class="bc-track-wrap">
-        <div class="bc-track-segments" style="grid-template-columns: 5fr 3fr;" aria-hidden="true">
-          <span class="bc-seg-1"></span>
-          <span class="bc-seg-3"></span>
+    <div class="bc-sliders">
+      <div class="bc-slider-box">
+        <div class="bc-slider-top">
+          <label for="sage-growth-slider" class="bc-slider-label">
+            <span>{{ t('面板复生种类') }}</span>
+            <strong :class="stats.effective > 20 ? 'is-s3' : stats.planarUnlocked ? 'is-s2' : 'is-s1'">{{ fmtNum(stats.effective) }}</strong>
+            <small v-if="stats.mult !== 1 || stats.isCorruptedCane" class="bc-formula-inline">
+              ({{ stats.baseGrowth }}<template v-if="stats.mult !== 1"> × {{ stats.mult }}</template><template v-if="stats.isCorruptedCane"> + 3</template>)
+            </small>
+          </label>
+          <span class="bc-stage-pill" :class="stats.effective > 20 ? 'is-s3' : stats.planarUnlocked ? 'is-s2' : 'is-s1'">
+            {{ stats.effective > 20 ? t('位面伤害 · 溢出 8 倍转直击增伤') : stats.planarUnlocked ? t('满冷却缩减 · 转为位面伤害') : t('累积冷却缩减（上限 40%）') }}
+          </span>
         </div>
-        <input
-          id="sage-growth-slider"
-          v-model.number="growth"
-          type="range"
-          min="0"
-          max="32"
-          step="1"
-          class="bc-range"
-        />
-        <div class="bc-ticks" aria-hidden="true">
-          <span>0</span>
-          <span>12</span>
-          <span>20</span>
-          <span>32</span>
+
+        <div class="bc-track-wrap">
+          <div class="bc-range-stage" :style="{ '--bc-ratio': growth / 32 }">
+            <div class="bc-track-segments" style="grid-template-columns: 5fr 3fr;" aria-hidden="true">
+              <span class="bc-seg-1"></span>
+              <span class="bc-seg-3"></span>
+            </div>
+            <span
+              class="bc-track-fill"
+              :class="stats.effective > 20 ? 'is-s3' : stats.planarUnlocked ? 'is-s2' : 'is-s1'"
+              aria-hidden="true"
+            ></span>
+            <input
+              id="sage-growth-slider"
+              v-model.number="growth"
+              type="range"
+              min="0"
+              max="32"
+              step="1"
+              class="bc-range"
+              :class="stats.effective > 20 ? 'is-s3' : stats.planarUnlocked ? 'is-s2' : 'is-s1'"
+            />
+          </div>
+          <div class="bc-ticks is-positioned" aria-hidden="true">
+            <span style="--tick: 0">0</span>
+            <span style="--tick: 0.375">12</span>
+            <span style="--tick: 0.625">20</span>
+            <span style="--tick: 1">32</span>
+          </div>
+        </div>
+
+        <div class="bc-presets" role="group" :aria-label="t('常用复生种类预设')">
+          <button
+            v-for="p in presets"
+            :key="p.value"
+            type="button"
+            class="bc-preset"
+            :class="{ 'is-active': growth === p.value }"
+            @click="growth = p.value"
+          >
+            {{ t(p.label) }}
+          </button>
         </div>
       </div>
 
-      <div class="bc-presets" role="group" :aria-label="t('常用复生种类预设')">
-        <button
-          v-for="p in presets"
-          :key="p.value"
-          type="button"
-          class="bc-preset"
-          :class="{ 'is-active': growth === p.value }"
-          @click="growth = p.value"
-        >
-          {{ t(p.label) }}
-        </button>
-      </div>
-    </div>
+      <div class="bc-slider-box">
+        <div class="bc-slider-top">
+          <label for="sage-hp-slider" class="bc-slider-label">
+            <span>{{ t('荒尹沐当前生命比例') }}</span>
+            <strong :class="hpPercent <= 25 ? 'is-s3' : 'is-s1'">{{ hpPercent }}%</strong>
+          </label>
+          <span class="bc-stage-pill" :class="hpPercent <= 25 ? 'is-s3' : 'is-s1'">
+            {{ hpPercent <= 25 ? t('残血极限：造火最快最省 · 弃子格挡翻倍') : t('常规造火区间') }}
+          </span>
+        </div>
 
-    <div class="bc-slider-box">
-      <div class="bc-slider-top">
-        <label for="sage-hp-slider" class="bc-slider-label">
-          {{ t('荒尹沐当前生命比例') }} <strong>{{ hpPercent }}%</strong>
-        </label>
-        <span class="bc-stage-pill" :class="hpPercent <= 25 ? 'is-s3' : 'is-s1'">
-          {{ hpPercent <= 25 ? t('残血极限：造火最快最省 · 弃子格挡翻倍') : t('常规造火区间') }}
-        </span>
-      </div>
-      <input
-        id="sage-hp-slider"
-        v-model.number="hpPercent"
-        type="range"
-        min="10"
-        max="100"
-        step="5"
-        class="bc-range"
-      />
-      <div class="bc-ticks" aria-hidden="true">
-        <span>10%</span>
-        <span>25%</span>
-        <span>50%</span>
-        <span>75%</span>
-        <span>100%</span>
+        <div class="bc-track-wrap">
+          <div class="bc-range-stage" :style="{ '--bc-ratio': (hpPercent - 10) / 90 }">
+            <div class="bc-track-segments" style="grid-template-columns: 1fr 5fr;" aria-hidden="true">
+              <span class="bc-seg-3"></span>
+              <span class="bc-seg-1"></span>
+            </div>
+            <span
+              class="bc-track-fill"
+              :class="hpPercent <= 25 ? 'is-s3' : 'is-s1'"
+              aria-hidden="true"
+            ></span>
+            <input
+              id="sage-hp-slider"
+              v-model.number="hpPercent"
+              type="range"
+              min="10"
+              max="100"
+              step="5"
+              class="bc-range"
+              :class="hpPercent <= 25 ? 'is-s3' : 'is-s1'"
+            />
+          </div>
+          <div class="bc-ticks is-positioned" aria-hidden="true">
+            <span style="--tick: 0">10%</span>
+            <span style="--tick: 0.1667">25%</span>
+            <span style="--tick: 0.4444">50%</span>
+            <span style="--tick: 0.7222">75%</span>
+            <span style="--tick: 1">100%</span>
+          </div>
+        </div>
       </div>
     </div>
 
     <dl class="bc-metrics">
-      <div :class="{ 'is-active': stats.effective <= 0 }">
+      <div :class="{ 'is-active': stats.capacity > 1 }">
         <dt>{{ t('鬼火库存上限') }}</dt>
-        <dd>{{ stats.capacity }} <small v-if="stats.capacity > 9">({{ t('视觉槽') }} 9)</small></dd>
+        <dd>{{ stats.capacity }} <small v-if="stats.capacity > 9">({{ t('环绕最多可见 9 颗') }})</small></dd>
         <small>{{ t('基础 1 + 每满 4 种 +1') }} · {{ t('初始弹射') }} {{ stats.baseBounces }}</small>
       </div>
-      <div :class="{ 'is-active': stats.effective > 0 && stats.effective <= 20 }">
+      <div :class="{ 'is-active': stats.cdrPct > 0, 'is-planar': stats.planarUnlocked }">
         <dt>{{ t('棋局冷却缩减') }}</dt>
         <dd>{{ stats.cdrPct <= 0 ? '0%' : `−${stats.cdrPct}%` }}</dd>
         <small>{{ stats.planarUnlocked ? t('已转为位面伤害') : t('未满 20：物理伤害') }}</small>
       </div>
-      <div :class="{ 'is-active': stats.effective > 20 }">
+      <div :class="{ 'is-active': stats.effective > 20, 'is-overflow': stats.effective > 20 }">
         <dt>{{ t('鬼火直击倍率') }}</dt>
         <dd>{{ stats.overflowMult.toFixed(2) }}×</dd>
         <small>{{ stats.overflowPct > 0 ? `+${stats.overflowPct}%` : t('超过 20 后每多 1 点 +16%') }}</small>
@@ -223,52 +252,68 @@ const presets = computed(() => [
     <div class="bc-panels">
       <div class="bc-panel">
         <h4>{{ t('有效指令与重召冷却') }}</h4>
-        <ul class="bc-cd-list">
+        <ul class="bc-cd-list is-paired">
           <li>
-            <span>{{ t('争先') }}</span>
-            <span><strong>{{ stats.initiativeCd }}s</strong> <small>/ 15s</small></span>
-            <span>{{ t('最多补至') }} {{ stats.capacity + 1 }}</span>
+            <div class="bc-row-meta">
+              <span class="bc-row-name">{{ t('争先') }}</span>
+              <small class="bc-row-note">{{ t('最多补至') }} {{ stats.capacity + 1 }}</small>
+            </div>
+            <span class="bc-row-val"><strong>{{ stats.initiativeCd }}s</strong> <small>/ 15s</small></span>
           </li>
           <li>
-            <span>{{ t('回防') }}</span>
-            <span><strong>{{ stats.fallbackCd }}s</strong> <small>/ 10s</small></span>
-            <span>{{ t('棋阵巡回鬼火 −1 弹射（不含冲锋/返程）') }}</span>
+            <div class="bc-row-meta">
+              <span class="bc-row-name">{{ t('回防') }}</span>
+              <small class="bc-row-note">{{ t('棋阵巡回鬼火 −1 弹射（不含冲锋/返程）') }}</small>
+            </div>
+            <span class="bc-row-val"><strong>{{ stats.fallbackCd }}s</strong> <small>/ 10s</small></span>
           </li>
           <li>
-            <span>{{ t('易位') }}</span>
-            <span><strong>{{ stats.transposeCd }}s</strong> <small>/ 10s</small></span>
-            <span>{{ t('全程无敌（约 0.9s）') }}</span>
+            <div class="bc-row-meta">
+              <span class="bc-row-name">{{ t('易位') }}</span>
+              <small class="bc-row-note">{{ t('全程无敌（约 0.9s）') }}</small>
+            </div>
+            <span class="bc-row-val"><strong>{{ stats.transposeCd }}s</strong> <small>/ 10s</small></span>
           </li>
           <li>
-            <span>{{ t('升变：刻印 / 弃子') }}</span>
-            <span><strong>{{ stats.markBetaCd }}s</strong> <small>/ 3s</small></span>
-            <span>{{ t('仅随技能冷却倍率缩放') }}</span>
+            <div class="bc-row-meta">
+              <span class="bc-row-name">{{ t('升变：刻印 / 弃子') }}</span>
+              <small class="bc-row-note">{{ t('仅随技能冷却倍率缩放') }}</small>
+            </div>
+            <span class="bc-row-val"><strong>{{ stats.markBetaCd }}s</strong> <small>/ 3s</small></span>
           </li>
           <li>
-            <span>{{ t('将军 / 长考 / 重召') }}</span>
-            <span><strong>{{ stats.strikeCd }}s / {{ stats.longthinkCd }}s / {{ stats.summonCd }}s</strong></span>
-            <span>{{ t('长考固定 29s') }}</span>
+            <div class="bc-row-meta">
+              <span class="bc-row-name">{{ t('将军 / 长考 / 重召') }}</span>
+              <small class="bc-row-note">{{ t('长考固定 29s') }}</small>
+            </div>
+            <span class="bc-row-val"><strong>{{ stats.strikeCd }}s / {{ stats.longthinkCd }}s / {{ stats.summonCd }}s</strong></span>
           </li>
         </ul>
       </div>
 
       <div class="bc-panel">
         <h4>{{ t('鬼火制造与弃子格挡（轮盘显示为整备）') }}</h4>
-        <ul class="bc-cd-list">
+        <ul class="bc-cd-list is-paired">
           <li>
-            <span>{{ t('单颗制造耗时') }}</span>
-            <span><strong>{{ stats.prepTime }}s</strong> <small>/ 3.0s</small></span>
-            <span>{{ t('最快 0.75s（不受技能冷却倍率影响）') }}</span>
+            <div class="bc-row-meta">
+              <span class="bc-row-name">{{ t('单颗制造耗时') }}</span>
+              <small class="bc-row-note">{{ t('最快 0.75s（不受技能冷却倍率影响）') }}</small>
+            </div>
+            <span class="bc-row-val"><strong>{{ stats.prepTime }}s</strong> <small>/ 3.0s</small></span>
           </li>
           <li>
-            <span>{{ t('单颗制造耗血') }}</span>
-            <span><strong>{{ stats.prepHp }} HP</strong> <small>/ 10 HP</small></span>
-            <span>{{ t('最低 2.5 HP') }}</span>
+            <div class="bc-row-meta">
+              <span class="bc-row-name">{{ t('单颗制造耗血') }}</span>
+              <small class="bc-row-note">{{ t('最低 2.5 HP') }}</small>
+            </div>
+            <span class="bc-row-val"><strong>{{ stats.prepHp }} HP</strong> <small>/ 10 HP</small></span>
           </li>
           <li>
-            <span>{{ t('弃子单颗格挡') }}</span>
-            <span><strong>{{ stats.sacrificeBlock }}</strong> <small>/ 20</small></span>
-            <span>{{ hpPercent <= 25 ? t('≤25% 翻倍') : t('常规值') }}</span>
+            <div class="bc-row-meta">
+              <span class="bc-row-name">{{ t('弃子单颗格挡') }}</span>
+              <small class="bc-row-note">{{ hpPercent <= 25 ? t('≤25% 翻倍') : t('常规值') }}</small>
+            </div>
+            <span class="bc-row-val"><strong>{{ stats.sacrificeBlock }}</strong> <small>/ 20</small></span>
           </li>
         </ul>
       </div>
@@ -285,23 +330,3 @@ const presets = computed(() => [
     </details>
   </section>
 </template>
-
-<style scoped>
-.bc-config-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  margin-bottom: 12px;
-}
-.bc-select {
-  margin-left: 4px;
-  padding: 2px 6px;
-  border: 1px solid var(--ink-line);
-  border-radius: 4px;
-  background: var(--ink-paper);
-  color: var(--ink-text);
-  font: inherit;
-  font-size: 12.5px;
-  cursor: pointer;
-}
-</style>

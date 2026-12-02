@@ -1,8 +1,7 @@
 <script setup>
 // A boss page's phase navigation. Segments are sized by the share of health each
 // phase covers (`span`), link to the phase's section and light up as the reader
-// scrolls through it. On wide screens the rail stays under the top bar while the
-// fight is being read; VitePress's default 134px scroll offset clears it.
+// scrolls through it. The rail stays under the top bar while the fight is being read.
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 
 const props = defineProps({
@@ -13,14 +12,19 @@ const props = defineProps({
 
 const current = ref(null)
 const stuck = ref(false)
-const sentinel = ref(null)
+const railRef = ref(null)
 let frame = 0
-let observer
 let targets = []
 
 const measure = () => {
   frame = 0
-  const line = 150
+  if (railRef.value) {
+    const style = window.getComputedStyle(railRef.value)
+    const stickyTop = parseFloat(style.top) || 0
+    stuck.value = style.position === 'sticky' && window.scrollY > 24 && railRef.value.getBoundingClientRect().top <= stickyTop + 2
+  }
+  const railBottom = stuck.value ? railRef.value?.getBoundingClientRect().bottom ?? 0 : 0
+  const line = Math.max(150, railBottom + 12)
   let active = null
   for (const target of targets) {
     if (target.el.getBoundingClientRect().top <= line) active = target.id
@@ -38,24 +42,16 @@ onMounted(() => {
   measure()
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', onScroll, { passive: true })
-  if (typeof IntersectionObserver !== 'undefined' && sentinel.value) {
-    observer = new IntersectionObserver(([entry]) => {
-      stuck.value = !entry.isIntersecting && entry.boundingClientRect.top < 0
-    }, { rootMargin: '-57px 0px 0px 0px' })
-    observer.observe(sentinel.value)
-  }
 })
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
   window.removeEventListener('resize', onScroll)
   if (frame) cancelAnimationFrame(frame)
-  observer?.disconnect()
 })
 </script>
 
 <template>
-  <div ref="sentinel" class="phase-rail-sentinel" aria-hidden="true"></div>
-  <nav class="phase-rail" :class="{ 'is-stuck': stuck }" :aria-label="label">
+  <nav ref="railRef" class="phase-rail" :class="{ 'is-stuck': stuck }" :aria-label="label">
     <ol class="phase-rail-phases">
       <li v-for="phase in phases" :key="phase.id" :data-tone="phase.tone" :class="{ 'is-current': current === phase.id }" :style="{ flexGrow: phase.span }">
         <a :href="`#${phase.id}`" :aria-current="current === phase.id ? 'location' : undefined">

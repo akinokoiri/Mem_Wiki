@@ -56,7 +56,6 @@ In vanilla and near-vanilla environments, Mangem plays as a versatile survival c
 
 - **Skin**: character skin is "Phantom Apparition Mangem" (the matching Seal and Corpse skins are "Phantom Apparition Seal" and "Phantom Apparition Corpse").
 - **Inventory & equipment slots**: base inventory has **14 slots** (vanilla characters have 15), plus a **dedicated collar slot** for [封印项圈] only; the head slot equips hats normally. See [Equipment](/en/mechanics/equipment#collar-slot).
-- **Electrified knockback & insulation**: when knocked sliding back by an electrified hit (such as a melee counterattack from hostile [芒伊月] wearing [W.A.R.B.I.S.盔甲-过载]), uninsulated players take a **16-frame (~0.53 s)** electric shock stun during the slide; insulated gear prevents the shock stun.
 
 ## Core Stats {#core-stats}
 
@@ -151,9 +150,7 @@ When haunting [芒芒的尸体] to revive:
 - [#最低三维比例]**Minimum Revival Stat Ratio (revival floor)**: every revival restores at least **25%** of max Health, Sanity, and Hunger; [死亡回归], [芒芒的坟墓] revival, or embalming a corpse with [尸体防腐核心] each raise this floor by **+25 percentage points**.
 - **Soul**: retains all [灵魂值] held on death.
 - **Sanity & Hunger**: inherits pre-death values in tiers by corpse freshness (`≥ 75%`: **100%**, `50%–<75%`: **75%**, `25%–<50%`: **50%**, `< 25%`: **25%**), or [最低三维比例] whichever is higher.
-- **Haunting an `Inthralled Corpse`**: haunting any player's `Inthralled Corpse` (created when slain by a masked creature parasitized by `Herald of Tenebrau` / `Void Masque`) has a **40%** chance to revive per haunt, ignoring corpse freshness and embalming bonuses:
-  - If you were slain directly by a masked creature: revives at [最低三维比例] and clears existing [灵魂裂痕];
-  - If you died normally and haunt an existing `Inthralled Corpse`: restores Hunger and Sanity to the higher of **50%** of your recorded pre-death values or [最低三维比例].
+- **Haunting an `Inthralled Corpse`**: when slain by a masked creature parasitized by `Herald of Tenebrau` / `Void Masque` and parasitized on death, an `Inthralled Corpse` is left behind (without spawning an extra [芒芒的尸体]). Haunting any player's `Inthralled Corpse` as Mangem's ghost has a **40%** chance to revive per haunt, ignoring corpse freshness and embalming bonuses, with Hunger and Sanity set to whichever is higher between **50%** of your recorded pre-death values and the [最低三维比例] (**Unreleased change**: the current Steam Workshop build has not yet received this fix — dying to mask parasitism yourself currently restores at the [最低三维比例] and clears existing [灵魂裂痕] upon revival).
 
 ### [#死亡复活惩罚]Death & Revival Penalties {#死亡复活惩罚}
 
@@ -167,7 +164,7 @@ This was added purely for supposed "game balance"; narratively it's quite forced
 <span id="def-灵魂震荡" class="dst-anchor"></span><span id="def-灵魂裂痕" class="dst-anchor"></span>
 
 - **[灵魂震荡]**: reviving from a normal death (not [灵魂出窍]) temporarily reduces Health, Sanity, and Soul caps (**−125%** combined per death), lowers movement, attack, and work efficiency, and blocks Soul recovery; fades over time or clears immediately when eating a `Telltale Heart` or `Shadow Atrium`.
-- **[灵魂裂痕]**: every death (including [灵魂出窍], except deaths to masked creatures) reduces max Soul by **10% / 15% / 25%** by difficulty (death cap **75%**; unlike the old version, out-of-combat detachment gets no discount), repaired 1:1 first by [灵魂池] or prevented on death by [魂墙(技能)].
+- **[灵魂裂痕]**: every death (including [灵魂出窍]; on the current Steam build, mask-parasitized deaths temporarily skip adding rift and clear existing rift on revival, pending update fix) reduces max Soul by **10% / 15% / 25%** by difficulty (death cap **75%**; unlike the old version, out-of-combat detachment gets no discount), repaired 1:1 first by [灵魂池] or prevented on death by [魂墙(技能)].
 - **[死亡回归]**: reviving within its active window prevents new shock and clears existing [灵魂震荡]; awakened [魂墙(技能)] doubles natural shock recovery speed.
 
 Full stacking caps, corpse-crafting limits, and cures are in [Status Effects: Death & Revival](/en/mechanics/statuses#死亡与复活).
@@ -212,7 +209,7 @@ Mangem's baseline is **Human Form**; press <kbd>V</kbd> to toggle [兽化]; remo
 
 ### 1. Human Form {#_1-人类形态}
 
-**0.5 attack multiplier**, no extra upkeep or equipment restrictions; ideal for base management and crafting.
+**0.5 attack multiplier** (unlike vanilla characters, mounted attacks take this penalty too), no extra upkeep or equipment restrictions; ideal for base management and crafting.
 
 <section class="beast-guide" aria-label="Beast Form">
 
@@ -415,7 +412,7 @@ $$M = 1 + (0.5 + 0.15L) \times (1 - p)$$
 
 **Continuous Sanity drain**: <StatRate stat="sanity">Sanity drops by <strong>1</strong> point per second</StatRate> at base rate (60 points per minute) as a [理智值修正], unaffected by Bee Queen Crown's aura inversion and softened by [逐渐麻木]; neutral creatures treat you as a monster.
 
-**Human-form damage & shared mount vulnerability**: in Wraith Mode, human form directly uses the damage multiplier above and is **no longer subject** to the standard human `×0.5` damage penalty; while riding a Beefalo or other mount, the mount's incoming damage is also multiplied by the current Wraith multiplier.
+**Human-form & mounted multipliers**: in Wraith Mode, human form directly uses the attack multiplier above and is **no longer subject** to the standard human `×0.5` damage penalty; while riding a Beefalo or other mount, **both mounted attack damage dealt and damage taken by the mount** are multiplied by the current Wraith multiplier.
 
 </div>
 </div>

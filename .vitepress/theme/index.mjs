@@ -81,10 +81,10 @@ export default {
               setTimeout(() => block.classList.remove('dst-highlight-pulse'), 2500)
               
               if (block.closest('.ink-archive')) {
-                // Match VitePress's own outline threshold and keep the heading
-                // below the currently visible navigation bars.
+                const phaseRail = document.querySelector('.phase-rail.is-stuck')
+                const offset = Math.max(getScrollOffset(), (phaseRail?.getBoundingClientRect().bottom ?? 0) + 8)
                 window.scrollTo({
-                  top: window.scrollY + block.getBoundingClientRect().top - getScrollOffset(),
+                  top: window.scrollY + block.getBoundingClientRect().top - offset,
                   behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
                 })
               } else {
@@ -136,6 +136,8 @@ export default {
         if (!e.target.closest('.vp-doc')) return
         const a = e.target.closest('a')
         if (!a || !a.href) return
+        // Switching chapters in the sticky outline keeps an existing return passage.
+        if (a.closest('.section-rail, .phase-rail') && sessionStorage.getItem('mem_wiki_return_url')) return
         
         const url = new URL(a.href)
         const currentUrl = new URL(currentActiveUrl)

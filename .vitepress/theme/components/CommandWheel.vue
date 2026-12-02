@@ -254,26 +254,28 @@ const jumpToDetail = (targetId) => {
     </div>
 
     <aside v-if="activeSlot" ref="detailRef" class="cmd-inspector" aria-live="polite">
-      <div class="cmd-insp-head" :class="{ 'has-icon': hasIcons }">
-        <div v-if="hasIcons" class="cmd-insp-stage" :class="`set-${resolveSet(activeSlot)}`">
-          <img
-            :key="inspectorIconSrc"
-            class="cmd-insp-sprite"
-            :src="inspectorIconSrc"
-            alt=""
-            decoding="async"
-          />
-        </div>
-        <div class="cmd-insp-titles">
-          <h3>{{ t(activeSlot.name) }}</h3>
-          <div class="cmd-insp-tags">
-            <span v-if="activeSlot.tag" class="cmd-insp-badge">{{ t(activeSlot.tag) }}</span>
-            <span v-if="hasIcons && activeSlot.meta" class="cmd-insp-meta">{{ t(activeSlot.meta) }}</span>
+      <div class="cmd-insp-top">
+        <div class="cmd-insp-head" :class="{ 'has-icon': hasIcons }">
+          <div v-if="hasIcons" class="cmd-insp-stage" :class="`set-${resolveSet(activeSlot)}`">
+            <img
+              :key="inspectorIconSrc"
+              class="cmd-insp-sprite"
+              :src="inspectorIconSrc"
+              alt=""
+              decoding="async"
+            />
+          </div>
+          <div class="cmd-insp-titles">
+            <p class="cmd-insp-name">{{ t(activeSlot.name) }}</p>
+            <div v-if="activeSlot.tag || (hasIcons && activeSlot.meta)" class="cmd-insp-tags">
+              <span v-if="activeSlot.tag" class="cmd-insp-badge">{{ t(activeSlot.tag) }}</span>
+              <span v-if="hasIcons && activeSlot.meta" class="cmd-insp-meta">{{ t(activeSlot.meta) }}</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <p class="cmd-insp-summary">{{ t(activeSlot.summary) }}</p>
+        <p class="cmd-insp-summary">{{ t(activeSlot.summary) }}</p>
+      </div>
 
       <dl v-if="activeSlot.metrics?.length" class="cmd-insp-kpis">
         <div v-for="m in activeSlot.metrics" :key="m.label">
@@ -289,14 +291,15 @@ const jumpToDetail = (targetId) => {
         </ul>
       </details>
 
-      <button
-        v-if="activeSlot.jumpTarget"
-        type="button"
-        class="cmd-jump-btn"
-        @click="jumpToDetail(activeSlot.jumpTarget)"
-      >
-        {{ t(activeSlot.jumpLabel || '查看详细对比') }}
-      </button>
+      <div v-if="activeSlot.jumpTarget" class="cmd-insp-foot">
+        <button
+          type="button"
+          class="cmd-jump-btn"
+          @click="jumpToDetail(activeSlot.jumpTarget)"
+        >
+          {{ t(activeSlot.jumpLabel || '查看详细对比') }} ↓
+        </button>
+      </div>
     </aside>
   </div>
 </template>

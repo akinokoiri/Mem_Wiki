@@ -95,79 +95,90 @@ const sampleCds = computed(() => [
 
 <template>
   <section class="beacon-calc" aria-labelledby="beacon-calc-heading">
-    <div class="bc-head">
-      <div>
-        <h3 id="beacon-calc-heading">{{ t('装备制作三段成长与天赐权重试算') }}</h3>
-        <p class="bc-desc">
-          {{ t('按累计亲手制作过的不重复可穿戴装备种类数（限手/头/身/背/颈，不含临时装备，跨洗点持久保存）与成长/再充能倍率实时计算。') }}
-        </p>
-      </div>
-      <label class="bc-channel-toggle">
-        <input v-model="isChanneling" type="checkbox" />
-        <span>{{ t('站定引导态（充能 ×2）') }}</span>
-      </label>
-    </div>
+    <header class="bc-head">
+      <p id="beacon-calc-heading" class="bc-title">{{ t('装备制作三段成长与天赐权重试算') }}</p>
+      <p class="bc-desc">
+        {{ t('按累计亲手制作过的不重复可穿戴装备种类数（限手/头/身/背/颈，不含临时装备，跨洗点持久保存）与成长/再充能倍率实时计算。') }}
+      </p>
+    </header>
 
-    <div class="bc-config-row">
-      <label class="bc-channel-toggle">
-        <span>{{ t('随从战术：成长速率') }}</span>
-        <select v-model.number="growthMult" class="bc-select" :aria-label="t('随从战术：成长速率')">
-          <option v-for="step in growthMultSteps" :key="step" :value="step">×{{ step }}</option>
-        </select>
-      </label>
-      <label class="bc-channel-toggle">
-        <span>{{ t('友善的芒伊月：再充能') }}</span>
-        <select v-model.number="cdScale" class="bc-select" :aria-label="t('友善的芒伊月：再充能')">
-          <option v-for="step in cdScaleSteps" :key="step" :value="step">×{{ step }}</option>
-        </select>
-      </label>
-    </div>
-
-    <div class="bc-slider-box">
-      <div class="bc-slider-top">
-        <label for="bc-craft-slider" class="bc-slider-label">
-          {{ t('累计制作种类') }} <strong>{{ count }}</strong>
-          <small v-if="stats.growthMult !== 1" style="margin-left: 6px; opacity: 0.78;">({{ t('等效') }} {{ fmtNum(stats.effectiveCount) }} {{ t('种') }})</small>
+    <div class="bc-toolbar">
+      <div class="bc-toolbar-group">
+        <label class="bc-check">
+          <input v-model="isChanneling" type="checkbox" />
+          <span class="bc-switch" aria-hidden="true"></span>
+          <span class="bc-check-label">{{ t('站定引导态（充能 ×2）') }}</span>
         </label>
-        <span class="bc-stage-pill" :class="`is-s${stats.stage}`">
-          {{ stats.stage === 1 ? t('累积冷却缩减（上限 40%）') : stats.stage === 2 ? t('溢出转化为耗魂减免（上限 40%）') : t('继续溢出转化为伤害与援军加成') }}
-        </span>
       </div>
 
-      <div class="bc-track-wrap">
-        <div class="bc-track-segments" aria-hidden="true">
-          <span class="bc-seg-1"></span>
-          <span class="bc-seg-2"></span>
-          <span class="bc-seg-3"></span>
-        </div>
-        <input
-          id="bc-craft-slider"
-          v-model.number="count"
-          type="range"
-          min="0"
-          max="240"
-          step="1"
-          class="bc-range"
-        />
-        <div class="bc-ticks" aria-hidden="true">
-          <span>0</span>
-          <span>80</span>
-          <span>160</span>
-          <span>240</span>
-        </div>
+      <div class="bc-toolbar-group">
+        <label class="bc-field">
+          <span class="bc-field-label">{{ t('随从战术：成长速率') }}</span>
+          <select v-model.number="growthMult" class="bc-select" :aria-label="t('随从战术：成长速率')">
+            <option v-for="step in growthMultSteps" :key="step" :value="step">×{{ step }}</option>
+          </select>
+        </label>
+        <label class="bc-field">
+          <span class="bc-field-label">{{ t('友善的芒伊月：再充能') }}</span>
+          <select v-model.number="cdScale" class="bc-select" :aria-label="t('友善的芒伊月：再充能')">
+            <option v-for="step in cdScaleSteps" :key="step" :value="step">×{{ step }}</option>
+          </select>
+        </label>
       </div>
+    </div>
 
-      <div class="bc-presets" role="group" :aria-label="t('常用制作数预设')">
-        <button
-          v-for="p in presets"
-          :key="p.value"
-          type="button"
-          class="bc-preset"
-          :class="{ 'is-active': count === p.value }"
-          @click="count = p.value"
-        >
-          {{ t(p.label) }}
-        </button>
+    <div class="bc-sliders">
+      <div class="bc-slider-box">
+        <div class="bc-slider-top">
+          <label for="bc-craft-slider" class="bc-slider-label">
+            <span>{{ t('累计制作种类') }}</span>
+            <strong :class="`is-s${stats.stage}`">{{ count }}</strong>
+            <small v-if="stats.growthMult !== 1" class="bc-formula-inline">({{ t('等效') }} {{ fmtNum(stats.effectiveCount) }} {{ t('种') }})</small>
+          </label>
+          <span class="bc-stage-pill" :class="`is-s${stats.stage}`">
+            {{ stats.stage === 1 ? t('累积冷却缩减（上限 40%）') : stats.stage === 2 ? t('溢出转化为耗魂减免（上限 40%）') : t('继续溢出转化为伤害与援军加成') }}
+          </span>
+        </div>
+
+        <div class="bc-track-wrap">
+          <div class="bc-range-stage" :style="{ '--bc-ratio': count / 240 }">
+            <div class="bc-track-segments" aria-hidden="true">
+              <span class="bc-seg-1"></span>
+              <span class="bc-seg-2"></span>
+              <span class="bc-seg-3"></span>
+            </div>
+            <span class="bc-track-fill" :class="`is-s${stats.stage}`" aria-hidden="true"></span>
+            <input
+              id="bc-craft-slider"
+              v-model.number="count"
+              type="range"
+              min="0"
+              max="240"
+              step="1"
+              class="bc-range"
+              :class="`is-s${stats.stage}`"
+            />
+          </div>
+          <div class="bc-ticks is-positioned" aria-hidden="true">
+            <span style="--tick: 0">0</span>
+            <span style="--tick: 0.3333">80</span>
+            <span style="--tick: 0.6667">160</span>
+            <span style="--tick: 1">240</span>
+          </div>
+        </div>
+
+        <div class="bc-presets" role="group" :aria-label="t('常用制作数预设')">
+          <button
+            v-for="p in presets"
+            :key="p.value"
+            type="button"
+            class="bc-preset"
+            :class="{ 'is-active': count === p.value }"
+            @click="count = p.value"
+          >
+            {{ t(p.label) }}
+          </button>
+        </div>
       </div>
     </div>
 
@@ -177,12 +188,12 @@ const sampleCds = computed(() => [
         <dd>{{ formatReduction(stats.cdrPct) }}</dd>
         <small>{{ t('每制作 1 种 −0.5%（×成长速率），上限 −40%') }}</small>
       </div>
-      <div :class="{ 'is-active': stats.stage === 2 }">
+      <div :class="{ 'is-active': stats.stage === 2, 'is-planar': stats.stage === 2 }">
         <dt>{{ t('耗魂减免') }}</dt>
         <dd>{{ formatReduction(stats.costRedPct) }}</dd>
         <small>{{ t('溢出的冷却缩减等额转化，上限 −40%') }}</small>
       </div>
-      <div :class="{ 'is-active': stats.stage === 3 }">
+      <div :class="{ 'is-active': stats.stage === 3, 'is-overflow': stats.stage === 3 }">
         <dt>{{ t('伤害与援军加成') }}</dt>
         <dd>{{ stats.damageMult.toFixed(2) }}×</dd>
         <small>{{ t('继续溢出的部分等额转化，无上限') }}</small>
@@ -192,11 +203,16 @@ const sampleCds = computed(() => [
     <div class="bc-panels">
       <div class="bc-panel">
         <h4>{{ t('单层有效充能与耗魂') }}</h4>
-        <ul class="bc-cd-list">
+        <ul class="bc-cd-list is-num-cols">
+          <li class="bc-cd-head" aria-hidden="true">
+            <span>{{ t('战术') }}</span>
+            <span>{{ t('单层充能') }}</span>
+            <span>{{ t('灵魂消耗') }}</span>
+          </li>
           <li v-for="row in sampleCds" :key="row.name">
-            <span>{{ t(row.name) }}</span>
-            <span><strong>{{ row.effCd }}s</strong> <small>/ {{ row.base }}s</small></span>
-            <span><strong>{{ row.effCost }}</strong> <small>/ {{ row.cost }}</small></span>
+            <span class="bc-row-name">{{ t(row.name) }}</span>
+            <span class="bc-row-val"><strong>{{ row.effCd }}s</strong> <small>/ {{ row.base }}s</small></span>
+            <span class="bc-row-val"><strong>{{ row.effCost }}</strong> <small>/ {{ row.cost }}</small></span>
           </li>
         </ul>
       </div>
@@ -241,23 +257,3 @@ const sampleCds = computed(() => [
     </details>
   </section>
 </template>
-
-<style scoped>
-.bc-config-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  margin-bottom: 12px;
-}
-.bc-select {
-  margin-left: 4px;
-  padding: 2px 6px;
-  border: 1px solid var(--ink-line);
-  border-radius: 4px;
-  background: var(--ink-paper);
-  color: var(--ink-text);
-  font: inherit;
-  font-size: 12.5px;
-  cursor: pointer;
-}
-</style>

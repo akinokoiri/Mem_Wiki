@@ -13,8 +13,8 @@ const props = defineProps({
     type: Array,
     default: () => [
       { key: 'tier1', label: '常态' },
-      { key: 'tier2', label: '-启迪' },
-      { key: 'tier3', label: '-天启' },
+      { key: 'tier2', label: '启迪' },
+      { key: 'tier3', label: '天启' },
     ],
   },
   activeId: { type: String, default: '' },
@@ -67,7 +67,7 @@ const filterKey = ref('all')
         :key="row.id"
         :id="row.anchorId || `tier-row-${row.id}`"
         class="tier-row"
-        :class="{ 'is-focused': activeId === row.id }"
+        :class="{ 'is-focused': activeId === row.id, 'is-filtered': filterKey !== 'all' }"
         @click="emit('select', row.id)"
       >
         <div class="tier-row-meta">

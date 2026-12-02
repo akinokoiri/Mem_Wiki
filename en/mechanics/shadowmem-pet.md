@@ -137,7 +137,7 @@ const sageWheelSlots = [
     summary: 'Click an enemy within 35 units (3-unit circle) to lock onto it and deploy the diamond chessboard; click empty ground to clear the target and recall on-field wisps to refund Health.',
     metrics: [
       { label: 'Order Radius', value: '35 units / 3-unit circle' },
-      { label: 'Recall HP Refund', value: '100% if never applied a mark / remaining bounce ratio if marked' },
+      { label: 'Recall HP Refund', value: '100% of the Health paid for each wisp' },
     ],
     details: [
       'Preserves lock up to 5s if the target turns temporarily untargetable from blinking, etc.; cannot switch to another enemy during Long Think. On recall, patrolling wisps finish their current leg (rerouting to the nearest Mangmire or shadow if the node becomes invalid), while "Check" charging wisps reach their target spot first before returning nearby.',
@@ -490,13 +490,13 @@ After the owner learns [死体精通], equipping vanilla `Sage's Masque` on [友
 
 Permanently tracks unique slain **Resurrected Types** across the player and owned followers (shown directly as `Resurrected Types` when left-click inspecting Soul Chessmaster; never cleared by hibernation or skill resets), covering **lunar-mutated creatures** (including [芒伊月] and [共生亮茄]), **masked creatures**, **understudy creatures**, and [友善随从] (including [友善的沐尹荒]; a species' lunar-mutated form and masked/understudy form count separately, while a single kill satisfying both counts at most **+1**):
 
-- **Wisp reserve cap**: starts at **1**, gaining **1** wisp for every **4** `Resurrected Types` (up to **9** displayed UI slots).
+- **Wisp reserve cap**: Mangmire can store **1 wisp** initially and **1 more** for every **4** `Resurrected Types` shown on her panel. At **36 types**, she can store **10 wisps**. Up to **9 wisps** are visible orbiting her. The command wheel shows the actual reserve.
 - **Command cooldown reduction**: every **1** `Resurrected Type` shortens "Initiative", "Fall Back", and "Transpose" cooldowns by **2%** (**40%** cap at **20 `Resurrected Types`**).
 - **Planar damage at 20**: once `Resurrected Types` reaches **20** (max cooldown reduction), [魂魄刻印] applied by "Promote: Mark", bonus damage by participating wisp count, and "Long Think" bonus damage **all turn into planar damage**.
 - **8× overflow CDR into direct-hit damage**: **overflow cooldown reduction** past the **40%** cap converts at **8×** into **direct-hit damage bonus** for Sage Wisps and ranged counter-wisps (past **20** `Resurrected Types`, every extra **1** grants **+16%** direct-hit damage with no cap).
 - **King's Staff & Growth Rate**: while Mangmire holds **any unbroken** `King's Staff` (including ordinary state), she and all **4** shadows gain **1.3×** move speed, and newly fired Sage Wisps gain a flat **+5** initial bounces (`10 → 15`, or `20 → 25` with Mastery II); holding a **fully corrupted** `King's Staff` adds **+3** to `Resurrected Types`. *If Server Settings: "Tactics: Growth Rate" is adjusted, base slain types are multiplied by that rate first before adding the fully corrupted staff's `+3` (for example, holding a fully corrupted staff at **20**+ adds `+3` for **+48%** direct-hit damage).*
 - **Faster, cheaper wisps at low HP**: crafting a single wisp takes **3.0 s × current HP ratio** (fastest **0.75 s** at `≤ 25%` HP; unaffected by the skill CD multiplier) and also scales its Health cost by her current HP ratio. The base <StatRate stat="health">Health cost is <strong>10.0</strong> per wisp</StatRate> (minimum **2.5** Health at `≤ 25%` HP; pauses and waits when remaining HP cannot cover the cost, never killing herself).
-- **Automatic recall & HP refund out of combat**: once the target dies/vanishes or you click empty ground to clear the target, on-field wisps automatically return and refund Health to Mangmire — wisps patrolling the formation finish their current leg (rerouting to the nearest Mangmire or shadow if the destination becomes invalid), while wisps executing a "Check" charge finish flying to the charge spot first and then head to the nearest Mangmire or shadow. Wisps that never **successfully applied a mark** refund **100%** of paid Health; wisps that successfully applied a mark refund proportionally by remaining bounces (merely toggling Mark mode without landing a mark still refunds in full).
+- **Automatic recall & HP refund out of combat**: when the target dies or disappears, or you click empty ground to clear it, patrolling wisps finish their current leg. If their destination becomes unavailable, they head for Mangmire or the nearest shadow, whichever is closer. Wisps executing a "Check" charge reach the designated spot first, then head for Mangmire or the nearest shadow. When a wisp reaches Mangmire or a shadow and there is still no combat target, Mangmire recovers **100%** of the Health originally spent to create that wisp.
 
 <SageGrowthCalc />
 

@@ -122,14 +122,61 @@
 .archive-enemies .vp-doc .phase-rail-links a:hover,
 .archive-enemies .vp-doc .phase-rail-links a.is-current { color: var(--ink-link); text-decoration: underline; text-underline-offset: 3px; }
 .archive-enemies .vp-doc .phase-rail a:focus-visible { outline: 2px solid var(--ink-link); outline-offset: 3px; }
-@media (min-width: 1280px) {
-  .archive-enemies .vp-doc .phase-rail { position: sticky; top: var(--vp-nav-height); z-index: 20; }
-  .archive-enemies .vp-doc .phase-rail.is-stuck { padding: 10px 0 8px; box-shadow: 0 8px 12px -10px var(--ink-shadow); }
-  .archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-note { display: none; }
-  .archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-bar { margin-bottom: 4px; }
+.archive-enemies .vp-doc .phase-rail.is-stuck { padding: 10px 0 8px; box-shadow: 0 8px 12px -10px var(--ink-shadow); }
+.archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-note { display: none; }
+.archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-bar { margin-bottom: 4px; }
+.archive-enemies .vp-doc .phase-rail { position: sticky; top: var(--vp-nav-height, 56px); z-index: 20; }
+@media (min-width: 960px) and (max-width: 1279px) {
+  .archive-enemies .vp-doc .phase-rail { top: calc(var(--vp-nav-height, 56px) + 56px); }
 }
 @media (max-width: 639px) {
   .archive-enemies .vp-doc .phase-rail-phases { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1279px) {
+  .archive-enemies .vp-doc .phase-rail.is-stuck {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    padding: 0 10px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-phases,
+  .archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-links {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+    width: max-content;
+  }
+  .archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-phases > li { flex: 0 0 auto; }
+  .archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-phases a {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  .archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-bar {
+    flex: 0 0 4px;
+    width: 4px;
+    height: 1em;
+    margin: 0;
+  }
+  .archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-note { display: none; }
+  .archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-links { font-size: 12px; }
+  .archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-links li { flex: 0 0 auto; white-space: nowrap; }
+  .archive-enemies .vp-doc .phase-rail.is-stuck .phase-rail-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 3px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .archive-enemies .vp-doc .phase-rail-bar { transition: none; }

@@ -466,7 +466,7 @@ Give `Glass Cutter` (lasts **480 seconds** by default, adjustable in [Server Set
 
 ### Planar Entity Ripple {#位面实体涟漪}
 
-While carrying [位面实体降格], melee hits clear her own Downgrade and spread it within **8 units** around the target (**Planar Entity Ripple**; can pass to other [友善的芒伊月] for relay spreading). See [Skill Inheritance](#yue-pet-upgrades) below for ally protection and Downgrade immunity once the owner learns [本源协调].
+While carrying [位面实体降格], melee hits clear her own Downgrade and spread it within **8 units** around the struck target (**Planar Entity Ripple**): by default this spares players, companions, and mod allies, and learning [本源协调] further skips hired ordinary followers; regardless of whether that skill is learned, other [友善的芒伊月] **always receive Downgrade** for relay spreading. See [Skill Inheritance](#yue-pet-upgrades) below for Downgrade penalty exemption.
 
 ## Gear, Care, Skills & Settings {#yue-pet-care}
 
@@ -493,7 +493,7 @@ While carrying [位面实体降格], melee hits clear her own Downgrade and spre
 
 - **[灵魂实体专精] II**: doubles [魂魄刻印] stacks applied by standard ranged Ghost Fire (`1 → 2` stacks; still only stacks marks without detonating them, requiring the owner or another detonation source to trigger).
 - **[彼世的光芒]**: Ghost Fires fired and marks applied by the follower emit light.
-- **[本源协调]**: completely immune to [位面实体降格] penalties, stops attacking your other Lunar/Shadow followers, spares allies from her [近战反击], [跳劈], and **8-unit** Planar Entity Ripple, and shares the owner's [暗影协同] / [虚影协同] (note: [天基激光] and [月能激光] do not grant full immunity, scaling friendly fire to **0.2×** only for the owner and their followers/clones, with no reduction for other players).
+- **[本源协调]**: exempt from [位面实体降格] resistance-strip and vulnerability penalties (still carries Downgrade to build Rage and trigger [Planar Entity Ripple](#位面实体涟漪)), stops attacking your other Lunar/Shadow followers, spares allies from her [近战反击] and [跳劈], spares ordinary allies from Planar Entity Ripple (except other [友善的芒伊月]), and shares the owner's [暗影协同] / [虚影协同] (note: [天基激光] and [月能激光] do not grant full immunity, scaling friendly fire to **0.2×** only for the owner and their followers/clones, with no reduction for other players).
 - **[死体精通]**: allows upgrading the follower with [尸体防腐核心] (`20% → 30%` single-item heal) and equipping `Enlightened Crown` to enter [引导信标] mode.
 
 <span id="yue-pet-settings" class="dst-anchor"></span>
@@ -584,8 +584,8 @@ While stationary Channeling, feed a flare to Friendly Mangelune (or warp it thro
 
 | Empowerment | Fed Item | Duration & Range | Cave Extra Meteor Penetration | Special Effect |
 | :--- | :--- | :--- | :--- | :--- |
-| **-Enlightened** | `Flare` | **60 s** · **14-unit** Enlightenment zone (Shadow taunt expands to **28 units**) | **50%** default (**100%** with **5**-jewel crown) | Unlocks the "-Enlightened" upgraded version of all **5** tactics; triggers an immediate **28-unit** Shadow taunt on detonation |
-| **-Revelation** | `Hostile Flare` | **180 s** (with **180 s** feeding cooldown) · **28-unit** Enlightenment zone (**28-unit** Shadow taunt) | Same as above | **Entering Revelation immediately refills all 3 charges of Zenith and Halo** and triggers an immediate **28-unit** Shadow taunt; unlocks "-Revelation" upgrades for Heavenly Host, Godsend, and Fixed Star (Zenith and Halo keep their "-Enlightened" effects); refuses ordinary `Flares` while active |
+| **Enlightened** | `Flare` | **60 s** · **14-unit** Enlightenment zone (Shadow taunt expands to **28 units**) | **50%** default (**100%** with **5**-jewel crown) | Unlocks the Enlightened effects of all **5** tactics; triggers an immediate **28-unit** Shadow taunt on detonation |
+| **Revelation** | `Hostile Flare` | **180 s** (with **180 s** feeding cooldown) · **28-unit** Enlightenment zone (**28-unit** Shadow taunt) | Same as above | **Entering Revelation immediately refills all 3 charges of Zenith and Halo** and triggers an immediate **28-unit** Shadow taunt; Heavenly Host, Godsend, and Fixed Star gain their Revelation effects, while Zenith and Halo keep their Enlightened effects; refuses ordinary `Flares` while active |
 
 <MediaCard position="center"
   src="/mechanics/beacon-wheel-8.webp"
@@ -630,7 +630,7 @@ While stationary Channeling, feed a flare to Friendly Mangelune (or warp it thro
 
 <span id="def-W.A.R.B.I.S.盔甲-加速" class="dst-anchor"></span><span id="def-亮茄盔甲-侵袭" class="dst-anchor"></span><span id="def-侵袭型虚影" class="dst-anchor"></span>
 
-Casting Godsend under **-Revelation** empowerment drops a supply pod that opens at **50% odds each** into either of the following two **480-second**, **indestructible** exclusive temporary armors (likewise unbundlable and unusable as crafting ingredients):
+Casting Godsend during **Revelation** drops a supply pod that opens at **50% odds each** into either of the following two **480-second**, **indestructible** exclusive temporary armors (likewise unbundlable and unusable as crafting ingredients):
 
 <ComparisonTable label-id="天启专属护甲">
 
