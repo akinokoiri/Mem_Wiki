@@ -1,9 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve, dirname } from 'node:path'
-import { fontCharacters } from '../scripts/wiki-fonts.mjs'
+import { fileURLToPath } from 'node:url'
+import { displayCharacters, fontCharacters } from '../scripts/wiki-fonts.mjs'
 
 test('font corpus includes async and dynamic text and picks up new content on the next build', t => {
   const parent = resolve(tmpdir())
@@ -26,4 +27,22 @@ test('font corpus includes async and dynamic text and picks up new content on th
   write('mechanics/skills_desc/new.md', '新')
   chars = new Set(fontCharacters(root))
   assert.ok(chars.has('新'), 'a rebuild must not retain the previous character set')
+})
+
+test('displayCharacters subset includes homepage display headings and site titles', () => {
+  const repoRoot = resolve(fileURLToPath(new URL('..', import.meta.url)))
+  const displaySet = new Set(displayCharacters(repoRoot))
+  for (const file of ['index.md', 'en/index.md']) {
+    const src = readFileSync(resolve(repoRoot, file), 'utf8')
+    const headingText = [...src.matchAll(/<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]>/gi)]
+      .map(match => match[1].replace(/<[^>]*>/g, ''))
+      .join('')
+    for (const char of headingText) {
+      if (/\s/.test(char)) continue
+      assert.ok(displaySet.has(char), `${file}: missing display glyph "${char}"`)
+    }
+  }
+  for (const char of '芒伊木Wiki你的尸体，可能成为下一个Boss芒伊月荒尹沐') {
+    assert.ok(displaySet.has(char), `missing expected display glyph "${char}"`)
+  }
 })

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { SKILL_NODES } from '../.vitepress/data/skilltree.js'
-import { LOCK_RULES, evaluateSkillLock, meetsSkillRequirements, canRefundSkill } from '../.vitepress/data/skill-presentation.js'
+import { LOCK_RULES, evaluateSkillLock, meetsSkillRequirements, canRefundSkill, skillPresentation } from '../.vitepress/data/skill-presentation.js'
 import { resolveSkillLocation } from '../.vitepress/data/skill-links.js'
 
 test('all 28 skills and seven locks have readable detail sections and valid references', () => {
@@ -59,4 +59,17 @@ test('detail bookmarks retain selected skill and support old spirit and precisio
   assert.deepEqual(resolveSkillLocation('#意识转移'), { id: 'mem_spirit_link', anchor: 'mem_spirit_link--意识转移' })
   assert.deepEqual(resolveSkillLocation('#def-mem_skill_body_precision'), { id: 'mem_skill_body_precision_1', anchor: null })
   for (const hash of ['#%ZZ', '#unknown--details', '#constructor', '#技能树']) assert.equal(resolveSkillLocation(hash), null)
+})
+
+test('multi-level skill families always order levels ascending from 1 to N', () => {
+  assert.deepEqual(
+    skillPresentation('mem_skill_instinct_hide_2').levels,
+    ['mem_skill_instinct_hide_1', 'mem_skill_instinct_hide_2'],
+  )
+  for (const node of Object.values(SKILL_NODES)) {
+    const { levels } = skillPresentation(node.id)
+    if (levels.length <= 1) continue
+    const numbers = levels.map(id => Number(id.match(/_(\d+)$/)?.[1] || 0))
+    assert.deepEqual(numbers, numbers.map((_, index) => index + 1), `${node.id}: ${levels.join(', ')}`)
+  }
 })

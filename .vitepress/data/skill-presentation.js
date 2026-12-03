@@ -40,9 +40,13 @@ export function skillPresentation(id) {
   const lockId = node.isLock ? id : node.locks[0]
   const incoming = node.root ? [] : Object.values(SKILL_NODES).filter(other => other.connects.includes(id)).map(other => other.id)
   const requirements = LOCK_RULES[lockId] || (incoming.length ? [{ skills: incoming, min: 1 }] : [])
+  const levelNumber = skillId => Number(skillId.match(/_(\d+)$/)?.[1] || 0)
   const family = id.replace(/_[123]$/, '')
   const levels = /_[123]$/.test(id) && !node.isLock
-    ? Object.values(SKILL_NODES).filter(other => !other.isLock && other.id.replace(/_[123]$/, '') === family).map(other => other.id)
+    ? Object.values(SKILL_NODES)
+        .filter(other => !other.isLock && other.id.replace(/_[123]$/, '') === family)
+        .map(other => other.id)
+        .sort((a, b) => levelNumber(a) - levelNumber(b))
     : []
   const following = [...new Set([
     ...node.connects,

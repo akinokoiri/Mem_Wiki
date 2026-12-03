@@ -184,8 +184,10 @@ const groupMet = group => group.skills.filter(has).length >= group.min
 .dark .vp-doc .skill-prerequisite img,
 .dark .vp-doc .skill-prerequisite.is-learned img { padding: 3px; border-radius: 4px; background: #cbbb9f; border-color: #9e876a66; }
 .vp-doc .skill-levels { display: flex; gap: 8px; margin: 18px 0; }
-.vp-doc .skill-levels button { border: 1px solid var(--ink-line); padding: 5px 12px; border-radius: 3px; font-size: 13px; }
-.vp-doc .skill-levels [aria-current=true] { color: var(--ink-link); border-color: var(--ink-link); background: var(--ink-surface); font-weight: 600; }
+.vp-doc .skill-levels button { border: 1px solid var(--ink-line); padding: 5px 12px; border-radius: 3px; font-size: 13px; color: var(--ink-secondary); background: transparent; transition: border-color .15s ease, background-color .15s ease, color .15s ease; }
+.vp-doc .skill-levels button:hover { border-color: var(--ink-stroke); color: var(--ink-text); background: var(--ink-surface); }
+.vp-doc .skill-levels [aria-current=true] { color: var(--ink-link); border-color: var(--ink-link); background: var(--ink-focus-bg); font-weight: 600; }
+.vp-doc .skill-levels [aria-current=true]:hover { color: var(--ink-link); border-color: var(--ink-link); background: var(--ink-focus-bg); }
 .vp-doc .skill-lock-intro button, .vp-doc .skill-next button { color: var(--ink-link); }
 .vp-doc .skill-check { margin-left: 2px; font-size: 11px; font-weight: 600; white-space: nowrap; color: var(--ink-tip); }
 .vp-doc .skill-check::before { content: "✓ "; }

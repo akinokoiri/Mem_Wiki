@@ -29,9 +29,9 @@ export function fontCharacters(root) {
   return sortChars(text)
 }
 
-/* The display face sets the site name (nav title and home wordmark) plus
-   Second Person meta prompts, so its subset collects config titles, home hero
-   titles, Second Person meta voice text, and printable ASCII. */
+/* The display face sets the site name (nav title), homepage display headings,
+   and Second Person meta prompts, so its subset collects config titles,
+   homepage headings, Second Person meta voice text, and printable ASCII. */
 export function displayCharacters(root) {
   const config = readFileSync(resolve(root, '.vitepress/config.mjs'), 'utf8')
   const titles = [...config.matchAll(/\btitle:\s*["']([^"']+)["']/g)].map(match => match[1]).join('')
@@ -39,7 +39,7 @@ export function displayCharacters(root) {
     .map(file => {
       try {
         const src = readFileSync(resolve(root, file), 'utf8')
-        return [...src.matchAll(/<h1\b[^>]*class="[^"]*mem-home-title[^"]*"[^>]*>([\s\S]*?)<\/h1>/g)]
+        return [...src.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi)]
           .map(match => match[1].replace(/<[^>]*>/g, ''))
           .join('')
       } catch {
@@ -52,8 +52,8 @@ export function displayCharacters(root) {
     const metaSrc = readFileSync(resolve(root, '.vitepress/data/second-person-meta.js'), 'utf8')
     const metaBlock = metaSrc.split('export const SECOND_PERSON_NODES')[0] || metaSrc
     secondPersonTexts = unescapeJs(
-      [...metaBlock.matchAll(/(?:zh|en):\s*(?:'([^']*)'|"([^"]*)")/g)]
-        .map(match => match[1] ?? match[2] ?? '')
+      [...metaBlock.matchAll(/(?:zh|en):\s*(?:'((?:\\.|[^'\\])*)'|"((?:\\.|[^"\\])*)"|`((?:\\.|[^`\\])*)`)/g)]
+        .map(match => match[1] ?? match[2] ?? match[3] ?? '')
         .join('')
     )
   } catch {

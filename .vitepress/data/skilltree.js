@@ -466,21 +466,6 @@ export const SKILL_NODES = {
     "desc": "前置要求：点亮[隐藏本能二级]\n【封印】让10种不同的生灵折服于你并奉你为主。\n唯有深刻体悟不同躯壳的差异与共性，才能随心所欲地调配它们的本源。",
     "icon": "mem_skill_body_lock_medicine"
   },
-  "mem_skill_instinct_hide_2": {
-    "id": "mem_skill_instinct_hide_2",
-    "x": 251,
-    "y": 35,
-    "connects": [
-      "mem_skill_body_lock_medicine"
-    ],
-    "locks": [],
-    "root": false,
-    "isLock": false,
-    "stringKey": "MEM_SKILL_INSTINCT_HIDE_2",
-    "title": "隐藏本能二级",
-    "desc": "非[怨灵]状态下的[兽化]不会惊扰小动物；\n捕猎成功率累计+20个百分点，捕猎姿态移速累计+40%；\n姿态下从目标背后捕猎，成功率另+30个百分点；姿态下未锁定你的普通敌人索敌时忽视你的概率提高至60%。\n姿态下跳跃安全落地时，自动对3码内最近的可捕获目标发起一次捕获。",
-    "icon": "mem_skill_instinct_hide_2"
-  },
   "mem_skill_instinct_hide_1": {
     "id": "mem_skill_instinct_hide_1",
     "x": 251,
@@ -496,6 +481,21 @@ export const SKILL_NODES = {
     "title": "隐藏本能一级",
     "desc": "非[怨灵]状态下的[兽化]不再被猪人等中立生物视作怪物而敌视；\n捕猎成功率累计+10个百分点，捕猎姿态移速累计+20%；\n姿态下从目标背后捕猎，成功率另+30个百分点；姿态下未锁定你的普通敌人索敌时忽视你的概率提高至50%。",
     "icon": "mem_skill_instinct_hide_1"
+  },
+  "mem_skill_instinct_hide_2": {
+    "id": "mem_skill_instinct_hide_2",
+    "x": 251,
+    "y": 35,
+    "connects": [
+      "mem_skill_body_lock_medicine"
+    ],
+    "locks": [],
+    "root": false,
+    "isLock": false,
+    "stringKey": "MEM_SKILL_INSTINCT_HIDE_2",
+    "title": "隐藏本能二级",
+    "desc": "非[怨灵]状态下的[兽化]不会惊扰小动物；\n捕猎成功率累计+20个百分点，捕猎姿态移速累计+40%；\n姿态下从目标背后捕猎，成功率另+30个百分点；姿态下未锁定你的普通敌人索敌时忽视你的概率提高至60%。\n姿态下跳跃安全落地时，自动对3码内最近的可捕获目标发起一次捕获。",
+    "icon": "mem_skill_instinct_hide_2"
   },
   "mem_skill_body_lock_corpse": {
     "id": "mem_skill_body_lock_corpse",
