@@ -173,7 +173,7 @@ onBeforeUnmount(() => {
     <div class="fire-footer">
       <span class="fire-legend"><i></i> {{ t("本轮范围") }} <i class="legend-original"></i> {{ t("原始范围") }}</span>
     </div>
-    <p class="fire-note">{{ t("本例 C 为 40 血、D 为 30 血，每次命中敌人造成 10 伤害，友军不受伤。距离按比例绘制；飞行放慢，索敌时停顿便于阅读。发起者本人不参与回跳。") }}</p>
+    <p class="fire-note">{{ t("本例 C 为 40 血、D 为 30 血，每次命中敌人造成 10 伤害，友军不受伤。距离按比例绘制；飞行放慢，索敌时停顿便于阅读。施放不要求空手（手持启用中的 AOE 瞄准装备或目标存在其他右键交互动作时自动让位），发起者本人不参与回跳，普通续跳也会跳过 6 种原版环境小鸟。") }}</p>
   </section>
 </template>
 

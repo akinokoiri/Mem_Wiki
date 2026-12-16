@@ -3,6 +3,7 @@ import LanguageSwitch from './components/LanguageSwitch.vue'
 import MirrorSwitch from './components/MirrorSwitch.vue'
 import './term-preview-events.js'
 import './language-switch-events.js'
+import '@fontsource-variable/noto-sans'
 import '@fontsource-variable/noto-sans-sc'
 import '@fontsource/zcool-qingke-huangyou/400.css'
 import './custom.css'
@@ -26,6 +27,7 @@ import ReturnCapsule from './components/ReturnCapsule.vue'
 import TermPreview from './components/TermPreview.vue'
 
 import { resolveMovedAnchor } from '../data/moved-anchors.js'
+import { createOutlineFollower } from './outline-follow.js'
 import { h, nextTick } from 'vue'
 import { getScrollOffset } from 'vitepress'
 
@@ -54,6 +56,13 @@ export default {
 
     if (typeof window !== 'undefined') {
       let currentActiveUrl = location.href
+      const outlineFollower = createOutlineFollower()
+      const bindOutlineFollower = () => {
+        nextTick(() => {
+          outlineFollower.bind()
+          requestAnimationFrame(() => outlineFollower.bind())
+        })
+      }
 
       const revealHashTarget = (hash) => {
         if (!hash) return null
@@ -115,6 +124,7 @@ export default {
       window.addEventListener('hashchange', () => { if (!forwardMovedAnchor()) triggerHighlight() })
       router.onAfterRouteChanged = () => {
         currentActiveUrl = location.href
+        bindOutlineFollower()
         if (forwardMovedAnchor()) return
         triggerHighlight()
       }
@@ -205,6 +215,7 @@ export default {
       })
 
       // trigger on initial load
+      bindOutlineFollower()
       setTimeout(() => { if (!forwardMovedAnchor()) triggerHighlight() }, 500)
     }
   }

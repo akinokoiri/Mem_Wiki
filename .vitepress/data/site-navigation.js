@@ -9,7 +9,7 @@ export const PLAN_B_SIDEBAR_GROUPS = [
     en: 'Start Here',
     items: [
       { slug: 'quick-start', zh: '极速上手', en: 'Quick Start' },
-      { slug: 'whats-new', zh: '大更新导览', en: "What's New" },
+      { slug: 'whats-new', zh: '更新日志', en: 'Changelog' },
     ],
   },
   {

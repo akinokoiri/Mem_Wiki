@@ -8,7 +8,7 @@ const { t } = useWikiLocale()
 // Verified against mods/mem_plus/scripts/util/mem_sage_rules.lua:
 // EffectiveGrowth = baseGrowth * TACTICS_GROWTH_MULT + (corrupted king_cane ? 3 : 0)
 // InitialBounces = (Mastery II ? 20 : 10) + (any usable king_cane ? 5 : 0)
-// SHADOW_PET_CD scales all 7 commands + 40s recall CD, NOT prep time/HP or 29s Long Think.
+// SHADOW_PET_CD scales all 7 commands (incl. Long Think 40s base CD) + 40s recall CD, NOT prep time/HP or Long Think's fixed +3s exit CD.
 const growth = ref(18)
 const caneMode = ref('none') // 'none' | 'normal' | 'corrupted'
 const growthMult = ref(1)
@@ -16,7 +16,7 @@ const cdScale = ref(1)
 const hpPercent = ref(100)
 const hasMastery2 = ref(true)
 
-const growthMultSteps = [0.5, 0.75, 1, 1.5, 2, 3]
+const growthMultSteps = [0, 0.5, 0.75, 1, 1.5, 2, 3]
 const cdScaleSteps = [0.25, 0.5, 0.75, 1, 1.5, 2]
 
 const fmtNum = (value, digits = 2) => Number(value.toFixed(digits)).toString()
@@ -35,7 +35,8 @@ const stats = computed(() => {
   const cdr = Math.min(0.4, 0.02 * effective)
   const cdrPct = Math.round(cdr * 1000) / 10
   const cdMult = Math.round((1 - cdr) * 1000) / 1000
-  const planarUnlocked = effective >= 20
+  const planarUnlocked = effective >= 12
+  const maxCdr = effective >= 20
   const overflowMult = 1 + Math.max(0, 0.02 * effective - 0.4) * 8
   const overflowPct = Math.round((overflowMult - 1) * 1000) / 10
 
@@ -61,6 +62,7 @@ const stats = computed(() => {
     cdrPct,
     cdMult,
     planarUnlocked,
+    maxCdr,
     overflowMult: Math.round(overflowMult * 1000) / 1000,
     overflowPct,
     ratio: Math.round(ratio * 100) / 100,
@@ -73,17 +75,29 @@ const stats = computed(() => {
     transposeCd: roundCd(10 * (1 - cdr) * scale),
     markBetaCd: roundCd(3 * scale),
     strikeCd: roundCd(10 * scale),
-    longthinkCd: roundCd(30 * scale),
+    longthinkCd: roundCd(40 * scale),
     summonCd: roundCd(40 * scale),
   }
 })
 
 const presets = computed(() => [
   { label: growthMult.value === 1 ? '0 种（起步）' : '0 种', value: 0 },
-  { label: '12 种', value: 12 },
-  { label: growthMult.value === 1 ? '20 种（转为位面）' : '20 种', value: 20 },
-  { label: growthMult.value === 1 ? '26 种（溢出增伤）' : '26 种', value: 26 },
+  { label: growthMult.value === 1 ? '12 种（解锁位面）' : '12 种', value: 12 },
+  { label: growthMult.value === 1 ? '20 种（冷却缩减封顶）' : '20 种', value: 20 },
+  { label: growthMult.value === 1 ? '31 种（原版收齐参考）' : '31 种', value: 31, caneMode: 'none' },
+  { label: growthMult.value === 1 ? '31 种 + 满腐化魔杖（34 点）' : '31 种 + 满腐化魔杖', value: 31, caneMode: 'corrupted' },
 ])
+
+const applyPreset = (p) => {
+  growth.value = p.value
+  if (p.caneMode !== undefined) {
+    caneMode.value = p.caneMode
+  }
+}
+
+const isPresetActive = (p) => (
+  growth.value === p.value && (p.caneMode === undefined || caneMode.value === p.caneMode)
+)
 </script>
 
 <template>
@@ -91,7 +105,7 @@ const presets = computed(() => [
     <header class="bc-head">
       <p id="sage-calc-heading" class="bc-title">{{ t('魂魄棋手复生种类成长与鬼火制造试算') }}</p>
       <p class="bc-desc">
-        {{ t('按累计击杀的不重复月亮变异生物、面具生物、替身生物与友善随从种数，结合国王魔杖状态、成长速率与技能冷却倍率实时推算。') }}
+        {{ t('按累计击杀的不重复 13 种原版月亮变异与附身形态（含附身底盘）、真暗影寄生面具生物与 2 种友善随从本体种数，结合国王魔杖状态、成长速率与技能冷却倍率实时推算。') }}
       </p>
     </header>
 
@@ -139,14 +153,15 @@ const presets = computed(() => [
             </small>
           </label>
           <span class="bc-stage-pill" :class="stats.effective > 20 ? 'is-s3' : stats.planarUnlocked ? 'is-s2' : 'is-s1'">
-            {{ stats.effective > 20 ? t('位面伤害 · 溢出 8 倍转直击增伤') : stats.planarUnlocked ? t('满冷却缩减 · 转为位面伤害') : t('累积冷却缩减（上限 40%）') }}
+            {{ stats.effective > 20 ? t('位面升级 · 溢出 8 倍转为直击伤害') : stats.maxCdr ? t('满冷却缩减 · 位面升级已解锁') : stats.planarUnlocked ? t('已解锁位面升级 · 继续累积冷却缩减') : t('累积冷却缩减（上限 40%）') }}
           </span>
         </div>
 
         <div class="bc-track-wrap">
-          <div class="bc-range-stage" :style="{ '--bc-ratio': growth / 32 }">
-            <div class="bc-track-segments" style="grid-template-columns: 5fr 3fr;" aria-hidden="true">
+          <div class="bc-range-stage" :style="{ '--bc-ratio': growth / 40 }">
+            <div class="bc-track-segments" style="grid-template-columns: 3fr 2fr 5fr;" aria-hidden="true">
               <span class="bc-seg-1"></span>
+              <span class="bc-seg-2"></span>
               <span class="bc-seg-3"></span>
             </div>
             <span
@@ -159,7 +174,7 @@ const presets = computed(() => [
               v-model.number="growth"
               type="range"
               min="0"
-              max="32"
+              max="40"
               step="1"
               class="bc-range"
               :class="stats.effective > 20 ? 'is-s3' : stats.planarUnlocked ? 'is-s2' : 'is-s1'"
@@ -167,20 +182,21 @@ const presets = computed(() => [
           </div>
           <div class="bc-ticks is-positioned" aria-hidden="true">
             <span style="--tick: 0">0</span>
-            <span style="--tick: 0.375">12</span>
-            <span style="--tick: 0.625">20</span>
-            <span style="--tick: 1">32</span>
+            <span style="--tick: 0.3">12</span>
+            <span style="--tick: 0.5">20</span>
+            <span style="--tick: 0.775">31</span>
+            <span style="--tick: 1">40</span>
           </div>
         </div>
 
         <div class="bc-presets" role="group" :aria-label="t('常用复生种类预设')">
           <button
             v-for="p in presets"
-            :key="p.value"
+            :key="p.label"
             type="button"
             class="bc-preset"
-            :class="{ 'is-active': growth === p.value }"
-            @click="growth = p.value"
+            :class="{ 'is-active': isPresetActive(p) }"
+            @click="applyPreset(p)"
           >
             {{ t(p.label) }}
           </button>
@@ -194,7 +210,7 @@ const presets = computed(() => [
             <strong :class="hpPercent <= 25 ? 'is-s3' : 'is-s1'">{{ hpPercent }}%</strong>
           </label>
           <span class="bc-stage-pill" :class="hpPercent <= 25 ? 'is-s3' : 'is-s1'">
-            {{ hpPercent <= 25 ? t('残血极限：造火最快最省 · 弃子格挡翻倍') : t('常规造火区间') }}
+            {{ hpPercent <= 25 ? t('低生命极限：制造鬼火最快、耗血最低 · 弃子格挡翻倍') : t('常规鬼火制造区间') }}
           </span>
         </div>
 
@@ -240,7 +256,7 @@ const presets = computed(() => [
       <div :class="{ 'is-active': stats.cdrPct > 0, 'is-planar': stats.planarUnlocked }">
         <dt>{{ t('棋局冷却缩减') }}</dt>
         <dd>{{ stats.cdrPct <= 0 ? '0%' : `−${stats.cdrPct}%` }}</dd>
-        <small>{{ stats.planarUnlocked ? t('已转为位面伤害') : t('未满 20：物理伤害') }}</small>
+        <small>{{ stats.planarUnlocked ? t('满 12 已解锁位面（引爆窗 50% 物理 + 50% 位面）') : t('未满 12：物理伤害') }}</small>
       </div>
       <div :class="{ 'is-active': stats.effective > 20, 'is-overflow': stats.effective > 20 }">
         <dt>{{ t('鬼火直击倍率') }}</dt>
@@ -284,7 +300,7 @@ const presets = computed(() => [
           <li>
             <div class="bc-row-meta">
               <span class="bc-row-name">{{ t('将军 / 长考 / 重召') }}</span>
-              <small class="bc-row-note">{{ t('长考固定 29s') }}</small>
+              <small class="bc-row-note">{{ t('长考无时长上限，结束追加固定 3s 冷却') }}</small>
             </div>
             <span class="bc-row-val"><strong>{{ stats.strikeCd }}s / {{ stats.longthinkCd }}s / {{ stats.summonCd }}s</strong></span>
           </li>
@@ -322,9 +338,10 @@ const presets = computed(() => [
     <details class="bc-formula">
       <summary>{{ t('完整规则与国王魔杖加成') }}</summary>
       <div class="bc-formula-body">
-        <p><strong>{{ t('面板复生种类：') }}</strong>{{ t('累计击杀种数 × 随从战术成长速率 + 满腐化国王魔杖额外 +3；满 20 达到 −40% 冷却缩减上限，并将刻印与附加伤害转为位面伤害。') }}</p>
+        <p><strong>{{ t('面板复生种类：') }}</strong>{{ t('累计击杀种数 × 随从战术成长速率 + 满腐化国王魔杖额外 +3；满 12 解锁位面刻印与连爆／长考位面奖励（延迟引爆窗内位面部分按 50% 物理 + 50% 位面折算），满 20 达到 −40% 冷却缩减上限。') }}</p>
         <p><strong>{{ t('国王魔杖加成：') }}</strong>{{ t('手持任意可用国王魔杖（含普通态）均提供 +5 初始弹射（10/20 → 15/25）；仅满腐化额外提供 +3 复生种类。') }}</p>
-        <p><strong>{{ t('冷却倍率作用域：') }}</strong>{{ t('「友善的荒尹沐：技能冷却」缩放全部 7 项棋盘指令与 40s 重召影子冷却；不缩放单颗鬼火制造耗时与「长考」29s 持续时间。') }}</p>
+        <p><strong>{{ t('冷却倍率作用域：') }}</strong>{{ t('「友善的荒尹沐：技能冷却」缩放全部 7 项棋盘指令（含「长考」40s 基础冷却）与 40s 重召影子冷却；不缩放单颗鬼火制造耗时与「长考」结束时固定的 3s 追加冷却（长考无驻足时长上限）。') }}</p>
+        <p><strong>{{ t('原版收齐算例参考：') }}</strong>{{ t('13 种原版指定形态（含附身底盘）+ 17 种可死后被暗域先驱寄生的原版生物 + 1 种被附身的尸体 = 31 点（库存 8 颗）；手持满腐化国王魔杖额外 +3 计为 34 点（库存 9 颗，争先最多补至 10 颗）。模组 2 种友善随从本体另计，并非整局硬上限；替身生物、致命亮茄、共生亮茄与明眼青蛙均不计入。') }}</p>
         <p><strong>{{ t('溢出转化增伤：') }}</strong>{{ t('超过 40% 上限的溢出冷却缩减按 8 倍转化为直击伤害加成（即复生种类超过 20 后，每多 1 点使贤者鬼火与远程反击鬼火直击伤害 +16%）。') }}</p>
       </div>
     </details>

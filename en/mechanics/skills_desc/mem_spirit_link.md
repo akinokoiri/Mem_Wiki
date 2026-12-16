@@ -23,7 +23,8 @@ Right-click yourself with [身体力行] to leave your head behind and pilot the
 #### Activation & Ongoing Costs {#开启与持续消耗}
 
 - Activation requires current [灵魂值] **≥ 15** and immediately costs **10** Soul and **5** Hunger.
-- By default, <StatRate stat="soul">Soul drains <strong>0.5</strong> per second</StatRate> (adjustable in [Server Settings: Head Out Drain Rate](/en/mechanics/settings#灵魂与刻印); can be set to 0). <StatRate stat="sanity">Sanity drops <strong>60</strong> points per minute</StatRate> (1 point per second). The grounded head's positive Sanity aura offsets this drain within **10 units** (nearly lossless up close, approaching a loss of 60 points per minute farther away). All [灵魂值] recovery received during the state is halved.
+- By default, <StatRate stat="soul">Soul drains <strong>0.5</strong> per second</StatRate> (adjustable in [Server Settings: Head Out Drain Rate](/en/mechanics/settings#灵魂与刻印); can be set to **0**), and all [灵魂值] recovery received during the state is halved.
+- <StatRate stat="sanity">Sanity drops <strong>60</strong> points per minute</StatRate> (**1** point per second); the grounded head's positive Sanity aura offsets this drain within **10 units**, leaving nearly zero loss up close and approaching **60** points per minute farther away.
 - You cannot mount creatures during Hands-On; [怨灵光轮] is automatically hidden while active.
 
 #### Head & Body Roles {#头部与身体的分工}
@@ -65,14 +66,13 @@ Right-click yourself with [身体力行] to leave your head behind and pilot the
 Right-click the **grounded head** or press the [灵魂出窍] key (default <kbd>C</kbd>) to end [身体力行] and reattach.
 
 - **Voluntary safe reattachment**: costs **10** [灵魂值]; you must have more than **10** Soul before acting (so Soul remains positive after paying) to panic panicable creatures within **10 units** for **3 seconds** on reattach.
-- **Forced reattachment penalty**: acting with **10** or less Soul (under **10** spends no Soul; an exact **10** empties Soul first), running out of Soul, exceeding **25 units** between head and body, or an ordinary disconnect triggers forced reattachment and inflicts **10 grogginess**. Remaining [闪萤] stacks merge back onto the main body on reattach, and gear held by the head returns automatically.
+- **Forced reattachment penalty**: acting with **10** or less Soul (under **10** spends no Soul; an exact **10** empties Soul first), running out of Soul, exceeding **25 units** between head and body, or an ordinary disconnect triggers forced reattachment and inflicts **10 grogginess**.
+- **Stacks & gear return**: remaining [闪萤] stacks merge back onto the main body on reattach, and gear held by the head returns automatically.
 
 ### Calculating the Awakening Condition {#觉醒条件的计算}
 
 When [技能局内觉醒] is enabled, you must lose Soul equal to your **current maximum Soul** within **5 seconds**.
 
 Max-Soul penalties such as [灵魂裂痕] or [灵魂震荡] lower the actual amount required. For example, with a base cap of 100 and a 25% reduction, losing **75 points** within 5 seconds satisfies the condition.
-
-Type `/mem sd` or `/mem hpys` in-game to check your challenge progress.
 
 </div>

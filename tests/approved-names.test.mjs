@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { AWAKENING, LOCK_RULES, skillTitle, startingSkills } from '../.vitepress/data/skill-presentation.js'
+import { AWAKENING, AWAKENING_CMD, LOCK_RULES, skillPresentation, skillTitle, startingSkills } from '../.vitepress/data/skill-presentation.js'
 import { PLAN_B_SIDEBAR_GROUPS } from '../.vitepress/data/site-navigation.js'
 import { SKILL_NODES } from '../.vitepress/data/skilltree.js'
 import { termDescriptionsEn, termTranslations } from '../.vitepress/data/terms-en.js'
@@ -56,6 +56,18 @@ test('all skill tree titles, descriptions, awakenings, and branch names have Eng
   for (const [id, text] of Object.entries(AWAKENING)) {
     assert.ok(uiTranslations[text], `missing EN awakening for ${id}`)
   }
+  assert.equal(uiTranslations['局内查询：'], 'In-game check: ')
+  assert.deepEqual(Object.keys(AWAKENING_CMD), Object.keys(LOCK_RULES))
+  for (const [lockId, cmd] of Object.entries(AWAKENING_CMD)) {
+    assert.ok(uiTranslations[cmd], `missing EN awakeningCmd for ${lockId}`)
+    assert.doesNotMatch(uiTranslations[cmd], /\p{Script=Han}/u, `Han left in EN awakeningCmd for ${lockId}`)
+    const skillId = SKILL_NODES[lockId].connects[0]
+    assert.equal(skillPresentation(lockId).awakeningCmd, cmd)
+    assert.equal(skillPresentation(skillId).awakeningCmd, cmd)
+  }
+  assert.equal(AWAKENING_CMD.mem_skill_soul_lock_3, '/mem 四象离魂 或 /mem sxlh')
+  assert.equal(uiTranslations[AWAKENING_CMD.mem_skill_soul_lock_3], '/mem so or /mem sxlh')
+  assert.equal(skillPresentation('mem_skill_soul_fire_1').awakeningCmd, undefined)
   for (const branch of startingSkills()) {
     assert.ok(uiTranslations[branch.category], `missing EN branch for ${branch.category}`)
   }

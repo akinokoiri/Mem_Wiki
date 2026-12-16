@@ -141,16 +141,22 @@ body {
   border: 1px solid var(--mem-border);
 }
 
-/* 长行内公式也在自身区域滚动，不把手机页面撑宽；显式隐藏纵向溢出避免浏览器给行内公式画出多余滚动条。 */
-.vp-doc mjx-container {
+/* 块级公式在自身区域横向滚动，不把手机页面撑宽；显式隐藏纵向溢出避免画出多余滚动条。 */
+.vp-doc mjx-container[display="true"] {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
 }
 
+/* 行内公式保持原生 inline，让 MathJax SVG 自带的 vertical-align 精确对齐文字基线；
+   超宽行内公式在窄屏下由 SVG max-width 约束，避免撑宽页面。 */
 .vp-doc mjx-container:not([display="true"]) {
-  display: inline-block;
-  padding-block: 0.08em;
+  display: inline;
+  overflow: visible;
+}
+
+.vp-doc mjx-container:not([display="true"]) > svg {
+  max-width: 100%;
 }
 
 /* ============================================================

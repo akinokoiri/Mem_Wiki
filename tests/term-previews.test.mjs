@@ -35,7 +35,7 @@ test('all player-visible registry states have a preview and a detail anchor', ()
     '死亡回归冷却', '灵魂裂痕', '闪萤', '芒伊月：近战模式', '兽化状态',
     '怨灵状态', '分头行动状态', '三个灵魂', '位面封锁', '轨道增援', '食物中毒',
     '花期未至', '彼世的光芒冷却', '体温恒定', '理智反转', '强壮搬运',
-    '暗影协同', '虚影协同', '电锯轰鸣', '工作高效'
+    '暗影协同', '虚影协同', '电锯轰鸣', '工作高效', '启迪强化', '天启强化'
   ]
   const page = readFileSync(new URL('../mechanics/statuses.md', import.meta.url), 'utf8')
   for (const term of states) {
@@ -76,7 +76,22 @@ test('chainsaw marking mode, soul resource, and new canonical names resolve prev
   assert.match(termDescriptionsEn['侵袭型虚影'], /vanilla lunar Gestalts excluded.*≤1000 current HP/)
   assert.match(getTermPreview('修复型虚影').description, /3 码内 1 击.*重新冲锋/)
   assert.doesNotMatch(getTermPreview('修复型虚影').description, /全面战争/)
-  assert.match(getTermPreview('启迪强化').description, /永不妥协/)
+  assert.match(getTermPreview('启迪强化').description, /引导信标.*60 秒/)
+  assert.doesNotMatch(getTermPreview('启迪强化').description, /换主时清除/)
+  assert.match(getTermPreview('天启强化').description, /引导信标.*180 秒/)
+  assert.doesNotMatch(getTermPreview('天启强化').description, /换主时清除/)
+  assert.doesNotMatch(termDescriptionsEn['启迪强化'], /ownership change\)/)
+  assert.doesNotMatch(termDescriptionsEn['天启强化'], /ownership change\)/)
+  assert.match(getTermPreview('支援型修复虚影').description, /单次总计最多 8 只/)
+  assert.match(termDescriptionsEn['支援型修复虚影'], /up to 8 total/)
+  assert.match(getTermPreview('启迪陷阱-焦散').description, /20～30 秒.*5 点/)
+  assert.match(getTermPreview('W.A.R.B.I.S.盔甲-加速').description, /W\.A\.R\.B\.I\.S\.头戴齿轮/)
+  assert.match(getTermPreview('W.A.R.B.I.S.盔甲-过载').description, /W\.A\.R\.B\.I\.S\.头戴齿轮/)
+  assert.match(termDescriptionsEn['W.A.R.B.I.S.盔甲-加速'], /W\.A\.R\.B\.I\.S\. Head Gear/)
+  assert.match(termDescriptionsEn['W.A.R.B.I.S.盔甲-过载'], /W\.A\.R\.B\.I\.S\. Head Gear/)
+  assert.match(getTermPreview('位面实体降格').description, /24 秒/)
+  assert.match(getTermPreview('友善的荒尹沐').description, /四阶成长/)
+  assert.match(termDescriptionsEn['友善的荒尹沐'], /four-tier Shadow Level/)
   assert.match(getTermPreview('天基激光').description, /治疗 100 生命（不治疗亮茄植物）/)
   assert.match(getTermPreview('月能激光').description, /不治疗亮茄植物/)
   assert.match(getTermPreview('月能激光').description, /友军误伤与洞穴折减规则同天基激光/)
@@ -97,8 +112,12 @@ test('chainsaw marking mode, soul resource, and new canonical names resolve prev
   assert.doesNotMatch(getTermPreview('闪萤').description, /^原名/)
   assert.doesNotMatch(getTermPreview('常规型敌意虚影-耀斑').description, /^原名/)
   assert.match(getTermPreview('别捣鼓了，回来！').description, /中断指派劳作/)
-  assert.match(getTermPreview('食物').description, /生芒芒肢体.*便携香料站/)
+  assert.match(getTermPreview('食物').description, /生／熟芒芒肢体.*便携香料站/)
   assert.match(getTermPreview('藏食物').description, /25%/)
+  assert.equal(getTermPreview('有灵魂的生物').href, '/mechanics/skilltree.html#mem_skill_soul_hand')
+  assert.match(getTermPreview('有灵魂的生物').description, /暗影／梦魇生物.*所有发条生物/)
+  assert.match(termDescriptionsEn['有灵魂的生物'], /shadow and nightmare creatures.*Clockworks/)
+  assert.equal(getTermPreview('无灵魂生物'), null)
 })
 
 test('registered mod nouns have summaries instead of falling back to a native title', () => {

@@ -46,3 +46,11 @@ test('displayCharacters subset includes homepage display headings and site title
     assert.ok(displaySet.has(char), `missing expected display glyph "${char}"`)
   }
 })
+
+test('font corpus includes typographic quotes for English Noto Sans subsets', () => {
+  const repoRoot = resolve(fileURLToPath(new URL('..', import.meta.url)))
+  const chars = new Set(fontCharacters(repoRoot))
+  for (const char of '‘’“”–—…') {
+    assert.ok(chars.has(char), `missing typographic punctuation "${char}"`)
+  }
+})

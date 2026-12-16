@@ -11,6 +11,7 @@ import * as terms from '../.vitepress/data/terms-en.js'
 import * as ui from '../.vitepress/data/ui-en.js'
 import * as routing from '../.vitepress/data/locale-routing.js'
 import * as skills from '../.vitepress/data/skill-presentation.js'
+import * as ghostFireDemo from '../.vitepress/data/ghost-fire-demo.js'
 import { SKILL_NODES } from '../.vitepress/data/skilltree.js'
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8')
@@ -40,6 +41,7 @@ function fixture(language) {
       vue: Vue, vitepress, './icons.js': icons,
       '../../data/locale.js': locale, '../data/locale.js': locale,
       '../../data/term-previews.js': previews, '../../data/terms-en.js': terms,
+      '../../data/ghost-fire-demo.js': ghostFireDemo,
       '../theme/components/icons.js': icons, '../data/skill-presentation.js': skills,
     })
   }
@@ -47,13 +49,21 @@ function fixture(language) {
     lang,
     DST: component('../.vitepress/theme/components/DST.vue'),
     SkillSummary: component('../.vitepress/components/SkillSummary.vue'),
+    BeaconGrowthCalc: component('../.vitepress/theme/components/BeaconGrowthCalc.vue'),
+    SageGrowthCalc: component('../.vitepress/theme/components/SageGrowthCalc.vue'),
+    ChainsawBuilder: component('../.vitepress/theme/components/ChainsawBuilder.vue'),
+    MoonP2MeleeDiagram: component('../.vitepress/theme/components/MoonP2MeleeDiagram.vue'),
+    GhostFireDemo: component('../.vitepress/theme/components/GhostFireDemo.vue'),
   }
 }
 
 // A minimal in-memory Vue host exercises real updates and slot reuse without a
 // browser, network access, browser automation or a separate DOM dependency.
 function renderer() {
-  const node = (type, text = '') => ({ type, text, props: {}, children: [], parent: null })
+  const node = (type, text = '') => ({
+    type, text, props: {}, children: [], parent: null,
+    addEventListener() {}, removeEventListener() {},
+  })
   function insert(child, parent, anchor = null) {
     remove(child)
     child.parent = parent
@@ -201,3 +211,140 @@ test('click-only language activation refreshes the actual URL before the router 
  assert.match(html, /data-term-preview="意识转移"/)
  assert.match(html, /#mem_spirit_link/)
  })
+
+test('SkillSummary renders localized /mem quick-check commands for all 7 locks and sealed skills', async t => {
+  for (const language of ['zh-CN', 'en-US']) {
+    const { DST, SkillSummary } = fixture(language)
+    const selected = Vue.ref(SKILL_NODES.mem_skill_soul_fire_1)
+    const { host, root } = renderer()
+    const app = host.createApp({
+      setup: () => () => Vue.h(SkillSummary, {
+        node: selected.value, points: 15, learned: false, canLearn: true,
+        canRefund: false, learnedIds: new Set(),
+      }),
+    })
+    app.component('DST', DST)
+    app.mount(root)
+    t.after(() => app.unmount())
+
+    assert.doesNotMatch(text(root), /局内查询：|In-game check: /)
+
+    for (const [lockId, zhCmd] of Object.entries(skills.AWAKENING_CMD)) {
+      const expected = language === 'en-US'
+        ? `In-game check: ${ui.uiTranslations[zhCmd]}`
+        : `局内查询：${zhCmd}`
+      for (const nodeId of [lockId, SKILL_NODES[lockId].connects[0]]) {
+        selected.value = SKILL_NODES[nodeId]
+        await Vue.nextTick()
+        const cmdParagraph = descendants(root).find(child => child.props?.class === 'skill-awakening-cmd')
+        assert.ok(cmdParagraph, `${language} ${nodeId}: missing .skill-awakening-cmd`)
+        assert.equal(text(cmdParagraph), expected, `${language} ${nodeId}: awakeningCmd text`)
+        const codes = descendants(cmdParagraph).filter(child => child.type === 'code').map(text)
+        assert.equal(codes.length, 2, `${language} ${nodeId}: expected two <code> tokens`)
+        if (language === 'en-US') {
+          assert.doesNotMatch(text(root), /\p{Script=Han}/u, `en-US ${nodeId}: Han characters leaked`)
+        }
+      }
+    }
+  }
+})
+
+test('BeaconGrowthCalc, SageGrowthCalc, ChainsawBuilder, MoonP2MeleeDiagram, and GhostFireDemo render accurate math with zero Han leakage in English', async t => {
+  const prevRaf = globalThis.requestAnimationFrame
+  const prevCaf = globalThis.cancelAnimationFrame
+  globalThis.requestAnimationFrame = () => 1
+  globalThis.cancelAnimationFrame = () => {}
+  t.after(() => {
+    globalThis.requestAnimationFrame = prevRaf
+    globalThis.cancelAnimationFrame = prevCaf
+  })
+
+  const { BeaconGrowthCalc, SageGrowthCalc, ChainsawBuilder, MoonP2MeleeDiagram, GhostFireDemo } = fixture('en-US')
+
+  // BeaconGrowthCalc: 1-80 CDR (-40% cap), costRed 0, >80 +0.125%/pt dual-laser, 36/5/2 fixed pools, tiered soul costs
+  const emitted = []
+  const beaconHtml200 = await renderToString(Vue.createSSRApp({
+    setup: () => () => Vue.h(BeaconGrowthCalc, {
+      modelValue: 200,
+      channeling: true,
+      onStatsChange: payload => emitted.push(payload),
+    }),
+  }))
+  assert.doesNotMatch(beaconHtml200, /\p{Script=Han}/u, 'BeaconGrowthCalc EN leaked Han')
+  assert.match(beaconHtml200, /−40%/)
+  assert.match(beaconHtml200, /\+15%/)
+  assert.match(beaconHtml200, /12 \/ 13\.5 \/ 13\.5/)
+  assert.match(beaconHtml200, /24 \/ 27 \/ 30/)
+  assert.match(beaconHtml200, /48 \/ 54 \/ 60/)
+  assert.match(beaconHtml200, /36 items · 240s/)
+  assert.match(beaconHtml200, /5 items · 240s/)
+  assert.match(beaconHtml200, /2 items · 480s/)
+  assert.match(beaconHtml200, / - Notional/)
+  assert.equal(emitted.at(-1)?.cdr, 0.4)
+  assert.equal(emitted.at(-1)?.costRed, 0)
+  assert.equal(emitted.at(-1)?.damageBonusPct, 15)
+
+  // SageGrowthCalc: 12-pt planar threshold, 31 & 34 presets, 50/50 delayed detonation note
+  const sageHtml = await renderToString(Vue.createSSRApp({
+    setup: () => () => Vue.h(SageGrowthCalc),
+  }))
+  assert.doesNotMatch(sageHtml, /\p{Script=Han}/u, 'SageGrowthCalc EN leaked Han')
+  assert.match(sageHtml, /31 \(Vanilla Full Reference\)/)
+  assert.match(sageHtml, /31 \+ Corrupted Staff \(34 pts\)/)
+  assert.match(sageHtml, /50% Phys \+ 50% Planar/)
+
+  // ChainsawBuilder: base & maxed shadow level = 5
+  const chainsawHtml = await renderToString(Vue.createSSRApp({
+    setup: () => () => Vue.h(ChainsawBuilder),
+  }))
+  assert.doesNotMatch(chainsawHtml, /\p{Script=Han}/u, 'ChainsawBuilder EN leaked Han')
+  assert.match(chainsawHtml, /Shadow Level \+2/)
+  const { host: csHost, root: csRoot } = renderer()
+  const csApp = csHost.createApp({ setup: () => () => Vue.h(ChainsawBuilder) })
+  csApp.mount(csRoot)
+  try {
+    const all3Btn = descendants(csRoot).find(n => n.type === 'button' && text(n) === 'All 3 Upgrades')
+    assert.ok(all3Btn, 'ChainsawBuilder should have All 3 Upgrades preset')
+    all3Btn.props.onClick?.()
+    await Vue.nextTick()
+    assert.match(text(csRoot), /Roar-Driven Heartstopper - Ascended/)
+    assert.match(text(csRoot), /Shadow Level5Sanity drain for other wearers: 15\/min/)
+  } finally {
+    csApp.unmount()
+  }
+
+  // MoonP2MeleeDiagram: all 3 tabs including anti-true-combo counter & 3-unit/6s swipe
+  const { host, root } = renderer()
+  const moonApp = host.createApp({ setup: () => () => Vue.h(MoonP2MeleeDiagram) })
+  moonApp.mount(root)
+  try {
+    const tabButtons = descendants(root).filter(n => n.type === 'button' && n.props['aria-pressed'] !== undefined)
+    assert.ok(tabButtons.length >= 3, 'MoonP2MeleeDiagram should expose 3 tabs')
+    for (const btn of tabButtons.slice(0, 3)) {
+      btn.props.onClick?.()
+      await Vue.nextTick()
+      assert.doesNotMatch(text(root), /\p{Script=Han}/u, `MoonP2MeleeDiagram EN tab "${text(btn)}" leaked Han`)
+    }
+    const armorButtons = descendants(root).filter(n => n.type === 'button' && /armor \(0\.(32|52|58)s\)/.test(text(n)))
+    assert.equal(armorButtons.length, 3, 'MoonP2MeleeDiagram counter tab should expose 3 armor warning cases')
+    for (const btn of armorButtons) {
+      btn.props.onClick?.()
+      await Vue.nextTick()
+      assert.doesNotMatch(text(root), /\p{Script=Han}/u, `MoonP2MeleeDiagram counter case "${text(btn)}" leaked Han`)
+    }
+  } finally {
+    moonApp.unmount()
+  }
+
+  // GhostFireDemo: bare-hands removal & 6 ambient birds note in EN
+  const ghostHtml = await renderToString(Vue.createSSRApp({
+    setup: () => () => Vue.h(GhostFireDemo),
+  }))
+  const ghostVisibleAndAria = [
+    ghostHtml.replace(/<[^>]+>/g, ' '),
+    ...[...ghostHtml.matchAll(/aria-label="([^"]*)"/g)].map(m => m[1]),
+  ].join('\n')
+  assert.doesNotMatch(ghostVisibleAndAria, /\p{Script=Han}/u, 'GhostFireDemo EN leaked Han')
+  assert.match(ghostHtml, /does not require bare hands/)
+  assert.match(ghostHtml, /6 vanilla ambient birds/)
+})

@@ -25,7 +25,7 @@ Mod followers fall into three categories: **two boss followers revived from corp
 
 - <img src="/mem_yue_pet.webp" alt="" width="64" height="72" loading="lazy" /> [Friendly Mangelune & Guidance Beacon](/en/mechanics/yue-pet) Command wheel, timed melee, and airdrops after equipping Enlightened Crown
 - <img src="/shadowmem_pet.webp" alt="" width="64" height="72" loading="lazy" /> [Friendly Mangmire & Soul Chessmaster](/en/mechanics/shadowmem-pet) Work and combat commands, Shadow Level scaling, and Soul Chessmaster
-- <img src="/icons/icon_mem_lunarthrall_ally.webp" alt="" width="64" height="64" loading="lazy" /> [Symbiotic Brightshade & Understudy's Masque](/en/mechanics/symbionts) Symbiotic Brightshade cares for farms and infects wild Brightshades; Understudy's Masque turns creatures into combat followers
+- <img src="/icons/icon_mem_lunarthrall_ally.webp" alt="" width="64" height="64" loading="lazy" /> [Symbiotic Brightshade & Understudy's Masque](/en/mechanics/symbionts) Symbiotic Brightshade cares for farms and blights wild Brightshades; Understudy's Masque turns creatures into combat followers
 
 </nav>
 
@@ -43,10 +43,10 @@ Both [友善的芒伊月] and [友善的荒尹沐] are revived from a grounded [
 
 | Follower | Required Item | Target | Command & Slots |
 | :--- | :--- | :--- | :--- |
-| **[友善的芒伊月]** | Off-cooldown [被囚禁的虚影] | Grounded [芒芒的尸体] | Bound to [光辉意志]; **shares grave follower slots** with Friendly Mangmire; equip `Enlightened Crown` after learning [死体精通] to switch to [引导信标] |
-| **[友善的荒尹沐]** | [无主的先驱] (compatible with legacy [被侵蚀的虚影]) | Grounded [芒芒的尸体] | Bound to [先驱意志]; **shares grave follower slots** with Friendly Mangelune; equip `Sage's Masque` after learning [死体精通] to switch to [魂魄棋手] |
+| **[友善的芒伊月]** | Off-cooldown [被囚禁的虚影] | Grounded [芒芒的尸体] | Bound to [光辉意志]; **shares grave follower slots** with Friendly Mangmire; after learning [死体精通], optionally equip `Enlightened Crown` to switch to [引导信标] |
+| **[友善的荒尹沐]** | [无主的先驱] (compatible with legacy [被侵蚀的虚影]) | Grounded [芒芒的尸体] | Bound to [先驱意志]; **shares grave follower slots** with Friendly Mangelune; after learning [死体精通], optionally equip `Sage's Masque` to switch to [魂魄棋手] |
 | **[共生亮茄]** | Off-cooldown [被囚禁的虚影] | Eligible land plant | Stationary rooted guardian, does not move; **uses no grave slots**; right-click reclaim returns a gestalt with a 1–2 day cooldown |
-| **Understudy Creatures** | Transform 18 vanilla masks with [无主的先驱] (or use an existing Understudy's Masque via "Infect" on another vanilla mask) | 17 whitelisted creatures | Follows in combat, up to **10** per player in the same world by default (adjustable in Server Settings: "Understudy: Max Hosts"); **uses no grave follower slots** |
+| **Understudy Creatures** | Transform 18 vanilla masks with [无主的先驱] (or use an existing Understudy's Masque via "Assimilate" on another vanilla mask) | 17 whitelisted creatures | Follows in combat, up to **10** per player in the same world by default (adjustable in Server Settings: "Understudy: Max Hosts"); **uses no grave follower slots** |
 
 </ComparisonTable>
 
@@ -63,28 +63,62 @@ $$\text{Grave Build Cap} = 2 + \max(0,\ \text{Online Mangem Players} - 1) \times
 ### Hibernation, Death & Revival {#休眠返还、战死与克制复活演出}
 
 - **Starting HP & retained upgrades**: starting Health ratio upon revival is inherited from the source [芒芒的尸体]'s freshness; existing [尸体防腐核心] modifications or [易燃易爆] effects on the corpse are preserved intact when hibernating back into a corpse.
-- **Hibernation vs. death**: issuing "Hibernate" on the wheel or **haunting the token as a ghost** reverts the follower into a matching-freshness [芒芒的尸体] and refunds [被囚禁的虚影] or [无主的先驱] (while dropping standard worn gear, Mangmire's stored weapon, and Mangelune's stored Celestial Jewels). If a follower dies in combat, she drops basic loot along with carried standard gear and items, **does not refund the gestalt or herald**, and her bound token vanishes.
+- **Active hibernation**: choosing "Hibernate" on the token wheel or **haunting the token as a ghost** reverts the follower into a matching-freshness [芒芒的尸体], refunds [被囚禁的虚影] or [无主的先驱], and drops worn regular gear, Mangmire's stored weapon, and Mangelune's stored `Celestial Jewels`.
+- **Combat death**: reaching zero HP drops basic loot along with carried regular gear and items, **does not refund the gestalt or herald**, and makes the bound token vanish.
 - **Safe revival**: reviving either friendly follower causes no knockback, screen shake, extinguished fires, or Miasma.
 
 ## Shared Commands & Protection Rules for Both Boss Followers {#common-command}
 
 <div class="section-lead">
 
-[光辉意志] and [先驱意志] share the same targeting, owner-guard, stationing, and refusal rules; after learning [本源协调], your followers stop fighting one another and avoid hitting allies with standard moves.
+[光辉意志] and [先驱意志] share the same targeting, guarding, and stationing rules. After you learn [本源协调], your followers stop fighting one another and avoid hitting allies with standard moves.
 
 </div>
 
+### Guard Targeting Priority {#guard-priority}
+
+While you carry her token, each boss follower automatically escorts and guards you; dropping the token switches her to local targeting around it. Both choose combat targets in this fixed order:
+
+1. **Wheel-selected target**: manual focus fire, holding the lock for **5 seconds** if the target briefly turns untargetable due to blinking or invincibility.
+2. **Self-defense**: enemies attacking or targeting the follower herself (for [友善的荒尹沐], includes hits on her shadows and detached body).
+3. **Owner's current target**: the enemy you are currently attacking while she follows you ([增援型敌意虚影-耀斑] summoned by [引导信标] likewise prioritizes your current target within **40 units**, falling back to self-defense if none).
+4. **Protecting owner & companions**: enemies attacking or targeting you, or attacking other followers and understudy creatures under your ownership.
+5. **Clearing nearby enemies**: Alert stance clears hostile monsters and opposing-faction creatures; in Standby stance, [友善的芒伊月] still clears Shadow Creatures while [友善的荒尹沐] stays peaceful.
+
+Within the same priority tier, followers stay focused on enemies dealing sustained high damage rather than switching targets over stray hits nearby.
+
+### Combat Stances, Focus Fire & Stationing {#combat-stance-station}
+
+Using the wheel's Combat (Standby) / Combat (Alert) command within **14 units** around you, place the **3-unit** reticle to focus fire, cease fire, or switch stances:
+
 <div class="archive-rules">
 
-- **Follow-guarding & stationing** While you carry the token, an actively guarding follower ([友善的芒伊月] in both Standby and Alert; [友善的荒尹沐] in Alert stance only) assists against your current target and intercepts enemies attacking you or your other followers; once stationed by dropping the token, she stops guarding you from afar and instead acquires targets locally around the token according to her stance.
-- **Focus targeting & cease-fire** Using the Combat (Standby) / Combat (Alert) command within **14 units** of the owner, place the **3-unit** reticle over an enemy to focus fire (holds lock for **5 seconds** if the target briefly becomes untargetable due to blinking or invincibility). Clicking at your own or the follower's feet (**≤ 2 units**) clears aggro and ceases fire for **4 seconds** (clicking at your own feet always prioritizes cease-fire; clicking at the follower's feet while an enemy is also inside the reticle resolves to cease-fire or focus fire based on which is closer to the reticle).
-- **Standby & Alert stances** Clicking empty ground switches between the two stances (the wheel button displays **Combat (Standby)** or **Combat (Alert)** to match the current stance) —
-  - **Combat (Standby)** [友善的芒伊月] keeps self-defense and follow-guarding while proactively clearing Shadow Creatures only; [友善的荒尹沐] stays peaceful — she does not auto-guard, initiate, or chase attackers when hit (attacking only targets you manually select on the wheel, though she still fires a counter-wisp when hit from afar).
-  - **Combat (Alert)** Both keep self-defense and follow-guarding while proactively clearing nearby hostile monsters and opposing-faction creatures (Mangelune clears shadow creatures, Mangmire clears lunar creatures), and **neither provokes neutral creatures** (Mangmire searches **16 units** while following and **14 units** while stationed; Mangelune searches **14 units** in both).
-- **Drop token to station** Dropping the token on the ground or placing it in a ground container stations the follower in place under her current stance — **Alert stance** deploys a **14-unit** guard ring (she stops chasing enemies that leave the **14-unit** ring; Friendly Mangelune automatically walks back if she moves past **18 units**), while **Standby stance** holds position with no ring. Stowing Mangelune via Ascension or handing the token to another player does not reset the current stance.
-- **Refused items** Both followers refuse `Queen's Torch`, and Friendly Mangelune refuses a **6**th `Celestial Jewel` once holding **5** (refused whether handed directly to her or warped through the token).
-- **Left-click inspection & low-HP callouts** **Left-click inspect the follower or token directly** for live status (Health, stance, stationing, Celestial Jewels, or Shadow Level inheritance); while alive with an owner, dropping from above **25%** HP to **≤ 25%** triggers a voice callout (**20-second** cooldown; HP must recover above **25%** before it can trigger again).
-- **Idle behavior** When idle during Standby or Alert, both followers occasionally stroll somewhere safe, glance at companions and critters, or look over ordinary items on the ground; they stay away from dangerous targets and never pick up or disturb ground items.
+- **Focus fire & cease-fire** — Place the reticle over an enemy to focus fire (holding the lock for **5 seconds** if briefly untargetable); clicking at your own or the follower's feet (**≤ 2 units**) clears aggro and holds fire for **4 seconds**. Clicking at your own feet always prioritizes cease-fire; clicking at the follower's feet with an enemy also inside the reticle resolves to whichever is closer to the reticle.
+- **Combat (Standby)** — Click empty ground to toggle. [友善的芒伊月] keeps self-defense and follow-guarding while proactively clearing Shadow Creatures only; [友善的荒尹沐] stays peaceful — she does not auto-guard, initiate, or chase attackers when hit (attacking only manually selected targets, though she still fires a counter-wisp when hit from afar).
+- **Combat (Alert)** — Both defend themselves, guard you while following, and proactively clear nearby hostile monsters and opposing-faction creatures (Mangelune clears shadow creatures, Mangmire clears lunar creatures), **never provoking neutral creatures**. Follow search radius is **14 units** for Mangelune and **16 units** for Mangmire; stationed radius is **14 units** for both.
+- **Drop token to station** — Dropping the token on the ground or placing it in a ground container stations the follower in place under her current stance: Alert deploys a **14-unit** guard ring (stopping pursuit once enemies leave the **14-unit** ring, while Friendly Mangelune walks back if past **18 units**), whereas Standby holds position with no ring. Stowing via Ascension or handing the token to another player preserves the current stance.
+- **Kiting & movement bounds** — Ranged and orbiting allies automatically move around their target to keep distance during attack cooldowns, reversing at coastlines or obstacles; see [Friendly Mangelune](/en/mechanics/yue-pet#远程攻击模式-默认), [Friendly Mangmire](/en/mechanics/shadowmem-pet#shadow-pet-combat), and [Understudy Creatures](/en/mechanics/symbionts#understudy-squad) for each unit's spacing and tether rules.
+
+</div>
+
+### Freeze Effects, External Teleport & Refused Items {#freeze-fire-refusal}
+
+<div class="archive-rules">
+
+- **Indiscriminate fire extinguishing** — **[友善的芒伊月]'s melee Leaping Cleave landing (`5.5-unit` radius) and [友善的荒尹沐]'s Soul Chessmaster Transpose takeoff and landing points (`4.8-unit` radius) indiscriminately extinguish nearby fires, including player-placed `Campfires` and `Fire Pits` (emptying their fuel completely).** [友善的沐尹荒] automatically skips burning or smoldering labor targets.
+- **Freezing locks both wheels** — Both followers have explosion resistance and freeze resistance (see [Status Effects](/en/mechanics/statuses#ice-fire-rules) for shared freeze, fire, shock, and teleport rules; burning followers can ignite nearby flammables). While either follower's main body is frozen, both of her command wheels lock: freezing [友善的芒伊月] during stationary Channeling immediately interrupts it and refunds any unexploded flare, while freezing [友善的荒尹沐] halts her detached body and standard shadows (Soul Chessmaster preserves "Long Think" and crafted wisps).
+- **Automatic return after external teleport** — While the owner is alive and carrying her bound token on escort (not stationed by dropping or storing the token, not performing fixed-point labor, and not stowed via [蒙召] or in a hibernation/revival transition), if external teleportation such as a Telelocator Staff leaves a follower's main body more than **40 units** from her owner and still beyond **40 units** after **5 seconds**, she automatically teleports back near her owner (simply running far away uses normal following without starting the **5-second** timer). If [友善的荒尹沐]'s main body returns and leaves [身体(友善的荒尹沐)] or her shadows more than **40 units** away, those split units and shadows automatically regroup to her after **5 seconds** as well. Returning moves the original entity directly, preserving Health, gear, skill cooldowns, and control states such as freezing or shock: [友善的芒伊月] travels as lunar motes (without triggering [蒙召] cooldown), while [友善的荒尹沐] and her detached body sink into and rise from a shadow pool (without "Transpose" invulnerability or extinguishing `Campfires`/`Fire Pits`).
+- **Refused items** — Both followers (including via token warp) refuse `Queen's Torch`. Mangelune also refuses [shadow gear and equipment with a Shadow Level](/en/mechanics/yue-pet#人偶武装) and [Celestial Jewels past her 5-jewel cap](/en/mechanics/yue-pet#尸骸修复).
+
+</div>
+
+### Token Indicators, Info Overlay & Low-HP Callouts {#bond-feedback}
+
+<div class="archive-rules">
+
+- **Token tile indicators** — [光辉意志] and [先驱意志] display the bound follower's live Health percentage at the bottom of the inventory tile by default; switching personal setting [Companion Bond Info](/en/mechanics/interface#bond-tile-info) to `Detailed (health + status)` adds top indicators for armor durability, Guidance Beacon passive recovery countdown, or Mangmire's live shadow / on-field wisp counts (or set to `Off`; see that page for color thresholds and formats).
+- **Left-click Info Overlay** — When the owner left-click inspects a follower or token, the character speaks their normal examine quote while the screen [Info Overlay](/en/mechanics/interface#info-overlay) pops up live Health, stance, stationing, and scaling details for **8.5 seconds** (mounted automatically for non-Mangem token holders as well).
+- **Low-HP voice callout** — While alive with an owner, dropping from above **25%** HP to **`≤ 25%`** triggers a voice callout (**20-second** cooldown; HP must recover above **25%** before it can trigger again).
 
 </div>
 
@@ -92,7 +126,8 @@ $$\text{Grave Build Cap} = 2 + \max(0,\ \text{Online Mangem Players} - 1) \times
 
 Learning [本源协调] applies the following effects to your followers (full skill description in [Origin Coordination](/en/mechanics/skilltree#mem_skill_body_medicine)):
 
-1. **No faction infighting & friendly-fire protection**: followers under the same player stop attacking one another across lunar and shadow factions; follower melee counter-sweeps and Leaping Cleave do not harm the owner, teammates, or other players and their followers when PvP is off, and [Planar Entity Ripple](/en/mechanics/yue-pet#位面实体涟漪) spares ordinary allies as well (except other [友善的芒伊月]). Note: [天基激光] and [月能激光] are excluded from this immunity and settle friendly fire at **0.2×** only for the owner and their owned followers and duplicates; other players receive no reduction.
+1. **No faction infighting & melee friendly-fire protection**: followers under the same player stop attacking one another across lunar and shadow factions; follower melee counter-sweeps, Leaping Cleave, and Triple Strike cleaves do not harm the owner, teammates, or other players and their followers when PvP is off, and [Planar Entity Ripple](/en/mechanics/yue-pet#位面实体涟漪) spares ordinary allies as well (except other [友善的芒伊月]).
+   - **Laser friendly-fire exception**: [天基激光] and [月能激光] are excluded from this immunity — only tactical lasers called by [引导信标] settle friendly fire at **0.2×** for the owner, their detached body, and owned followers, whereas standard wheel "Broadcast Coordinates" and other players receive no reduction.
 2. **Friendly Mangelune Downgrade penalty exemption**: when afflicted with [位面实体降格], [友善的芒伊月] is exempt from the resistance-strip and vulnerability penalties while keeping the debuff itself to build Rage and trigger [Planar Entity Ripple](/en/mechanics/yue-pet#位面实体涟漪) (including relaying with other Friendly Mangelunes).
 3. **Ghost Fire bounces via allies**: bouncing Ghost Fires fired by [友善的荒尹沐] can bounce harmlessly off players and allied units to keep pursuing enemies.
 4. **Shared permanent faction Synergy**: right-clicking to toggle [暗影协同] or [虚影协同] (consumes no item) shares the ±10% faction damage bonus and reduction with all followers under your ownership; followers that join afterward, as well as sub-units summoned by your followers, automatically gain this bonus too.
@@ -104,8 +139,8 @@ Learning [本源协调] applies the following effects to your followers (full sk
 | Comparison | Friendly Mangelune / Mangmire | Understudy Creatures | Symbiotic Brightshade |
 | :--- | :--- | :--- | :--- |
 | **Slot Usage** | Shares standing [芒芒的坟墓] follower slots (stowed via Ascension still counts) | Up to **10** per player by default (configurable, independent cap) | No fixed cap (limited by [被囚禁的虚影] supply) |
-| **Role Focus** | Core combat followers, labor crew, advanced Guidance Beacon & Soul Chessmaster playstyles | Durable melee followers that keep following after switching characters | Base 8-unit farm care, protects targets within 12 units, counters wild Brightshades |
+| **Role Focus** | Core combat followers, labor crew, plus optional hands-on Guidance Beacon / Soul Chessmaster playstyles | Durable melee followers that keep following after switching characters | Base 8-unit farm care, protects targets within 12 units, counters wild Brightshades |
 | **Loss on Death** | Gestalt/Herald and token not refunded (hibernate when low or haunt the token as a ghost) | Usually masque durability −1 and drops onto the ground (max 10, unrepairable; 25% chance on combat death to parasitize the killer at no durability cost) | Reverts to the original plant and drops Brightshade Husks & Leafy Meat; **gestalt not refunded** |
-| **Advanced Switch** | Requires [死体精通] + `Enlightened Crown` / `Sage's Masque` | Any whitelisted vanilla mask + 17 whitelisted creatures | No skill-tree prerequisite |
+| **Prerequisites & Form Switch** | No skill prerequisite for standard mode; switching to optional tactical forms requires [死体精通] + `Enlightened Crown` / `Sage's Masque` (hands-on branches, not mandatory upgrades) | Any whitelisted vanilla mask + 17 whitelisted creatures | No skill-tree prerequisite |
 
 </ComparisonTable>

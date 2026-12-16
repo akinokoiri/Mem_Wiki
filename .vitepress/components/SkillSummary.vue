@@ -78,6 +78,7 @@ const groupMet = group => group.skills.filter(has).length >= group.min
       <div v-if="info.awakening" class="skill-requirement">
         <h3>{{ t("觉醒条件") }}</h3>
         <p>{{ t(info.awakening) }}</p>
+        <p v-if="info.awakeningCmd" class="skill-awakening-cmd"><span>{{ t("局内查询：") }}</span><template v-for="(cmd, index) in t(info.awakeningCmd).split(/ (?:或|or) /)" :key="cmd">{{ index ? (isEnglish ? ' or ' : ' 或 ') : '' }}<code>{{ cmd }}</code></template></p>
         <p class="skill-hint">{{ t("模拟器只检查前置与洞察。游戏开启技能觉醒时，还需完成此挑战才能生效。") }}</p>
       </div>
       <div class="skill-controls">
@@ -158,6 +159,7 @@ const groupMet = group => group.skills.filter(has).length >= group.min
 .vp-doc .skill-prerequisite img { width: 24px; height: 24px; padding: 2px; border-radius: 4px; background: var(--ink-soft); border: 1px solid color-mix(in srgb, var(--ink-line) 75%, transparent); flex-shrink: 0; box-sizing: border-box; }
 .vp-doc .skill-prerequisite.is-learned img { background: var(--ink-surface); border-color: color-mix(in srgb, var(--ink-tip) 32%, var(--ink-line)); }
 .vp-doc .skill-requirement p { margin: 8px 0; }
+.vp-doc .skill-awakening-cmd { font-size: 13px; line-height: 1.7; color: var(--ink-secondary); }
 .vp-doc .skill-hint { font-size: 13px; line-height: 1.7; color: var(--ink-muted); }
 .vp-doc .skill-controls { margin-top: 20px; }
 .vp-doc .skill-learning-state { font-size: 13px; color: var(--ink-secondary); margin: 0 0 10px; }

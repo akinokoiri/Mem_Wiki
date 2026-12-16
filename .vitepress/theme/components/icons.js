@@ -68,6 +68,7 @@ export const nounMap = {
   '引导信标': 'mem_yue_bond_tactics',
   '魂魄棋手': 'shadowmem_bond_sage',
   '修复型虚影': 'mem_yue_heal_gestalt',
+  '支援型修复虚影': 'mem_yue_heal_gestalt',
   '走私空投仓': 'trap',
   '常规型敌意虚影-耀斑': 'mem_gestalt_guard',
   '增援型敌意虚影-耀斑': 'mem_gestalt_guard',
@@ -117,6 +118,8 @@ export const nounMap = {
   '启迪陷阱空投仓': 'trap',
   '启迪陷阱空投': 'trap',
   '启迪陷阱': 'trap',
+  '启迪陷阱-焦散': 'trap',
+  '支援型启迪陷阱-焦散': 'trap',
   '启迪陷阱空袭': 'trap',
   '启迪袭击阵列': 'trap',
   '启迪陷阱阵列': 'trap',
@@ -180,10 +183,9 @@ export const nounMap = {
   '埋葬': 'key',
   '去把这个当目标！': 'key',
   '别捣鼓了，回来！': 'key',
-  '启迪强化': 'mod',
   '嘲讽': 'mod',
   '三个灵魂': 'state',
-  '无灵魂生物': 'mod',
+  '有灵魂的生物': 'mod',
   '注能消耗': 'mod',
   '暗影负载': 'mod',
   '澎湃心核': 'shadow_heart',
@@ -444,6 +446,7 @@ export const linkMap = {
   '引导信标': '/mechanics/yue-pet.html#def-引导信标',
   '魂魄棋手': '/mechanics/shadowmem-pet.html#def-魂魄棋手',
   '修复型虚影': '/mechanics/yue.html#def-修复型虚影',
+  '支援型修复虚影': '/mechanics/yue-pet.html#def-支援型修复虚影',
   '走私空投仓': '/mechanics/yue-pet.html#def-走私空投仓',
   '沐尹荒': '/mechanics/shadowmem.html#def-沐尹荒',
   '寄生幻影': '/mechanics/shadowmem.html#def-寄生幻影',
@@ -470,6 +473,8 @@ export const linkMap = {
   '彼世的光芒冷却': '/mechanics/statuses.html#def-彼世的光芒冷却',
   '理智反转': '/mechanics/statuses.html#def-理智反转',
   '暗影臣民': '/mechanics/statuses.html#def-理智反转',
+  '启迪陷阱-焦散': '/mechanics/yue.html#def-启迪陷阱-焦散',
+  '支援型启迪陷阱-焦散': '/mechanics/yue-pet.html#def-支援型启迪陷阱-焦散',
   '启迪陷阱空袭': '/mechanics/yue.html#def-启迪陷阱空袭',
   '启迪袭击阵列': '/mechanics/yue.html#def-启迪袭击阵列',
   '启迪陷阱阵列': '/mechanics/yue.html#def-启迪袭击阵列',
@@ -495,7 +500,6 @@ export const linkMap = {
   '解散': '/mechanics/shadowmem-pet.html#def-解散',
   '汇合行动(解散)': '/mechanics/shadowmem-pet.html#shadow-pet-summon',
   '潜伏恐惧': '/mechanics/enemies.html#def-潜伏恐惧',
-  '启迪强化': '/mechanics/yue.html#def-启迪强化',
   '三个灵魂': '/mechanics/statuses.html#def-三个灵魂',
   '芒芒的尸体': '/mechanics/items.html#def-芒芒的尸体',
   '尸体': '/mechanics/items.html#def-芒芒的尸体',
@@ -561,7 +565,7 @@ export const linkMap = {
   '意识转移': '/mechanics/skilltree.html#mem_spirit_link',
   '四象离魂': '/mechanics/skilltree.html#mem_skill_soul_split',
   '电锯轰鸣': '/mechanics/statuses.html#def-电锯轰鸣',
-  '无灵魂生物': '/mechanics/skilltree.html#mem_skill_soul_hand',
+  '有灵魂的生物': '/mechanics/skilltree.html#mem_skill_soul_hand',
   '注能消耗': '/mechanics/shadowmem-pet.html#def-注能消耗',
   '暗影负载': '/mechanics/shadowmem-pet.html#def-暗影负载',
   '魂魄刻印': '/mechanics/statuses.html#def-魂魄刻印',
@@ -649,7 +653,7 @@ export const specialLinks = {
   '身体力行': '/mechanics/skilltree.html#mem_spirit_link',
   '意识转移': '/mechanics/skilltree.html#mem_spirit_link',
   '四象离魂': '/mechanics/skilltree.html#mem_skill_soul_split',
-  '无灵魂生物': '/mechanics/skilltree.html#mem_skill_soul_hand',
+  '有灵魂的生物': '/mechanics/skilltree.html#mem_skill_soul_hand',
   '落叶归根': '/mechanics/skilltree.html#mem_skill_instinct_teleport',
   '野兽体质': '/mechanics/skilltree.html#mem_skill_instinct_beastly',
   '易燃易爆': '/mechanics/skilltree.html#mem_explosive_body',
@@ -669,7 +673,7 @@ export const specialLinks = {
 for (const term of ['索敌忽视', '理智值修正', '暗影等级']) {
   linkMap[term] = '/mechanics/statuses.html#def-' + term
 }
-for (const term of ["完美复活","死亡回归冷却","花期未至","体温恒定","强壮搬运","工作高效","暗影协同","虚影协同","兽化状态","怨灵状态","分头行动状态","芒伊月：近战模式","轨道增援"]) {
+for (const term of ["完美复活","死亡回归冷却","花期未至","体温恒定","强壮搬运","工作高效","暗影协同","虚影协同","兽化状态","怨灵状态","分头行动状态","芒伊月：近战模式","轨道增援","启迪强化","天启强化"]) {
   nounMap[term] = "state"
   linkMap[term] = "/mechanics/statuses.html#def-" + term
 }

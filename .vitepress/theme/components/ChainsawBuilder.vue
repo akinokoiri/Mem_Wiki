@@ -18,7 +18,7 @@ const stats = computed(() => {
   const maxDurability = 200 + (p ? 50 : 0) + (h ? 100 : 0) + (v ? 50 : 0)
   const physical = 49 - (v ? 26 : 0)
   const planar = (p ? 10 : 0) + (v ? 26 : 0)
-  const shadowLevel = 1 + (p ? 2 : 0) + (h ? 3 : 0) + (v ? 1 : 0)
+  const shadowLevel = 1 + (h ? 2 : 0) + (v ? 2 : 0)
   const repairBase = h ? 66 : 44
   const fuelGain = v ? 120 : 60
   const fuelCap = v ? 360 : 180
@@ -89,7 +89,7 @@ const applyPreset = (p, h, v) => {
           <input v-model="hasP" type="checkbox" />
         </span>
         <span class="cb-toggle-mat">{{ t('材料：未处于冷却的被囚禁的虚影') }}</span>
-        <span class="cb-toggle-eff">{{ t('耐久 +50 · 位面 +10 · 连击与刻印引爆转位面 · 暗影等级 +2') }}</span>
+        <span class="cb-toggle-eff">{{ t('耐久 +50 · 位面 +10 · 连击与刻印引爆转位面') }}</span>
       </label>
 
       <label class="cb-toggle" :class="{ 'is-on': hasH }">
@@ -101,7 +101,7 @@ const applyPreset = (p, h, v) => {
           <input v-model="hasH" type="checkbox" />
         </span>
         <span class="cb-toggle-mat">{{ t('材料：暗影心房') }}</span>
-        <span class="cb-toggle-eff">{{ t('耐久 +100 · 解锁刻印形态 · 噩梦燃料修补 44→66 · 暗影等级 +3') }}</span>
+        <span class="cb-toggle-eff">{{ t('耐久 +100 · 解锁刻印形态 · 噩梦燃料修补 44→66 · 暗影等级 +2') }}</span>
       </label>
 
       <label class="cb-toggle" :class="{ 'is-on': hasV }">
@@ -115,7 +115,7 @@ const applyPreset = (p, h, v) => {
           <input v-model="hasV" type="checkbox" />
         </span>
         <span class="cb-toggle-mat">{{ t('材料：无主的先驱（兼容旧版被侵蚀的虚影）') }}</span>
-        <span class="cb-toggle-eff">{{ t('耐久 +50 · 26 物理转位面 · 充能翻倍并回 44 耐久 · 暗影等级 +1') }}</span>
+        <span class="cb-toggle-eff">{{ t('耐久 +50 · 26 物理转位面 · 充能翻倍并回 44 耐久 · 暗影等级 +2') }}</span>
       </label>
     </div>
 

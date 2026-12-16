@@ -55,8 +55,30 @@ After building, add `--write` to apply the proposed additions against both
 editions' rendered anchors, then rebuild. Review changes from `cleanup-anchors.js`
 before keeping them, as that separate script edits Chinese Markdown directly.
 
+### Browser QA on Agent King
+
+After building, run the matrix in a local shell with Agent King's ab CLI on
+PATH. The command starts the same production preview as docs:preview on a
+temporary loopback port. It opens an isolated Chrome context and closes it
+when the run ends.
+
+```bash
+npm run docs:browser-qa
+npm run docs:browser-qa -- --page /mechanics/skilltree.html --page /en/mechanics/skilltree.html --screenshots
+```
+
+The default routes cover the homepage, quick start and both editions of the
+skill tree. Each route runs at 1440 × 900 and mobile 390 × 844 in both light
+and dark mode. The check waits for Vue, the heading and fonts, verifies the
+route, language and theme, and measures document-wide horizontal overflow.
+Use repeatable --page options to select local paths. A failed case exits
+nonzero and prints the reason. The command saves viewport PNGs under
+scratch/browser-qa-* for failed pages it could navigate to or when explicitly
+requested with --screenshots. A capture or write error also fails the case.
+
 ### Netlify deployment
 Both Cloudflare Pages (`memwiki.105024.xyz`, primary) and Netlify (`mem-mod-wiki.netlify.app`, backup mirror) build from the Git repository with `npm test && npm run docs:build` and publish `.vitepress/dist`.
+Because Netlify's free tier shares a monthly credit pool (each production deploy consumes 15 credits), include `[skip netlify]` in commit messages for routine updates to trigger Cloudflare Pages only; omit `[skip netlify]` only when intentionally syncing the Netlify mirror. Keep local untracked `.claude/` directories out of commits.
 Build output and cache directories are generated locally and are not tracked
 in Git. A fresh checkout needs `npm ci` and a build, not committed HTML files.
 
@@ -80,12 +102,39 @@ Recheck with `npm audit` when updating dependencies.
 
 ### Layout maintenance
 
+#### Visual tokens, fonts, and components
 Colour, type and spacing tokens live at the top of `.vitepress/theme/archive.css`
-(`--ink-*`, light and `.dark`). Structure stays low-contrast while running text
-carries the darkest colour. Headings use Noto Sans SC; the display face ZCOOL
-QingKe HuangYou (`--ink-display`) is reserved for the site name in the nav and on
-the home page.
+(`--ink-*`, light and `.dark`). New or migrated components must use `--ink-*`
+semantic tokens rather than hardcoded colours so light and dark modes stay in
+sync. Structure stays low-contrast while running text carries the darkest colour.
 
+Chinese pages use `Noto Sans SC`; English pages (`:root:lang(en)`) put the
+Western `Noto Sans` face first and fall back to `Noto Sans SC` for occasional
+Chinese command tokens, keeping English typographic quotes and punctuation at
+native widths. The display face `ZCOOL QingKe HuangYou` (`--ink-display`) is used
+for the nav site name, homepage display headings and Second Person meta prompts
+(keep straight ASCII apostrophes inside English display text). The theme uses
+installed copies of these faces when available and otherwise downloads matching
+WOFF2 subsets from the site. Production builds use `scripts/wiki-fonts.mjs` to
+subset `Noto Sans`, `Noto Sans SC` and `ZCOOL QingKe HuangYou` across both
+language editions, async skill descriptions and shared component/data strings
+(`displayCharacters` collects config titles, homepage headings, Second Person
+meta text and printable ASCII; extend the collector if adding new display text
+or content directories). No manual font export is needed. When verifying display-font
+changes, test against `npm run docs:preview` with local installed faces disabled
+so a locally installed copy does not mask missing glyphs in the shipped WOFF2 subset.
+
+Register only cross-page components globally in `.vitepress/theme/index.mjs`;
+import single-page calculators, diagrams and demos locally inside their owning
+Markdown pages to keep the shared theme bundle small. The skill tree is server
+rendered using percentages and an aspect ratio so it fits before JavaScript
+starts; keep browser-only work in lifecycle hooks rather than wrapping the whole
+tree in `ClientOnly`. Columns and component breakpoints should prefer the named
+`wiki-content` container query (`@container wiki-content`) over viewport width
+alone so layouts follow the space between navigation and the outline; do not
+reinstate a fixed 860px cap.
+
+#### Content rhythm, non-default switches, and `<StatRate>`
 Pacing: running text should not go much beyond a screen without a visual resting
 point—an image, demonstration video, diagram, interactive component or dossier card
 (pure reference-table pages such as `statuses` and `settings` are exempt). Plain
@@ -99,41 +148,47 @@ control and end-of-cycle hold, pausing offscreen and respecting reduced-motion
 settings.
 
 Boss pages put a `<PhaseRail>` under the lead; keep its notes in step with the
-`phase-condition` text. Place non-default switches such as optional boss
-enhancements at the end of the page as individual collapsed
-`<details class="archive-disclosure">` blocks (using
-`<span class="disclosure-description">` in `<summary>` for the summary and preset
-status) with explicit `<span id="..." class="dst-anchor"></span>` anchors inside
-instead of H3 headings, keeping the right-hand outline uncluttered while letting
-the theme's `revealHashTarget` auto-expand and scroll to linked targets. Add
-mechanic diagrams or animations (for example
-`<GestaltZoneDiagram>`) only when text and recordings convey geometry, timing or
-resource flow poorly. Draw their parameters from source code (note the source file
-path when a component hardcodes frame counts or values), use common in-game
-scenarios for presets and examples, mark schematics as not to scale when applicable,
-confirm them against the game, and avoid visual showcases where no distinct model
-exists. When an entity or item icon is missing, extract a clear frame from the
-corresponding prefab's real animation instead of reusing a similar existing icon.
+`phase-condition` text. Isolate default-off extra switches (such as optional boss
+enhancements or anti-rollback) at the end of their authoritative page as
+individual collapsed `<details class="archive-disclosure">` blocks (using
+`<span class="disclosure-description">` in `<summary>` to state that the switch is
+non-default/skippable on a first run and whether Hard preset enables it or all
+presets leave it off) with explicit `<span id="..." class="dst-anchor"></span>`
+anchors inside instead of H3 headings, keeping the right-hand outline uncluttered
+while letting `revealHashTarget` auto-expand and scroll to linked targets. Leave
+only a minimal anchor link in the main flow where an existing move changes, fold
+purely switch-added cross-interactions into the end-of-page block, and start any
+isolated mention on other pages with a brief non-default trigger note.
 
-The theme uses an installed Noto Sans SC or ZCOOL QingKe HuangYou when available.
-For missing faces or glyphs it downloads the matching WOFF2 subsets from the site.
-Production builds use `scripts/wiki-fonts.mjs` to subset Noto Sans SC across both
-language editions, async skill descriptions and shared component/data strings. The
-display face is subset only against `displayCharacters`; extend the collector if
-adding new display text or content directories. No manual font export is needed.
+Continuous or periodic changes to Health, Sanity, Hunger or Soul use the global
+`<StatRate stat="health|sanity|hunger|soul">` component with verb-led reading
+order: place the icon first, followed on its right by the stat name, frequency,
+direction verb (e.g. 流失／扣除／消耗／回复 or drops/drains/recovers, without
+`+`/`−` signs), a `<strong>` number and the unit (keep the source per-second or
+per-minute unit rather than converting; if both units appear, put the secondary
+unit in plain parentheses). Reserve `<StatRate>` for ongoing rates (not one-off
+gains/losses) and avoid repeating icons densely on the same stat within one
+paragraph. Reuse the existing circular `/icons/icon_*.webp` assets via
+`.noun-icon` (which inherits dark-mode outlines) rather than custom icons or raw
+HUD cutouts; Chinese rates stay `nowrap`, while English allows wrapping in narrow
+columns via `:lang(en)`.
 
-The skill tree is server rendered using percentages and an aspect ratio so it fits
-before JavaScript starts; keep browser-only work in lifecycle hooks rather than
-wrapping the whole tree in `ClientOnly`. Columns use the named `wiki-content`
-container based on available article width rather than viewport width alone, filling
-the space between navigation and the outline; do not reinstate a fixed 860px cap.
+Add mechanic diagrams or animations (for example `<GestaltZoneDiagram>`) only when
+text and recordings convey geometry, timing or resource flow poorly. Draw their
+parameters from source code (note the source file path when a component hardcodes
+frame counts or values), use common in-game scenarios for presets and examples,
+mark schematics as not to scale when applicable, confirm them against the game,
+and avoid visual showcases where no distinct model exists. When an entity or item
+icon is missing, extract a clear frame from the corresponding prefab's real
+animation instead of reusing a similar existing icon.
 
 In an `.archive-illustrated` block, place inline media before `.archive-copy`. At
 an article width of at least 760px, media floats right and may run beside the next H4
 section while H2 and H3 clear it; narrower articles stack. Preserve copy width
-constraints so long formulas and comparison tables scroll within their own region
-(use `overflow-y: hidden` on inline math containers to avoid 1–2px vertical
-scrollbars). A `[term]` gets its icon and link colour at its first mention in each
+constraints so display formulas and comparison tables scroll within their own region
+(keep `overflow-y: hidden` on display math containers to avoid 1–2px vertical
+scrollbars, while leaving inline `mjx-container` at `display: inline; overflow: visible`
+so MathJax's SVG `vertical-align` aligns to the text baseline). A `[term]` gets its icon and link colour at its first mention in each
 H2/H3 section; later mentions in the same section render as quiet text that still
 links and previews (`repeat` on `<DST>`). Headings and tables always show the full
 label.
@@ -142,7 +197,7 @@ Each demonstration clip has a first-frame still in `public/videos/posters/` with
 same base name, attached by `LazyVideo` shortly before scrolling into view
 (`ffmpeg -ss 0.3 -i public/videos/NAME.webm -frames:v 1 -c:v libwebp -quality 72 public/videos/posters/NAME.webp`).
 
-Markdown and file gotchas:
+#### Markdown and file gotchas
 - Use lowercase native HTML tags in Markdown (for example, `<u>`; uppercase `<U>`
   causes SSR/hydration mismatches).
 - CommonMark closing `**` adjacent to `]`, `）` or `` ` `` followed immediately by

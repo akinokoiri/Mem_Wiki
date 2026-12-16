@@ -34,12 +34,11 @@ The maximum is **85%**. This is the chance for each roll; the 6 rolls for a comp
 
 Returned Morsels have **random freshness from 10%–33%**. Returned materials scatter outward when the explosion occurs.
 
-### When Return Probability Is Determined {#返还概率何时确定}
+### Return-Chance Snapshot Timing {#返还概率何时确定}
 
 - **Limbs**: Calculated from the thrower's skills **at the moment of throwing**; this also applies to limbs left by other players.
 - **Complete corpses**: Recorded from the dead player's skills **at death**, or the maker's skills **when crafting or assembling** the corpse.
 - This record is preserved when the corpse becomes a follower and then a corpse again. Resetting skills, going offline, or entering caves afterward does not recalculate an existing corpse's probability.
-- Old corpses without a recorded probability use the base **25%**.
 - Material-return rolls also occur when a complete corpse explodes from being burned away or crushed.
 
 ### Explosive Upgrade Inheritance {#爆炸升级的继承}

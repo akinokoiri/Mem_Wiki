@@ -1,6 +1,6 @@
 ### Counting Follower Types {#随从种类的统计}
 
-With [技能局内觉醒] enabled, have **10 different creature types** follow you over the course of this save to activate a learned [本源协调] (type `/mem oc` or `/mem byxt` in-game to check progress):
+With [技能局内觉醒] enabled, have **10 different creature types** follow you over the course of this save to activate a learned [本源协调]:
 
 - **Variants** such as `Spider` and `Spider Warrior` count as two different creature types.
 - `Glommer` following `Glommer's Flower` and `Chester` following the `Eye Bone` also count.

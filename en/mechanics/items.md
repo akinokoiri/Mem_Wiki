@@ -51,7 +51,8 @@ Cannot be crafted directly: convert an **unburnt ordinary `Tent`** by haunting i
 
 - **Hint before converting a house**: a Mangem who has never converted a house sees unburnt ordinary Tents and 15 other vanilla shelters glow within **40 units** while a ghost, though only an unburnt ordinary Tent can convert into [狐狸的凶宅].
 - **Structure cap**: world limit is **$2 \times \text{Mangem players in world}$**.
-- **Tech & sleeping**: infinite durability; standing nearby opens the Fox's Murder House crafting tab; while within the aura, Mangem's <StatRate stat="sanity">Sanity recovers by <strong>26</strong> points per minute</StatRate>. Other characters lose **26** points per minute, or **3** per minute while someone sleeps inside. When sleeping inside before learning [落叶归根], <StatRate stat="sanity">Sanity drops by <strong>2</strong> points per second</StatRate> (even at full Sanity). After learning it, sleeping restores **1** point per second.
+- **Tech & Sanity aura**: infinite durability; standing nearby opens the Fox's Murder House crafting tab. Within the aura, Mangem's <StatRate stat="sanity">Sanity recovers by <strong>26</strong> points per minute</StatRate>; other characters lose **26** points per minute (reduced to **3** per minute while someone sleeps inside).
+- **Sleeping inside**: before learning [落叶归根], sleeping inside drains Sanity (<StatRate stat="sanity">Sanity drops by <strong>2</strong> points per second</StatRate>, even at full Sanity); after learning it, sleeping restores **1** point per second.
 - **Haunting revival & teleport**: haunting at ≥ 95% current [灵魂值] spends all Soul to revive; Mangem ghosts can right-click it on the map to teleport directly.
 
 </div>
@@ -84,10 +85,7 @@ Cannot be crafted directly: convert an **unburnt ordinary `Tent`** by haunting i
 - **Core uses**: functions identically to a corpse left on death; can be dismantled with a `Deconstruction Staff` or [电锯惊魂] into 1 [芒头], 2 [芒手], 1 [芒身], and 2 [芒腿]. Max-Soul lost from Recipe B counts as [灵魂裂痕] ([魂墙(技能)] does not block this crafting cost).
 - **Preservation & salting**: default spoilage time is **3 days** (extended to roughly 7 / 14 / 20 days by [参点防腐剂]). Feeding `Salt Crystals` to an un-embalmed corpse restores **20%** freshness; after embalming with [尸体防腐核心], salting restores **30%** freshness.
 - **Reviving followers**: give a non-cooling [被囚禁的虚影] to a grounded corpse to revive [友善的芒伊月]; give [无主的先驱] (compatible with legacy [被侵蚀的虚影]) to revive [友善的荒尹沐].
-- **Planar Parasitism**: corpses in areas with shadow or lunar energy (such as the Ruins, Lunar Island, Moonstorms, Full/New Moons, or active Rifts) may trigger [位面寄生] and awaken as [荒尹沐] or [芒伊月]; see [Planar Parasitism](/en/mechanics/enemies#def-位面寄生) for conditions and lockdown rules.
-- **King's Staff & Queen's Torch interactions**:
-  - **King's Staff**: while the world is not under [位面封锁], holding a fully corrupted (100) `King's Staff` off cooldown and right-clicking an un-embalmed corpse not yet counting down directly starts a **7-second** shadow parasitism timer and puts the staff on a **30-second** recharge cooldown (if blocked by lockdown or a nearby torch, no cooldown is spent).
-  - **Queen's Torch**: a held or grounded lit `Queen's Torch` blocks natural Shadow Parasitism and `King's Staff` triggers within **16 units**; if the 7-second shadow timer has already started, bringing a lit torch into range aborts the transformation immediately (**does not block Lunar Parasitism**).
+- **Planar Parasitism & intervention**: corpses in shadow or lunar energy zones may trigger [位面寄生] and awaken as [荒尹沐] or [芒伊月]; a fully corrupted (**100**) `King's Staff` can force a **7-second** shadow parasitism timer on an un-embalmed corpse (**30-second** staff cooldown), while a lit `Queen's Torch` blocks or aborts shadow parasitism within **16 units** (does not block Lunar Parasitism); see [Planar Parasitism](/en/mechanics/enemies#def-位面寄生) for full conditions and lockdown rules.
 - **Revival & detonation**: Mangem ghosts can right-click a corpse on the map to teleport and haunt to revive; learning [落叶归根] leaves a [归途之花] on corpse revival; corpses left on death, crafted, or assembled while [易燃易爆] is active become explosive and detonate when burned through (previously existing ordinary corpses still burn to ash).
 
 </div>
@@ -111,7 +109,7 @@ Cannot be crafted directly: convert an **unburnt ordinary `Tent`** by haunting i
 #### Burial, Preservation & Follower Slots {#埋葬、保鲜与随从名额}
 
 - **Burial**: [#埋葬]right-click a [芒芒的尸体] while holding [芒芒的墓碑] to bury it into [芒芒的坟墓]<span id="def-maizang" class="dst-anchor"></span> (containing 1 Head, 2 Hands, 1 Torso, 2 Legs).
-- **Container & dish preservation**: 4-slot container accepting body parts (Head, Torso, Hand, Leg), **all 5 exclusive dishes and all 20 seasoning variants**, Salt Crystals / Desiccant Pouches / Desiccant Sacks, and Petals / Dark Petals. Base spoilage slowdown is **70%**; each slot holding Salt Crystals / Desiccant Pouch / Desiccant Sack adds +10% / +20% / +30% (up to 100% never-spoil). Upgrading with [尸体防腐核心] grants permanent freshness directly.
+- **Container & dish preservation**: 4-slot container accepting body parts (Head, Torso, Hand, Leg), **5 exclusive dishes and all 20 seasoning variants**, Salt Crystals / Desiccants, and Petals / Dark Petals. Base spoilage slowdown is **70%**; each slot holding Salt Crystals / Desiccant Pouch / Desiccant Sack adds +10% / +20% / +30% (up to 100% never-spoil), and upgrading with [尸体防腐核心] grants permanent freshness directly.
 - **Haunting revival**: counts as reviving during [死亡回归] (without using Death Return's cooldown), improving stat inheritance and adding **+25 percentage points** to [最低三维比例]. Without [落叶归根] the grave is destroyed; after learning it, the grave remains intact and enters a **1-day** revival cooldown.
 - **Follower slot cap**: total living graves in the current world shard (surface and Caves counted separately) equal the shared **follower slot cap** for [友善的芒伊月] and [友善的荒尹沐] (a Mangelune stored in [光辉意志] via [蒙召] still occupies 1 slot). If a grave is destroyed and leaves followers over the cap, excess followers revert to corpses by rule; see [Friendly Followers](/en/mechanics/followers#follower-lifecycle).
 
@@ -131,8 +129,8 @@ Unlocked after learning and activating [魂墙(技能)]: a fast-to-craft translu
 ### [#芒芒尸体的设计图]<DSTIcon icon="mem_corpse_site" />Mangem's Corpse Blueprint {#芒芒尸体的设计图}
 
 - Zero-cost, non-colliding temporary silhouette; insert `Torso × 1 → Hand × 2 + Leg × 2 → Head × 1` in order to assemble a [芒芒的尸体] with random freshness and default appearance.
-- Tints itself on placement to indicate local [位面寄生] energy: **Dark Purple** (favors shadow; also used when shadow and lunar energy are equal and nonzero), **Ice White** (favors lunar), and **Blue** (will not trigger Planar Parasitism). (The colors shown differ slightly from the current Workshop version and will align in an upcoming update.)
-- Collapses automatically and refunds inserted limbs if unfinished after **60 seconds** (timer continues across save/load).
+- Once placed on the ground, it uses high-contrast tinting and self-illumination to indicate local [位面寄生] energy (the placement preview silhouette stays translucent blue) clearly across turfs and lighting filters: **Dark Purple** (favors shadow; also used when shadow and lunar energy are equal and nonzero), **Ice White** (favors lunar), and **Blue** (will not trigger Planar Parasitism).
+- Collapses automatically and refunds inserted limbs if unfinished after **60 seconds**.
 
 <div class="blueprint-colors">
 <figure class="is-black"><img src="/mechanics/corpse-blueprint-black.webp" alt="Dark-purple Mangem's Corpse Blueprint" width="300" height="200" loading="lazy" /><figcaption><strong>Dark Purple</strong>Favors Shadow (incl. tied shadow/lunar)</figcaption></figure>
@@ -178,13 +176,15 @@ After learning [落叶归根], reviving from [芒芒的尸体] leaves a [归途�
 
 <div class="repair-explanation">
 
-- **Repair scope & refilling**: repairs most items with durability, freshness, cooldown charge, or health (**except [替身面具]**, which cannot be targeted and spends no tool durability). Single-item targets restore directly to full on success; **perishable stacks** roll success once for the whole stack, batch-repairing as many items as remaining tool durability covers and updating stack freshness proportionally. Refill **5 / 10 / 20 / 100** durability using `Thulecite`, `Red / Blue / Purple Gems`, `Yellow / Orange / Green Gems`, or `Iridescent Gem`.
+- **Repair scope & stack handling**: repairs most items with durability, freshness, cooldown charge, or health (**except [替身面具]**, which cannot be targeted and spends no tool durability). Single-item targets restore to full on success; **perishable stacks** roll success once for the whole stack, batch-repairing as many items as remaining tool durability covers and updating stack freshness proportionally.
+- **Refilling tool durability**: give `Thulecite`, `Red / Blue / Purple Gems`, `Yellow / Orange / Green Gems`, or `Iridescent Gem` to refill **5 / 10 / 20 / 100** durability.
 
 #### Reverse (Default) {#反转术式-默认}
 
 - **Chance**: success rate equals the target's **missing durability or freshness percentage** (`100% − current remaining percentage`; more worn items are easier to repair).
-- **Cost & Soul reward (best at 70% remaining)**: the closer the target's remaining percentage is to **70%** (**30%** success rate), the less tool durability a single item costs and the more Soul a successful repair restores — **at 70% remaining, a single item spends 0 tool durability** (starting still requires `≥ 1` remaining tool durability) and restores up to **+70 Soul**; further from that point costs more (up to **30** durability per single item). Once Soul is full, excess converts to Sanity at `2×`, then to Health at `0.5×` once Sanity is also full.
-- **Failure backlash (heaviest at 30% remaining)**: a failed repair still spends the single-item tool durability cost and causes a brief stagger; the closer the target's remaining percentage is to **30%** (**70%** success rate), the more Soul is lost on failure (up to **−70 Soul**). Any shortfall deducts Sanity at `2×`, and if Sanity is still short, deducts Health `1:1` (**retains at least 1 HP, non-lethal**).
+- **Best at 70% remaining**: the closer remaining percentage is to **70%** (**30%** success rate), the less durability a single item costs and the more Soul a successful repair restores — **at an exact 70%, a single item spends 0 tool durability** (starting still requires `≥ 1` remaining tool durability) and restores up to **+70 Soul**; further from that point costs more (up to **30** durability per single item).
+- **Overflow conversion**: once Soul is full on a successful repair, excess converts to Sanity at `2×`, then to Health at `0.5×` once Sanity is also full.
+- **Heaviest backlash at 30% remaining**: failure still spends the single-item tool durability cost and causes a brief stagger; the closer remaining percentage is to **30%** (**70%** success rate), the more Soul is lost on failure (up to **−70 Soul**). Any shortfall deducts Sanity at `2×`, and if Sanity is still short, deducts Health `1:1` (**retains at least 1 HP, non-lethal**).
 
 #### Gambler (Alternate) {#顺向修补-备用}
 
@@ -232,7 +232,7 @@ After learning [本源协调], a living player can right-click `Dreadstone` or `
 
 <div class="section-lead">
 
-Mangem's body parts (Head, Torso, Hand, Leg) provide `0.5 meat` and `1` of their corresponding part value in a Crock Pot; all five exclusive dishes can be seasoned with Warly's **Portable Seasoning Station** using all 4 spices (Garlic Powder / Honey Crystals / Chili Flakes / Seasoning Salt, **20 seasoned variants** total) while keeping their full buffs, and all preserve inside [芒芒的坟墓].
+Mangem's raw or roasted body parts (Head, Torso, Hand, Leg) each provide `0.5 meat` and `1` of their corresponding part value in a Crock Pot; all five exclusive dishes can be seasoned with Warly's **Portable Seasoning Station** using all 4 spices (Garlic Powder / Honey Crystals / Chili Flakes / Seasoning Salt, **20 seasoned variants** total) while keeping their full buffs, and all preserve inside [芒芒的坟墓].
 
 </div>
 
@@ -265,17 +265,17 @@ Eating these 5 exclusive dishes in [兽化] avoids their direct negative Health 
 
 <ComparisonTable label-id="料理配方" class="recipe-table">
 
-| Dish | Crock Pot Recipe (**raw parts only**) | <DSTIcon icon="hunger" /> Hunger | <DSTIcon icon="sanity" /> Sanity | <DSTIcon icon="health" /> Health | <DSTIcon icon="soul" /> Soul | <DSTIcon icon="spoil" /> Freshness | Special Effect (retained across all 20 seasonings) |
+| Dish | Crock Pot Recipe | <DSTIcon icon="hunger" /> Hunger | <DSTIcon icon="sanity" /> Sanity | <DSTIcon icon="health" /> Health | <DSTIcon icon="soul" /> Soul | <DSTIcon icon="spoil" /> Freshness | Special Effect (retained across all 20 seasonings) |
 |------|------|:----:|:----:|:----:|:----:|:----:|----------|
-| [#红烧芒肘][红烧芒肘] | Hand/Leg + Meat > 0 + Raw Garlic/Raw Onion (40s) | 75 | +55 | +30 | — | 15 days | [工作高效] (same effect as vanilla work efficiency buff, no extra downsides) |
-| [#热心肠血冻][热心肠血冻] | Torso + Nightmare Fuel + Ice + Sweetener (40s) | 100 | −30 | +40 | — | 15 days | **300s** [体温恒定] (locks body temp to 20°–50°) |
-| [#凉拌脑花][凉拌脑花] | Head + Ice + Raw Pepper + Bone Shards (40s) | 37.5 | +33 | +10 | — | 3 days | **300s** [理智反转]. <StatRate stat="sanity">Sanity drops <strong>1</strong> point per second</StatRate>, and the checks for insanity, enlightenment, and shadow spawns flip. See [Status Effects](/en/mechanics/statuses#def-理智反转). |
-| [#星期四特惠套餐][星期四特惠套餐] | Hand/Leg + Raw Drumstick + Raw/Roasted Potato + Raw Koalefant Trunk / Raw Winter Koalefant Trunk (40s) | 150 | +74 | −5 | — | 3 days | **480s (1 day)** [强壮搬运] (no speed penalty carrying heavy items) |
-| [#烤全芒][烤全芒] | Head + Torso + Hand + Leg (60s) | 255 | 0 | +5 | +70 | 10 days | Restores **70** Soul immediately and adds **70** pending Soul to [灵魂池]; 30% chance of −15 Sanity |
+| [#红烧芒肘][红烧芒肘] | Hand/Leg (raw/roasted) + Meat > 0 + Garlic/Roasted Garlic/Onion/Roasted Onion (40s) | 75 | +55 | +30 | — | 15 days | [工作高效] (same effect as vanilla work efficiency buff, no extra downsides) |
+| [#热心肠血冻][热心肠血冻] | Torso (raw/roasted) + Nightmare Fuel + Ice + Sweetener (40s) | 100 | −30 | +40 | — | 15 days | **300s** [体温恒定] (locks body temp to 20°–50°) |
+| [#凉拌脑花][凉拌脑花] | Head (raw/roasted) + Ice + Pepper/Roasted Pepper + Bone Shards (40s) | 37.5 | +33 | +10 | — | 3 days | **300s** [理智反转]. <StatRate stat="sanity">Sanity drops <strong>1</strong> point per second</StatRate>, and the checks for insanity, enlightenment, and shadow spawns flip. See [Status Effects](/en/mechanics/statuses#def-理智反转). |
+| [#星期四特惠套餐][星期四特惠套餐] | Hand/Leg (raw/roasted) + Drumstick/Fried Drumstick + Potato/Roasted Potato + Koalefant Trunk (Summer/Winter)/Koalefant Trunk Steak (40s) | 150 | +74 | −5 | — | 3 days | **480s (1 day)** [强壮搬运] (no speed penalty carrying heavy items) |
+| [#烤全芒][烤全芒] | Head + Torso + Hand + Leg (all raw/roasted) (60s) | 255 | 0 | +5 | +70 | 10 days | Restores **70** Soul immediately and adds **70** pending Soul to [灵魂池]; 30% chance of −15 Sanity |
 
 </ComparisonTable>
 
-<p class="archive-table-note">Although roasted body parts can still enter a Crock Pot for 0.5 meat, all 5 exclusive recipes require <strong>raw body parts</strong> and do not accept roasted ones; among the other specified ingredients, <strong>Garlic, Onion, Pepper, Drumstick, and Koalefant Trunk / Winter Koalefant Trunk must also be raw</strong> — only <strong>Potato</strong> accepts both raw and roasted.</p>
+<p class="archive-table-note">All 5 exclusive recipes accept <strong>both raw and roasted body parts</strong> (Roasted Mangem's Head, Torso, Hand, and Leg) as well as their corresponding <strong>cooked ingredients</strong> (Roasted Garlic, Roasted Onion, Roasted Pepper, Fried Drumstick, Roasted Potato, and Koalefant Trunk Steak).</p>
 
 ### Mangem's Special Consumables {#special-edibles}
 

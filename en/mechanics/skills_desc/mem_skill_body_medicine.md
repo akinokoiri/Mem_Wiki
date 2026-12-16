@@ -1,6 +1,7 @@
 ### Allied Bounce Targets {#友军跳板}
 
-- **Direct allied launch & relay**: you can right-click a living ally barehanded to launch [鬼火] off them directly; while bounces remain, [鬼火] fired by you or [友善的荒尹沐] also automatically bounces to nearby allies whenever **no attackable enemies** are in search range (enemies always take priority over allies).
+- **Direct launch off allies**: you can right-click a living ally to launch [鬼火] off them directly (does not require empty hands; yields automatically to right-click AOE-targeting/charging gear or higher-priority right-click actions).
+- **Automatic allied relay**: while bounces remain, [鬼火] fired by you or [友善的荒尹沐] automatically bounces to nearby allies whenever **no attackable enemies** are in search range (enemies always take priority over allies).
 - **Harmless relay**: hitting an ally deals no damage, draws no aggro, and does not detonate [魂魄刻印] (so it grants no [闪萤] either).
 - Automatic bounces can relay off living allies including **all players**, followers and companions, tamed or hitched creatures, mod [友善随从] and their derivatives, plus `Abigail` and `Glommer` (**they do not need to belong to you**).
 - Beefalo in domestication and other neutral allies are still protected from friendly fire during manual targeting and Ghost Fire hits, but may not be selected as automatic bounce relays.
@@ -12,7 +13,7 @@ While this skill is active, coordinated combat protection applies to all your fo
 
 - **No faction infighting**: followers following you no longer attack each other over opposing factions (for example, your `Pigs` will not attack your `Merms` or `Spiders`).
 - **Follower AOE spares allies**: your followers' own area attacks no longer harm allies (excluding [天基激光] and [月能激光], whose friendly-fire multipliers remain unchanged; see [Guidance Beacon](/en/mechanics/yue-pet#guiding-beacon)).
-- **Non-PvP ally protection**: when PvP is off, this protection also covers other players, companions, `Abigail`, and other players' followers (note: Guidance Beacon tactical skills only protect the owner, the owner's followers, and duplicates, not other players or their followers).
+- **Non-PvP ally protection**: when PvP is off, this protection also covers other players, companions, `Abigail`, and other players' followers (note: Guidance Beacon tactical skills only protect the owner, the owner's followers, and split bodies, not other players or their followers).
 - **Mangelune downgrade exemption**: [友善的芒伊月] is exempt from the resistance-strip and vulnerability penalties of [位面实体降格], while still carrying the debuff to build Rage and trigger [Planar Entity Ripple](/en/mechanics/yue-pet#位面实体涟漪) (skipping ordinary allies, except other Friendly Mangelunes).
 
 ### Shadow Synergy & Gestalt Synergy {#位面协调-常驻切换}
@@ -22,4 +23,4 @@ A living player with this skill learned and active can right-click vanilla `Drea
 - Right-click `Dreadstone`: grants you and all your followers and their derivative units **permanent** [暗影协同] — shadow faction alignment, damage taken from shadow faction **−10% (0.9×)**, damage dealt to lunar faction **+10% (1.1×)**.
 - Right-click `Pure Brilliance`: grants you and all your followers and their derivative units **permanent** [虚影协同] — lunar faction alignment, damage taken from lunar faction **−10% (0.9×)**, damage dealt to shadow faction **+10% (1.1×)**.
 - **Cancel & switch**: right-click the same crystal again to remove Synergy; right-click the opposing crystal to switch seamlessly.
-- **Follower sync & removal**: automatically covers current and newly joined followers, as well as every tier of followers and derivative units summoned by them; immediately stripped and recalculated if the owner dies, resets skills, or a follower leaves or changes owners. Followers with an innate opposing faction alignment do not gain the opposite faction's Synergy bonuses; removing or stripping Synergy **preserves any innate** shadow/lunar alignment already belonging to the character or follower.
+- **Follower sync & removal**: automatically covers current and newly joined followers, as well as every tier of derivative units summoned by them; immediately stripped and recalculated if the owner dies, resets skills, or a follower leaves or changes owners. Followers with an innate opposing faction alignment do not gain the opposite faction's Synergy bonuses.

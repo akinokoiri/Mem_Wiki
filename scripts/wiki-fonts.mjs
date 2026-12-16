@@ -103,6 +103,7 @@ export function wikiFonts() {
   const root = fileURLToPath(new URL('../', import.meta.url))
   const generated = {}
   const faces = [
+    { match: '/@fontsource-variable/noto-sans/index.css', label: 'Noto Sans', characters: () => fontCharacters(root) },
     { match: '/@fontsource-variable/noto-sans-sc/index.css', label: 'Noto Sans SC', characters: () => fontCharacters(root) },
     { match: '/@fontsource/zcool-qingke-huangyou/400.css', label: 'ZCOOL QingKe HuangYou', characters: () => displayCharacters(root) },
   ]

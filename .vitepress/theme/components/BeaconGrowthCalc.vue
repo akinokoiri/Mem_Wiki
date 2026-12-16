@@ -6,7 +6,9 @@ const { t } = useWikiLocale()
 
 // Formula-transparent growth calculator for Guidance Beacon (mem_crafted_equipment_progress).
 // Verified against mods/mem_plus/scripts/util/mem_yue_tactics_rules.lua & mem_yue_supply.lua:
-// EffectiveCount = count * TACTICS_GROWTH_MULT; RechargeScale = YUE_PET_CD * (1 - cdr) / (channeling ? 2 : 1).
+// EffectiveCount = count * TACTICS_GROWTH_MULT;
+// CDR = min(80, eff) * 0.005 (1~80 -> 0~40%); CostRed = 0 (tiered fixed discounts by empowerment);
+// LaserDmgBonus = max(0, eff - 80) * 0.00125 (+1% per 8 eff pts, Orbital & Lunar Laser direct damage only).
 const props = defineProps({
   modelValue: { type: Number, default: 80 },
   channeling: { type: Boolean, default: true },
@@ -19,7 +21,7 @@ const isChanneling = ref(props.channeling)
 const growthMult = ref(1)
 const cdScale = ref(1)
 
-const growthMultSteps = [0.5, 0.75, 1, 1.5, 2, 3]
+const growthMultSteps = [0, 0.5, 0.75, 1, 1.5, 2, 3]
 const cdScaleSteps = [0.25, 0.5, 0.75, 1, 1.5, 2]
 
 watch(() => props.modelValue, v => { count.value = v })
@@ -32,15 +34,13 @@ const stats = computed(() => {
   const mult = Math.max(0, Number(growthMult.value) || 0)
   const scale = Math.max(0.001, Number(cdScale.value) || 1)
   const effectiveCount = c * mult
-  const amount = effectiveCount * 0.005
-  const cdr = Math.min(0.4, amount)
-  const costRed = Math.max(0, Math.min(0.4, amount - 0.4))
-  const damageMult = 1 + Math.max(0, amount - 0.8)
-  const g = Math.min(1, effectiveCount / 160)
+  const cdr = Math.min(80, effectiveCount) * 0.005
+  const damageBonus = Math.max(0, effectiveCount - 80) * 0.00125
+  const damageMult = 1 + damageBonus
 
   const cdrPct = Math.round(cdr * 1000) / 10
-  const costRedPct = Math.round(costRed * 1000) / 10
-  const stage = effectiveCount > 160 ? 3 : effectiveCount > 80 ? 2 : 1
+  const damageBonusPct = Math.round(damageBonus * 10000) / 100
+  const stage = effectiveCount > 80 ? 's3' : effectiveCount >= 80 ? 's2' : 's1'
 
   return {
     count: c,
@@ -50,19 +50,12 @@ const stats = computed(() => {
     stage,
     cdr,
     cdrPct,
-    costRed,
-    costRedPct,
+    costRed: 0,
+    costRedPct: 0,
+    damageBonus,
+    damageBonusPct,
     damageMult,
-    g: Math.round(g * 1000) / 1000,
-    normalWeights: {
-      t1: Math.round((70 - 60 * g) * 10) / 10,
-      t2: Math.round((25 + 10 * g) * 10) / 10,
-      t3: Math.round((5 + 50 * g) * 10) / 10,
-    },
-    enlightenedWeights: {
-      t2: Math.round((60 - 40 * g) * 10) / 10,
-      t3: Math.round((40 + 40 * g) * 10) / 10,
-    },
+    signalRadius: isChanneling.value ? 28 : 14,
   }
 })
 
@@ -73,30 +66,60 @@ watch([count, isChanneling, growthMult, cdScale], () => {
 }, { immediate: true })
 
 const formatReduction = (pct) => (pct <= 0 ? '0%' : `−${pct}%`)
+const formatBonus = (pct) => (pct <= 0 ? '0%' : `+${fmtNum(pct, 2)}%`)
+
+const stagePillText = computed(() => {
+  if (stats.value.stage === 's1') return t('累积冷却缩减（上限 40%）')
+  if (stats.value.stage === 's2') return t('冷却缩减已满 · 超过 80 点起加成双激光直接伤害')
+  return t('双激光直接伤害加成（每 8 点 +1%）')
+})
 
 const presets = computed(() => [
-  { label: '20 种', value: 20 },
-  { label: growthMult.value === 1 ? '80 种（满减 CD）' : '80 种', value: 80 },
-  { label: growthMult.value === 1 ? '160 种（满省魂）' : '160 种', value: 160 },
-  { label: growthMult.value === 1 ? '200 种（增伤段）' : '200 种', value: 200 },
+  { label: growthMult.value === 1 ? '40 种（冷却 −20%）' : '40 种', value: 40 },
+  { label: growthMult.value === 1 ? '80 种（冷却缩减封顶）' : '80 种', value: 80 },
+  { label: growthMult.value === 1 ? '120 种（双激光 +5%）' : '120 种', value: 120 },
+  { label: growthMult.value === 1 ? '160 种（双激光 +10%）' : '160 种', value: 160 },
+  { label: growthMult.value === 1 ? '200 种（双激光 +15%）' : '200 种', value: 200 },
 ])
 
+// Tiered fixed soul costs from Rules.Cost(command, mode):
+// Base 15 / 15 / 30 / 30 / 60; Normal -20%, Enlightened -10%, Revelation -10% for α/β and 0% for others.
 const sampleCds = computed(() => [
-  { name: '中天', base: 70, cost: 20 },
-  { name: '月晕', base: 105, cost: 25 },
-  { name: '星援 / 天赐', base: 480, cost: 40 },
-  { name: '镇星', base: 960, cost: 80 },
+  { name: '中天', base: 70, costs: '12 / 13.5 / 13.5' },
+  { name: '月晕', base: 105, costs: '12 / 13.5 / 13.5' },
+  { name: '星援 / 天赐', base: 480, costs: '24 / 27 / 30' },
+  { name: '镇星', base: 960, costs: '48 / 54 / 60' },
 ].map(item => ({
   ...item,
   effCd: Math.round((item.base * stats.value.cdMult * (1 - stats.value.cdr) / (isChanneling.value ? 2 : 1)) * 10) / 10,
-  effCost: Math.max(1, Math.round((item.cost * (1 - stats.value.costRed)) * 10) / 10),
 })))
+
+const supplyPools = [
+  {
+    key: 'normal',
+    tier: '无启迪池',
+    meta: '36 件 · 240 秒',
+    desc: '后缀「-概念」，含工具 11 / 武器 5 / 身体 7 / 头部 13，全部无限耐久，无额外攻防词条。',
+  },
+  {
+    key: 'enlightened',
+    tier: '启迪池',
+    meta: '5 件 · 240 秒',
+    desc: '后缀「-启迪」，辉煌铁匠铺亮茄系列 5 件，无限耐久，武器与工具 +5 位面伤害、防具 +5 位面防御。',
+  },
+  {
+    key: 'revelation',
+    tier: '天启池',
+    meta: '2 件 · 480 秒',
+    desc: 'W.A.R.B.I.S.盔甲-加速 与 亮茄盔甲-侵袭 各 50%，无限耐久。',
+  },
+]
 </script>
 
 <template>
   <section class="beacon-calc" aria-labelledby="beacon-calc-heading">
     <header class="bc-head">
-      <p id="beacon-calc-heading" class="bc-title">{{ t('装备制作三段成长与天赐权重试算') }}</p>
+      <p id="beacon-calc-heading" class="bc-title">{{ t('装备制作两段成长与分档灵魂消耗试算') }}</p>
       <p class="bc-desc">
         {{ t('按累计亲手制作过的不重复可穿戴装备种类数（限手/头/身/背/颈，不含临时装备，跨洗点持久保存）与成长/再充能倍率实时计算。') }}
       </p>
@@ -132,22 +155,21 @@ const sampleCds = computed(() => [
         <div class="bc-slider-top">
           <label for="bc-craft-slider" class="bc-slider-label">
             <span>{{ t('累计制作种类') }}</span>
-            <strong :class="`is-s${stats.stage}`">{{ count }}</strong>
-            <small v-if="stats.growthMult !== 1" class="bc-formula-inline">({{ t('等效') }} {{ fmtNum(stats.effectiveCount) }} {{ t('种') }})</small>
+            <strong :class="`is-${stats.stage}`">{{ count }}</strong>
+            <small v-if="stats.growthMult !== 1" class="bc-formula-inline">({{ t('等效') }} {{ fmtNum(stats.effectiveCount) }} {{ t('点') }})</small>
           </label>
-          <span class="bc-stage-pill" :class="`is-s${stats.stage}`">
-            {{ stats.stage === 1 ? t('累积冷却缩减（上限 40%）') : stats.stage === 2 ? t('溢出转化为耗魂减免（上限 40%）') : t('继续溢出转化为伤害与援军加成') }}
+          <span class="bc-stage-pill" :class="`is-${stats.stage}`">
+            {{ stagePillText }}
           </span>
         </div>
 
         <div class="bc-track-wrap">
           <div class="bc-range-stage" :style="{ '--bc-ratio': count / 240 }">
-            <div class="bc-track-segments" aria-hidden="true">
+            <div class="bc-track-segments" style="grid-template-columns: 1fr 2fr;" aria-hidden="true">
               <span class="bc-seg-1"></span>
-              <span class="bc-seg-2"></span>
               <span class="bc-seg-3"></span>
             </div>
-            <span class="bc-track-fill" :class="`is-s${stats.stage}`" aria-hidden="true"></span>
+            <span class="bc-track-fill" :class="`is-${stats.stage}`" aria-hidden="true"></span>
             <input
               id="bc-craft-slider"
               v-model.number="count"
@@ -156,12 +178,14 @@ const sampleCds = computed(() => [
               max="240"
               step="1"
               class="bc-range"
-              :class="`is-s${stats.stage}`"
+              :class="`is-${stats.stage}`"
             />
           </div>
           <div class="bc-ticks is-positioned" aria-hidden="true">
             <span style="--tick: 0">0</span>
+            <span style="--tick: 0.1667">40</span>
             <span style="--tick: 0.3333">80</span>
+            <span style="--tick: 0.5">120</span>
             <span style="--tick: 0.6667">160</span>
             <span style="--tick: 1">240</span>
           </div>
@@ -183,77 +207,131 @@ const sampleCds = computed(() => [
     </div>
 
     <dl class="bc-metrics">
-      <div :class="{ 'is-active': stats.stage === 1 }">
+      <div :class="{ 'is-active': stats.cdrPct > 0 }">
         <dt>{{ t('冷却缩减') }}</dt>
         <dd>{{ formatReduction(stats.cdrPct) }}</dd>
-        <small>{{ t('每制作 1 种 −0.5%（×成长速率），上限 −40%') }}</small>
+        <small>{{ t('1～80 等效点每点 −0.5%，上限 −40%') }}</small>
       </div>
-      <div :class="{ 'is-active': stats.stage === 2, 'is-planar': stats.stage === 2 }">
-        <dt>{{ t('耗魂减免') }}</dt>
-        <dd>{{ formatReduction(stats.costRedPct) }}</dd>
-        <small>{{ t('溢出的冷却缩减等额转化，上限 −40%') }}</small>
+      <div :class="{ 'is-active': stats.stage === 's3', 'is-overflow': stats.stage === 's3' }">
+        <dt>{{ t('双激光直接伤害加成') }}</dt>
+        <dd>{{ formatBonus(stats.damageBonusPct) }}</dd>
+        <small>{{ t('超过 80 等效点每 8 点 +1%（仅天基与月能激光），无上限') }}</small>
       </div>
-      <div :class="{ 'is-active': stats.stage === 3, 'is-overflow': stats.stage === 3 }">
-        <dt>{{ t('伤害与援军加成') }}</dt>
-        <dd>{{ stats.damageMult.toFixed(2) }}×</dd>
-        <small>{{ t('继续溢出的部分等额转化，无上限') }}</small>
+      <div :class="{ 'is-active': isChanneling, 'is-planar': isChanneling }">
+        <dt>{{ t('统一信号半径') }}</dt>
+        <dd>{{ isChanneling ? t('28 码') : t('14 码') }}</dd>
+        <small>{{ isChanneling ? t('站定引导态：充能 ×2，覆盖选点、启蒙、护主与回复') : t('移动支援态：充能 ×1，覆盖选点、护主与回复') }}</small>
       </div>
     </dl>
 
     <div class="bc-panels">
       <div class="bc-panel">
-        <h4>{{ t('单层有效充能与耗魂') }}</h4>
+        <h4>{{ t('单层有效充能与分档灵魂消耗') }}</h4>
         <ul class="bc-cd-list is-num-cols">
           <li class="bc-cd-head" aria-hidden="true">
             <span>{{ t('战术') }}</span>
             <span>{{ t('单层充能') }}</span>
-            <span>{{ t('灵魂消耗') }}</span>
+            <span>{{ t('无启迪 / 启迪 / 天启') }}</span>
           </li>
           <li v-for="row in sampleCds" :key="row.name">
             <span class="bc-row-name">{{ t(row.name) }}</span>
             <span class="bc-row-val"><strong>{{ row.effCd }}s</strong> <small>/ {{ row.base }}s</small></span>
-            <span class="bc-row-val"><strong>{{ row.effCost }}</strong> <small>/ {{ row.cost }}</small></span>
+            <span class="bc-row-val"><strong>{{ row.costs }}</strong></span>
           </li>
         </ul>
+        <p class="bc-panel-note">{{ t('基础灵魂消耗 15 / 15 / 30 / 30 / 60，按施放档位固定折算（无启迪 −20%、启迪 −10%、天启仅中天与月晕 −10%）。') }}</p>
       </div>
 
       <div class="bc-panel">
-        <h4>{{ t('天赐空投品质权重') }}</h4>
-        <div class="bc-weight-block">
-          <div class="bc-weight-title">{{ t('常态（72 种原版装备池）') }}</div>
-          <div class="bc-weight-bar" role="img" :aria-label="`T1 ${stats.normalWeights.t1}%, T2 ${stats.normalWeights.t2}%, T3 ${stats.normalWeights.t3}%`">
-            <span class="bwb-t1" :style="{ width: `${stats.normalWeights.t1}%` }">{{ stats.normalWeights.t1 >= 18 ? `${stats.normalWeights.t1}%` : '' }}</span>
-            <span class="bwb-t2" :style="{ width: `${stats.normalWeights.t2}%` }">{{ stats.normalWeights.t2 >= 18 ? `${stats.normalWeights.t2}%` : '' }}</span>
-            <span class="bwb-t3" :style="{ width: `${stats.normalWeights.t3}%` }">{{ stats.normalWeights.t3 >= 18 ? `${stats.normalWeights.t3}%` : '' }}</span>
-          </div>
-          <div class="bc-weight-legend">
-            <span><i class="bwb-t1"></i>T1 {{ stats.normalWeights.t1 }}%</span>
-            <span><i class="bwb-t2"></i>T2 {{ stats.normalWeights.t2 }}%</span>
-            <span><i class="bwb-t3"></i>T3 {{ stats.normalWeights.t3 }}%</span>
-          </div>
-        </div>
-
-        <div class="bc-weight-block">
-          <div class="bc-weight-title">{{ t('天赐-启迪（排除 T1）') }}</div>
-          <div class="bc-weight-bar" role="img" :aria-label="`T2 ${stats.enlightenedWeights.t2}%, T3 ${stats.enlightenedWeights.t3}%`">
-            <span class="bwb-t2" :style="{ width: `${stats.enlightenedWeights.t2}%` }">{{ stats.enlightenedWeights.t2 >= 18 ? `${stats.enlightenedWeights.t2}%` : '' }}</span>
-            <span class="bwb-t3" :style="{ width: `${stats.enlightenedWeights.t3}%` }">{{ stats.enlightenedWeights.t3 >= 18 ? `${stats.enlightenedWeights.t3}%` : '' }}</span>
-          </div>
-          <div class="bc-weight-legend">
-            <span><i class="bwb-t2"></i>T2 {{ stats.enlightenedWeights.t2 }}%</span>
-            <span><i class="bwb-t3"></i>T3 {{ stats.enlightenedWeights.t3 }}%</span>
-          </div>
-        </div>
+        <h4>{{ t('天赐三档固定装备池') }}</h4>
+        <ul class="bc-pool-list">
+          <li v-for="pool in supplyPools" :key="pool.key" class="bc-pool-item" :class="`is-${pool.key}`">
+            <div class="bc-pool-head">
+              <strong>{{ t(pool.tier) }}</strong>
+              <span class="bc-pool-meta">{{ t(pool.meta) }}</span>
+            </div>
+            <p>{{ t(pool.desc) }}</p>
+          </li>
+        </ul>
       </div>
     </div>
 
     <details class="bc-formula">
       <summary>{{ t('完整公式与作用范围') }}</summary>
       <div class="bc-formula-body">
-        <p><strong>{{ t('溢出转化与成长速率：') }}</strong>{{ t('每制作 1 种装备提供 0.5% × 成长速率的成长进度：先累积冷却缩减（上限 40%），溢出部分等额转为灵魂消耗减免（上限 40%），继续溢出部分等额转为伤害与耀斑援军加成（无上限）；常态、启迪、天启三阶战术共用同一加成。') }}</p>
-        <p><strong>{{ t('单层充能耗时：') }}</strong>{{ t('基础冷却 × 友善的芒伊月再充能倍率 × (1 − 冷却缩减) ÷ 充能倍速（站定引导态为 2 倍，移动或蒙召后台为 1 倍）。') }}</p>
-        <p><strong>{{ t('天赐品质权重：') }}</strong>{{ t('随累计制作种数在 0～160 种（按成长速率折算）间线性过渡：常态 T1 70%→10%、T2 25%→35%、T3 5%→55%；天赐-启迪排除 T1，T2 60%→20%、T3 40%→80%；天赐-天启不按权重抽取，以各 50% 概率投送两件专属护甲之一。') }}</p>
+        <p><strong>{{ t('两段成长与成长速率：') }}</strong>{{ t('按「制作种数 × 成长速率」计算等效点数（成长速率设 0 时关闭成长加成且保留已记录种数）：1～80 点每点提供 −0.5% 战术冷却缩减（上限 −40%）；超过 80 点后每 8 点增加 +1% 天基激光与月能激光直接伤害（无上限，仅作用于中天点射与扫射、月晕月能激光及天启镇星追踪螺旋，不影响灼烧、耀斑援军或镇星大虚影）。') }}</p>
+        <p><strong>{{ t('单层充能与分档灵魂消耗：') }}</strong>{{ t('单层充能耗时为「基础冷却 × 友善的芒伊月再充能倍率 × (1 − 冷却缩减) ÷ 充能倍速」（站定引导态为 2 倍，移动或蒙召后台为 1 倍）。五项战术的灵魂消耗由施放瞬间的有效强化档位固定折算（无启迪 −20%、启迪 −10%、天启仅中天与月晕 −10%、其余 0%），与制作成长无关。') }}</p>
+        <p><strong>{{ t('天赐固定装备池与被动回复：') }}</strong>{{ t('天赐按施放档位在固定名单内等概率抽取（无启迪 36 件、启迪 5 件、天启 2 件），三档临时装备均为无限耐久、不耗燃料且不腐烂，品质与制作种数无关。引导信标周期被动回复仅作用于主人，每次等概率恢复 1～20 点生命值或 1～40 点灵魂值，间隔随距离在当前信号半径（14 / 28 码）内于 60～180 秒间线性变化。') }}</p>
       </div>
     </details>
   </section>
 </template>
+
+<style scoped>
+.ink-archive .vp-doc .bc-panel-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.ink-archive .vp-doc .bc-pool-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bc-pool-item {
+  padding: 8px 10px;
+  border: 1px solid var(--ink-line);
+  border-left: 3px solid var(--ink-lunar);
+  border-radius: 5px;
+  background: var(--ink-paper);
+}
+
+.bc-pool-item.is-enlightened {
+  border-left-color: var(--ink-brass);
+}
+
+.bc-pool-item.is-revelation {
+  border-left-color: var(--ink-masque);
+}
+
+.bc-pool-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-bottom: 3px;
+}
+
+.bc-pool-head strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-text);
+}
+
+.bc-pool-meta {
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+
+.ink-archive .vp-doc .bc-pool-item p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+@container wiki-content (max-width: 520px) {
+  .bc-ticks.is-positioned > span {
+    font-size: 0.72rem;
+  }
+}
+</style>

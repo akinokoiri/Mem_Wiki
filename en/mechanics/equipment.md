@@ -28,7 +28,7 @@ import ItemSummary from '../../.vitepress/theme/components/ItemSummary.vue'
   { id: 'vanilla-gear-synergy', label: 'Vanilla Gear Synergies' }
 ]" />
 
-This page covers Mangem's two signature pieces of gear and how vanilla items interact with the mod: [封印项圈] sits in a dedicated Collar slot to suppress [怨灵], with higher tiers reducing the costs of **leaving** [兽化] and **removing the collar** while Lunar and Shadow branches boost Sanity or Soul recovery; [电锯惊魂] handles chopping, dismantling, three permanent upgrades (**8** forms total), and [分头行动]; the closing section covers special interactions with `Enlightened Crown`, `Queen's Torch`, and `King's Staff`.
+This page covers Mangem's two signature pieces of gear and special vanilla item interactions in the mod. [封印项圈] sits in a dedicated Collar slot to suppress [怨灵], reducing transformation costs and boosting Sanity or Soul recovery as it upgrades; [电锯惊魂] combines fast chopping, dismantling, [分头行动], and three stackable permanent upgrades (**8** forms total).
 
 ## Collar Slot & Headgear {#collar-slot}
 
@@ -46,8 +46,8 @@ Seal Collars use a dedicated equipment slot exclusive to Mangem without occupyin
 <span id="物品栏与装备继承" class="dst-anchor"></span>
 
 - **Dedicated slot**: only Mangem has the Collar slot, and it accepts [封印项圈] exclusively; other characters carry collars as ordinary items and cannot equip them.
-- **Inventory size**: Mangem's base inventory has **14 slots** (any item left in slot **15** of an older save drops at your feet on load).
-- **No conflict with headgear**: `Enlightened Crown`, `Bone Helm`, `Miner Hat`, `Gardeneer Hat`, goggles, and other hats equip directly in the head slot with independent armor, lighting, and night vision without interfering with Seal Collars (legacy hats stored inside old collar containers are extracted automatically on load or equip).
+- **Inventory size**: Mangem's base inventory has **14 slots** (vanilla characters have **15**).
+- **No conflict with headgear**: `Enlightened Crown`, `Bone Helm`, `Miner Hat`, `Gardeneer Hat`, goggles, and other hats equip directly in the head slot with independent armor, lighting, and night vision without interfering with Seal Collars.
 - **Beast Form equipment rules**: the collar slot works normally in [兽化], while the head slot continues to follow [Beast Form equipment restrictions](/en/mechanics/core#beast-equipment).
 - **Nine-slot equipment bar compatibility**: compatible with the nine-slot equipment bar mod (`workshop-3776018992`, verified on `v0.8.86`); extended slots likewise follow Beast Form auto-unequipping, [暗影观察者] immunity, `Enlightened Crown` Celestial Jewel interactions, and Head Out gear transfers.
 
@@ -67,7 +67,7 @@ Seal Collars use a dedicated equipment slot exclusive to Mangem without occupyin
 
 ### Tiers & Crafting Recipes {#等级与制作配方}
 
-[Server Settings: Collar Recipe Cost](/en/mechanics/settings#common-switches) scales only the **extra upgrade materials** of Tier-III branch collars ([封印项圈-凝神] / [恐惧具象·封印项圈]): Easy (including Casual / Normal presets) halves them, while Hard doubles them. The prerequisite Lv.II collar is always **1**, and Lv.I / Lv.II recipes are unaffected.
+[Server Settings: Collar Recipe Cost](/en/mechanics/settings#common-switches) scales only the **extra upgrade materials** of Tier-III branch collars ([封印项圈-凝神] / [恐惧具象·封印项圈]): Easy (selected by the Casual preset) halves them, while Hard doubles them. The prerequisite Lv.II collar is always **1**, and Lv.I / Lv.II recipes are unaffected.
 
 <ComparisonTable label-id="等级与制作配方" class="collar-table">
 
@@ -97,10 +97,14 @@ Seal Collars use a dedicated equipment slot exclusive to Mangem without occupyin
 
 #### Shadow Collar: Four-Tier Soul Regen & Recovery Bonus {#暗项圈四档理智回魂效率}
 
-[恐惧具象·封印项圈] (Shadow Collar) scales Soul recovery with Sanity through two separate rules:
+[恐惧具象·封印项圈] (Shadow Collar) drains Sanity to regenerate Soul whenever Soul is below max, while simultaneously amplifying Soul gain based on missing Sanity:
 
-- **Four-tier Soul regen (with 5% recovery buffer)**: base Soul regen splits into four tiers by current Sanity percentage, updating tiers **only while Soul is below max and the collar is actively regenerating**. Dropping below `75% / 50% / 25%` (strictly below) immediately steps up to a higher tier, while recovering Sanity must rise above `80% / 55% / 30%` to step back down, preventing rapid tier flicker near thresholds. While idling at full Soul, tiers do not update and brief dips leave no stored upgrade.
-- **Soul recovery bonus (continuous linear scaling)**: does not jump in four tiers — always scales Soul gain in real time by `1 + 0.5 × (1 − Sanity ratio)` (range **0%–+50%**); ongoing Soul regen and drain sum their per-second rates first, and whenever net change exceeds **0**, the collar's own Soul regen is multiplied by this bonus as well:
+<div class="archive-rules">
+
+- **Four-tier Soul regen** active only while Soul is below max. Dropping below `75% / 50% / 25%` (strictly below) immediately steps up to a higher tier; recovering Sanity includes a **5%** buffer and must rise above `80% / 55% / 30%` to step back down, preventing rapid tier flicker near thresholds (tiers do not update while idling at full Soul).
+- **Linear recovery bonus** does not jump in tiers — continuously boosts Soul gain by `1 + 0.5 × (1 − Sanity ratio)` (**0%–+50%**). Ongoing Soul regen and drain combine their per-second rates first; whenever net change exceeds **0**, the collar's own Soul regen is multiplied by this bonus as well.
+
+</div>
 
 | Tier & Sanity Thresholds (Step Up / Step Down) | Base Soul Regen Speed | Actual Regen Without Other Drain | Minimum Actual Regen in Recovery Buffer |
 | :--- | :---: | :---: | :---: |
@@ -109,7 +113,7 @@ Seal Collars use a dedicated equipment slot exclusive to Mangem without occupyin
 | Tier III (< 50% up / > 55% down) | 0.375 Soul/s | 0.469–0.516 Soul/s | 0.459 Soul/s (55% Sanity) |
 | **Tier IV (< 25% up / > 30% down)** | **0.50 Soul/s** | **0.688–0.750 Soul/s** | **0.675 Soul/s (30% Sanity)** |
 
-With Shadow Collar at Tier IV, <StatRate stat="soul">Soul recovers by <strong>0.50</strong> points per second</StatRate> at the base rate, exactly offsetting the default upkeep of **0.50** points per second for either standard [分头行动] or [四象离魂] (note: during [身体力行], the collar stays on the stationary head and pauses its ongoing Soul regen, so it cannot offset Head Out upkeep).
+At Tier IV, <StatRate stat="soul">Soul recovers by <strong>0.50</strong> points per second</StatRate> at base rate, offsetting the default upkeep of **0.50** points per second for either standard [分头行动] or [四象离魂]. During [身体力行], the collar stays on the stationary head and pauses Soul regen, so it cannot offset Head Out upkeep.
 
 ## [#电锯惊魂]<DSTIcon icon="dj" />Dreadsaw & Upgrades {#dreadsaw}
 
@@ -140,17 +144,22 @@ Crafted at [狐狸的凶宅], [电锯惊魂] combines fast chopping, meat and co
   - [芒芒的尸体]: splits into **1** [芒头], **2** [芒手], **1** [芒身], and **2** [芒腿] (costs **10** durability); the four limb types can be broken down further into **1** `Morsel` (**1** durability each).
   - **Standard meat & fish**: splits `Meat` or `Raw Fish` and their cooked / dried forms into **2** matching `Morsels` / `Fish Morsels` (raw / cooked / dried cost **3 / 1 / 2** durability).
   - **Monster Meat caution**: raw, cooked, or dried `Monster Meat` yields **2** matching Monster Morsels only when a compatible mod with Monster Morsels (such as `Uncompromising Mode`) is enabled; without one, dismantling still spends durability and **destroys the meat**.
-- **Shadow Level & Sanity exemption**: **Mangem herself is completely exempt from shadow-item Sanity drain when equipping Dreadsaw**; for other characters, each Shadow Level adds to the drain: <StatRate stat="sanity">Sanity drops by <strong>3</strong> points per minute</StatRate> per level (the drain is **3** points per minute at **Level 1** and **21** at **Level 7**, following standard shadow-item exemptions or reductions such as Maxwell and Wanda). As long as durability is above **0** (even un-upgraded), giving Dreadsaw to [友善的荒尹沐] counts toward [暗影等级] inheritance; at **0** durability it no longer counts.
+- **Shadow Level & Sanity drain**: **Mangem is completely exempt from shadow-item Sanity drain when equipping Dreadsaw**; for other characters, each [暗影等级] adds to the drain: <StatRate stat="sanity">Sanity drops by <strong>3</strong> points per minute</StatRate> per level (**3** points per minute at **Level 1**, up to **15** at **Level 5**).
+- **Given to Friendly Mangmire**: as long as Dreadsaw durability is above **0** (even un-upgraded), giving it to [友善的荒尹沐] counts toward [暗影等级] inheritance; at **0** durability it stops counting.
 
 ### Three Permanent Upgrades {#电锯升级}
 
-Give the matching material directly to [电锯惊魂] to apply that upgrade permanently. All three upgrades stack freely in any combination for **8** forms:
+Give the matching material directly to [电锯惊魂] to apply that upgrade permanently. All three upgrades combine freely under the "`Roar-Driven ` + base + ` - Ascended`" naming rule for **8** forms:
 
-1. **Imprisoned Gestalt Upgrade** (adds suffix ` - Ascended`): give an off-cooldown [被囚禁的虚影]. Grants **+50** max durability, **+10** base planar damage, **+2** [暗影等级], converts [电锯轰鸣] combo bonus damage to planar, and—when paired with `Shadow Atrium`'s [刻印形态]—converts applied [魂魄刻印] detonation damage to **100% planar damage**.
-2. **Shadow Atrium Upgrade** (renames base to `Heartstopper`): give a `Shadow Atrium`. Max durability **+100**, [暗影等级] **+3**, unlocks right-click toggling for [刻印形态], and raises `Nightmare Fuel` repair from **44** to **66** durability.
-3. **Hostless Herald Upgrade** (adds prefix `Roar-Driven `): give a [无主的先驱] (legacy [被侵蚀的虚影] from older saves remain compatible). Grants **+50** max durability, **+1** [暗影等级], converts **26 physical damage into 26 planar damage** (`49 Physical → 23 Physical + 26 Planar`), and doubles a single `Pure Horror`'s [电锯轰鸣] charge from **60 seconds** to **120 seconds** (cap **180 seconds → 360 seconds**) while restoring **44** durability.
+<div class="archive-stack-table">
 
-Combined under the "`Roar-Driven ` + base + ` - Ascended`" rule, all **8** forms are: **Dreadsaw**, **Dreadsaw - Ascended**, **Heartstopper**, **Roar-Driven Dreadsaw**, **Heartstopper - Ascended**, **Roar-Driven Dreadsaw - Ascended**, **Roar-Driven Heartstopper**, and **Roar-Driven Heartstopper - Ascended**.
+| Upgrade Material & Rename | Stats & Shadow Level | Special Enhancements |
+| :--- | :--- | :--- |
+| [被囚禁的虚影] (off cooldown)<br>Adds suffix **` - Ascended`** | Max durability **+50** · Base planar damage **+10** (adds no [暗影等级]) | [电锯轰鸣] combo bonus damage becomes planar; with [刻印形态], applied [魂魄刻印] detonation deals **100% planar damage** |
+| `Shadow Atrium`<br>Renames base to **Heartstopper** | Max durability **+100** · [暗影等级] **+2** | Unlocks right-click toggling for [刻印形态]; raises `Nightmare Fuel` repair from **44** to **66** durability |
+| [无主的先驱] (compatible with legacy [被侵蚀的虚影])<br>Adds prefix **`Roar-Driven `** | Max durability **+50** · [暗影等级] **+2**<br>`49` Physical → **23 Physical + 26 Planar** | Doubles a single `Pure Horror`'s [电锯轰鸣] charge from **60 seconds** to **120 seconds** (cap **180 seconds → 360 seconds**) and restores **44** durability |
+
+</div>
 
 <ChainsawBuilder />
 
@@ -198,8 +207,9 @@ Mangem can separate her head and body: standard [分头行动] uses [电锯惊�
   - **Safe reattach (over 10 Soul before acting)**: spends **10** [灵魂值] and panics panicable creatures within **10 units** for **3 seconds**.
   - **Forced reattach (10 grogginess penalty)**: triggers immediately when acting with **10** or less Soul (under **10** spends no Soul; an exact **10** empties Soul first), when ongoing drain empties Soul, or when head and body exceed **25 units** apart.
 - **Recall body** [#别捣鼓了，回来！]during standard Head Out, while your body is chasing an enemy or performing assigned work, right-click yourself with [别捣鼓了，回来！] to make it drop aggro, cancel work, and return to your side.
-- **Upkeep & halved Soul recovery** **all [灵魂值] recovery is halved** while separated, and by default <StatRate stat="soul">Soul drains by <strong>0.5</strong> points per second</StatRate> (adjustable in [Server Settings: Head Out Drain Rate](/en/mechanics/settings#灵魂与刻印); set to **0** to disable ongoing drain); <StatRate stat="sanity">Sanity drops by <strong>1</strong> point per second</StatRate> (60 points per minute), offset within **10 units** by a positive Sanity aura from your other half (nearly zero loss up close, approaching a loss of **60** points per minute at range).
-- **Glimmerflies & disconnect safety** **remaining [闪萤] stacks on the separated half merge back onto the main body on reattach**; disconnecting or changing characters at the Celestial Portal automatically reattaches and returns gear (ordinary disconnects still apply the forced-reattach grogginess penalty).
+- **Soul upkeep & halved recovery** **all [灵魂值] recovery is halved** while separated, and by default <StatRate stat="soul">Soul drains by <strong>0.5</strong> points per second</StatRate> (adjustable in [Server Settings: Head Out Drain Rate](/en/mechanics/settings#灵魂与刻印); set to **0** to disable ongoing drain).
+- **Distance Sanity drain** while separated, <StatRate stat="sanity">Sanity drops by <strong>1</strong> point per second</StatRate> (**60** points per minute); within **10 units**, your other half's Sanity aura offsets this drain, leaving nearly zero loss up close and approaching **60** points per minute at range.
+- **Glimmerflies & disconnect reattach** remaining [闪萤] stacks on the separated half merge back onto the main body on reattach. Disconnecting or changing characters at the Celestial Portal automatically reattaches and returns gear (ordinary disconnects still apply the forced-reattach grogginess penalty).
 
 </div>
 
@@ -212,6 +222,8 @@ While separated, gear in the corresponding slots transfers directly onto the sep
 
 ### Head & Body Roles {#头部与身体的分工表现}
 
+Both separation modes **halve the body's damage multiplier** and give its attacks **splash damage**; as soon as either half enters combat, both count as in combat (out of combat, enemies do not actively attack the body follower or stationary head). Their piloted half, damage routing, and daily limits differ as follows:
+
 <div class="archive-illustrated">
 
 <MediaCard position="inline" manual 
@@ -220,10 +232,17 @@ While separated, gear in the corresponding slots transfers directly onto the sep
 
 <div class="archive-copy">
 
-- **Standard Head Out · Head (Player)**: ignores terrain and collision, cannot mount creatures; enemy detection range shrinks to **8 units** (**5 units** with [幽灵体质]) and multiplies with [捕猎姿态]'s range reduction.
-- **Standard Head Out · Body (Follower)**: inherits Mangem's active [兽化] and [怨灵] states, with **halved damage multiplier** and **splash attacks**; takes no direct Health loss, converting all post-mitigation damage taken into player [灵魂值] loss. Barehanded Beast auto-attacks hit every **8 frames** in Classic mode (**3.75 hits/s**, range **2.5**) or every **12 frames** in Modern mode (**2.5 hits/s**, range **2.0**); see [Barehanded Attack Cadence](/en/mechanics/core#beast-combat).
-- **Hands-On · Headless Body & Stationary Head**: the piloted headless body gains **hit-stun immunity**, deals **halved damage multiplier** with **splash attacks**, and converts post-mitigation hits taken on the body into [灵魂值] loss—whereas **hits on the stationary head deduct Health directly**. The headless body cannot eat directly (feed food to the stationary head instead), and [怨灵光轮] hides automatically. [暗影观察者] vision obstruction does not appear under **8 units**, deepens across **8–20 units**, and stays at maximum across **20–25 units**.
-- **Shared aggro**: as soon as either head or body enters combat, both count as in combat; out of combat, enemies do not actively attack the body follower or stationary head.
+<div class="archive-stack-table">
+
+| Aspect | Standard [分头行动] (Pilot Head · Body Follows) | [身体力行] (Pilot Body · Head Stays Put) |
+| :--- | :--- | :--- |
+| **Damage taken** | Body takes no Health loss; post-armor and post-mitigation damage converts in full into player [灵魂值] loss | Hits on the headless body convert post-mitigation damage into [灵魂值] loss; **hits on the stationary head deduct Health directly** |
+| **Movement & poise** | Head ignores terrain and collision; cannot mount creatures | Headless body gains **hit-stun immunity**; cannot mount creatures |
+| **Beast unarmed cadence** | Body inherits [兽化] / [怨灵]; auto-attacks hit every **8 frames** in Classic mode (~**0.27 s**, **3.75 hits/s**, range **2.5**) or every **12 frames** in Modern mode (**0.40 s**, **2.5 hits/s**, range **2.0**), see [Barehanded Attack Cadence](/en/mechanics/core#beast-combat) | Uses the player's own [Barehanded Attack Cadence](/en/mechanics/core#beast-combat) |
+| **Detection & vision** | Head detection range shrinks to **8 units** (**5 units** with [幽灵体质], multiplying with [捕猎姿态]) | Hides [怨灵光轮] automatically; no [暗影观察者] obstruction under **8 units**, deepens across **8–20 units**, and peaks across **20–25 units** |
+| **Eating** | Head eats normally | Headless body cannot eat directly; feed food to the stationary head |
+
+</div>
 
 </div>
 </div>
@@ -241,9 +260,9 @@ While separated, gear in the corresponding slots transfers directly onto the sep
 
 <div class="archive-rules">
 
-- **[野兽体质]** command the body in [兽化] to chop, mine, hammer, dig, pick, and collect; chopping/mining/hammering runs every **7 frames** (~**4.3 actions/s**) regardless of combat mode (each new order requires **≥ 15** Sanity and spends **5** Sanity; see [Beastly Constitution](/en/mechanics/skilltree#mem_skill_instinct_beastly)).
+- **[野兽体质]** command the body in [兽化] to chop, mine, hammer, dig, pick, and collect; chopping/mining/hammering runs every **7 frames** (~**0.23 s**, ~**4.3 actions/s**) regardless of combat mode (each new order requires **≥ 15** Sanity and spends **5** Sanity; see [Beastly Constitution](/en/mechanics/skilltree#mem_skill_instinct_beastly)).
 - **[精准度“优化”]** Beast Form unarmed damage bonuses (`+5% / +10% / +15%`) sync live to the body follower in standard Head Out.
-- **[幽灵体质]** shrinks detached detection range to **5 units**, and separating makes terror-type (such as `Crawling Horrors` and `Terrorbeaks`) and nightmare-type shadow creatures and [潜伏恐惧] targeting you within **30 units** drop aggro and flee in panic for **5 seconds** (voluntary safe reattachment panicking panicable creatures within **10 units** for **3 seconds** is a base Head Out effect that requires no skill and does not affect ordinary shadow creatures).
+- **[幽灵体质]** shrinks detached detection range to **5 units**, and separating makes terror-type (such as `Crawling Horrors` and `Terrorbeaks`) and nightmare-type shadow creatures and [潜伏恐惧] targeting you within **30 units** drop aggro and flee in panic for **5 seconds**.
 - **[魂魄逸散]** grants a **1-second** protection window after the body takes a hit, reducing subsequent damage taken during that window by **−80%**; also unlocks [身体力行] (see [Spirit Dissipation Details](/en/mechanics/skilltree#mem_spirit_link)).
 
 </div>
@@ -263,19 +282,25 @@ Several vanilla items have dedicated interactions with this mod's status effects
 
 ### Enlightened Crown & Celestial Jewel Interactions {#启迪之冠与天体珠宝联动}
 
-When a player **equips** an `Enlightened Crown` (including the head slot, compatible `workshop-3776018992` nine-slot headgear extensions, the [身体力行] stationary head, and legacy collar containers; **keeping it in your inventory or a backpack has no effect**) or gives it to a follower to wear, effects apply by socketed `Celestial Jewel` count:
+While a player **equips** an `Enlightened Crown` (including the head slot, `workshop-3776018992` nine-slot headgear extensions, and the [身体力行] stationary head; **carrying it in your inventory or a backpack has no effect**), effects scale by socketed `Celestial Jewel` count:
 
-- **5 Celestial Jewels · Cleanse & block Lunar Burn**: equipping an `Enlightened Crown` with **5** jewels (or socketing the **5**th jewel while equipped) immediately cleanses [月光灼烧] and grants continuous immunity while worn.
-- **Not blocked**: a full-jewel crown **neither cleanses nor blocks** [位面实体降格], and **does not block** ground burning from [月夷焦土] (**25** damage/s, halved in the Caves).
-- **1–5 Celestial Jewels · Crown gestalts extend Downgrade**: while wearing an `Enlightened Crown` with **1–5** Celestial Jewels, vanilla crown gestalt projectiles that hit a target **already affected by** [位面实体降格] extend its remaining duration by **jewels × 0.4 seconds** (**+0.4 s to +2.0 s**), up to **18.0 seconds** (if remaining duration already exceeds **18.0 seconds**, the original duration is preserved; this only extends an existing Downgrade without applying a fresh one or adding rage, and boss or follower gestalt projectiles do not trigger it).
-- **Given to Friendly Mangelune**: with [死体精通] active, giving `Enlightened Crown` to [友善的芒伊月] switches her into [引导信标] mode; socketing all **5** jewels also creates a constant **14-unit** Enlightenment area that protects the owner inside from wild Gestalt and Greater Gestalt targeting and gives Beacon airstrikes' extra meteors **100%** cave penetration — see [Friendly Mangelune: Celestial Jewel Crown Synergies](/en/mechanics/yue-pet#常态反哺与天体珠宝皇冠联动).
+- **5 jewels · Cleanse & block Lunar Burn**: equipping an `Enlightened Crown` with **5** jewels (or socketing the **5**th jewel while worn) immediately cleanses [月光灼烧] and blocks it continuously; it **neither cleanses nor blocks** [位面实体降格], and **does not block** ground burning from [月夷焦土].
+- **1–5 jewels · Extend Planar Entity Downgrade**: while worn, vanilla crown gestalt projectiles summoned on attack that hit a target **already affected by** [位面实体降格] extend its remaining duration by **jewels × 0.4 seconds** (**+0.4–+2.0 s**, capped at **24.0 seconds**). This only extends an existing Downgrade without applying a new one or adding rage; see [Status Effects: Planar Entity Downgrade](/en/mechanics/statuses#def-位面实体降格).
+- **Given to Friendly Mangelune**: with [死体精通] active, giving `Enlightened Crown` to [友善的芒伊月] switches her into [引导信标] mode, where socketed `Celestial Jewels` further unlock erosion-zone Downgrade extension, a persistent Enlightenment area, wild Gestalt protection, and cave meteor penetration; see [Friendly Mangelune: Celestial Jewel Crown Synergies](/en/mechanics/yue-pet#常态反哺与天体珠宝皇冠联动).
+
+### W.A.R.B.I.S. Head Gear Interactions {#warbis-headgear-synergy}
+
+Equipping an unbroken vanilla `W.A.R.B.I.S. Head Gear` alongside either exclusive W.A.R.B.I.S. armor activates a pairing synergy after a **3-second** sync period (without altering the headgear's own timers):
+
+- **Paired with [W.A.R.B.I.S.盔甲-加速]** (worn by player or follower): while the headgear tracks any living target, the armor's automatic stack-up interval is halved (**12 seconds → 6 seconds**) and its front-facing arc widens by tracking stage from **180°** to **210° / 240° / 270°**; see [Guidance Beacon: Godsend - Revelation Exclusive Armors](/en/mechanics/yue-pet#天启专属护甲).
+- **Paired with [W.A.R.B.I.S.盔甲-过载]** (worn only by [友善的芒伊月]): deploys a persistent **3-unit** high-voltage static field and automatically discharges chain lightning at tracked targets in range (cooldown shortens by stage across **6 / 5 / 4 / 3 seconds**); see [Mangelune: W.A.R.B.I.S. Armor - Overcharge](/en/mechanics/yue#warbis-overcharge).
 
 ### Queen's Torch & King's Staff Interactions {#queen-torch-king-cane}
 
 - **`Queen's Torch`**:
-  - **Burn [编织梦魇]**: during the [荒尹沐] fight, a lit `Queen's Torch` (held or burning on the ground) within **10 units** of an approaching [编织梦魇] burns it away immediately — preventing both boss healing and shadow creature spawns; see [Mangmire: Woven Nightmare](/en/mechanics/shadowmem#def-编织梦魇).
-  - **Block Shadow Parasitism**: a lit `Queen's Torch` within **16 units** of [芒芒的尸体] prevents [暗影位面寄生] and `King's Staff` corruption; if the **7-second** Shadow Parasitism countdown has already started, bringing a lit torch into range aborts the transformation immediately (**does not block Lunar Gestalt Parasitism**); see [Planar Parasitism](/en/mechanics/enemies#def-位面寄生).
+  - **Burn [编织梦魇]**: a lit `Queen's Torch` (held or burning on the ground) burns away approaching [编织梦魇] within **10 units**, preventing both boss healing and shadow spawns; see [Mangmire: Woven Nightmare](/en/mechanics/shadowmem#def-编织梦魇).
+  - **Block Shadow Parasitism**: prevents or aborts [暗影位面寄生] and `King's Staff` corruption within **16 units** of [芒芒的尸体] (does not block Lunar Gestalt Parasitism); see [Planar Parasitism](/en/mechanics/enemies#def-位面寄生).
   - **Follower refusal**: neither [友善的芒伊月] nor [友善的荒尹沐] accepts `Queen's Torch`.
-- **`King's Staff` (Forced corruption & Mangmire buffs)**:
-  - **Force Shadow Parasitism**: while the world is not under [位面封锁], right-clicking an un-embalmed [芒芒的尸体] (not upgraded with [尸体防腐核心]) with no active parasitism countdown using an off-cooldown, fully corrupted (**100**) `King's Staff` starts the **7-second** [暗影位面寄生] countdown and puts the staff on a **30-second** cooldown (failed attempts do not trigger the cooldown); see [Planar Parasitism](/en/mechanics/enemies#def-位面寄生).
-  - **Empower** [友善的荒尹沐]: while Friendly Mangmire holds an unbroken `King's Staff`, it counts as **Level 7** [暗影等级] (**Level 10** at full corruption) and grants **1.3×** squad move speed, with full corruption also raising chopping/mining/digging/hammering output and picking/harvesting speed to **1.5×**; in [魂魄棋手] mode, any usable staff adds **+5** initial bounces to newly fired wisps, and full corruption adds **+3** `Resurrected Types` toward Chessmaster scaling — see [Friendly Mangmire: Doll Armament · Collection](/en/mechanics/shadowmem-pet#人偶武装·收集).
+- **`King's Staff`**:
+  - **Force Shadow Parasitism**: outside [位面封锁], right-clicking an un-embalmed [芒芒的尸体] with an off-cooldown, fully corrupted (**100**) `King's Staff` starts the **7-second** [暗影位面寄生] countdown (putting the staff on a **30-second** cooldown); see [Planar Parasitism](/en/mechanics/enemies#def-位面寄生).
+  - **Empower [友善的荒尹沐]**: holding an unbroken `King's Staff` grants **Level 4** [暗影等级] and **1.3×** squad move speed (auto-suppressing fire projectiles if socketed with a `Red Gem`); full corruption adds **+6** [暗影等级] and **1.5×** labor speed, and further boosts wisp bounces and Resurrected Type scaling in [魂魄棋手] mode; see [Friendly Mangmire: Shadow Level Inheritance](/en/mechanics/shadowmem-pet#人偶武装·收集) and [Labor Speedup](/en/mechanics/shadowmem-pet#shadow-pet-staff).

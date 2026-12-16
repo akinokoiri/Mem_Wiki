@@ -1,7 +1,7 @@
-// mem_void_bouncer.lua: bonuses add 10% of the initial speed/range per bounce.
+// mem_void_bouncer.lua & mem_find.lua: bonuses add 10% of the initial speed/range per bounce.
 // FindEntities is distance-sorted (official simutil.lua); enemy search runs first.
-// The real attacker and current target are excluded, but earlier targets can return.
-// Ten bounces are the agreed balance change; the mod code is updated separately.
+// The real attacker, current target, and 6 vanilla ambient birds are excluded, while earlier targets can return.
+// Casting does not require bare hands and yields to active AOE-targeting gear or other right-click actions.
 export const ghostFireRules = Object.freeze({ speed: 7, range: 10, bounces: 10, damage: 10, pixelsPerUnit: 10 })
 
 export const fireActors = Object.freeze([

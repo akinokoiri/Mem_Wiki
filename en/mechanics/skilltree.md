@@ -12,13 +12,13 @@ This is the dedicated interactive skill-tree simulator for the Mangem Reborn: Go
 The page lets you simulate learning skills marked `[Sealed]`: you can allocate points as long as the prerequisites are met and enough Insight remains. **It does not check awakening progress in your world.** The 7 awakening condition nodes on the tree represent prerequisites and do not cost skill points themselves; whether a skill takes effect in the game still depends on its awakening conditions or the relevant settings.
 
 > [!WARNING]Sealed<DSTIcon icon="mod"/>
-> [#技能局内觉醒]<span id="def-技能觉醒" class="dst-anchor"></span>Some skills in Mangem's skill tree are marked `[Sealed]`.
-> - Learning these skills alone does not activate them; you must meet specific conditions for them to take effect (*adjustable in Server Settings*).
-> - Hover over the lock icon before a skill to see whether it is marked `[Sealed]`.
-> - When [技能局内觉醒] is disabled in Server Settings, the `lock` icon no longer shows `[Sealed]`, and learning these skills activates them immediately.
-> - In the game, press `/` and enter **`mem`** to check progress for skills you have learned but not yet awakened.
-> - You can also enter **`/mem alias or initials`** (single-word) to check progress for a specific skill.
-> - For example, enter **`/mem loto`** or **`/mem bsdgm`** to check your Courage progress.
+> [#技能局内觉醒]<span id="def-技能觉醒" class="dst-anchor"></span>Mangem's skill tree includes 7 skills marked `[Sealed]`:
+> - Learning these skills alone does not activate them; you must complete their challenge for them to take effect (adjustable in [Server Settings](/en/mechanics/settings#技能局内觉醒); when [技能局内觉醒] is disabled, the `lock` icon no longer shows `[Sealed]`, and learning them activates them immediately).
+> - **In-game skill tree display**: When [技能局内觉醒] is not disabled, opening your own skill tree in-game and selecting any `lock` condition node or unawakened sealed skill displays its live progress or unsealed status at the bottom of the description panel.
+> - **On-screen `/mem` quick check**: Press `/` and enter any of the commands below (`/mem_skill` works identically) to bring up a private progress panel on the bottom-left [Info Overlay](/en/mechanics/interface#info-overlay) that refreshes live while open:
+>   - **`/mem`**: Lists progress for skills you have **learned and not yet awakened** (stays up for **6.5 seconds**).
+>   - **`/mem all`**: Lists the status and accumulated progress of **all 7** sealed skills (stays up for **8.0 seconds**).
+>   - **`/mem skill name or abbreviation`**: Checks a single skill at any time (stays up for **6.5 seconds**), accepting Chinese or English full names (such as `/mem Soul Wall`), English initialisms (such as `/mem sw`), and pinyin initialisms (such as `/mem hq`; each node summary lists its command).
 > - Awakening progress is preserved after changing characters at the `Celestial Portal` or resetting skill points.
 
 </details>

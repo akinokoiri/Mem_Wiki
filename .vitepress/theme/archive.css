@@ -36,7 +36,7 @@
   --ink-tip-bg: #dfece2;
   --ink-shadow: rgb(42 35 24 / .09);
   --ink-font: "Noto Sans SC", "Noto Sans SC Variable", system-ui, "Microsoft YaHei", sans-serif;
-  /* The cut-paper face is reserved for the site name; headings use the body family. */
+  /* The cut-paper face sets the nav title, homepage display headings and Second Person prompts. */
   --ink-display: "Wiki Local QingKe", "ZCOOL QingKe HuangYou", var(--ink-font);
   --ink-grain-opacity: 0;
   --mem-bg: var(--ink-paper);
@@ -76,6 +76,10 @@
   --vp-nav-height: 56px;
   --vp-code-bg: var(--ink-soft);
   --vp-code-color: var(--ink-text);
+}
+
+:root:lang(en) {
+  --ink-font: "Noto Sans", "Noto Sans Variable", "Noto Sans SC", "Noto Sans SC Variable", system-ui, "Microsoft YaHei", sans-serif;
 }
 
 .dark {
@@ -182,7 +186,8 @@ body:has(.ink-archive) { background: var(--ink-paper); }
 .ink-archive .vp-doc h3 { margin: 48px 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--ink-rule); font-size: 22px; line-height: 1.4; }
 .ink-archive .vp-doc h4 { margin: 32px 0 12px; padding: 0; border: 0; font-size: 18px; line-height: 1.4; text-wrap: balance; }
 /* Heading icons lead the title like an item label, centred on the cap height. */
-.ink-archive .vp-doc :is(h2, h3, h4) .dst-inline-icon { width: auto; height: .95em; margin: 0 .35em 0 0; vertical-align: -.1em; }
+.ink-archive .vp-doc :is(h1, h2, h3, h4) .dst-inline-icon { width: auto; height: .95em; margin: 0 .35em 0 0; vertical-align: -.1em; }
+.ink-archive .vp-doc h3 .dst-inline-icon.heading-icon-tall { height: 1.3em; vertical-align: -.2em; }
 /* The outline rail sits on the same paper; no separate fade panel under it. */
 .ink-archive .VPDoc .aside-curtain { display: none; }
 .ink-archive .vp-doc ul, .ink-archive .vp-doc ol { margin: 10px 0; padding-left: 22px; }
@@ -200,8 +205,6 @@ body:has(.ink-archive) { background: var(--ink-paper); }
 .ink-archive .vp-doc blockquote { color: var(--ink-secondary); border-left: 2px solid var(--ink-line); background: none; padding: 0 0 0 16px; font-style: normal; border-radius: 0; }
 .ink-archive .vp-doc mjx-container[display="true"] { padding-block: 4px; }
 .ink-archive .vp-doc mjx-container .archive-math-cjk { font-family: var(--ink-font); font-size: 1000px; font-weight: 400; letter-spacing: 0; }
-/* A scrollable inline box has no text baseline; align its centre to the text instead. */
-.ink-archive .vp-doc mjx-container:not([display="true"]) { padding: 0.08em 0; vertical-align: middle; }
 .ink-archive .vp-doc > div > mjx-container[display="true"] { max-width: 100%; }
 .ink-archive .vp-doc kbd { display: inline-block; min-width: 1.5em; padding: 0 4px; border: 1px solid var(--ink-rule); border-bottom-width: 2px; border-radius: 3px; background: var(--ink-surface); font: 600 .88em / 1.4 var(--ink-font); text-align: center; vertical-align: .05em; }
 
@@ -382,6 +385,25 @@ body:has(.ink-archive) { background: var(--ink-paper); }
 .ink-archive .vp-doc .flow-strip li + li::before { content: "→"; display: inline-block; margin: 0 19px 0 -39px; width: 20px; text-align: center; color: var(--ink-secondary); }
 .ink-archive .vp-doc .flow-strip li + li { margin-left: 32px; }
 
+/* Keep every job aligned beside the video, even when the list is taller. */
+@container wiki-content (min-width: 760px) {
+  .ink-archive .vp-doc .archive-illustrated.work-guide { display: grid; grid-template-columns: minmax(0, 1fr) min(38%, 420px); align-items: center; gap: 28px; }
+  .ink-archive .vp-doc .work-guide > .media-card:has(video) { width: 100%; margin: 0; }
+  .ink-archive .vp-doc .work-guide .archive-rules > ul > li { padding: 12px 0 12px 100px; }
+  .work-guide .archive-rules > ul > li > strong:first-child { width: 84px; margin-left: -100px; }
+}
+
+/* Two related questions share a row only when each has room for a full answer. */
+.ink-archive .vp-doc .archive-columns { clear: both; display: grid; gap: 22px; margin-block: 26px; }
+.ink-archive .vp-doc .archive-columns > div { min-width: 0; }
+.ink-archive .vp-doc .archive-columns h4 { margin-top: 0; }
+.ink-archive .vp-doc .archive-columns > div > :last-child { margin-bottom: 0; }
+@container wiki-content (min-width: 840px) {
+  .ink-archive .vp-doc .archive-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+  .archive-columns > div:first-child { padding-inline-end: 28px; }
+  .archive-columns > div + div { padding-inline-start: 28px; border-inline-start: 1px solid var(--ink-line); }
+}
+
 /* Short parallel options: one term-led card each, three across when there is room. */
 .archive-cards { display: grid; gap: 12px; margin: 20px 0 28px; }
 .archive-cards > div { min-width: 0; padding: 14px 16px; border: 1px solid var(--ink-line); border-radius: 3px; background: var(--ink-soft); }
@@ -553,3 +575,9 @@ body:has(.ink-archive) { background: var(--ink-paper); }
   color: var(--ink-text);
   font-weight: 400;
 }
+
+/* Changelog sub-module markers and entry rhythm so text-only release notes stay scannable. */
+.archive-changelog .vp-doc h4 { margin: 28px 0 12px; padding-left: 10px; border-left: 3px solid var(--ink-rule); }
+.archive-changelog .vp-doc :not(.archive-rules) > ul > li + li { margin-top: 10px; }
+.archive-changelog .vp-doc li > ul { margin-top: 6px; }
+.archive-changelog .vp-doc li > ul > li + li { margin-top: 6px; }

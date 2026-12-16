@@ -20,7 +20,16 @@ export const AWAKENING = {
   mem_skill_body_lock_spirit: '在 5 秒内失去相当于当前灵魂上限的灵魂值。',
   mem_skill_body_lock_exp: '因爆炸而死亡 1 次。',
   mem_skill_body_lock_medicine: '在本存档中累计让 10 种不同生物跟随过自己，无需同时跟随。',
-  mem_skill_body_lock_corpse: '制作 66 种不同的随身装备，或击杀 6 种因位面能量复生的生物（月亮变异生物、友善随从或被暗影寄生后复活的生物）；两项挑战完成任一项即可。',
+  mem_skill_body_lock_corpse: '制作 66 种不同的随身装备，或击杀 6 种因位面能量复生的生物（13 种原版月亮变异与附身形态、2 种友善随从本体或真正被暗影寄生复活的面具生物，不含替身生物、亮茄与明眼青蛙）；两项挑战完成任一项即可。',
+}
+export const AWAKENING_CMD = {
+  mem_skill_soul_lock_1: '/mem 彼世的光芒 或 /mem bsdgm',
+  mem_skill_soul_lock_2: '/mem 魂墙 或 /mem hq',
+  mem_skill_soul_lock_3: '/mem 四象离魂 或 /mem sxlh',
+  mem_skill_body_lock_spirit: '/mem 魂魄逸散 或 /mem hpys',
+  mem_skill_body_lock_exp: '/mem 易燃易爆 或 /mem yryb',
+  mem_skill_body_lock_medicine: '/mem 本源协调 或 /mem byxt',
+  mem_skill_body_lock_corpse: '/mem 死体精通 或 /mem stjt',
 }
 export function evaluateSkillLock(id, has) {
   return Boolean(LOCK_RULES[id]?.every(group => group.skills.filter(has).length >= group.min))
@@ -56,6 +65,7 @@ export function skillPresentation(id) {
     title: skillTitle(id), lockId, requirements, levels, following,
     category: id.includes('_soul_') ? '灵魂脉络' : id.includes('_instinct_') ? '本能异化' : '躯体强化',
     awakening: AWAKENING[lockId],
+    awakeningCmd: AWAKENING_CMD[lockId],
   }
 }
 
