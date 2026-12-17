@@ -51,8 +51,8 @@ Cannot be crafted directly: convert an **unburnt ordinary `Tent`** by haunting i
 
 - **Hint before converting a house**: a Mangem who has never converted a house sees unburnt ordinary Tents and 15 other vanilla shelters glow within **40 units** while a ghost, though only an unburnt ordinary Tent can convert into [狐狸的凶宅].
 - **Structure cap**: world limit is **$2 \times \text{Mangem players in world}$**.
-- **Tech & Sanity aura**: infinite durability; standing nearby opens the Fox's Murder House crafting tab. Within the aura, Mangem's <StatRate stat="sanity">Sanity recovers by <strong>26</strong> points per minute</StatRate>; other characters lose **26** points per minute (reduced to **3** per minute while someone sleeps inside).
-- **Sleeping inside**: before learning [落叶归根], sleeping inside drains Sanity (<StatRate stat="sanity">Sanity drops by <strong>2</strong> points per second</StatRate>, even at full Sanity); after learning it, sleeping restores **1** point per second.
+- **Tech & Sanity aura**: infinite durability; standing nearby opens the Fox's Murder House crafting tab. Within the aura, Mangem's <StatRate stat="sanity">Sanity recovers by <strong>26</strong> points per minute</StatRate>; other characters lose **26** points per minute (other characters' drain drops to **3** per minute while someone sleeps inside).
+- **Sleeping inside**: usable day or night, spending **1** Hunger and restoring **1** Health per second; before learning [落叶归根], <StatRate stat="sanity">Sanity drops by <strong>2</strong> points per second</StatRate>, whereas after learning it sleeping restores **1** Sanity per second.
 - **Haunting revival & teleport**: haunting at ≥ 95% current [灵魂值] spends all Soul to revive; Mangem ghosts can right-click it on the map to teleport directly.
 
 </div>
@@ -109,8 +109,8 @@ Cannot be crafted directly: convert an **unburnt ordinary `Tent`** by haunting i
 #### Burial, Preservation & Follower Slots {#埋葬、保鲜与随从名额}
 
 - **Burial**: [#埋葬]right-click a [芒芒的尸体] while holding [芒芒的墓碑] to bury it into [芒芒的坟墓]<span id="def-maizang" class="dst-anchor"></span> (containing 1 Head, 2 Hands, 1 Torso, 2 Legs).
-- **Container & dish preservation**: 4-slot container accepting body parts (Head, Torso, Hand, Leg), **5 exclusive dishes and all 20 seasoning variants**, Salt Crystals / Desiccants, and Petals / Dark Petals. Base spoilage slowdown is **70%**; each slot holding Salt Crystals / Desiccant Pouch / Desiccant Sack adds +10% / +20% / +30% (up to 100% never-spoil), and upgrading with [尸体防腐核心] grants permanent freshness directly.
-- **Haunting revival**: counts as reviving during [死亡回归] (without using Death Return's cooldown), improving stat inheritance and adding **+25 percentage points** to [最低三维比例]. Without [落叶归根] the grave is destroyed; after learning it, the grave remains intact and enters a **1-day** revival cooldown.
+- **Container & dish preservation**: 4-slot container accepting body parts (Head, Torso, Hand, Leg), **5 exclusive dishes and all 20 seasoning variants**, Salt Crystals / Desiccants, and Petals / Dark Petals. Base spoilage slowdown is **70%** (30% spoilage rate, slightly below a vanilla `Salt Box`'s 75%); each **1** occupied slot holding `Salt Crystals` / `Desiccant Pouch` / `Desiccant Sack` (regardless of stack size) adds **+10% / +20% / +30%** slowdown (reaching **100%** never-spoil), and upgrading with [尸体防腐核心] grants permanent freshness directly.
+- **Haunting revival**: counts as reviving during [死亡回归] (without using Death Return's cooldown, and preventing/clearing [灵魂震荡]): inherits **100%** of pre-death Hunger and Sanity ratios and raises post-revival [最低三维比例] by **+25 percentage points** (base 25% → **50%**). Without [落叶归根] the grave is destroyed; after learning it, the grave remains intact and enters a **1-day** revival cooldown.
 - **Follower slot cap**: total living graves in the current world shard (surface and Caves counted separately) equal the shared **follower slot cap** for [友善的芒伊月] and [友善的荒尹沐] (a Mangelune stored in [光辉意志] via [蒙召] still occupies 1 slot). If a grave is destroyed and leaves followers over the cap, excess followers revert to corpses by rule; see [Friendly Followers](/en/mechanics/followers#follower-lifecycle).
 
 ### [#魂墙(物品)]<DSTIcon icon="soul_wall" />Soul Wall {#魂墙}
@@ -124,7 +124,7 @@ Cannot be crafted directly: convert an **unburnt ordinary `Tent`** by haunting i
   ]"
 />
 
-Unlocked after learning and activating [魂墙(技能)]: a fast-to-craft translucent wall with the same blocking rules as a Stone Wall, but only 1 Health.
+Unlocked after learning and activating [魂墙(技能)]: a translucent wall with faster crafting (~**0.3 s** quick craft vs. the standard **1 s** craft) and the same blocking rules as a Stone Wall, but only 1 Health.
 
 ### [#芒芒尸体的设计图]<DSTIcon icon="mem_corpse_site" />Mangem's Corpse Blueprint {#芒芒尸体的设计图}
 
@@ -183,8 +183,8 @@ After learning [落叶归根], reviving from [芒芒的尸体] leaves a [归途�
 
 - **Chance**: success rate equals the target's **missing durability or freshness percentage** (`100% − current remaining percentage`; more worn items are easier to repair).
 - **Best at 70% remaining**: the closer remaining percentage is to **70%** (**30%** success rate), the less durability a single item costs and the more Soul a successful repair restores — **at an exact 70%, a single item spends 0 tool durability** (starting still requires `≥ 1` remaining tool durability) and restores up to **+70 Soul**; further from that point costs more (up to **30** durability per single item).
-- **Overflow conversion**: once Soul is full on a successful repair, excess converts to Sanity at `2×`, then to Health at `0.5×` once Sanity is also full.
-- **Heaviest backlash at 30% remaining**: failure still spends the single-item tool durability cost and causes a brief stagger; the closer remaining percentage is to **30%** (**70%** success rate), the more Soul is lost on failure (up to **−70 Soul**). Any shortfall deducts Sanity at `2×`, and if Sanity is still short, deducts Health `1:1` (**retains at least 1 HP, non-lethal**).
+- **Overflow conversion**: once Soul is full on a successful repair, excess Soul first converts at **1 Soul → 2 Sanity**; once Sanity is also full, remaining excess Sanity converts at **2 Sanity → 1 Health** (so at full Soul and full Sanity, each **1** excess Soul converts to **1** Health).
+- **Heaviest backlash at 30% remaining**: failure still spends the single-item tool durability cost and causes a brief stagger; the closer remaining percentage is to **30%** (**70%** success rate), the more Soul is lost on failure (up to **−70 Soul**). When Soul is insufficient, missing Soul first deducts Sanity at **1:2**; if Sanity still runs short, the remaining unpaid **Sanity shortfall** deducts Health at **1:1** (so with zero Soul and zero Sanity, each **1** missing Soul costs **2** Health; **retains at least 1 HP, non-lethal**).
 
 #### Gambler (Alternate) {#顺向修补-备用}
 
@@ -216,8 +216,8 @@ Craftable after learning and activating [死体精通]; can be applied to the fo
 
 - **[芒芒的坟墓]** permanent freshness; haunting to revive grants an extra **+25 percentage points** to [最低三维比例].
 - **[芒芒的尸体]** preservation scales with world moisture (dramatically extended or permanent in dry weather); grants immunity to [位面寄生] (and immediately purges active shadow or lunar parasitism when applied); salting freshness rises from 20% to **30%**; haunting revival adds **+25 percentage points** to [最低三维比例] (without changing freshness-tier inheritance multipliers).
-- **Mangem herself** drying rate from wetness **+50%**.
-- **[友善随从]** raises direct healing from `Salt Crystals`, `Brightshade Husks`, or `Dreadstone` from 20% to **30%** max Health. With Friendly Mangelune holding a `Brightshade Sword`, <StatRate stat="health">Health rises <strong>4.5</strong> points every <strong>5</strong> seconds</StatRate> (up from **3**). Friendly Mangmire's healing mask restores **3** Health per **5** durability spent (up from **2**).
+- **Mangem herself** natural drying rate from wetness adds **+50%** of the base human rate (human form **1.0× → 1.5×**; [兽化] rises from **0.1×** to **0.6×**).
+- **[友善随从]** raises direct healing from `Salt Crystals`, `Brightshade Husks`, or `Dreadstone` from 20% to **30%** max Health. With Friendly Mangelune holding a `Brightshade Sword`, <StatRate stat="health">Health rises <strong>4.5</strong> points every <strong>5</strong> seconds</StatRate> (up from **3**). When Friendly Mangmire wears a `Halfwit's Masque` or `Toady's Masque`, each **5** mask durability spent every **5 seconds** restores **3** Health (up from **2**).
 - **Eating directly** restores **+66 Sanity**. If Mangem **does not yet have the self-embalming upgrade**, eating grants it directly with no downside; if she **already has it** (including via reviving from an upgraded corpse), eating again has a **30%** chance to lose **10 Health and 10 Sanity**; other characters have a **70%** chance to lose **10 Health and 10 Sanity**.
 
 </div>
@@ -267,7 +267,7 @@ Eating these 5 exclusive dishes in [兽化] avoids their direct negative Health 
 
 | Dish | Crock Pot Recipe | <DSTIcon icon="hunger" /> Hunger | <DSTIcon icon="sanity" /> Sanity | <DSTIcon icon="health" /> Health | <DSTIcon icon="soul" /> Soul | <DSTIcon icon="spoil" /> Freshness | Special Effect (retained across all 20 seasonings) |
 |------|------|:----:|:----:|:----:|:----:|:----:|----------|
-| [#红烧芒肘][红烧芒肘] | Hand/Leg (raw/roasted) + Meat > 0 + Garlic/Roasted Garlic/Onion/Roasted Onion (40s) | 75 | +55 | +30 | — | 15 days | [工作高效] (same effect as vanilla work efficiency buff, no extra downsides) |
+| [#红烧芒肘][红烧芒肘] | Hand/Leg (raw/roasted) + Meat > 0 + Garlic/Roasted Garlic/Onion/Roasted Onion (40s) | 75 | +55 | +30 | — | 15 days | **240s** (half a day) [工作高效] (**2×** chopping, mining, and hammering efficiency, same as vanilla `Honey Crystals` seasoning) |
 | [#热心肠血冻][热心肠血冻] | Torso (raw/roasted) + Nightmare Fuel + Ice + Sweetener (40s) | 100 | −30 | +40 | — | 15 days | **300s** [体温恒定] (locks body temp to 20°–50°) |
 | [#凉拌脑花][凉拌脑花] | Head (raw/roasted) + Ice + Pepper/Roasted Pepper + Bone Shards (40s) | 37.5 | +33 | +10 | — | 3 days | **300s** [理智反转]. <StatRate stat="sanity">Sanity drops <strong>1</strong> point per second</StatRate>, and the checks for insanity, enlightenment, and shadow spawns flip. See [Status Effects](/en/mechanics/statuses#def-理智反转). |
 | [#星期四特惠套餐][星期四特惠套餐] | Hand/Leg (raw/roasted) + Drumstick/Fried Drumstick + Potato/Roasted Potato + Koalefant Trunk (Summer/Winter)/Koalefant Trunk Steak (40s) | 150 | +74 | −5 | — | 3 days | **480s (1 day)** [强壮搬运] (no speed penalty carrying heavy items) |
@@ -290,8 +290,8 @@ Eating these 5 exclusive dishes in [兽化] avoids their direct negative Health 
 | `Nightmare Fuel` | 0 | −15 | 0 | +30 | Directly restores Soul |
 | `Pure Horror` | 0 | −30 | 0 | +60 | Directly restores Soul |
 | `Telltale Heart` | 0 | +5 | 0 | 0 | Clears [灵魂震荡] and its cap penalties; does not clear [灵魂裂痕] |
-| `Shadow Atrium` | 0 | Full | Full | Full (+60 Pool) | Clears [灵魂震荡] and refills **Health, Sanity, and [灵魂值]** to usable caps (**does not restore Hunger**; during [分头行动], halved Soul gain restores **half of missing Soul + 30**, up to full), plus injects **60** into [灵魂池] (does not clear Soul Rift directly) |
-| `Possessed Shadow Atrium` | 0 | Full | Full | Full (+120 Pool) | Clears [灵魂震荡] and refills **Health, Sanity, and [灵魂值]** to usable caps (**does not restore Hunger**; during [分头行动], halved Soul gain restores **half of missing Soul + 60**, up to full), plus injects **120** into [灵魂池] (does not clear Soul Rift directly) |
+| `Shadow Atrium` | 0 | Full | Full | Full (+60 Pool) | Clears [灵魂震荡] and refills **Health, Sanity, and [灵魂值]** to usable caps (**does not restore Hunger**; during [分头行动] or [身体力行], halved Soul gain restores **half of missing Soul + 30**, up to full), plus injects **60** into [灵魂池] (does not clear Soul Rift directly) |
+| `Possessed Shadow Atrium` | 0 | Full | Full | Full (+120 Pool) | Clears [灵魂震荡] and refills **Health, Sanity, and [灵魂值]** to usable caps (**does not restore Hunger**; during [分头行动] or [身体力行], halved Soul gain restores **half of missing Soul + 60**, up to full), plus injects **120** into [灵魂池] (does not clear Soul Rift directly) |
 | `Pure Brilliance` / `Dreadstone` | — | — | — | — | **Inedible** (unlike the old version, not triggered by eating): with [本源协调] active, **right-click the crystal (without consuming it)** in inventory or on the ground to toggle ongoing [虚影协同] / [暗影协同] |
 
 </ComparisonTable>

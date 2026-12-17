@@ -23,9 +23,9 @@ This guide is for players who already know vanilla Don't Starve Together and are
 
 ## Core Playstyle & Vanilla Differences {#playstyle}
 
-**[兽化]: high-mobility barehanded combat.** Shifting gives **+35%** barehanded move speed (faster than a `Walking Cane` or `Cobblestones`), innate damage reduction, terrain leaps across narrow creeks, raw-meat eating, and near-instant claw attacks close to a `Spear`, plus barehanded chopping and mining with [野兽体质]. The trade-offs are faster Hunger drain, no held tools or torches, no armor mitigation from head or body gear, and Hunger/Sanity costs when shifting.
+**[兽化]: high-mobility barehanded combat.** Shifting raises move speed **35%** above standard vanilla characters (faster than a `Walking Cane` alone or `Cobblestones` alone), with innate damage reduction, terrain leaps across narrow creeks, raw-meat eating, and near-instant claw attacks close to a `Spear`, plus barehanded chopping and mining with [野兽体质]. The trade-offs are faster Hunger drain, no held tools or torches, no armor mitigation from head or body gear, and Hunger/Sanity costs when shifting.
 
-**[灵魂出窍]: gear-safe ghost scouting and map teleportation.** Voluntarily detaching turns you into a **2×**-speed ghost that flies straight across ocean and Cave abysses while still revealing map fog and never triggering the "everyone dead" world-reset timer; open the map and right-click your [芒芒的尸体] or [狐狸的凶宅] to teleport back. The trade-off is stacking [灵魂裂痕] that temporarily lowers part of your max Soul, and leaving a new corpse in high-energy zones or on a Full or New Moon night can awaken a boss.
+**[灵魂出窍]: gear-safe ghost scouting and map teleportation.** Voluntarily detaching turns you into a ghost moving at **2× vanilla player-ghost movement speed** (faster than a living survivor holding a `Walking Cane` on `Cobblestones`), flying straight across ocean and Cave abysses while still revealing map fog and never triggering the "everyone dead" world-reset timer; open the map and right-click your [芒芒的尸体] or [狐狸的凶宅] to teleport back. The trade-off is stacking [灵魂裂痕] that temporarily lowers part of your max Soul, and leaving a new corpse in high-energy zones or on a Full or New Moon night can awaken a boss.
 
 **Camp hub and meat-cooking system.** Haunting an ordinary `Tent` as a ghost converts it into [狐狸的凶宅], combining passive camp Sanity recovery, durability-free sleep, ghost teleportation, and an exclusive crafting station; unlocking upgraded [封印项圈] tiers and [电锯惊魂] lets you split large meat and dismantle corpses for **5** signature dishes, while scaling to a high planar-damage ceiling late-game.
 
@@ -34,7 +34,7 @@ This guide is for players who already know vanilla Don't Starve Together and are
 **Built-in guidance, keybar, and status HUD.** The bar above the top-left of your inventory tracks skill keys for your active form, the ink status bar displays buffs and cooldowns, the [Info Overlay](/en/mechanics/interface#info-overlay) shows `/mem` seal progress and companion inspect readouts, and key mechanics trigger "Second Person" prompts (echoed to chat). Customize keys, wheel tooltips, bond badges, and audiovisuals anytime under `ESC → Options → Mangem Mod Settings` (see [Interface, Keys & Guide](/en/mechanics/interface)).
 
 ::: tip Recommended settings for your first run
-For a first run, **Standard (Default)** delivers the full solo experience. For a gentler introduction, pick **Casual**: it enables the "Modern" Beast cadence for faster hold-to-attack combos, turns off low-Sanity [嘲讽], [潜伏恐惧], and [技能局内觉醒], halves tier-three collar extra materials, and eases form costs, death penalties, and follower sustain. For 2–4 player worlds, pick **Co-op**.
+For a first run, **Standard (Default)** delivers the full solo experience. For a gentler introduction, pick **Casual**: it enables the "Modern" Beast cadence for faster hold-to-attack combos than Standard's "Classic" mode, turns off low-Sanity [嘲讽], [潜伏恐惧], and [技能局内觉醒], halves the extra materials required to upgrade tier-three collars (aside from the Lv.II collar itself), and eases form costs, death penalties, and follower sustain. For 2–4 player worlds, pick **Co-op**.
 
 See [Server Settings: Difficulty Presets](/en/mechanics/settings#难度预设) for all 4 presets (Casual / Standard / Hard / Co-op) and Custom options.
 :::
@@ -43,7 +43,7 @@ See [Server Settings: Difficulty Presets](/en/mechanics/settings#难度预设) f
 
 <div class="section-lead">
 
-Baseline human form deals weak combat damage (**0.5**×), so exploring and fighting mainly means shifting into [兽化] or removing your collar for [怨灵]; requiring no weapons while offering high speed, terrain leaps, innate mitigation, and raw-meat eating, [兽化] covers nearly all early scouting and combat at low cost.
+Baseline human form deals weak combat damage (a **0.5×** damage multiplier relative to standard vanilla survivors), so exploring and fighting mainly means shifting into [兽化] or removing your collar for [怨灵]; requiring no weapons while offering high speed, terrain leaps, innate mitigation, and raw-meat eating, [兽化] covers nearly all early scouting and combat at low cost.
 
 </div>
 
@@ -63,7 +63,7 @@ Baseline human form deals weak combat damage (**0.5**×), so exploring and fight
 
 <div class="archive-copy">
 
-Pressing <kbd>V</kbd> shifts into [兽化], restoring **1.0**× damage with per-claw damage near a `Spear` and near-instant startup (easily interrupting Spider or Hound lunges); press <kbd>R</kbd> to [跳跃] across narrow creeks and terrain obstacles or reposition.
+Pressing <kbd>V</kbd> shifts into [兽化] and lifts human form's halved damage (restoring a **1.0×** standard damage multiplier), with **30** base damage per claw close to a `Spear` and near-instant startup (easily interrupting Spider or Hound lunges); press <kbd>R</kbd> to [跳跃] across narrow creeks and terrain obstacles or reposition.
 
 <div class="archive-rules">
 
@@ -71,7 +71,7 @@ Pressing <kbd>V</kbd> shifts into [兽化], restoring **1.0**× damage with per-
 - **Two attack cadences** Switched by the host in [Server Settings](/en/mechanics/settings#stats-and-beast): **"Modern"** (Casual default) chains claws faster while holding attack with slightly shorter reach; **"Classic"** (Standard default) reaches farther and scales higher with manual walk-canceling and [分头行动] (inside a `Dragonfly` "hit 6, walk 1" window, manual walk-canceling peaks at **12 claws** in both modes).
 - **Equipment & seasonal insulation** [兽化] **cannot use hand items, and allowed open-top headgear, backpacks, amulets, `Rain Coat`, or `Floral Shirt` grant no armor mitigation** (closed-top hats like `Football Helmet`, `Winter Hat`, `Beefalo Hat`, and heavy winter coats unequip on shift). Innate winter warmth and summer heat sensitivity act like a mild Wilson's Beard—pair `Rabbit Earmuffs` or a `Thermal Stone` in winter and an `Eyebrella` in summer.
 - **Effective durability benchmark** Despite **65%** innate mitigation (**75%** on Casual), having no armor to share damage leaves **75** standard Health with under a third of the effective durability of a Wilson in a `Log Suit`—two `Deerclops` swipes leave you frozen at critical HP and the third kills you (Casual survives only two or three more), so kite heavy hits with speed and [跳跃].
-- **Shift cost** Entering and leaving [兽化] each spend **20%** of max Hunger and Sanity (**10%** on Casual, with a Lv.II collar halving the exit Sanity cost again); batch scouting, gathering, or combat into one shift to save stats.
+- **Shift cost** Entering [兽化] spends **20%** of max Hunger and leaving [兽化] spends **20%** of max Sanity (**10%** each on Casual, with a Lv.II collar halving the exit Sanity cost again); batch scouting, gathering, or combat into one shift to save stats.
 
 </div>
 
@@ -126,7 +126,7 @@ Her exclusive resource [灵魂值] powers both sustain and active skills:
 | [休养死息] | Raises two-way conversion efficiency between Health and Soul | Speeds up both out-of-combat healing and converting overflow healing into Soul |
 | [逐渐麻木] | Softens continuous Sanity changes from monster auras, dusk, and night | Also weakens positive Sanity auras (instant food Sanity is unaffected); raises both damage dealt and damage taken in [怨灵] |
 | [精准度“优化”] | Speeds up [兽化] harvesting, raises barehanded damage, and unlocks [野兽体质] | Slows crafting speed while in [兽化]; tier three saves a swing per ordinary Spider on default stats |
-| [野兽体质] | Unlocks barehanded chopping/mining in [兽化], shorter [跳跃] hang-time, and two-day stash holes | Each claw works at **40%** efficiency, but swings twice as fast as a regular Axe or Pickaxe—matching basic tool clear times without wearing down tools or using your hand slot |
+| [野兽体质] | Unlocks barehanded chopping/mining in [兽化], shorter [跳跃] hang-time, and two-day stash holes | Each claw performs **40%** of a regular `Axe` or `Pickaxe` swing's work, but swings at **2×** the rate of standard chopping or mining—matching basic tool clear times without wearing down tools or using your hand slot |
 
 </div>
 
@@ -150,7 +150,7 @@ Early on, [灵魂出窍] lets you fly across oceans and abysses to scout the map
 
 When scouting Lunar Island, swamps, or Cave Ruins branches, you can detach as a ghost:
 
-1. In a **safe, out-of-combat spot**, press <kbd>C</kbd> twice to confirm [灵魂出窍]: your items stay equipped, and you become a **2×**-speed ghost flying straight across ocean and terrain obstacles while keeping map fog exploration active (unlike vanilla deaths).
+1. In a **safe, out-of-combat spot**, press <kbd>C</kbd> twice to confirm [灵魂出窍]: your items stay equipped, and you become a ghost with **2× vanilla player-ghost movement speed**, flying straight across ocean and terrain obstacles while keeping map fog exploration active (unlike vanilla deaths).
 2. When done, open the map and **right-click your [芒芒的尸体] (or an established [狐狸的凶宅] or [芒芒的坟墓]) on the map and confirm to teleport straight there**.
 3. **Haunt your [芒芒的尸体] to revive**.
 
@@ -174,7 +174,7 @@ Once settled, haunting an unburnt ordinary `Tent` as a ghost converts it into th
 
 - **Passive camp Sanity aura**: Simply cooking or sorting chests beside the Murder House steadily restores Sanity for Mangem (the aura drains Sanity from other characters, so place it apart from teammates' living areas in co-op).
 - **Durability-free sleeping tent**: Sleeping restores Health as usual without consuming structure durability, though **sleeping inside drains Sanity until you learn [落叶归根]**, which switches it to normal Sanity recovery.
-- **Ghost map-teleport & revival anchor**: Whether scouting afar or after an accidental death, ghost Mangem can right-click the Murder House on the map to teleport home; at **≥ 95%** current [灵魂值], haunting it directly spends all Soul to revive on the spot (leaving your original corpse intact).
+- **Ghost map-teleport & revival anchor**: Whether scouting afar or after an accidental death, ghost Mangem can right-click the Murder House on the map to teleport home; when current [灵魂值] is at **≥ 95% of your current available cap**, haunting it directly spends all Soul to revive on the spot (leaving the corpse at your previous death or detachment site intact).
 - **Exclusive crafting station**: Stand nearby to unlock [电锯惊魂], [芒芒的墓碑], [芒式修补], and tier-three collar branches.
 
 ### Seal Collar, Dreadsaw & Exclusive Dishes {#有材料后-先升级项圈}
@@ -184,7 +184,7 @@ Once settled, haunting an unburnt ordinary `Tent` as a ghost converts it into th
 | Gear | How to Unlock | Role & Upgrade Paths |
 | :--- | :--- | :--- |
 | **Seal Collar Lv.II** | Science Machine: upgrade starting collar with Beefalo Wool, Silk, and Bunny Puff | Indestructible; **halves both the Sanity cost of leaving [兽化] and the Health cost of unequipping into [怨灵]**; upgrades into tier-three branches at [狐狸的凶宅]: [封印项圈-凝神] waives Beast exit Sanity cost, while [恐惧具象·封印项圈] waives removal HP cost and spends Sanity to restore Soul |
-| **[电锯惊魂]** | [狐狸的凶宅]: Electrical Doodad, Nightmare Fuel, and surface Junk Pile `Scrap` / `Frazzled Wires` | Never vanishes at zero durability (mended with Nightmare Fuel): combines `Moon Glass Axe`-tier **2.5×** chopping, splitting Meat or `Raw Fish` into **2** `Morsels` / `Fish Morsels` to double Crock Pot fillers, and dismantling corpses into limbs; feeding three boss drops late-game unlocks high planar damage |
+| **[电锯惊魂]** | [狐狸的凶宅]: Electrical Doodad, Nightmare Fuel, and surface Junk Pile `Scrap` / `Frazzled Wires` | Never vanishes at zero durability (mended with Nightmare Fuel): delivers **2.5×** the per-swing chopping efficiency of a regular `Axe` (matching a `Moon Glass Axe`), splits `Meat` or `Raw Fish` into **2** `Morsels` / `Fish Morsels` (stretching single-meat Crock Pot dishes like `Meatballs` across two pots), and dismantles corpses into limbs; feeding three boss drops late-game unlocks high planar damage |
 
 </div>
 
@@ -225,7 +225,9 @@ Defeating either boss in the opposite shard drops extra `Nightmare Fuel` instead
 
 [芒伊月] is a pure lunar boss: Phase One zones with ground [虚影侵蚀区] and tracking [月能激光] (which you can bait into hurting her too); once her Phase One HP bottoms out, she becomes invincible inside a suppression field to recover before rising into Phase Two with rapid melee ([三连击] and [跳劈]) and [天基激光].
 
-Keep in mind on your first fight: **melee hits while she pauses to regroup or catches her breath can trigger a sweeping counterattack, and her Phase Two [跳劈] extinguishes nearby Campfires and Fire Pits on landing; emptying her Phase Two HP starts a 54-second near-death countdown—intercept incoming [修复型虚影] so her HP stays below 30% when the timer ends to defeat her.** Full guide: [Mangelune](/en/mechanics/yue#def-芒伊月).
+**Hitting her at close range can trigger a counterattack while she regroups in Phase One or is weakened in Phase Two.** Her Phase Two [跳劈] also puts out nearby Campfires and Fire Pits when she lands.
+
+Emptying her Phase Two Health bar starts a **54-second** countdown. Intercept the [修复型虚影] rushing toward her. If her Health is below **30%** when the countdown ends, you win. See the [Mangelune guide](/en/mechanics/yue#def-芒伊月) for details.
 
 Surface kills always drop [被囚禁的虚影]. Once used to revive [友善的芒伊月], she fires wisps from range, calls targeted laser support, and can be stowed inside her token [光辉意志] via [蒙召] for travel.
 

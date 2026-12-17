@@ -1,6 +1,6 @@
 // mem_void_bouncer.lua & mem_find.lua: bonuses add 10% of the initial speed/range per bounce.
 // FindEntities is distance-sorted (official simutil.lua); enemy search runs first.
-// The real attacker, current target, and 6 vanilla ambient birds are excluded, while earlier targets can return.
+// The real attacker, current target, and ordinary ambient birds are excluded, while earlier targets can return.
 // Casting does not require bare hands and yields to active AOE-targeting gear or other right-click actions.
 export const ghostFireRules = Object.freeze({ speed: 7, range: 10, bounces: 10, damage: 10, pixelsPerUnit: 10 })
 
@@ -28,10 +28,10 @@ export function findBounceTarget(currentId, bounces, health = initialFireHealth)
 }
 
 const searchCopy = [
-  ['命中 B · 借友军跳板', 'C 距 B 11.5，超出本次范围 10；没有敌人可选，转向友军 A。友军不受伤。'],
-  ['命中 A · 回跳 B', '本次范围 11 仍够不到 C；B 是最近的合格友军，可以再次选中刚才的目标。'],
-  ['命中 B · 终于够到 C', '范围扩大到 12，覆盖距 B 11.5 的敌人 C。即使友军 A 更近，也优先攻击敌人。'],
-  ['命中 C · 回到友军 B', 'C 受到 10 点伤害，仍然存活。范围 13 内没有其他敌人，转向最近的友军 B。'],
+  ['命中 B · 借友军跳板', 'C 距 B 11.5 码，超出本次 10 码范围；没有敌人可选，转向友军 A。友军不受伤。'],
+  ['命中 A · 回跳 B', '本次 11 码范围仍够不到 C；B 是最近的合格友军，可以再次选中刚才的目标。'],
+  ['命中 B · 终于够到 C', '范围扩大到 12 码，覆盖距 B 11.5 码的敌人 C。即使友军 A 更近，也优先攻击敌人。'],
+  ['命中 C · 回到友军 B', 'C 受到 10 点伤害，仍然存活。13 码范围内没有其他敌人，转向最近的友军 B。'],
   ['命中 B · 再次攻击 C', 'C 仍是范围内的敌人；刚才命中过也能再次选中，鬼火继续飞回 C。'],
   ['命中 C · 新敌人 D 入场', 'C 再受 10 点伤害后还剩 20 血；D 此时进入范围，优先选中敌人 D，继续攻击。'],
   ['命中 D · 敌人优先于友军', 'D 受到 10 点伤害。友军 B 虽然更近，但敌人 C 仍存活，鬼火优先回到 C。'],
@@ -59,7 +59,7 @@ function createFireStages() {
     stages.push({ kind: 'flight', bounces: bounces + 1, from: currentId, to: next,
       title: `第 ${bounces + 1} 次弹射 → ${actorById[next].faction === 'ally' ? '友军' : '敌人'} ${actorById[next].label}`,
       description: bounces === 4 ? '鬼火再次飞向 C，敌人 D 开始进入战场。每次命中都会重新索敌。'
-        : `飞行速度 ×${Number(fireMultiplier(bounces + 1).toFixed(1))}；下一次索敌范围增至 ${ghostFireRules.range + bounces + 1}。` })
+        : `飞行速度 ×${Number(fireMultiplier(bounces + 1).toFixed(1))}；下一次索敌范围增至 ${ghostFireRules.range + bounces + 1} 码。` })
     currentId = next
   }
   return Object.freeze(stages)

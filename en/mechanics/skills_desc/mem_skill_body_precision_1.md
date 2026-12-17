@@ -2,11 +2,11 @@
 
 In [兽化], the cumulative effects at each rank are as follows. Higher-rank values already include lower-rank benefits; do not add them together.
 
-| Rank | Picking & Harvesting Speed | Crafting Speed | Base Unarmed Damage |
+| Rank | Picking & Harvesting Time | Crafting Time | Beast Base Unarmed Damage |
 | --- | --- | --- | --- |
-| Rank I | +20% | -10% | +5% |
-| Rank II | +40% | -20% | +10% |
-| Rank III | +60% | -30% | +15% |
+| Rank I | −20% (1.0 → 0.8 s) | +10% (1.0 → 1.1 s) | +5% |
+| Rank II | −40% (1.0 → 0.6 s) | +20% (1.0 → 1.2 s) | +10% |
+| Rank III | −60% (1.0 → 0.4 s) | +30% (1.0 → 1.3 s) | +15% |
 
 ### Interaction with Highly Flammable and Explosive {#与易燃易爆的联动}
 

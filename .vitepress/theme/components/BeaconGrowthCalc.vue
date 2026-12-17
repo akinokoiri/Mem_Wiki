@@ -70,16 +70,16 @@ const formatBonus = (pct) => (pct <= 0 ? '0%' : `+${fmtNum(pct, 2)}%`)
 
 const stagePillText = computed(() => {
   if (stats.value.stage === 's1') return t('累积冷却缩减（上限 40%）')
-  if (stats.value.stage === 's2') return t('冷却缩减已满 · 超过 80 点起加成双激光直接伤害')
-  return t('双激光直接伤害加成（每 8 点 +1%）')
+  if (stats.value.stage === 's2') return t('冷却缩减已满 · 超过 80 点起提高天基／月能激光直接伤害')
+  return t('天基／月能激光直接伤害加成（每 8 点 +1%）')
 })
 
 const presets = computed(() => [
   { label: growthMult.value === 1 ? '40 种（冷却 −20%）' : '40 种', value: 40 },
   { label: growthMult.value === 1 ? '80 种（冷却缩减封顶）' : '80 种', value: 80 },
-  { label: growthMult.value === 1 ? '120 种（双激光 +5%）' : '120 种', value: 120 },
-  { label: growthMult.value === 1 ? '160 种（双激光 +10%）' : '160 种', value: 160 },
-  { label: growthMult.value === 1 ? '200 种（双激光 +15%）' : '200 种', value: 200 },
+  { label: growthMult.value === 1 ? '120 种（激光伤害 +5%）' : '120 种', value: 120 },
+  { label: growthMult.value === 1 ? '160 种（激光伤害 +10%）' : '160 种', value: 160 },
+  { label: growthMult.value === 1 ? '200 种（激光伤害 +15%）' : '200 种', value: 200 },
 ])
 
 // Tiered fixed soul costs from Rules.Cost(command, mode):
@@ -130,7 +130,7 @@ const supplyPools = [
         <label class="bc-check">
           <input v-model="isChanneling" type="checkbox" />
           <span class="bc-switch" aria-hidden="true"></span>
-          <span class="bc-check-label">{{ t('站定引导态（充能 ×2）') }}</span>
+          <span class="bc-check-label">{{ t('站定引导态（充能速度 ×2，耗时减半）') }}</span>
         </label>
       </div>
 
@@ -213,24 +213,24 @@ const supplyPools = [
         <small>{{ t('1～80 等效点每点 −0.5%，上限 −40%') }}</small>
       </div>
       <div :class="{ 'is-active': stats.stage === 's3', 'is-overflow': stats.stage === 's3' }">
-        <dt>{{ t('双激光直接伤害加成') }}</dt>
+        <dt>{{ t('天基／月能激光直接伤害加成') }}</dt>
         <dd>{{ formatBonus(stats.damageBonusPct) }}</dd>
         <small>{{ t('超过 80 等效点每 8 点 +1%（仅天基与月能激光），无上限') }}</small>
       </div>
       <div :class="{ 'is-active': isChanneling, 'is-planar': isChanneling }">
         <dt>{{ t('统一信号半径') }}</dt>
         <dd>{{ isChanneling ? t('28 码') : t('14 码') }}</dd>
-        <small>{{ isChanneling ? t('站定引导态：充能 ×2，覆盖选点、启蒙、护主与回复') : t('移动支援态：充能 ×1，覆盖选点、护主与回复') }}</small>
+        <small>{{ isChanneling ? t('站定引导态：充能速度 ×2，覆盖指令施放、启蒙区域、护主反击与被动回复') : t('移动支援态：充能速度 ×1，覆盖指令施放、护主反击与被动回复') }}</small>
       </div>
     </dl>
 
     <div class="bc-panels">
       <div class="bc-panel">
-        <h4>{{ t('单层有效充能与分档灵魂消耗') }}</h4>
+        <h4>{{ t('单层充能耗时与分档灵魂消耗') }}</h4>
         <ul class="bc-cd-list is-num-cols">
           <li class="bc-cd-head" aria-hidden="true">
             <span>{{ t('战术') }}</span>
-            <span>{{ t('单层充能') }}</span>
+            <span>{{ t('单层充能耗时') }}</span>
             <span>{{ t('无启迪 / 启迪 / 天启') }}</span>
           </li>
           <li v-for="row in sampleCds" :key="row.name">
@@ -239,7 +239,7 @@ const supplyPools = [
             <span class="bc-row-val"><strong>{{ row.costs }}</strong></span>
           </li>
         </ul>
-        <p class="bc-panel-note">{{ t('基础灵魂消耗 15 / 15 / 30 / 30 / 60，按施放档位固定折算（无启迪 −20%、启迪 −10%、天启仅中天与月晕 −10%）。') }}</p>
+        <p class="bc-panel-note">{{ t('灵魂消耗与制作成长无关，仅按施放时的强化档位固定结算（中天、月晕为 12 / 13.5 / 13.5 点；星援、天赐为 24 / 27 / 30 点；镇星为 48 / 54 / 60 点）。') }}</p>
       </div>
 
       <div class="bc-panel">
@@ -260,7 +260,7 @@ const supplyPools = [
       <summary>{{ t('完整公式与作用范围') }}</summary>
       <div class="bc-formula-body">
         <p><strong>{{ t('两段成长与成长速率：') }}</strong>{{ t('按「制作种数 × 成长速率」计算等效点数（成长速率设 0 时关闭成长加成且保留已记录种数）：1～80 点每点提供 −0.5% 战术冷却缩减（上限 −40%）；超过 80 点后每 8 点增加 +1% 天基激光与月能激光直接伤害（无上限，仅作用于中天点射与扫射、月晕月能激光及天启镇星追踪螺旋，不影响灼烧、耀斑援军或镇星大虚影）。') }}</p>
-        <p><strong>{{ t('单层充能与分档灵魂消耗：') }}</strong>{{ t('单层充能耗时为「基础冷却 × 友善的芒伊月再充能倍率 × (1 − 冷却缩减) ÷ 充能倍速」（站定引导态为 2 倍，移动或蒙召后台为 1 倍）。五项战术的灵魂消耗由施放瞬间的有效强化档位固定折算（无启迪 −20%、启迪 −10%、天启仅中天与月晕 −10%、其余 0%），与制作成长无关。') }}</p>
+        <p><strong>{{ t('单层充能耗时与分档灵魂消耗：') }}</strong>{{ t('单层充能耗时 = 基础冷却 ×「友善的芒伊月：再充能」配置倍率 × (1 − 冷却缩减) ÷ 当前充能速度（站定引导态为 2×，移动支援或蒙召收起期间为 1×）。五项战术的灵魂消耗仅按施放时的有效强化档位固定结算（中天、月晕为 12 / 13.5 / 13.5 点；星援、天赐为 24 / 27 / 30 点；镇星为 48 / 54 / 60 点），与制作成长无关。') }}</p>
         <p><strong>{{ t('天赐固定装备池与被动回复：') }}</strong>{{ t('天赐按施放档位在固定名单内等概率抽取（无启迪 36 件、启迪 5 件、天启 2 件），三档临时装备均为无限耐久、不耗燃料且不腐烂，品质与制作种数无关。引导信标周期被动回复仅作用于主人，每次等概率恢复 1～20 点生命值或 1～40 点灵魂值，间隔随距离在当前信号半径（14 / 28 码）内于 60～180 秒间线性变化。') }}</p>
       </div>
     </details>

@@ -155,7 +155,7 @@ Specific relics can actively force or suppress Shadow Parasitism; once parasitis
 
 While Mangem is alive with Sanity below **50%**, a spawn roll runs every **15–30 seconds**, spawning on passable ground **15 units** away on success; each Mangem maintains at most **1** non-despawning Lurking Terror at a time. Under [理智反转] in normal Sanity areas (with no forced insanity or enlightenment), the threshold inverts to Sanity **`> 50%`**.
 
-Base spawn chance is **40%**, scaling with local [位面能量] within **5%–95%**: higher [暗影能量] than [月亮能量] raises odds up to **2.5×**, while higher lunar energy lowers them down to **0.2×**. If no passable spot exists nearby, the roll is skipped.
+Base spawn chance is **40%**, scaling with local [位面能量] within **8%–95%**: higher [暗影能量] than [月亮能量] raises it up to **2.5×** of base chance (capped at **95%**), while higher lunar energy lowers it down to **0.2×** of base chance (**8%**); during [位面封锁], this spawn chance drops further to **20%** (**1.6%–19%**). If no passable spot exists nearby, the roll is skipped.
 
 ##### Visibility & Enlightenment Zones {#terror-visibility}
 
@@ -188,7 +188,7 @@ While wearing shadow-domination gear such as a `Bone Helm`, it harasses and foll
 
 Uses melee attacks (**1.5-second** period, **3.5-unit** range); when planar-enhanced, melee swings also lunge forward.
 
-- **Vanish & twin-horn clamp**: when hit outside an attack or stagger animation, has a **75%** chance to vanish, reposition, and summon shadow twin horns on both sides of the target to clamp inward; otherwise vanishes and reappears nearby.
+- **Vanish & twin-horn clamp**: when hit outside an attack or vanish-reposition animation, has a **75%** chance to vanish, reposition, and summon shadow twin horns on both sides of the **attacker** to clamp inward, and a **25%** chance to simply vanish and reappear nearby (hits taken mid-attack or mid-vanish do not trigger repositioning).
 - **Post-attack taunt**: after each standard melee swing, has roughly a **1/3** chance to pause in place and taunt.
 
 </div>
@@ -205,11 +205,11 @@ Once Sanity recovers to **50% or higher** (or drops to **50% or lower** while th
 Lurking Terror enters its planar-enhanced state in two ways:
 
 - **Shadow Rift empowerment**: gains planar enhancement while a `Shadow Rift` is open in the shard; non-innate individuals revert when the rift closes.
-- **Innate random spawn**: even without a Shadow Rift, can spawn innately enhanced at a **10%** base chance scaled by local shadow/lunar energy (up to 2.5× when shadow dominates) for an actual cap of **25%**; innate enhancement persists even if rifts close.
+- **Innate random spawn**: even without a Shadow Rift, can spawn innately enhanced at a **10%** base chance, scaling with local [位面能量] within **2%–25%** (up to **2.5×** of base chance, or **25%**, when [暗影能量] exceeds [月亮能量], and down to **0.2×** of base chance, or **2%**, when lunar energy exceeds shadow energy); innate enhancement persists even if rifts close.
 
 Enhanced individuals gain **25 planar damage**, Planar Entity Resistance, speed increased from 5 to 6.5, lunging melee attacks, and upgraded drops and Sanity rewards.
 
-**During [位面封锁]**: spawn rate drops to 20% of normal and innate planar-spawn chance becomes zero (existing Shadow Rift empowerment still follows rift status).
+**During [位面封锁]**: Lurking Terror's spawn chance drops to **20%** of its non-lockdown rate, and innate planar-spawn chance becomes zero (existing Shadow Rift empowerment still follows rift status).
 
 #### Loot & Sanity Recovery {#terror-loot}
 
@@ -224,7 +224,7 @@ Normal player kills settle drops and Sanity rewards by the Lurking Terror's stat
 
 </ComparisonTable>
 
-Compared to vanilla `Lurking Nightmare` in the same state, a standard individual drops **1** extra `Nightmare Fuel`, while a planar-enhanced individual drops **1** extra `Nightmare Fuel` and **1** extra `Pure Horror`. If a non-player creature such as [芒伊月] or giant Bernie lands the killing blow, it always drops just **1** `Nightmare Fuel`.
+Compared to vanilla `Lurking Nightmare` in the same state, a standard individual drops **1** extra `Nightmare Fuel`, while a planar-enhanced individual drops **1** extra `Nightmare Fuel` and **1** extra `Pure Horror`. However, if [友善的芒伊月], [友善的荒尹沐] (including her body and shadows), hostile [芒伊月], a `Greater Gestalt`, or giant `Bernie` lands the killing blow, it always drops just **1** `Nightmare Fuel` (kills by [共生亮茄] still retain full drops).
 
 #### Related Settings {#terror-settings}
 

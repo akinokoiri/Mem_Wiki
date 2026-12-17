@@ -153,7 +153,7 @@ const isPresetActive = (p) => (
             </small>
           </label>
           <span class="bc-stage-pill" :class="stats.effective > 20 ? 'is-s3' : stats.planarUnlocked ? 'is-s2' : 'is-s1'">
-            {{ stats.effective > 20 ? t('位面升级 · 溢出 8 倍转为直击伤害') : stats.maxCdr ? t('满冷却缩减 · 位面升级已解锁') : stats.planarUnlocked ? t('已解锁位面升级 · 继续累积冷却缩减') : t('累积冷却缩减（上限 40%）') }}
+            {{ stats.effective > 20 ? t('位面升级已解锁 · 超过 20 点后每点直击伤害 +16%') : stats.maxCdr ? t('满冷却缩减 · 位面升级已解锁') : stats.planarUnlocked ? t('已解锁位面升级 · 继续累积冷却缩减') : t('累积冷却缩减（上限 40%）') }}
           </span>
         </div>
 
@@ -256,7 +256,7 @@ const isPresetActive = (p) => (
       <div :class="{ 'is-active': stats.cdrPct > 0, 'is-planar': stats.planarUnlocked }">
         <dt>{{ t('棋局冷却缩减') }}</dt>
         <dd>{{ stats.cdrPct <= 0 ? '0%' : `−${stats.cdrPct}%` }}</dd>
-        <small>{{ stats.planarUnlocked ? t('满 12 已解锁位面（引爆窗 50% 物理 + 50% 位面）') : t('未满 12：物理伤害') }}</small>
+        <small>{{ stats.planarUnlocked ? t('每点 −2%（上限 −40%）；满 12 点解锁位面刻印与奖励（延迟引爆窗内位面部分按 50% 物理 + 50% 位面折算）') : t('每点 −2%（上限 −40%）；未满 12 点为物理伤害') }}</small>
       </div>
       <div :class="{ 'is-active': stats.effective > 20, 'is-overflow': stats.effective > 20 }">
         <dt>{{ t('鬼火直击倍率') }}</dt>
@@ -272,21 +272,21 @@ const isPresetActive = (p) => (
           <li>
             <div class="bc-row-meta">
               <span class="bc-row-name">{{ t('争先') }}</span>
-              <small class="bc-row-note">{{ t('最多补至') }} {{ stats.capacity + 1 }}</small>
+              <small class="bc-row-note">{{ t('鬼火库存最多补至') }} {{ stats.capacity + 1 }} {{ t('颗') }}</small>
             </div>
             <span class="bc-row-val"><strong>{{ stats.initiativeCd }}s</strong> <small>/ 15s</small></span>
           </li>
           <li>
             <div class="bc-row-meta">
               <span class="bc-row-name">{{ t('回防') }}</span>
-              <small class="bc-row-note">{{ t('棋阵巡回鬼火 −1 弹射（不含冲锋/返程）') }}</small>
+              <small class="bc-row-note">{{ t('影子间每次巡回耗 1 次弹射（冲锋与返程不耗）') }}</small>
             </div>
             <span class="bc-row-val"><strong>{{ stats.fallbackCd }}s</strong> <small>/ 10s</small></span>
           </li>
           <li>
             <div class="bc-row-meta">
               <span class="bc-row-name">{{ t('易位') }}</span>
-              <small class="bc-row-note">{{ t('全程无敌（约 0.9s）') }}</small>
+              <small class="bc-row-note">{{ t('荒尹沐与换位目标全程无敌（约 0.9s）') }}</small>
             </div>
             <span class="bc-row-val"><strong>{{ stats.transposeCd }}s</strong> <small>/ 10s</small></span>
           </li>
@@ -327,9 +327,9 @@ const isPresetActive = (p) => (
           <li>
             <div class="bc-row-meta">
               <span class="bc-row-name">{{ t('弃子单颗格挡') }}</span>
-              <small class="bc-row-note">{{ hpPercent <= 25 ? t('≤25% 翻倍') : t('常规值') }}</small>
+              <small class="bc-row-note">{{ hpPercent <= 25 ? t('荒尹沐生命 ≤25% 时翻倍') : t('常规值（荒尹沐生命 >25%）') }}</small>
             </div>
-            <span class="bc-row-val"><strong>{{ stats.sacrificeBlock }}</strong> <small>/ 20</small></span>
+            <span class="bc-row-val"><strong>{{ stats.sacrificeBlock }} {{ t('点伤害') }}</strong> <small>/ 20 {{ t('点伤害') }}</small></span>
           </li>
         </ul>
       </div>

@@ -72,7 +72,7 @@ Apart from the difficulty selector, **21** settings stay under the host’s cont
 
 | Preset | Role | Character Stats, Beast & Penalties | Awakening, Taunt & Recipes | Key Boss & Companion Changes |
 | :--- | :--- | :--- | :--- | :--- |
-| **Casual** (`casual`) | Easier entry & lighter penalties while learning systems | Stats `100 / 200 / 175 / 200`; Modern Beast (`75%` def, `1.5×` hunger); Beast, collar & Rift penalties lowered to `10%`, lower skill Soul costs, Death Return CD `2 days` | Awakening, Taunt & Lurking Terror Off; collar recipes `0.5×` | Boss enhancements Off, healing `0.5×`, lower Mangmire HP, `15-day` cooldown; both companions `1500` HP, `0.75×` CD, `1.5×` growth (Planar Entity Resistance on Friendly Mangmire) |
+| **Casual** (`casual`) | Easier entry & lighter penalties while learning systems | Stats (HP/Sanity/Hunger/Soul) `100 / 200 / 175 / 200`; Modern Beast (`75%` def, `1.5×` hunger); Beast, collar & Rift penalties lowered to `10%`, lower skill Soul costs, Death Return CD `2 days` | Awakening, Taunt & Lurking Terror Off; collar recipes `0.5×` | Boss enhancements Off, healing `0.5×`, lower Mangmire HP, `15-day` cooldown; both companions `1500` HP, `0.75×` CD, `1.5×` growth (Planar Entity Resistance on Friendly Mangmire) |
 | **Standard (Default)** (`default`) | Intended solo balance with full telegraphs & mechanics | Stats `75 / 200 / 150 / 150`; Classic Beast (`65%` def, `2.0×` hunger); Beast & collar penalty `20%`, Soul Rift `25%`, Death Return CD `7 days` | Awakening, Taunt & Lurking Terror On; default recipes `1×` | All **45** managed options use standard defaults; extra boss enhancements Off |
 | **Hard** (`hard`) | Solo mechanical challenge (base stats & recipes unchanged) | Base stats unchanged; Beast & collar penalty `30%`, hunger `2.25×`; Soulfire Orbit costs `0.75` Soul per hit and Head Out costs `0.75` Soul per second; Death Return CD `10 days` | Stays Standard (Awakening, Taunt & Lurking Terror On, default recipes) | Mangelune `1500` HP, healing `1.2×`, **Scorched Earth & Undeclared War On**; Mangmire healing `1.5×`, **Mind Blockade & In Lockstep On**; companions stay Standard |
 | **Co-op** (`coop`) | Tuned for `2–4` player co-op (hero & companions stay Standard) | Character stats, Beast, Soul costs, and death penalties all stay Standard | Stays Standard (Awakening, Taunt & Lurking Terror On, default recipes) | Mangelune `2000` HP, healing `1.5×`, Orbit Drop **`25%`**, **Total War On**; Mangmire `1500` HP (Erimgnam `400`), healing `1.5×`, Wisp Overflow **`25%`**, **In Lockstep & Soul Persist On** |
@@ -195,11 +195,11 @@ Both groups start folded on the config screen.
 
 | Option (Config Key) | Choices / Range (Panel Steps) | Default | Notes |
 | :--- | :--- | :---: | :--- |
-| **[兽化状态] Combat Mode** (`mem_beast_combat_mode`) | Classic (`classic`) / Modern (`modern`) | Classic | Switches Beast unarmed reach and cadence (requires world reload): `Classic` reaches slightly farther with faster detached-body swings; `Modern` chains faster while holding attack with slightly shorter reach. Details: [Character Mechanics: Unarmed Attack Cadence](/en/mechanics/core#beast-combat). |
-| **[兽化状态] Penalty** (`MEM_BEAST_PENALTY`) | `0–0.99` (`0%/5%/10%/15%/20%/30%`) | `0.2` (20%) | Share of max Hunger spent entering Beast Form and max Sanity spent leaving it (wearing a [封印项圈] reduces the exit Sanity cost). See [Character Mechanics: Beast Form](/en/mechanics/core#beast-attributes). |
+| **[兽化状态] Combat Mode** (`mem_beast_combat_mode`) | Classic (`classic`) / Modern (`modern`) | Classic | Switches Beast unarmed reach and cadence (requires world reload): `Classic` reaches slightly farther with faster detached-body swings; in `Modern`, **the player** chains attacks faster while holding attack with slightly shorter reach. Details: [Character Mechanics: Unarmed Attack Cadence](/en/mechanics/core#beast-combat). |
+| **[兽化状态] Penalty** (`MEM_BEAST_PENALTY`) | `0–0.99` (`0%/5%/10%/15%/20%/30%`) | `0.2` (20%) | **Current Hunger** spent entering Beast Form and **current Sanity** spent leaving it, each as a ratio of its max cap (without lowering either cap; wearing a [封印项圈] reduces the exit Sanity cost). See [Character Mechanics: Beast Form](/en/mechanics/core#beast-attributes). |
 | **[兽化状态] Damage** (`MEM_BEAST_DMG`) | `1–999` (`20/25/30/34/40/49`) | `30` | Base unarmed basic-attack damage in Beast Form (very fast attack speed noticeably amplifies small adjustments). |
 | **[兽化状态] Defense** (`MEM_BEAST_DEF`) | `0–0.99` (`50%/60%/65%/70%/75%/80%/85%`) | `0.65` (65%) | Built-in damage reduction in Beast Form (calculated separately from armor), also reducing most damage-over-time effects. |
-| **[兽化状态] Hunger Rate** (`MEM_BEAST_HUNGER_RATE`) | `0–10` (`x0/x1/x1.2/x1.5/x2/x2.25/x2.5/x3`) | `2.0` (x2) | Natural Hunger drain multiplier during Beast Form; select `x0` or enter `0` to disable natural Hunger drain. |
+| **[兽化状态] Hunger Rate** (`MEM_BEAST_HUNGER_RATE`) | `0–10` (`x0/x1/x1.2/x1.5/x2/x2.25/x2.5/x3`) | `2.0` (x2) | Natural Hunger drain multiplier during Beast Form relative to human form's base Hunger rate (`x1` matches human form; select `x0` or enter `0` to disable natural Hunger drain). |
 
 </ComparisonTable>
 
@@ -216,13 +216,13 @@ Folded by default (10 options). Covers Ghost Fire, Soulfire Orbit, Dreadsaw Mark
 | **[鬼火] Cast Cost** (`GHOST_FIRE_COST`) | `0.01–100` (`1/2/3/5/8/10`) | `5` | [灵魂值] spent per right-click [鬼火] cast. |
 | **Ghost Fire Damage** (`GHOST_FIRE_DMG`) | `1–100` (`5/10/15/20/25/30`) | `10` | Adjusts base [鬼火] damage across allies, enemies, and [四象离魂]; [友善的芒伊月]'s Ghost Fires always deal **`×0.5`** (half) of this base value. |
 | **Soulfire Orbit Drain** (`SXLH_DRAIN_RATE`) | `0–50` (`0/0.25/0.5/0.75/1/1.5/2`) | `0.5` | [灵魂值] drained per second while [四象离魂] is active; enter `0` to disable continuous drain. |
-| **Soulfire Orbit Hit Cost** (`SXLH_COLLISION_COST`) | `0–50` (`0/0.25/0.5/0.75/1/1.5/2`) | `0.5` | Base [灵魂值] spent per orbiting Ghost Fire hit in [四象离魂]; during [分头行动] or [身体力行], both rings hit independently at half cost per hit. |
-| **Chainsaw Mark Cost** (`mem_dj_soul_cost`) | `0.01–999` (`1/2/3/4/5/8/10`) | `3` | [灵魂值] spent per hit in Dreadsaw [刻印形态] to apply [魂魄刻印]; also proportionally scales Soul refunded on mark kills and [闪萤]. |
-| **Soul Mark: Soul Factor** (`MARK_SOUL_CONSTANT`) | `0.01–1` (`0.05/0.1/0.15/0.2/0.3/0.5`) | `0.2` (20%) | Factor converting missing Soul into detonation damage when a unit with [灵魂值] detonates [魂魄刻印]. See [Status Effects: Soul Mark](/en/mechanics/statuses#def-魂魄刻印) for soft-cap scaling and the full formula. |
-| **Soul Mark: HP Factor** (`MARK_HEALTH_CONSTANT`) | `0.001–1` three decimals (`0.01/0.02/0.03/0.05/0.08/0.1`) | `0.02` (2%) | Factor converting missing Health into detonation damage when a unit without [灵魂值] (including hostile [荒尹沐] and followers) detonates [魂魄刻印] (not controlled by difficulty presets). See [Status Effects: Soul Mark](/en/mechanics/statuses#def-魂魄刻印) for the full formula. |
+| **Soulfire Orbit Hit Cost** (`SXLH_COLLISION_COST`) | `0–50` (`0/0.25/0.5/0.75/1/1.5/2`) | `0.5` | Base [灵魂值] spent per orbiting Ghost Fire hit in [四象离魂]; during [分头行动] or [身体力行], the head and body each keep their own Ghost Fire ring and hit independently at half cost per hit. |
+| **Chainsaw Mark Cost** (`mem_dj_soul_cost`) | `0.01–999` (`1/2/3/4/5/8/10`) | `3` | [灵魂值] spent per hit in Dreadsaw [刻印形态] to apply [魂魄刻印]; also scales Soul refunded on mark kills and [闪萤] proportionally relative to the default of `3`. |
+| **Soul Mark: Soul Factor** (`MARK_SOUL_CONSTANT`) | `0.01–1` (`0.05/0.1/0.15/0.2/0.3/0.5`) | `0.2` (20%) | Multiplier converting **the detonator's own missing Soul** into bonus detonation damage **per mark stack** when a unit with [灵魂值] (such as Mangem) detonates [魂魄刻印]. See [Status Effects: Soul Mark](/en/mechanics/statuses#def-魂魄刻印) for soft-cap scaling and the full formula. |
+| **Soul Mark: HP Factor** (`MARK_HEALTH_CONSTANT`) | `0.001–1` three decimals (`0.01/0.02/0.03/0.05/0.08/0.1`) | `0.02` (2%) | Multiplier converting **the detonator's own missing Health** into bonus detonation damage **per mark stack** when a unit without [灵魂值] (including the hostile [荒尹沐] faction and player followers) detonates [魂魄刻印] (not controlled by difficulty presets). See [Status Effects: Soul Mark](/en/mechanics/statuses#def-魂魄刻印) for the full formula. |
 | **Head Out Drain Rate** (`SPLIT_DRAIN_RATE`) | `0–50` (`0/0.25/0.5/0.75/1/1.5/2`) | `0.5` | [灵魂值] drained per second while maintaining [分头行动] or [身体力行] (Casual `0.25` / Hard `0.75`); enter `0` to disable continuous drain. |
-| **Body: Effect Limit** (`mem_gjr_aoe_limit`) | `1–15` int (`1/2/3/5/10/15`) | `1` | Caps how many targets per area swing trigger on-hit bonus effects (barehanded Soul gain, Dreadsaw combo/marks, Wraith attack healing), **without limiting splash damage itself**; default `1` triggers only on the primary target. |
-| **Body: Cost Mode** (`mem_gjr_aoe_durability_drain`) | `Once/Attack` (1 charge) / `Per Target` | `Once/Attack` (1 charge) | Resource cost mode for multi-target on-hit effects: `Once/Attack` spends **1** charge per swing, while `Per Target` charges extra Soul or durability per secondary target triggering effects. |
+| **Body: Effect Limit** (`mem_gjr_aoe_limit`) | `1–15` int (`1/2/3/5/10/15`) | `1` | For **Mangem's body during [分头行动] or [身体力行]**, caps how many targets per area swing trigger on-hit bonus effects (barehanded Soul gain, Dreadsaw combo/marks, Wraith attack healing), **without limiting splash damage itself**; default `1` triggers only on the primary target. |
+| **Body: Cost Mode** (`mem_gjr_aoe_durability_drain`) | `Once/Attack` (1 charge) / `Per Target` | `Once/Attack` (1 charge) | Resource cost mode when Mangem's separated body triggers multi-target on-hit effects: `Once/Attack` spends **1** charge per swing, while `Per Target` charges extra Soul or durability per secondary target triggering effects. |
 
 </ComparisonTable>
 
@@ -236,7 +236,7 @@ Folded by default (3 options). Controls Death Return cooldown, Soul Rift added p
 | :--- | :--- | :---: | :--- |
 | **Death Return Cooldown** (`revive_cd`) | `0–99999` s int (`None / 2 / 3.75 / 7 / 10 / 20 days`) | `3360` s (7 days) | Cooldown on your character after using [死亡回归] (tracked independently per player). See [Death Return](/en/mechanics/core#def-死亡回归). |
 | **Death Soul Rift** (`SOUL_RIFT_PER_DEATH`) | `0–0.75` (`0%/5%/10%/15%/20%/25%`) | `0.25` (25%) | [灵魂裂痕] max-Soul loss ratio added per normal death (Casual `10%` / Standard, Hard & Co-op `25%`), capped at `75%` from deaths. See [Soul Rift](/en/mechanics/statuses#def-灵魂裂痕) for repair and [魂墙(技能)] exemption rules. |
-| **Collar Unequip Penalty** (`MEM_xq_health`) | `0–0.99` (`0%/5%/10%/15%/20%/30%`) | `0.2` (20%) | Base max-Health ratio lost when removing Lv.I [封印项圈] for [怨灵] (halved for Lv.II and [封印项圈-凝神], waived for [恐惧具象·封印项圈]; leaves at least **1** Health). Setting `0%` waives HP loss while keeping stagger. See [Seal Collar](/en/mechanics/equipment#seal-collar). |
+| **Collar Unequip Penalty** (`MEM_xq_health`) | `0–0.99` (`0%/5%/10%/15%/20%/30%`) | `0.2` (20%) | **Current Health** lost (as a ratio of max Health, without lowering max Health) when removing Lv.I [封印项圈] for [怨灵] (halved for Lv.II and [封印项圈-凝神], waived for [恐惧具象·封印项圈]; leaves at least **1** Health). Setting `0%` waives HP loss while keeping stagger. See [Seal Collar](/en/mechanics/equipment#seal-collar). |
 
 </ComparisonTable>
 
@@ -315,7 +315,7 @@ See [Mangelune: Undeclared War](/en/mechanics/yue#moon-undeclared-war) for charg
 | **Mangmire: Max Health** (`SHADOWMEM_HEALTH`) | `100–50000` int (`500/1000/1500/2000/3000`) | `1000` | [荒尹沐]'s max Health; **large increases are not recommended**, as higher max HP makes her low-Health [魂魄刻印] detonation bursts far deadlier. |
 | **Erimgnam: Max Health** (`MINION_HEALTH`) | `10–10000` int (`150/250/400/500/750/1000`) | `250` | Max Health of hostile [沐尹荒] and materialized [寄生幻影] ([魂魄刻印] detonations still scale off the active Boss's missing Health; see [Mangmire: Soul Mark](/en/mechanics/shadowmem#特殊机制-灵魂驾驭)). |
 | **Mangmire: Healing** (`SHADOWMEM_REGEN_MULTIPLIER`) | `0.01–10` (`x0.5/x0.75/x1/x1.5/x2/x3/x5`) | `1` (x1) | Scales Phase One out-of-combat regen, Phase Two head passive self-healing, [编织梦魇] sacrifice healing, and mark-kill healing. |
-| **Mangmire: Soul Echo** (`SHADOWMEM_REUNION_CHANCE`) | `0–1` (`0%/5%/10%/25%/50%/100%`) | `0` (0%) | Chance for homing [鬼火] or straight counter-shots hitting a living enemy to spawn a Phase Two [沐尹荒]; see demo below and [Mangmire: Soul Echo](/en/mechanics/shadowmem#shadow-soul-echo). |
+| **Mangmire: Soul Echo** (`SHADOWMEM_REUNION_CHANCE`) | `0–1` (`0%/5%/10%/25%/50%/100%`) | `0` (0%) | Chance when [荒尹沐]'s homing [鬼火] or straight counter-shots hit a player, follower, or other living opponent to spawn an extra Phase Two [沐尹荒]; see demo below and [Mangmire: Soul Echo](/en/mechanics/shadowmem#shadow-soul-echo). |
 | **Mangmire: Wisp Overflow** (`SHADOWMEM_SOUL_DISSIPATION_CHANCE`) | `0–1` (`0%/10%/25%/50%/75%/100%`) | `0` (0%, Co-op `25%`) | Chance when the Boss or active allies take qualifying hits to fire an extra relay [鬼火] to an ally; see demo below and [Mangmire: Optional Enhancement Settings](/en/mechanics/shadowmem#shadow-settings). |
 | **Mangmire: Mind Blockade** (`SHADOWMEM_INVISIBLE_PRESENCE`) | Off / On | Off (On in Hard) | Prevents lucid players from seeing or attacking Phase Two [沐尹荒], [编织梦魇], and materialized [寄生幻影]; see demo below and [Mangmire: Mind Blockade](/en/mechanics/shadowmem#shadow-cognitive-blockade). |
 | **Mangmire: In Lockstep** (`MEM_SHADOWMEM_ALWAYS_SYNC`) | Off / On | Off (On in Hard & Co-op) | Spawns [寄生幻影] beneath players in combat to flank (unaffected by local "Visual interference"); see demo below and [Mangmire: Parasitic Phantom](/en/mechanics/shadowmem#def-寄生幻影). |
@@ -327,7 +327,7 @@ See [Mangelune: Undeclared War](/en/mechanics/yue#moon-undeclared-war) for charg
 
 #### Soul Echo {#灵魂回声}
 
-Whenever [荒尹沐]'s homing [鬼火] or straight ranged counter-shots hit a living enemy such as a player, rolls by the configured chance to spawn **1** free-roaming Phase Two [沐尹荒] nearby; ordinary shadow-bounced Ghost Fires, ally-absorbed shots, and parried shots do not trigger this.
+Whenever [荒尹沐]'s homing [鬼火] or straight ranged counter-shots hit a living opponent such as a player or follower, rolls by the configured chance to spawn **1** free-roaming Phase Two [沐尹荒] nearby; ordinary shadow-bounced Ghost Fires, ally-absorbed shots, and parried shots do not trigger this.
 
 See [Mangmire: Soul Echo](/en/mechanics/shadowmem#shadow-soul-echo) for full hit rules and exceptions.
 
@@ -375,7 +375,7 @@ See [Mangmire: Soul Persist](/en/mechanics/shadowmem#shadow-soul-continuation) f
 
 ## 9. Companions & 10. Custom Names {#随从相关}
 
-Both groups start folded. Boss-exclusive settings do not directly apply to friendly followers; shared Ghost Fire damage, Orbital Laser damage, Lunar Laser damage, and Soul Mark factors are in their respective groups above.
+Both groups start folded. Boss-exclusive settings do not directly apply to friendly followers; shared Ghost Fire damage, Orbital Laser damage, Lunar Laser damage, and Soul Mark damage conversion multipliers are in their respective groups above.
 
 ### 9. Companions {#友善的芒伊月}
 
@@ -436,7 +436,7 @@ Anti-Rollback Penalty is off by default. Only the host can enable it, and switch
 **Does not trigger on Days 1–3** (unlike the old version, there is no "exempt if rolled back over 2 days" rule). When a death-evading rollback is detected, it resolves with:
 
 - **5%**: grants [再一次的机会];
-- **95%**: inflicts a random **`100%–225%`** total [灵魂震荡].
+- **95%**: inflicts a random [灵魂震荡] whose **combined cap reductions across all three stats total `100%–225%`** (randomly distributed across Health, Sanity, and Soul caps).
 
 Unrecovered shock stacks with new penalties, but Health, Sanity, and Soul caps each lose at most **75%**; learning [魂墙(技能)] only speeds recovery and does not grant immunity.
 

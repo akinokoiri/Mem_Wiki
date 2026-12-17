@@ -127,7 +127,7 @@ On each attack, Mangelune raises her hand toward the target and creates three fl
 - **Damage & target multipliers** (shared base value for Boss and [引导信标]; adjustable in [Server Settings](/en/mechanics/settings#芒伊月)):
   - **Other ordinary creatures (`1.0×`)**: **50** [月能灼烧伤害]/s by default.
   - **Players & core bosses/followers (`0.5×`, default 25/s)**: applies to players (including body and head during Head Out), [芒伊月], [荒尹沐] (P1/P2), both of their friendly follower main bodies, and [身体(友善的荒尹沐)] (excluding [沐尹荒] and [友善的沐尹荒]).
-  - **Guidance Beacon friendly-fire protection (`×0.2`)**: when cast by an allied [引导信标], hits against the owner, caster, or other allied units of the same owner multiply both beam damage and applied [月光灼烧] damage over time by **0.2×**.
+  - **Guidance Beacon friendly-fire protection (`×0.2`)**: when cast by an allied [引导信标], hits against the owner, caster, or other allied units of the same owner multiply direct beam damage by **0.2×** on top of target multipliers, and also settle applied [月光灼烧] damage over time at **0.2×** of its standard rate.
   - **Caves (`×0.5`) & earthquakes**: halved in the Caves (default **12.5**/s vs. players); rolls **10% major quake / 25% minor quake / 65% no quake** whenever earthquake cooldown is ready.
 - **Lunar Burn & Enlightenment zone**: continually refreshes [月光灼烧] (players also build [极限催眠]) and unfreezes struck targets. Treats the area within **25 units** of the beam as an Enlightenment zone, where struck players' <StatRate stat="sanity">Sanity recovers by <strong>10</strong> per second</StatRate> (raising Enlightenment while enlightened).
 - **Heals lunar gestalt creatures**: hitting the Celestial Champion, gestalts, or other lunar gestalt creatures deals no damage and instead makes <StatRate stat="health">Health recover by <strong>150</strong> per second</StatRate> (does not heal Brightshade plants).
@@ -136,7 +136,9 @@ On each attack, Mangelune raises her hand toward the target and creates three fl
 
 ### Safe Spacing & Cooldown Counterattacks {#moon-p1-2}
 
-During attack cooldowns, Mangelune opens a safe distance based on her target's attack reach (around **10 units** against standard melee targets; if her current primary target recently hit her from farther away, this expands outward up to roughly **14 units**). Once positioned or blocked on all sides by terrain, she stops in place for a **3-second** regroup window (unlike the old version, she no longer heals while regrouping), chasing back into range afterward if the target has moved away.
+Between attacks, Mangelune retreats based on how far her target can reach. She usually stays about **10 units** away from melee attackers. If her primary target recently hit her from farther away, she may retreat as far as **14 units**.
+
+Once she reaches a safe distance or has nowhere left to go, she stops to regroup for **3 seconds**. She does not heal during this time. If her target is out of range when she finishes, she gives chase.
 
 <span id="moon-p1-4" class="dst-anchor"></span>
 
@@ -147,7 +149,7 @@ During attack cooldowns, Mangelune opens a safe distance based on her target's a
 
 Only when hit from within **4 units** while stopped to regroup (including close-range ranged shots), she has a **40%** chance to launch a sweeping counter after a **0.55-second** telegraph (**3.0-second** cooldown; ends the current regroup immediately and pauses to taunt).
 
-- **Reach & effect**: **3-unit** reach (single-target by default, expanding to a **180°**, **3-unit** frontal arc under [Total War](#moon-total-war)), dealing melee damage (**+15** bonus planar damage while Lunar Rifts are open), knocking the target back, and applying a **5-second 60%** slow.
+- **Reach & effect**: **3-unit** reach (single-target by default, expanding to a **180°**, **3-unit** frontal arc under [Total War](#moon-total-war)), dealing melee damage (**+15** bonus planar damage while Lunar Rifts are open), knocking the target back, and slowing it by **60%** for **5 seconds**.
 
 </div>
 <div>
@@ -183,11 +185,11 @@ Throughout P1 whenever she is not in an uninterruptible action or transitioning 
 
 Once P1 Health drops to **1**, Mangelune collapses into a resting transition to recover Health (rising into P2 melee afterward): enveloped by the "Moonlight" veil, she remains **invincible** while deploying a suppression field, meteor airstrikes, and healing gestalts.
 
-- **20-unit suppression field**: fires **1** gestalt every **0.27 seconds**, rotating single-target shots among visible living players and any non-player primary target inside the ring (enabling [Total War](#moon-total-war) fires **1** gestalt at every eligible player inside) — **40%** base chance for a Greater Gestalt (**90** base damage, scaled by target luck: lower at positive luck, higher at negative luck), and ordinary Gestalts otherwise (raising Sanity and drowsiness). The field and its outer edge (roughly **21 units**) count as an Enlightenment zone.
+- **20-unit suppression field**: fires **1** gestalt every **0.27 seconds**, rotating single-target shots among visible living players and any non-player primary target inside the ring (enabling [Total War](#moon-total-war) fires **1** gestalt at every eligible player inside) — **40%** base chance for a Greater Gestalt (spawn chance scaled by target luck: lower at positive luck, higher at negative luck; deals a fixed **90** damage on hit), and ordinary Gestalts otherwise (raising Sanity and drowsiness). The field and its outer edge (roughly **21 units**) count as an Enlightenment zone.
 - **Meteor airstrike**: **2 seconds** after the field opens, drops **10** meteors ([启迪袭击阵列]) in waves, spawning **1–4** [常规型敌意虚影-耀斑] while the rest become [启迪陷阱-焦散].
 - **Summoning [修复型虚影]**: spawns [修复型虚影] from the perimeter every **2 seconds** (up to **4** concurrent) to heal her upon arrival; see [Restorative Gestalt](#修复型虚影) below for movement and repulsion rules.
 - **Brightshade Vine harassment**: every **4–8 seconds**, a `Brightshade Vine` erupts preferentially beneath her primary target within **15 units** (falling back to the nearest target), swings once (**2-unit** radius, **70** physical + **15** planar damage), and retracts (see [Total War](#moon-total-war) for multi-target locking).
-- **Transition end & HP bounds**: spawns continue for at most **30 seconds** (stopping early once healed to **`≥ 40%`**), rising once remaining gestalts finish resolving with a **60-second** hard limit; awakens between **40%** and **70%** HP.
+- **When she wakes up**　Restorative Gestalts keep appearing for up to **30 seconds**. Mangelune stops summoning them early if her Health reaches **40%**. She wakes up once the remaining Restorative Gestalts are gone, and the transition lasts at most **60 seconds**. Upon waking, if her Health is below **40%**, it is raised to a **40%** minimum, up to **70%** at most.
 
 </div>
 </div>
@@ -198,22 +200,22 @@ Once P1 Health drops to **1**, Mangelune collapses into a resting transition to 
 
 P2 no longer pauses to regroup and keeps **super armor** throughout non-weakened combat. **Her 1st attack after waking from transition**, as well as **her opening attack when re-engaging after `≥ 5.0` seconds out of combat**, is always [跳劈] (**10–12-unit** takeoff range):
 
-- **[#三连击][三连击] (70% base chance)**: three consecutive lunging slashes, each hitting a **`180°` frontal arc of radius `3` units (plus target hitbox)** for melee damage and knocking targets back (never applies Lunar Burn; an electrified swing from 3-stack Overcharge causes an in-place shock stun instead). Finishing swing 3 puts her into **10 seconds** of weakness (move speed multiplied by `0.6×` down to `6.6`) and makes her retreat immediately.
+- **[#三连击][三连击] (70% base chance)**: three consecutive lunging slashes, each hitting a **`180°` frontal arc of radius `3` units (plus target hitbox)** for melee damage and knocking targets back (never applies Lunar Burn; an electrified swing from [W.A.R.B.I.S.盔甲-过载]'s 3-stack melee shock stuns non-insulated targets in place instead of knocking them back). Finishing swing 3 puts her into **10 seconds** of weakness (move speed multiplied by `0.6×` down to `6.6`) and makes her retreat immediately.
 - **[#跳劈][跳劈] (30% base chance, 10–12-unit takeoff range)**:
   - **Campfire-extinguishing hazard**: **landing indiscriminately extinguishes all flames and smoldering within `5.5 units`, completely emptying fuel from player-placed Campfires and Fire Pits.**
-  - **Damage & pity**: invincible from takeoff through landing glide, dealing melee area damage within **3.5 units** on impact (no knockback); while Lunar Rifts are open, adds **+15** planar damage and applies [月光灼烧] to living targets within **2.5 units** of the landing center. Shortens jump distance automatically at close range to avoid overshooting; guaranteed after **3** consecutive non-leap attacks.
+  - **Damage & pity**: invincible from takeoff through landing glide, dealing melee area damage within **3.5 units** on impact (no knockback); while Lunar Rifts are open, adds **+15** planar damage and applies [月光灼烧] to living targets within **2.5 units** of the landing center. At close range, she shortens her leap to a minimum of **2.4 units**. After **3** consecutive non-leap attacks, her next attack is always a leap.
 - **Non-weakened distant counter (`≥ 4` units, primary target only)**: taking an attack from her **current primary target** at `≥ 4` units outside weakness has a **90%** chance to retaliate immediately with [跳劈] (shares a **3.0-second** cooldown with melee counter; ranged attacks from other targets do not trigger it).
 
 <MoonP2MeleeDiagram />
 
 #### Mangelune Rage (Shared with Friendly Mangelune) {#yue-rage}
 
-Mangelune P2 (outside transition/near-death) and [友善的芒伊月] melee mode share the **Rage mechanic** (**3 stacks** max, **1.0-second** internal stack CD, resets after **5.0 seconds** out of combat):
+Mangelune gains Rage in Phase Two, except during the transition and near death. The same rules apply to [友善的芒伊月] in melee mode. She can hold up to **3 stacks** and must wait at least **1.0 second** between gains. She loses all Rage after **5.0 seconds** out of combat.
 
 | Item | Rule |
 | :--- | :--- |
-| **Stack Sources** | ① Taking mid/long-range hits from **`≥ 4` units** while weakened always adds **1 stack**;<br>② Receiving [位面实体降格] during P2/melee has a **50% chance** to add **1 stack**. |
-| **Live Effects** | Each stack gained while weakened cuts **2.0 seconds** off remaining weakness;<br>each stack increases damage she takes by `1 + 0.1 × stacks`, multiplied independently by `1 + 0.1 × stacks` when hit by Lunar-faction sources (at 3 stacks: takes **1.3×** damage from normal targets, **1.69×** damage from Lunar-faction sources). |
+| **Gaining Rage** | While weakened, she gains **1 stack** when hit from **4 units or farther away**.<br>Each time she receives [位面实体降格], she has a **50%** chance to gain **1 stack**. |
+| **Live Effects** | Each stack gained while weakened cuts **2.0 seconds** off remaining weakness;<br>Rage multiplies damage she takes by `1 + 0.1 × stacks` (**+10%** per stack), multiplied independently by `1 + 0.1 × stacks` again when hit by Lunar-faction sources (at 3 stacks: takes **1.3×** damage from normal sources, **1.69×** damage from Lunar-faction sources). |
 | **Spending Rage** | ① When a normal attack does not roll the 30% base Leaping Cleave, **25% chance** to spend 1 stack to switch to Leaping Cleave;<br>② When finishing Triple Strike, **25% chance** to spend 1 stack and **skip weakness entirely** (if the boss follows up immediately with Leaping Cleave, she plays an extra **0.45-second** fist-clench telegraph before jumping). |
 
 ### Special Attack: Orbital Laser {#moon-p2-1}
@@ -238,7 +240,7 @@ Mangelune P2 (outside transition/near-death) and [友善的芒伊月] melee mode
   - **Players & core bosses/followers (`0.5×`, default 50)**: same target list as [Lunar Laser](#def-月能激光) above (excluding [沐尹荒] and [友善的沐尹荒]).
   - **Friendly-fire & Cave scaling**: multiplied by **0.2×** against allied units when cast by an allied [引导信标] (standard-wheel Broadcast Coordinates does not receive this **0.2×** reduction); halved in the Caves (default **25** vs. players), rolling **10% major quake / 25% minor quake / 65% no quake** whenever earthquake cooldown is ready.
 - **Additional effects, destruction & healing**:
-  - Treats the area within **40 units** as an Enlightenment zone while active; each hit applies [位面实体降格], restores **+50 Sanity** to players, and unfreezes targets; hitting lunar gestalt creatures deals no damage and instead **heals +100 HP** (does not heal Brightshade plants).
+  - While active, treats the area within **40 units** of the **sweep origin or spiral center** as an Enlightenment zone; each hit applies [位面实体降格], restores **+50 Sanity** to players, and unfreezes targets; hitting lunar gestalt creatures deals no damage and instead **heals +100 HP** (does not heal Brightshade plants).
   - **Structure & hull damage**: boss beams destroy structures and plants along their path; player-side beams spare ordinary structures and plants while still breaking walls and fences. **Both sweep and spiral lasers deal 15 hull damage and open leaks when hitting boats.**
 
 </div>
@@ -248,7 +250,7 @@ Mangelune P2 (outside transition/near-death) and [友善的芒伊月] melee mode
 
 **Planar Entity Ripple**: while affected by [位面实体降格], landing a melee attack cleanses her own Downgrade and spreads [位面实体降格] within **8 units** of the struck target.
 
-### Disengaging & Counterattacks During Weakness {#虚弱状态-·-10-秒}
+### Retreat, Healing and Counterattacks During Weakness {#虚弱状态-·-10-秒}
 
 <div class="media-float-section">
 
@@ -260,12 +262,16 @@ Mangelune P2 (outside transition/near-death) and [友善的芒伊月] melee mode
   :intrinsic-height="360"
 />
 
-After finishing swing **3** of Triple Strike (when not skipped via rage), Mangelune enters **10 seconds** of weakness, losing super armor and slowing down to **6.6** (`0.6×`), and first opens roughly **10–14 units** of safe distance (stopping immediately if blocked on all sides by terrain) before panting in place:
+After swing **3** of Triple Strike, Mangelune normally becomes weakened for **10 seconds**. She can spend [Rage](#yue-rage) to skip this period. While weakened, she loses super armor and her movement speed drops to **6.6** (`0.6×` her normal speed).
 
-- **Heals only once stopped to pant**: **she recovers Health only while stopped and panting**, at a base rate where <StatRate stat="health">Health recovers by <strong>20</strong> per second</StatRate> (halved to **10** per second under [位面实体降格], scaled by the recovery multiplier; no healing while moving or counterattacking). Taking damage or triggering [近战反击] interrupts panting immediately so she re-opens distance.
-- **Close counterattack (`< 4` units)**: taking an attack from within **4 units** (including close-range shots) has an **80%** chance to launch [近战反击] toward the attacker (**3-unit** reach, single-target by default, expanding to a **180°**, **3-unit** frontal arc under [Total War](#moon-total-war); **3.0-second** cooldown), knocking the target back with a **5-second 60%** slow (**+15** bonus planar damage while Lunar Rifts are open).
-- **Reflective-armor warning extension**: base red-flash telegraph is **0.32 seconds**. When she is not under [位面实体降格] and wears reflective armor that staggers that attacker, the telegraph extends automatically to leave room to dodge: `Bramble Husk` and `Brambleshade Armor` extend to **0.58 seconds** against non-bramble-immune targets, while other staggering reflective armors such as `Brightshade Armor` extend to **0.52 seconds**.
-- <span id="moon-p2-2" class="dst-anchor"></span>**Mid/long-range hit (`≥ 4` units)**: never triggers a Leaping Cleave counter, instead granting **1** rage stack and cutting **2.0 seconds** off remaining weakness (**1.0-second** minimum interval; hits during panting likewise break her stance to re-open distance).
+She retreats until she is about **10–14 units** from her target, then stops to catch her breath. If she has nowhere to retreat, she stops immediately.
+
+**When she stops to catch her breath, a hit from any distance interrupts her healing.** If she is still weakened, she tries to move away from her target again.
+
+- **Healing rate**　She does not heal while moving or counterattacking. While she catches her breath, <StatRate stat="health">Health recovers by <strong>20</strong> per second</StatRate>. Under [位面实体降格], she recovers only **10** per second. The recovery multiplier applies to both rates.
+- **Closer than 4 units**　Hitting her has an **80%** chance to trigger [近战反击], even with a ranged weapon. She swings at the attacker, knocking the target back and slowing it by **60%** for **5 seconds**. The counter deals **15** extra planar damage while a Lunar Rift is open. It has a **3.0-second** cooldown and normally hits a single target within **3 units**. With [Total War](#moon-total-war) enabled, it hits a **180°** arc extending **3 units** in front of her.
+  - **Before the counter**　Mangelune faces the attacker and raises her fist. She normally swings **0.32 seconds** later. If her armor would stagger the attacker, she delays the swing. Reflective armor such as `Brightshade Armor` extends the warning to **0.52 seconds**. `Bramble Husk` and `Brambleshade Armor` extend it to **0.58 seconds** unless the attacker is immune to thorns. While she is under [位面实体降格], her armor's reflection and thorns are temporarily disabled (so attackers are not staggered), keeping the counter warning at the normal **0.32 seconds**.
+- <span id="moon-p2-2" class="dst-anchor"></span>**4 units or farther away**　Hitting her does not trigger a Leaping Cleave counter, but it grants her **1 stack** of [Rage](#yue-rage). Each stack she gains cuts **2.0 seconds** off the remaining weakness. If her Rage is full or she gained a stack less than **1.0 second** ago, the hit grants no Rage and does not shorten her weakness.
 
 </div>
 
@@ -331,19 +337,16 @@ The wearer builds voltage through combat and incoming hits; reaching **6** stack
 - **Overcharge discharges (`≥ 6` total stacks in Overcharge)** (hostile boss shocks skip boss-faction units; see [Total War](#moon-total-war) for multi-target scaling):
   - **Attack straight arc (spends 3 stacks)**: locks origin and facing with a **0.55-second** ground telegraph (does not track movement), firing a **28-unit**-long arc with a **0.8-unit** half-width (**50** base electric damage).
   - **Counter shock ring on hit (spends 3 stacks)**: taking `≥ 20` pre-reduction damage that causes actual HP loss unleashes a **4-unit** shock ring (**25** base electric damage).
-- **3-stack melee shock**: outside charge-up at `≥ 3` total stacks (when not firing a **28-unit** arc), melee swings spend **2 stacks** to electrify the hit. On hostile Mangelune, [近战反击] **ignores insulation to force-ignite the target** (non-insulated players also suffer a roughly **0.53-second** shock stun while sliding); an electrified swing of [三连击] causes an in-place shock stun instead of knockback.
-- **Chain lightning hops**: any electrified hit against a non-insulated target jumps every **0.08 seconds** to the nearest unhit non-insulated enemy within **4 units** (hops 1, 2, and 3 onward deal **50% / 25% / 10%** of raw total damage); starts with **4** hops, rolling the source target's wetness ratio (**0%–100%**) at each hop to avoid spending a hop, up to **10** hops max.
-- **Player electric scaling**: against players, bonus electric scaling is halved (**1.25×** dry, **1.75×** fully wet; base damage is unchanged).
+- **3-stack melee shock**: outside charge-up at `≥ 3` total stacks (when not firing a **28-unit** arc), melee swings spend **2 stacks** to electrify the hit. An electrified swing of [三连击] stuns non-insulated targets in place instead of knocking them back; when hostile Mangelune triggers this on [近战反击], the hit also **ignores insulation to force-ignite the target** (non-insulated players additionally suffer a roughly **0.53-second** shock stun during the knockback slide).
+- **Chain lightning hops**: any electrified hit against a non-insulated target jumps every **0.08 seconds** to the nearest unhit non-insulated enemy within **4 units** (hops 1, 2, and 3 onward have base damage equal to **50% / 25% / 10%** of the chain-starting attack's base panel damage, before applying each struck target's own electric multiplier); starts with **4** hops, with a chance equal to the source target's wetness ratio (**0%–100%**) on each hop from a wet target not to spend a hop, up to **10** hops max.
+- **Player electric scaling**: against players, vanilla bonus electric damage (**+50%** dry, **+150%** fully wet) is halved, bringing the total multiplier to **1.25×** dry and **1.75×** fully wet (base damage is unchanged).
 
 </div>
 </div>
 
 ##### Follower Wearing Synergy: `W.A.R.B.I.S. Head Gear` {#warbis-headgear-synergy}
 
-When a wearer (such as [友善的芒伊月]) equips an unbroken `W.A.R.B.I.S. Head Gear` alongside this armor, it leaves the hat's own effects untouched and enters a **3-second** sync window (locking voltage stacks and deferring decay, releasing steam on completion) to activate two bonuses:
-
-- **Constant high-voltage static field**: deploys a **3-unit** static field pulsing every **0.60 seconds** (paused during [位面实体降格], charge-up, or full Overcharge).
-- **Locked close-range shock**: whenever the hat's locked living target enters **3 units**, automatically deals **25** base electric damage with **4-unit** chain lightning, with cooldown shortened by tracking stage: **Stage 0: `6s`, Stage 1: `5s`, Stage 2: `4s`, Stage 3: `3s`** (paused under [位面实体降格]).
+When a wearer (such as [友善的芒伊月]) equips an unbroken `W.A.R.B.I.S. Head Gear` alongside this armor, it leaves the hat's own effects untouched and enters a **3-second** sync window (locking voltage stacks and deferring decay, releasing steam on completion) to activate close-range shock synergy: a **3-unit** ground static ring pulses visually every **0.60 seconds** around her feet to indicate trigger range (hidden during [位面实体降格], charge-up, or full Overcharge); whenever the hat's locked living target enters **3 units**, she automatically unleashes **25** base electric damage with **4-unit** chain lightning, with cooldown shortened by how long the hat has tracked that target — **6 seconds** upon initial lock (Stage 0), dropping to **5 / 4 / 3 seconds** after **10 / 16 / 20 seconds** of continuous lock (Stages 1 / 2 / 3; charging and triggers pause under [位面实体降格]).
 
 #### [月光龙鳞甲-碎晶] {#moonglass-shatter}
 
@@ -420,11 +423,11 @@ Healing gestalts that spawn on a **25–30-unit** perimeter around Mangelune dur
 
 <span id="def-启迪陷阱空袭" class="dst-anchor"></span>
 
-[启迪袭击阵列] is the airborne projectile for supply pods and meteor airstrikes (skips impassable tiles), resolving impact by payload:
+Both supply pods and meteors appear as [启迪袭击阵列] while airborne. Mangelune calls in meteor airstrikes during her [phase transition](#moon-transition) and [Orbit Drop](#moon-order-66). Issuing an order through [友善的芒伊月]'s standard command wheel can also trigger an airstrike if [the disguised signal is detected](/en/mechanics/yue-pet#yue-pet-signal-mishap). Meteors only land on passable ground.
 
-- **Supply pods & Flare meteors**: delivers supply pods or spawns [常规型敌意虚影-耀斑], dealing **30** **armor-piercing** damage within a **3.5-unit** radius on impact.
-- **Caustic Snare meteors**: spawns [启迪陷阱-焦散], resolving under the caustic snare's **3-unit** edge radius and [月能灼烧伤害] rules below (shattering immediately on a **1-unit** direct center hit).
-- **Cave quakes & rock block**: Cave impacts roll **10% major quake / 25% minor quake / 65% no quake** whenever earthquake cooldown is ready; for meteor airstrikes, each projectile also has a **50%** chance to be blocked by overhead rock.
+- **Supply pods and Flares** A meteor carrying a supply pod or a [常规型敌意虚影-耀斑] deals **30** damage within **3.5 units** on impact, ignoring armor.
+- **Snares** A meteor carrying an [启迪陷阱-焦散] explodes on a direct hit. Otherwise, it leaves a snare on the ground.
+- **Airstrikes in the Caves** Overhead rock blocks each meteor with a **50%** chance. Airstrikes and supply drops can also cause earthquakes. There is a **10%** chance of a major quake, a **25%** chance of a minor quake, and a **65%** chance of no quake. The game checks once per airstrike and waits **15 seconds** before checking again.
 
 ### [#启迪陷阱-焦散]<DSTIcon icon="trap" />Enlightening Snare - Caustic {#启迪陷阱-焦散}
 
@@ -432,24 +435,40 @@ Healing gestalts that spawn on a **25–30-unit** perimeter around Mangelune dur
 
 <MediaCard position="inline" manual
   src="/videos/yue-caustic-snare.webm"
-  caption="Enlightening Snare - Caustic VFX: charge, active pulse (lunar core & prism mirage), fade-out, and 1s warning shatter"
+  caption="The snare charges and releases pulses. Its light draws inward 1 second before it explodes."
   width="260px" :intrinsic-width="520" :intrinsic-height="420"
 />
 
 <div class="archive-copy">
 
-A caustic Enlightened Trap variant with burn and shatter detonation, appearing in Mangelune's [transition](#moon-transition) meteors, [Orbit Drop](#moon-order-66) airstrikes, and [友善的芒伊月] standard-wheel mishap airstrikes (distinct from the allied [支援型启迪陷阱-焦散] summoned by [引导信标]).
+**A snare meteor from an [airstrike](#启迪陷阱阵列) explodes on a direct hit. Otherwise, it leaves a snare on the ground.** The snare releases waves of pulses that burn nearby creatures and can put them to sleep. It eventually explodes. **Mining the snare also sets it off.**
 
-All three damage stages deal [月能灼烧伤害] within **≤ 3 units** from center to target edge, ignoring physical armor while independently applying lunar resistance, planar defense, and **Cave `×0.5` scaling**. **Sleep-immune targets still take full damage**, multiple snares stack, and walls and structures are unharmed:
+**Friendly fire** Mangelune's meteors and snares spare her and her allies. An airstrike triggered by [an exposed signal](/en/mechanics/yue-pet#yue-pet-signal-mishap) **can hurt anyone**, including you and your followers. For allied snares from the [引导信标], see [支援型启迪陷阱-焦散].
 
-<div class="archive-rules">
+**Damage radius** The impact, pulses, and explosion all deal [月能灼烧伤害] within **3 units**, measured from the impact point to the nearest edge of each target. Damage from multiple snares stacks. Walls and structures are safe.
 
-- **Impact shatter** Landing deals **30** base [月能灼烧伤害] within **3 units**. If a valid target stands **`≤ 1` unit** from the center, it triggers **direct shatter** for another **3-unit**, **30** base [月能灼烧伤害] blast (**60** total) and **leaves no ground trap behind**.
-- **Ground burn** Otherwise persists for **20–30 seconds** (mined **3** times to destroy). Arms after **3 seconds** for periodic drowsiness pulses (**3** pulses **0.8 seconds** apart followed by a **3-second** pause, stacking drowsiness and **3-second** sleep within **3 units**; laser hits still spawn small gestalts), causing targets within **3 units** to suffer <StatRate stat="health">Health drops <strong>5</strong> points per second</StatRate> **while pulses are active** (halved in Caves).
-- **Expiry blast** **1.0 second** before natural expiry, pulses stop with an inward refraction cue; on expiry or when mined out, it shatters for **30** base [月能灼烧伤害] within **3 units** (halved in Caves).
-- **Faction rules** Hostile boss snares skip boss-faction units; snares from [友善的芒伊月] wheel mishaps are **indiscriminate**, damaging players and followers across all three stages.
+#### Damage and effects of meteors and snares {#caustic-snare-damage}
+
+A meteor scores a direct hit if the center of any target is within **1 unit** of the impact point. The explosion then hits everyone in the damage radius, including targets near the outer edge.
+
+<div class="archive-stack-table">
+
+| Trigger | Base damage | Effect |
+| :--- | :--- | :--- |
+| **Direct hit** | **60** | The impact and immediate explosion each deal **30** damage. No snare remains. |
+| **No direct hit** | **30** | The meteor leaves a snare that lasts **20–30 seconds**. It starts charging **3 seconds** after landing, then releases its first series of pulses. |
+| **Snare pulses** | <StatRate stat="health">Health drops by <strong>5</strong> per second</StatRate> | Targets in range grow drowsier every **0.8 seconds** and fall asleep for **3 seconds** once enough drowsiness builds up. Sleep immunity does not prevent the damage. The snare pauses for **3 seconds** before charging again. |
+| **Snare explodes** | **30** | The pulses stop and the light draws inward **1 second** before the snare explodes on its own. Setting it off early deals the same damage. |
 
 </div>
+
+Each hit ignores physical armor, accounts for lunar resistance and planar defense, and deals **half damage in the Caves**.
+
+#### Ways to set off a snare early {#caustic-snare-detonation}
+
+- **Mining** The snare explodes after **3** hits with a pickaxe.
+- **Mangelune's lasers** Hostile Mangelune's [天基激光] detonates the snare. Her [月能激光] leaves it intact. Neither summons a Gestalt.
+- **Celestial Champion and Scrappy Werepig lasers** When either laser hits the snare, it detonates the snare and summons a normal Gestalt at the same spot.
 
 </div>
 </div>
@@ -460,23 +479,28 @@ All three damage stages deal [月能灼烧伤害] within **≤ 3 units** from ce
 
 <MediaCard position="inline" manual
   src="/videos/gestalt-trap-spawn-4variants.webm"
-  caption="Standard Inimical Gestalt - Flare: 4 Enlightened Strike Array emergence animations"
+  caption="The 4 ways a Standard Inimical Gestalt - Flare emerges from a meteor"
   width="220px" :intrinsic-width="724" :intrinsic-height="724"
 />
 
 <div class="archive-copy">
 
-A three-range hostile lunar gestalt guard spawned by meteor airstrikes (distinct from the allied [增援型敌意虚影-耀斑] summoned by [引导信标]), appearing in Mangelune's [transition](#moon-transition) meteor airstrike, [友善的芒伊月] standard-wheel mishap barrages, and [Orbit Drop](#moon-order-66) extra airstrikes.
+These hostile Gestalts emerge from some of the meteors that land during an [airstrike](#启迪陷阱阵列). They choose attacks based on distance. **Both melee swings and the three-way volley can inflict debuffs.**
 
-- **Stats & emergence pause**: **600** HP (fixed), innate Planar Entity Resistance, and an aura where players' <StatRate stat="sanity">Sanity recovers by <strong>40</strong> per minute</StatRate>; lasts **120 seconds** and drops `Pure Brilliance`. Pauses in place for **0.4–1.0 seconds** after emerging (taking damage ends the pause immediately to retaliate), taking over the boss's current target within **40 units** and resisting aggro switches from stray hits.
-- **Hostile faction boundaries**: protects Mangelune's boss faction only, actively attacking and retaliating against **player-side lunar units** (such as [友善的芒伊月] and [增援型敌意虚影-耀斑]).
-- **Calling allies within 15 units on hit**: when attacked, calls up to **10** same-faction gestalts within **15 units** onto the attacker — idle Standard Flares always respond (engaged guards do not switch; excludes allied Reinforcement Flares), whereas unowned vanilla gestalts respond only if the attacker is non-lunar, not wearing `Enlightened Crown`, and outside the signal radius of a [友善的芒伊月] wearing a **5**-jewel Crown (**14 units** mobile / **28 units** channeling).
+- **Health and loot** Each Flare has **600 Health** and Planar Entity Resistance. It lives for up to **120 seconds** and drops `Pure Brilliance` on death. Nearby players' <StatRate stat="sanity">Sanity recovers by <strong>40</strong> per minute</StatRate>.
+- **Targets** A Flare pauses for **0.4–1.0 seconds** after emerging but retaliates immediately if attacked. If Mangelune's target is within **40 units** of the Flare, it prioritizes that target and rarely switches after a stray hit. It also attacks Lunar allies on your side, including [友善的芒伊月] and [增援型敌意虚影-耀斑].
+- **Calling for help** When hit, a Flare calls up to **10** other Gestalts within **15 units** to attack its assailant. In spring, the range increases to about **20 units**. Gestalts that already have a target and Reinforcement Flares summoned by players ignore the call.
+- **Wild Gestalts** Wild `Greater Gestalts` and `Inimical Gestalts` may join the attack. They ignore the call if you are Lunar-aligned or protected by an `Enlightened Crown`, `Brightshade Helm`, `Brightshade Armor`, `Lune Tree Blossom Tea`, or [your Guidance Beacon](/en/mechanics/yue-pet#常态反哺与天体珠宝皇冠联动). Standard Flares can still attack you.
 
-| Attack | Range | Cooldown | Damage & Additional Effect |
-| :--- | :---: | :---: | :--- |
-| **Melee swing** | **4 units** | **3 s** | **100 physical + 10 planar**; **50% / 50%** roll to apply [月光灼烧] or [位面实体降格] |
-| **Mid-range gestalt** | **12 units** | **3.75 s** | **40 physical + 15 planar** |
-| **Long-range triple spread** | **20 units** | **4.5 s** | **50 physical + 5 planar** |
+<div class="archive-stack-table flare-attacks">
+
+| Attack | Range | Cooldown | Damage and effects |
+| :--- | :--- | :--- | :--- |
+| **Melee swing** | **4 units** | **3 s** | **100 physical + 10 planar**. Each hit applies either [月光灼烧] or [位面实体降格], with a **50%** chance of each. Players hit also regain **10 Sanity** and grow drowsy. |
+| **Summon a Gestalt** | **12 units** | **3.75 s** | A small Gestalt appears near the target and charges at it, dealing **40 physical + 15 planar** damage. |
+| **Three-way volley** | **20 units** | **4.5 s** | The Flare fires shards in three directions at once. Each shard deals **50 physical + 15 planar** damage and independently applies either [月光灼烧] or [位面实体降格] on hit, with a **50%** chance of each. |
+
+</div>
 
 </div>
 </div>
@@ -512,7 +536,7 @@ Default trigger chance is **0%** (**25%** on the Co-op preset), applying only to
 - **Transition suppression field**: fires **1** gestalt every **0.27 seconds** at **every** eligible living player inside **20 units** (plus **1** extra shot if a non-player primary target is inside).
 - **Melee counterattack & Brightshade Vines**: P1 and P2 active [近战反击] expand into a **180°**, **3-unit** frontal arc ([三连击] already cleaves a **180°** arc by default); transition and near-death Brightshade Vines lock onto up to **4** targets within **30 units**, erupting **0.4 seconds** apart.
 - **[W.A.R.B.I.S.盔甲-过载]**: expands discharge wave and counter shock ring radii to **5.5 units**; upgrades the **28-unit** straight arc into a star volley of up to **4** seats, staggering secondary beams by **`0.07` seconds** and deduplicating arcs separated by **`< 12°`**.
-- **[月光龙鳞甲-碎晶]**: scales with up to **4** living players within **30 units** — reloads `1 + players` shards per tick, lowers on-hit shatter chance to `100% / 50% / 25% / 12.5%`, and fires **1–2** shards at the primary target first before splitting remaining shards to other players (at most **1** each).
+- **[月光龙鳞甲-碎晶]**: scales with up to **4** living players within **30 units** — reloads `1 + players` shards per tick; with **1 (or 0) / 2 / 3 / 4** players present, on-hit shatter chance is `100% / 50% / 25% / 12.5%`; attacks fire **1–2** shards at the primary target first before splitting remaining shards to other players (at most **1** each).
 - **[修复型虚影]**: scales with living players within **30 units** (**1 / 2 / 3 / 4** players) — close repulsion requires **1 / 1 / 2 / 2** hits, ranged requires **2 / 3 / 3 / 4** hits, and concurrent caps gain **+0 / +1 / +1 / +2**.
 
 </div>

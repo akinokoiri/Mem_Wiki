@@ -75,18 +75,18 @@ Mangem's unique energy resource, replenished by dishes, skills, or overflow heal
 
 [#灵魂池]**Soul Pool** stores overflow healing received at full Health: overflow enters the pool at the base conversion rate in the [conversion table](#conversion-label) below.
 
-[#灵魂值]Resources in the pool repair [灵魂裂痕] 1:1 first, then gradually release into active [灵魂值]. Release speed is **0.1 + Pool × 3%** per second — the fuller the pool, the faster it releases; at around **30–40 points** in the pool, <StatRate stat="soul">Soul recovers by about <strong>1</strong> point per second</StatRate> if the full released amount converts to Soul.
+[#灵魂值]Released pool resources first repair max Soul lost to [灵魂裂痕] at **1 point of pool per 1 point of max Soul**, then convert into active [灵魂值] once no rifts remain. Release speed is **0.1 + Pool × 3%** per second — the fuller the pool, the faster it releases; at around **30–40 points** in the pool with no rifts diverting release, <StatRate stat="soul">Soul recovers by about <strong>1</strong> point per second</StatRate>.
 
 #### Out-of-Combat Healing, Death Conversion & Invincibility Protection {#生命维持、死亡转换与无敌保护}
 
 - **Out-of-combat healing**: after **10 seconds** out of combat (neither you nor your detached body holds a target, with no direct damage taken, hits landed, or recent ghost revival) while Health is below max, <StatRate stat="soul"><DST term="灵魂值" repeat>Soul</DST> drains by <strong>2</strong> points per second</StatRate> to restore Health at the base conversion rate (damage over time does not interrupt; disabled during [灵魂震荡]).
 - **Wakeup threshold**: starting regeneration requires **> 2** current Soul (if holding residual Soul below **2**, you must reach **≥ 3** Soul to wake regeneration again); once active, it runs continuously until full Health or **0** Soul without stopping below **2**.
-- **Death conversion**: on death, remaining Health converts into [灵魂值] at the base conversion rate.
+- **Death conversion**: on voluntary [灵魂出窍] or deaths before Health hits zero (such as drowning or mask possession), pre-death remaining Health converts into [灵魂值] at the base conversion rate.
 - **No Soul loss while invulnerable**: while invulnerable (including brief action invincibility) or teleporting, direct Soul costs, ongoing Soul drain (such as [分头行动] and [四象离魂]), and new [灵魂裂痕] do not apply.
 
 #### Health / Soul Conversion Reference {#conversion-label}
 
-Values below are defaults. **Crafting-bar two-way exchange** always costs **20 points** with an extra **10%** loss on top of the base conversion rate (`20 × base rate × 0.9`); while Soul recovery is blocked (such as during [灵魂震荡]), the Soul-crafting recipe is disabled with a reason prompt so Health is never wasted.
+Values below are defaults. **Crafting-bar two-way exchange** always costs **20 points** with an extra **10%** loss on top of the base conversion rate (`20 × base rate × 0.9` — whether spending **20** Health for Soul or **20** Soul for Health, each exchange yields **5.4 / 9.0 / 12.6 points**); while Soul recovery is blocked (such as during [灵魂震荡]), the Soul-crafting recipe is disabled with a reason prompt so Health is never wasted.
 
 <ComparisonTable label-id="conversion-label">
 
@@ -111,7 +111,7 @@ Mangem has innate `Shadow Affinity`: she sees the true names of creatures like I
 While Sanity is **below 50%**, Mangem may blurt out a taunt every **15–30 seconds**, forcing nearby creatures to target her (with [理智反转] active outside Enlightenment or forced insanity, this inverts to Sanity **above 50%**):
 
 - **Trigger chance**: **20%** while sane, rising to **40%** while insane.
-- **Radius & exclusions**: affects combat creatures within **20 units** (excluding allies, companions, small animals/birds/insects, and domesticated or bell-hitched Beefalo); shrinks to **8 units** with [幽灵体质], and halves again during [分头行动] (down to **4 units**).
+- **Radius & exclusions**: affects combat creatures within **20 units** (excluding allies, companions, small animals/birds/insects, and domesticated or bell-hitched Beefalo); shrinks to **8 units** with [幽灵体质], and during [分头行动] centers on your currently controlled entity at half radius (**10 units** without the skill, **4 units** with it).
 - **Paired spawn check**: each check also independently rolls whether [潜伏恐惧] can spawn; see [Spawn Conditions](/en/mechanics/enemies#terror-spawn-conditions).
 
 #### Darkness Hallucinations {#黑暗压力}
@@ -134,13 +134,13 @@ Mangem leaves [芒芒的尸体] instead of a skeleton on death; as a ghost she c
 
 #### Death Changes & Ghost Speech {#死亡变化与鬼魂双轨台词}
 
-- **Death conversion**: remaining Health converts to [灵魂值] at **30% / 50% / 70%**.
+- **Death conversion**: on [灵魂出窍] or other deaths before Health reaches zero, pre-death remaining Health converts to [灵魂值] at **30% / 50% / 70%** (unlearned / Lv.I / Lv.II [休养死息]).
 - **Death butterfly**: normal deaths have a **20%** chance to spawn a Butterfly; [灵魂出窍] does not.
 - **Ghost speech & inspection**: as a ghost, inspecting targets or triggering action-failure prompts still shows Mangem's own character lines; when chatting, **only you** see the original text while all other players (including other ghosts) see `"ooOoooO"`.
 
 #### Ghost Movement & Map Teleport {#鬼魂移动与地图传送}
 
-Ghost movement speed doubles to **2× (+100%)**, and ghosts can reveal unexplored map areas. Open the map and right-click [芒芒的尸体], [芒芒的坟墓], [狐狸的凶宅], or [归途之花] to teleport directly (unlike the old version, this is a base ability and does not require [落叶归根]; standard map-teleport rules still apply).
+Mangem's ghost moves at **2× vanilla player-ghost movement speed (+100%, actual move speed 12)** and can reveal unexplored map areas. Open the map and right-click [芒芒的尸体], [芒芒的坟墓], [狐狸的凶宅], or [归途之花] to teleport directly (unlike the old version, this is a base ability and does not require [落叶归根]; standard map-teleport rules still apply).
 
 </div>
 
@@ -164,7 +164,7 @@ This was added purely for supposed "game balance"; narratively it's quite forced
 
 <span id="def-灵魂震荡" class="dst-anchor"></span><span id="def-灵魂裂痕" class="dst-anchor"></span>
 
-- **[灵魂震荡]**: reviving from a normal death (not [灵魂出窍]) temporarily reduces Health, Sanity, and Soul caps (**−125%** combined per death), lowers movement, attack, and work efficiency, and blocks Soul recovery; fades over time or clears immediately when eating a `Telltale Heart` or `Shadow Atrium`.
+- **[灵魂震荡]**: reviving from a normal death (not [灵魂出窍]) temporarily reduces Health, Sanity, and Soul caps (**125 percentage points** split randomly across the three caps, with each retaining at least **25%**), lowers movement, attack, and work efficiency, and blocks Soul recovery; fades over time or clears immediately when eating a `Telltale Heart` or `Shadow Atrium`.
 - **[灵魂裂痕]**: every death (including [灵魂出窍] and mask-parasitized deaths) reduces max Soul by **25%** by default (**10%** on the Casual preset, configurable in Server Settings; death cap **75%**; unlike the old version, out-of-combat detachment gets no discount), repaired 1:1 first by [灵魂池] or prevented on death by [魂墙(技能)].
 - **[死亡回归]**: reviving within its active window prevents new shock and clears existing [灵魂震荡]; awakened [魂墙(技能)] doubles natural shock recovery speed.
 
@@ -251,7 +251,7 @@ Entering and leaving immediately deduct resources as a share of maximum (default
 
 Unarmed damage, damage reduction (calculated separately from armor, also applying to most damage over time), and hunger rate are defaults and can be adjusted in [Server Settings](/en/mechanics/settings).
 
-- **Environment**: waterproofing **+20%**, winter insulation **+80** (shifts to **−80 overheating protection** in summer), wetness drying rate **−90%**.
+- **Environment**: waterproofing **+20%**, permanent **+80** winter insulation and **−80** summer insulation (more cold-resistant, but warms up and overheats faster in summer or near heat); natural drying speed when wet is reduced by **90%** (only **10%** of normal drying speed).
 - **Sanity recovery**: <StatRate stat="sanity">Sanity recovers by <strong>3</strong> points per minute</StatRate> as a [理智值修正].
 - **Creature attitude**: treated as a monster by neutral creatures like Pigs (removed after learning [隐藏本能] I).
 
@@ -274,7 +274,7 @@ Different attack speeds change how many hits fit inside a boss attack opening; d
 
 - **Hit frame & walk-cancel cooldown** hits connect on frame **3** (**0.10 s**); moving afterward cancels recovery, though you must still wait the **7-frame** (~**0.23 s**) cooldown from **startup**.
 - **Hands-On cadence** [身体力行] puts you in direct control of the body, using the player barehanded cadence above.
-- **Fixed barehanded work cadence** after learning [野兽体质], Chop, Mine, and Hammer always run every **7 frames** (~**0.23 s**, **4.29 actions/s**, at **40%** base efficiency) and barehanded Dig takes **2.0 seconds**, regardless of combat mode.
+- **Fixed barehanded work cadence** after learning [野兽体质], Chop, Mine, and Hammer always run every **7 frames** (~**0.23 s**, **4.29 actions/s**, each hit doing **40%** of a basic Axe, Pickaxe, or Hammer swing's work) and barehanded Dig takes **2.0 seconds**, regardless of combat mode.
 
 </div>
 
@@ -313,7 +313,7 @@ Poisoning lasts **10 seconds**, rolling one of **3** stat-drain symptoms alongsi
 
 Press <kbd>R</kbd> to leap across terrain obstacles; distance scales with current movement speed. Grants **super armor** throughout the leap and **~0.33 s of invincibility** starting from takeoff.
 
-- **Maximum distance & airtime**: at movement speed up to **10**, max jump distance equals current speed (~**8.1 units** in unbuffed Beast Form); speed above **10** counts at **0.5**× up to a **12-unit** cap, and learning [野兽体质] cuts jump airtime by **40%**.
+- **Maximum distance & airtime**: at movement speed up to **10**, max jump distance equals current speed (vanilla base speed is **6**, so unbuffed Beast Form's **+35%** gives **8.1**, for a max jump of ~**8.1 units**); speed above **10** counts at **0.5**× up to a **12-unit** cap, and learning [野兽体质] cuts jump airtime by **40%**.
 - **Cooldown & Hunger cost**: for actual jump distance *d*, cooldown is **$1.0 + d \times 0.2$ seconds** (up to **3.4 s**) and Hunger cost is **$\min(6.0,\; 1.0 + d \times 0.3)$**.
 - **Room barriers & safe landings**: cannot cross room or arena teleport barriers; if blocked by a barrier, you stay in place with **no Hunger cost and no cooldown**. With Safe Jump enabled, jumps that fall short over ocean or void do not take off; with Safe Jump off, leaping onto ocean or void causes drowning or falling.
 
@@ -331,11 +331,11 @@ Skipping this affects nothing at all; you don't need these formulas for normal p
 
 #### [#捕猎姿态]Hunting {#beast-hunt}
 
-Press <kbd>X</kbd> to toggle **Prowl**, catching small animals, flying insects, birds, Frogs, Spiders, and other inventory-storable creatures barehanded. Base success chance is **50%**, with all modifiers below **added in percentage points** (clamped to **0%–100%**):
+Press <kbd>X</kbd> to toggle **Prowl**: enters a slow stealth walk (reducing move speed to **40%** of current Beast Form speed, rising back to **60% / 80%** with [隐藏本能] Lv.I / Lv.II) to catch small animals, flying insects, birds, Frogs, Spiders, and other inventory-storable creatures barehanded. Base success chance is **50%**, with all modifiers below **added in percentage points** (clamped to **0%–100%**):
 
 - **Hunger modifier**: `≥ 80%` Hunger **+10%**, `50%–<80%` **+5%**, `20%–<50%` **−10%**, `< 20%` **−20%**.
 - **Target aggro modifier**: **+10%** if the target holds no aggro; **−50%** if it holds aggro on anyone.
-- **Rear sneak bonus**: after learning [隐藏本能] I, capturing in [捕猎姿态] from the target's **rear 180° semicircle** adds **+30%** (on top of the skill's own **+10% / +20%** bonus; see [Skill Bonuses](#beast-talents)).
+- **Rear sneak bonus**: after learning [隐藏本能] I, capturing in [捕猎姿态] from the target's **rear 180° semicircle** adds **+30%** (on top of Lv.I / Lv.II's own **+10% / +20%** bonus; see [Skill Bonuses](#beast-talents)).
 - **Concealment while active**:
   - **Targeting avoidance**: ordinary enemies not yet targeting you have a **40%** chance to ignore you when scanning for targets (ineffective against bosses; see [索敌忽视]).
   - **Extra detection-range cut**: if your detection range is already shortened by [分头行动], [幽灵体质], or the first **10 seconds** of [再一次的机会], Prowl multiplies that shortened range by **0.6** (without an active range cap, only targeting avoidance applies).
@@ -346,7 +346,7 @@ Hold food on the cursor and right-click the ground to bury it in a hole (reduces
 
 - **Who can see contents**: only Mangem players see `Hole (Food Name)` on hover; all other characters see only "Hole".
 - **Capacity & world limit**: stores only the food on the cursor when digging; base world cap is **2 holes**, **+2** per additional Mangem.
-- **Duration & preservation**: lasts **1 day** (**2 days** with [野兽体质]), then disappears and ejects the food; [参点防腐剂] **multiplies** with the hole's built-in preservation (using your skill level when dug).
+- **Duration & preservation**: lasts **1 day** (**2 days** with [野兽体质]), then disappears and ejects the food; [参点防腐剂]'s spoilage-rate multiplier (Lv.I **0.9×** / Lv.II **0.8×** / Lv.III **0.7×**) **multiplies** with the hole's built-in **0.25×** spoilage rate (locked to your skill level when dug).
 - **Digging cost**: only **1 Hunger** and faster in Beast Form; non-Beast form can also dig for **5 Hunger**.
 
 <p class="archive-caution"><strong>Note:</strong> digging up a hole with a Shovel or hitting it with structure-destroying attacks has a <strong>25%</strong> chance to destroy both the hole and its food.</p>
@@ -355,7 +355,7 @@ Hold food on the cursor and right-click the ground to bury it in a hole (reduces
 
 #### Beast Form Skill Bonuses {#beast-talents}
 
-- [野兽体质]: enables barehanded Chop, Mine, Hammer, and Dig in Beast Form (Dig **2.0 s**; Chop/Mine/Hammer **40%** base efficiency), lets you command the body to work during Head Out, cuts jump airtime by **40%**, and doubles food-hole duration.
+- [野兽体质]: enables barehanded Chop, Mine, Hammer, and Dig in Beast Form (Dig **2.0 s**; Chop/Mine/Hammer at **40%** of a basic tool's per-hit work), lets you command the body to work during Head Out, cuts jump airtime by **40%**, and doubles food-hole duration.
 - [隐藏本能]: outside [怨灵], stops neutral creatures like Pigs from treating Beast Form as a monster (and stops startling small animals at Lv.II), raises [捕猎姿态] capture chance, move speed, and [索敌忽视], and unlocks Lv.I rear-sneak bonuses plus Lv.II auto-capture on safe leap landings; see [Skill Tree: Hiding Instinct](/en/mechanics/skilltree#mem_skill_instinct_hide_1).
 - [精准度“优化”]: greatly boosts Beast Form gathering and harvesting speed (while slowing crafting); Lv.I / II / III add cumulative **+5% / +10% / +15%** Beast unarmed damage, syncing live to the body follower in standard Head Out.
 
@@ -376,7 +376,7 @@ Remove [封印项圈] from the collar slot to enter Wraith Mode. Lower Sanity in
 **Collar-removal cost**: removing a collar to enter Wraith Mode deducts current Health equal to **20% of max Health** by default (configurable in Server Settings; retains at least **1** Health without lowering max Health):
 
 - **Collar reductions**: Lv.I deducts **20%**; Lv.II and [月项圈] halve it to **10%**; [暗项圈] **waives the HP cost** (keeping only the transformation stagger).
-- **Swapping & remote removal**: with Safe Collar Swap enabled, directly replacing a collar with another [封印项圈] costs no Health; when removing a collar remotely during [身体力行], the Health cost instead deducts an equal amount of [灵魂值].
+- **Swapping & remote removal**: with Safe Collar Swap enabled, directly replacing a collar with another [封印项圈] costs no Health; when removing a collar remotely during [身体力行], the flat HP points that would be deducted from max Health are deducted as the same number of [灵魂值] points instead.
 
 #### Wraith Stats & Passive Scaling {#怨灵数值与被动变化}
 

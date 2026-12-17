@@ -28,7 +28,7 @@ import HomeStage from '../.vitepress/theme/components/HomeStage.vue'
       <div class="mem-duel-text">
         <h3><a href="/en/mechanics/yue">Mangelune</a></h3>
         <p>A lunar boss possessed by a gestalt. Swift footwork paired with varied laser barrages punishes every slip-up.</p>
-        <p class="mem-duel-follow">Its surface drop, Imprisoned Gestalt, revives <a href="/en/mechanics/yue-pet">Friendly Mangelune</a>, or can be planted into flora to grow a farm-tending <a href="/en/mechanics/symbionts#共生亮茄">Symbiotic Brightshade</a>.</p>
+        <p class="mem-duel-follow">Defeating her on the Surface drops Imprisoned Gestalt, which wakes a corpse as <a href="/en/mechanics/yue-pet">Friendly Mangelune</a> or can be planted into flora to grow a farm-tending <a href="/en/mechanics/symbionts#共生亮茄">Symbiotic Brightshade</a>.</p>
       </div>
     </article>
     <article class="mem-duel-side is-shadow">
@@ -39,7 +39,7 @@ import HomeStage from '../.vitepress/theme/components/HomeStage.vue'
       <div class="mem-duel-text">
         <h3><a href="/en/mechanics/shadowmem">Mangmire</a></h3>
         <p>A shadow boss parasitized by a mask. She kites behind shadows and projectile barrages, wearing opponents down in a war of attrition.</p>
-        <p class="mem-duel-follow">Its cave drop, Hostless Herald, revives <a href="/en/mechanics/shadowmem-pet">Friendly Mangmire</a>, or converts vanilla masks into <a href="/en/mechanics/symbionts#替身面具">Understudy's Masque</a> so other creatures fight beside you.</p>
+        <p class="mem-duel-follow">Defeating her in the Caves drops Hostless Herald, which wakes a corpse as <a href="/en/mechanics/shadowmem-pet">Friendly Mangmire</a> or converts vanilla masks into <a href="/en/mechanics/symbionts#替身面具">Understudy's Masque</a> so other creatures fight beside you.</p>
       </div>
     </article>
   </div>

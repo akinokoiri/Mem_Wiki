@@ -89,7 +89,7 @@ const applyPreset = (p, h, v) => {
           <input v-model="hasP" type="checkbox" />
         </span>
         <span class="cb-toggle-mat">{{ t('材料：未处于冷却的被囚禁的虚影') }}</span>
-        <span class="cb-toggle-eff">{{ t('耐久 +50 · 位面 +10 · 连击与刻印引爆转位面') }}</span>
+        <span class="cb-toggle-eff">{{ t('耐久 +50 · 位面伤害 +10 · 连击与刻印引爆转位面') }}</span>
       </label>
 
       <label class="cb-toggle" :class="{ 'is-on': hasH }">
@@ -115,7 +115,7 @@ const applyPreset = (p, h, v) => {
           <input v-model="hasV" type="checkbox" />
         </span>
         <span class="cb-toggle-mat">{{ t('材料：无主的先驱（兼容旧版被侵蚀的虚影）') }}</span>
-        <span class="cb-toggle-eff">{{ t('耐久 +50 · 26 物理转位面 · 充能翻倍并回 44 耐久 · 暗影等级 +2') }}</span>
+        <span class="cb-toggle-eff">{{ t('耐久 +50 · 26 物理转位面 · 纯粹恐惧充能翻倍并回 44 耐久 · 暗影等级 +2') }}</span>
       </label>
     </div>
 

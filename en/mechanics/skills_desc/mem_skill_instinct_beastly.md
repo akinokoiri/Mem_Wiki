@@ -9,7 +9,7 @@
 
 - While in both [兽化] and standard [分头行动] (excluding [身体力行]) with **current Sanity ≥ 15**, right-click a workable entity with [去把这个当目标！] to **spend 5 Sanity** (re-clicking the current target costs nothing) and send your detached body to work it, then automatically continue clearing **matching targets** in range.
 - Supports `Pick`, `Collect`, `Dig`, `Chop`, `Mine`, and `Hammer`: `Chop`, `Mine`, and `Hammer` use the same **7-frame** cadence (~**0.23 s**, ~**4.3 actions/s**, unaffected by combat mode or movement canceling), while digging, picking, and collecting keep their own cadences.
-- For commanded work, the body's Sanity-scaled maximum operating radius doubles to **10–30 units** (targets beyond that range cannot be ordered); right-click yourself with [别捣鼓了，回来！] at any time to cancel work and recall the body.
+- For commanded work, the body's maximum operating radius (scaled by your current Sanity ratio) doubles to **10–30 units** (**10 units** at **0** Sanity up to **30 units** at full Sanity, doubled from **5–15 units** in standard Head Out; targets beyond that range cannot be ordered); right-click yourself with [别捣鼓了，回来！] at any time to cancel work and recall the body.
 
 ### Faster Jumps {#跳跃加速}
 

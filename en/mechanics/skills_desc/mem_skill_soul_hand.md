@@ -1,6 +1,6 @@
 ### Unarmed Soul Recovery {#空手回魂}
 
-An unarmed hit on an enemy with a soul restores [灵魂值] equal to **3%** of the damage dealt. Unarmed hits landed by your detached body during standard [分头行动] also restore Soul to you while you are alive (subject to Head Out halving all Soul recovery).
+An unarmed hit on an enemy with a soul restores [灵魂值] equal to **3%** of the damage dealt (unarmed hits landed by the body you pilot during [身体力行] or your detached body during standard [分头行动] also restore Soul to you while you are alive, subject to separation halving all Soul recovery).
 
 ### Units without Souls {#无灵魂-的单位}
 

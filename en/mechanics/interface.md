@@ -83,7 +83,7 @@ After entering a world, open **`ESC → Options → Mangem Mod Settings`**. All 
 - **Standard [先驱意志]** Top badge shows surviving **shadow count** in purple (when `> 0`).
 - **[魂魄棋手] [先驱意志]** Top badge shows active on-field **wisp count** in cyan-green (when `> 0`).
 - **Standard [光辉意志]** Top shows side-by-side **head (left) / body (right) mini armor bars**: blue / yellow / red across **≥ 60% / 30%–59% / < 30%**, pale-gold full bar for indestructible temporary armor, and red-framed dark slot for **0%** broken-but-retained armor (hidden when unarmored).
-- **[引导信标] [光辉意志]** Top shows next **passive recovery countdown** (such as `2m` above **60 seconds** or `45s` within); shows gold `!` when ready and waiting for the owner in range, or grey-blue while paused during [蒙召].
+- **[引导信标] [光辉意志]** Top shows the **countdown to the beacon's next passive Health/Soul recovery for its owner** (such as `2m` above **60 seconds** or `45s` within); shows gold `!` when ready and waiting for the owner to step inside the beacon's signal ring, or grey-blue while paused during [蒙召].
 
 </div>
 
@@ -235,7 +235,7 @@ The Info Overlay is a private, local-language HUD card shared by **`/mem` seal p
 <div class="archive-rules">
 
 - **One-click legacy save backup** launching an older save for the first time from the **client world creation/host screen** pops up a confirmation dialog to create a full `[Mangem pre-update backup]` copy in one click; dedicated servers lack this screen and log a reminder to stop the server and back up the Cluster folder manually.
-- **Voluntary detachment prevents world reset** as long as Forest or Caves has a Mangem voluntarily in [灵魂出窍], the detached ghost counts as an active living player and directly **cancels and resets** any active vanilla "everyone dead world reset" countdown (if everyone dies again later, the countdown starts fresh).
+- **Voluntary detachment prevents world reset** as long as Forest or Caves has a Mangem voluntarily in [灵魂出窍], the detached ghost counts as an active living player and **will not trigger** the vanilla "everyone dead world reset" countdown (and immediately cancels and clears it if already started; if everyone truly dies later, the countdown starts fresh).
 - **Per-save anti-rollback tracking** when [Server Settings: Anti-Rollback Penalty](/en/mechanics/settings#def-反回档惩罚) is enabled, death records are saved separately for each world save so they never carry over into new saves, and voluntary [灵魂出窍] is never recorded as a death.
 
 </div>

@@ -125,11 +125,11 @@ function reset() {
       </label>
       <label class="condition-switch">
         <input v-model="soulLocked" type="checkbox" role="switch" @change="clearFeedback" />
-        {{ t("灵魂无法扣除（如无敌免扣）") }}
+        {{ t("锁定灵魂（模拟无法扣魂）") }}
       </label>
       <label class="condition-switch">
         <input v-model="sanityLocked" type="checkbox" role="switch" @change="clearFeedback" />
-        {{ t("理智无法扣除（如转移／锁定）") }}
+        {{ t("锁定理智（模拟无法扣理智）") }}
       </label>
       <label class="skill-option">
         {{ t("逐渐麻木") }}

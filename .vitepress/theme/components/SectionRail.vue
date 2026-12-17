@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import MobileContents from './MobileContents.vue'
 import { getScrollOffset } from 'vitepress'
 import { useWikiLocale } from '../../data/locale.js'
 
@@ -11,13 +12,10 @@ const props = defineProps({
 })
 
 const railRef = ref(null)
-const trackRef = ref(null)
 const activeId = ref(props.items[0]?.id || '')
 const activeSub = ref(null) // { id, label } | null
 const progress = ref(0)
 const isStuck = ref(false)
-const canScrollLeft = ref(false)
-const canScrollRight = ref(false)
 let raf = 0
 let outlineObserver = null
 
@@ -44,40 +42,7 @@ const resolveSectionEl = (id) => {
   return el.closest('h2') || el
 }
 
-const updateTrackFade = () => {
-  const track = trackRef.value
-  if (!track || track.offsetParent === null) {
-    canScrollLeft.value = false
-    canScrollRight.value = false
-    return
-  }
-  canScrollLeft.value = track.scrollLeft > 2
-  canScrollRight.value = track.scrollLeft + track.clientWidth < track.scrollWidth - 2
-}
-
-const syncActivePill = () => {
-  const track = trackRef.value
-  if (!track || track.offsetParent === null) {
-    updateTrackFade()
-    return
-  }
-  const pill = track.querySelector('.section-rail-link.is-active')
-  if (pill) {
-    const padLeft = pill.offsetLeft > 8 ? 24 : 8
-    const padRight = 28
-    const pillLeft = pill.offsetLeft
-    const pillRight = pillLeft + pill.offsetWidth
-    if (pillLeft - padLeft < track.scrollLeft) {
-      track.scrollLeft = Math.max(0, pillLeft - padLeft)
-    } else if (pillRight + padRight > track.scrollLeft + track.clientWidth) {
-      track.scrollLeft = pillRight + padRight - track.clientWidth
-    }
-  }
-  updateTrackFade()
-}
-
 const syncFromOutline = (sectionEls) => {
-  if (window.innerWidth < 1280) return false
   const activeLink = document.querySelector('.VPDocAsideOutline .outline-link.active')
   const href = activeLink?.getAttribute('href')
   if (!href || !href.startsWith('#')) return false
@@ -119,9 +84,8 @@ const updateActive = () => {
   raf = 0
   if (typeof window === 'undefined' || typeof document === 'undefined') return
 
-  const isNarrow = window.innerWidth < 960
-  const vpOffset = typeof getScrollOffset === 'function' ? getScrollOffset() : 112
-  const baseThreshold = isNarrow ? 112 : Math.max(vpOffset + 12, 112)
+  if (window.innerWidth < 1280) return
+  const baseThreshold = Math.max(getScrollOffset() + 12, 112)
   const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
   const threshold = atBottom ? Math.max(baseThreshold, window.innerHeight * 0.65) : baseThreshold
 
@@ -186,8 +150,7 @@ const updateActive = () => {
 
   if (railRef.value) {
     const stickyTop = parseFloat(window.getComputedStyle(railRef.value).top) || 0
-    const stuckThreshold = window.innerWidth >= 960 ? 100 : 24
-    isStuck.value = window.scrollY > stuckThreshold && railRef.value.getBoundingClientRect().top <= stickyTop + 2
+    isStuck.value = window.scrollY > 100 && railRef.value.getBoundingClientRect().top <= stickyTop + 2
   }
 }
 
@@ -195,16 +158,11 @@ const onScroll = () => {
   if (!raf) raf = requestAnimationFrame(updateActive)
 }
 
-const onResize = () => {
-  onScroll()
-  updateTrackFade()
-}
-
 const jumpTo = (id) => {
   if (!id) return
   const el = document.getElementById(id)
   if (!el) return
-  const offset = window.innerWidth < 960 ? 64 : 112
+  const offset = 112
   const top = window.scrollY + el.getBoundingClientRect().top - offset
   window.scrollTo({
     top: Math.max(0, top),
@@ -212,31 +170,12 @@ const jumpTo = (id) => {
   })
 }
 
-watch(activeId, () => {
-  nextTick(syncActivePill)
-})
-
-watch(
-  () => props.items,
-  () => {
-    activeId.value = props.items[0]?.id || ''
-    activeSub.value = null
-    nextTick(() => {
-      updateActive()
-      syncActivePill()
-    })
-  },
-)
+watch(() => props.items, () => nextTick(updateActive))
 
 onMounted(() => {
   updateActive()
-  nextTick(() => {
-    syncActivePill()
-    updateTrackFade()
-  })
-  document.fonts?.ready?.then(() => updateTrackFade())
   window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', onResize, { passive: true })
+  window.addEventListener('resize', onScroll, { passive: true })
   const outlineEl = document.querySelector('.VPDocAsideOutline')
   if (outlineEl && typeof MutationObserver !== 'undefined') {
     outlineObserver = new MutationObserver(onScroll)
@@ -246,13 +185,14 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
-  window.removeEventListener('resize', onResize)
+  window.removeEventListener('resize', onScroll)
   outlineObserver?.disconnect()
   if (raf) cancelAnimationFrame(raf)
 })
 </script>
 
 <template>
+  <MobileContents :items="items" />
   <nav
     ref="railRef"
     class="section-rail"
@@ -291,28 +231,6 @@ onBeforeUnmount(() => {
         <span class="section-rail-counter" aria-hidden="true">
           {{ activeIndex + 1 }} / {{ items.length }}
         </span>
-      </div>
-
-      <!-- Narrow screens (<1280px, where VitePress hides the right-hand outline): horizontal jump pills -->
-      <div
-        ref="trackRef"
-        class="section-rail-track"
-        :class="{ 'can-scroll-left': canScrollLeft, 'can-scroll-right': canScrollRight }"
-        role="list"
-        @scroll.passive="updateTrackFade"
-      >
-        <a
-          v-for="item in items"
-          :key="item.id"
-          :href="`#${item.id}`"
-          role="listitem"
-          class="section-rail-link"
-          :class="{ 'is-active': activeId === item.id }"
-          :aria-current="activeId === item.id ? 'location' : undefined"
-          @click.prevent="jumpTo(item.id)"
-        >
-          {{ t(item.label) }}
-        </a>
       </div>
 
       <div class="section-rail-meter" aria-hidden="true">

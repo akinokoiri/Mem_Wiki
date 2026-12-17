@@ -77,9 +77,11 @@ export default {
         } catch { return null }
       }
 
-      const triggerHighlight = () => {
+      let highlightTimer
+      const triggerHighlight = (fromContents = false) => {
         if (!location.hash) return
-        setTimeout(() => {
+        clearTimeout(highlightTimer)
+        const highlight = () => {
           try {
             const el = revealHashTarget(location.hash)
             if (el) {
@@ -91,17 +93,24 @@ export default {
               
               if (block.closest('.ink-archive')) {
                 const phaseRail = document.querySelector('.phase-rail.is-stuck')
-                const offset = Math.max(getScrollOffset(), (phaseRail?.getBoundingClientRect().bottom ?? 0) + 8)
+                const mobile = document.querySelector('.mobile-contents')
+                const offset = mobile
+                  ? mobile.getBoundingClientRect().bottom + 16
+                  : Math.max(getScrollOffset(), (phaseRail?.getBoundingClientRect().bottom ?? 0) + 8)
                 window.scrollTo({
                   top: window.scrollY + block.getBoundingClientRect().top - offset,
-                  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+                  behavior: fromContents || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
                 })
               } else {
                 el.scrollIntoView({ behavior: 'smooth', block: 'center' })
               }
             }
           } catch (e) {}
-        }, 150) // slight delay to ensure dom is ready and override native scroll
+        }
+        // Local contents clicks already have their target. Align it in the
+        // same frame as VitePress's scroll, without a second visible jump.
+        if (fromContents) requestAnimationFrame(highlight)
+        else highlightTimer = setTimeout(highlight, 150)
       }
 
       const normalizePathname = (pathname) => {
@@ -129,7 +138,7 @@ export default {
         triggerHighlight()
       }
 
-      // Run before VitePress consumes same-hash navigation clicks.
+      // VitePress handles link clicks in window capture, before document capture.
       document.addEventListener('click', (e) => {
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
         const a = e.target.closest('a')
@@ -138,7 +147,9 @@ export default {
         if (url.origin !== location.origin || !url.hash ||
             normalizePathname(url.pathname) !== normalizePathname(location.pathname)) return
         revealHashTarget(url.hash)
-        if (url.hash === location.hash) triggerHighlight()
+        if (url.hash === location.hash) {
+          triggerHighlight(Boolean(a.closest('.mobile-contents, .phase-rail') && document.querySelector('.mobile-contents')))
+        }
       }, true)
       
       // Global click interceptor to record "Return Capsule" state

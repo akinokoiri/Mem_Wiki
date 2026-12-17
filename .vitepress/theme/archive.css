@@ -366,7 +366,7 @@ body:has(.ink-archive) { background: var(--ink-paper); }
 
 /* A rule's label always has its own column; contents remain ordinary Markdown. */
 .ink-archive .vp-doc .archive-rule-summary { display: flex; flex-wrap: wrap; gap: 6px 12px; color: var(--ink-secondary); font-size: 15px; margin: 0 0 12px; }
-.archive-rule-summary span { white-space: nowrap; }
+.archive-rule-summary span { text-wrap: pretty; }
 .archive-rule-summary span + span { border-left: 1px solid var(--ink-line); padding-left: 12px; }
 .archive-rule-summary strong { color: var(--ink-text); }
 .ink-archive .vp-doc .archive-rule-note { border-left: 2px solid var(--ink-warning); padding-left: 12px; margin: 12px 0 18px; font-size: 14px; }
@@ -561,9 +561,6 @@ body:has(.ink-archive) { background: var(--ink-paper); }
 @media (prefers-reduced-motion: reduce) {
   .mechanic-diagram .md-zone { transition: none; }
 }
-
-/* Narrow-screen SectionRail right clearance so dynamic edge fade masks never clip active pills. */
-.ink-archive .vp-doc .section-rail-track { padding-right: 32px; }
 
 /* SkillTree unselected picker reads as a muted placeholder until a real skill is selected. */
 .ink-archive .vp-doc .skill-picker select { font-weight: 600; }

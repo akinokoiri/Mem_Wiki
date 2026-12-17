@@ -189,8 +189,8 @@ const COUNTER_STRIKE = 4 / FPS
 const COUNTER_AXIS = 0.76
 const counterCases = {
   base: { bonus: 0, total: 0.32, label: '常规护甲（0.32 秒）', note: '无反伤硬直，预警 0.32 秒后立刻挥击' },
-  reflect: { bonus: 0.20, total: 0.52, label: '反伤护甲（0.52 秒）', note: '身穿未失效的反伤护甲（如亮茄盔甲）时额外延长 0.20 秒，抵消受击硬直' },
-  thorn: { bonus: 0.26, total: 0.58, label: '荆棘护甲（0.58 秒）', note: '身穿未失效的荆棘类护甲（攻击者无荆棘免疫时）额外延长 0.26 秒，抵消受击硬直' },
+  reflect: { bonus: 0.20, total: 0.52, label: '反伤护甲（0.52 秒）', note: '芒伊月身穿未失效的反伤护甲（如亮茄盔甲）时，预警延长 0.20 秒以抵消攻击者的反伤硬直' },
+  thorn: { bonus: 0.26, total: 0.58, label: '荆棘护甲（0.58 秒）', note: '芒伊月身穿未失效的荆棘类护甲（且攻击者无荆棘免疫）时，预警延长 0.26 秒以抵消攻击者的反伤硬直' },
 }
 const activeCounter = computed(() => counterCases[counterArmor.value])
 const ctX = sec => 36 + (sec / COUNTER_AXIS) * 568
@@ -422,7 +422,7 @@ onBeforeUnmount(() => {
         </g>
         <text x="16" y="22" class="md-label ml-halo">{{ comboPhase }}</text>
         <text x="16" y="300" class="md-note ml-halo">{{ t('按目标原地不动、未消耗怒气示意；三击共前冲约 2.5 码，命中击退、不附带月光灼烧') }}</text>
-        <text x="624" y="300" text-anchor="end" class="md-note ml-danger ml-halo">{{ t('常驻顺劈：前方 180° · 半径 3 码') }}</text>
+        <text x="624" y="300" text-anchor="end" class="md-note ml-danger ml-halo">{{ t('每击扇形范围：前方 180° · 半径 3 码') }}</text>
       </svg>
       <div class="moon-melee-controls">
         <button type="button" class="ml-play" @click="togglePlay">{{ playing ? t('暂停演示') : t('播放演示') }}</button>
@@ -431,7 +431,7 @@ onBeforeUnmount(() => {
     </template>
 
     <template v-else>
-      <svg viewBox="0 0 640 314" role="img" :aria-label="t('二阶段反击示意图：虚弱期间受到 4 码内攻击触发近战反击时常态预警 0.32 秒，身穿未失效的反伤护甲延至 0.52 秒、荆棘护甲延至 0.58 秒；追击主目标时若近期攻击过她的敌人进入 3 码内，会向其挥击一次（冷却 6 秒）且不放弃主目标。')">
+      <svg viewBox="0 0 640 314" role="img" :aria-label="t('二阶段反击示意图：芒伊月虚弱期间受到 4 码内攻击触发近战反击时常态预警 0.32 秒，芒伊月身穿未失效的反伤护甲时延至 0.52 秒、荆棘类护甲时延至 0.58 秒；追击主目标时若近期攻击过她的敌人进入 3 码内，会向其挥击一次（冷却 6 秒）且不放弃主目标。')">
         <defs>
           <marker id="moon-counter-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="md-ink-fill" /></marker>
         </defs>
@@ -530,7 +530,7 @@ onBeforeUnmount(() => {
           >{{ t(item.label) }}</button>
         </div>
       </div>
-      <figcaption>{{ t('二阶段虚弱期间受到 4 码内攻击触发近战反击时，常态预警 0.32 秒；若未处于位面实体降格且所穿反伤或荆棘类护甲会让攻击者产生受击硬直，预警自动延长至 0.52 秒或 0.58 秒以留出躲避时间。追击主目标尚未进入射程时，若近期攻击过她的其他敌对生物贴近至 3 码内，她会在不放弃主目标的前提下向其挥击一次（冷却 6 秒）。') }}</figcaption>
+      <figcaption>{{ t('芒伊月在二阶段虚弱期间受到 4 码内攻击触发近战反击时，常态预警 0.32 秒；若她未处于位面实体降格，且自身所穿的反伤或荆棘类护甲会让攻击者产生反伤硬直，预警会自动延长至 0.52 秒或 0.58 秒以留出躲避时间。追击主目标尚未进入射程时，若近期攻击过她的其他敌对生物贴近至 3 码内，她会在不放弃主目标的前提下向其挥击一次（冷却 6 秒）。') }}</figcaption>
     </template>
   </figure>
 </template>

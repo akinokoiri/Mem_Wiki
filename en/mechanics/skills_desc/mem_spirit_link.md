@@ -4,13 +4,13 @@
 
 ### Protection after Taking a Hit {#受击保护}
 
-While this skill is active, the detached body in [分头行动] and the player in [身体力行] open a **1-second** protection window upon taking the first hit. **The first hit is not reduced**, while subsequent hits during the window take **80%** less damage.
+While this skill is active, the headless body in [分头行动] or [身体力行] opens a **1-second** protection window upon taking the first hit (hits on the stationary head do not apply). **The first hit is not reduced**, while subsequent hits during the window take **80%** less damage.
 
 Hits during the window do not extend that second; only a new hit after the window ends starts the next protection window. This effect applies to body damage converted into [灵魂值] loss.
 
 ### Ghost Fire Counterattack after Soul Loss {#损失灵魂后的鬼火反击}
 
-While this skill is active, every actual point of [灵魂值] lost is accumulated. Once the total reaches **30 points**, your next attack hitting its primary target fires a [鬼火] at it.
+While this skill is active, every actual point of [灵魂值] spent or lost from abilities or hits is accumulated. Once the total reaches **30 points**, the next attack landed **by the character you control directly** (including the body during [身体力行], excluding the auto-fighting body during standard [分头行动]) fires a [鬼火] at that target (area attacks trigger only on the first target hit).
 
 - Only **one** counterattack is stored at a time; losing more Soul does not bank multiple shots.
 - Firing resets the accumulated total to zero, including any amount beyond 30.
@@ -49,16 +49,16 @@ Right-click yourself with [身体力行] to leave your head behind and pilot the
 
 #### The Body's Combat Rules {#身体的战斗规则}
 
-- The body **cannot be hit-stunned**, and its attack multiplier is halved.
+- The body **cannot be hit-stunned**, and its **physical damage** multiplier is halved from your current character multiplier (for example, human form outside Wraith Mode drops from **0.5×** to **0.25×**, and Beast Form outside Wraith Mode drops from **1.0×** to **0.5×**; planar damage is unaffected).
 - Beast Form unarmed attacks use [the player's attack cadence](/en/mechanics/core#beast-combat) rather than the body's auto-attack cadence from normal Head Out; barehanded work uses [Beastly Constitution's work cadence](/en/mechanics/skilltree#mem_skill_instinct_beastly).
 - Hitting a primary target deals equal splash damage to surrounding enemies (sparing allies; splash radius locks to your attack hit range upon entering [身体力行]: **2.0 units** in human form, or **2.6 units** in Classic mode / **2.1 units** in Modern mode for unarmed Beast Form).
 - When hitting multiple targets, the number receiving special effects is capped by [Body: Effect Limit](/en/mechanics/settings#灵魂与刻印) (default 1; for example, set to 3, hitting 5 targets applies [魂魄刻印] to only 3 of them).
-- The body's [嘲讽] range is halved.
+- The body's [嘲讽] range is halved (from **20 units** to **10 units** without [幽灵体质], or from **8 units** to **4 units** with [幽灵体质]; standard [分头行动] shares the same halving).
 
 #### Detection Range & Vision {#察觉范围与视野}
 
 - Enemy detection range against the body shrinks to **8 units**, and further to **4.8 units** in [捕猎姿态]. For comparison, a `Clockwork Bishop` looks for targets within 12 units.
-- After learning [幽灵体质], the detached body's detection range shrinks to **5 units** and still stacks with [捕猎姿态].
+- After learning [幽灵体质], the detached body's detection range shrinks to **5 units**, and further to **3 units** (×**60%**) in [捕猎姿态].
 - While **out of combat**, the head is not detected by any creature. If either head or body enters combat, both count as in combat.
 
 #### Ending & Reattaching {#结束与合体}

@@ -29,6 +29,14 @@ test('unknown terms and ordinary official numeric attributes keep their existing
   assert.equal(getTermPreview(''), null)
 })
 
+test('Mangelune details report pulse damage and the debuffs on each volley hit', () => {
+  const page = readFileSync(new URL('../mechanics/yue.md', import.meta.url), 'utf8')
+    .replace(/<[^>]+>|\*\*/g, '')
+  assert.match(page, /陨石未直接命中 \| 30 点 \|.*20～30 秒/)
+  assert.match(page, /陷阱释放脉冲 \| 生命每秒流失 5 点 \|.*0\.8 秒/)
+  assert.match(page, /三叉弹幕 \|.*50 物理 \+ 15 位面.*\[月光灼烧\]或\[位面实体降格\].*50%/)
+})
+
 test('all player-visible registry states have a preview and a detail anchor', () => {
   const states = [
     '月光灼烧', '月夷焦土', '完美复活', '灵魂震荡', '魂魄刻印', '位面实体降格',
@@ -84,7 +92,10 @@ test('chainsaw marking mode, soul resource, and new canonical names resolve prev
   assert.doesNotMatch(termDescriptionsEn['天启强化'], /ownership change\)/)
   assert.match(getTermPreview('支援型修复虚影').description, /单次总计最多 8 只/)
   assert.match(termDescriptionsEn['支援型修复虚影'], /up to 8 total/)
-  assert.match(getTermPreview('启迪陷阱-焦散').description, /20～30 秒.*5 点/)
+  assert.match(getTermPreview('启迪陷阱-焦散').description, /直接砸中.*爆炸.*脉冲.*敲碎.*爆炸/)
+  assert.match(termDescriptionsEn['启迪陷阱-焦散'], /direct hit.*pulses.*Mining/)
+  assert.match(getTermPreview('常规型敌意虚影-耀斑').description, /近战挥击和三叉弹幕.*月光灼烧或位面实体降格/)
+  assert.match(termDescriptionsEn['常规型敌意虚影-耀斑'], /melee swing.*three-way volley.*Lunar Burn or Planar Entity Downgrade/)
   assert.match(getTermPreview('W.A.R.B.I.S.盔甲-加速').description, /W\.A\.R\.B\.I\.S\.头戴齿轮/)
   assert.match(getTermPreview('W.A.R.B.I.S.盔甲-过载').description, /W\.A\.R\.B\.I\.S\.头戴齿轮/)
   assert.match(termDescriptionsEn['W.A.R.B.I.S.盔甲-加速'], /W\.A\.R\.B\.I\.S\. Head Gear/)

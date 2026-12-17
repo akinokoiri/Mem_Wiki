@@ -28,7 +28,7 @@ import HomeStage from './.vitepress/theme/components/HomeStage.vue'
       <div class="mem-duel-text">
         <h3><a href="/mechanics/yue">芒伊月</a></h3>
         <p>被虚影附身的月亮 Boss。身法迅捷，配合多变的激光轰击，稍有失误就会遭到重创。</p>
-        <p class="mem-duel-follow">地表掉落的「被囚禁的虚影」能复活<a href="/mechanics/yue-pet">友善芒伊月</a>，也能植入植物，种出照料农田的<a href="/mechanics/symbionts#共生亮茄">共生亮茄</a>。</p>
+        <p class="mem-duel-follow">在地表击败她掉落的「被囚禁的虚影」能将尸体唤醒为<a href="/mechanics/yue-pet">友善芒伊月</a>，也能植入植物，种出照料农田的<a href="/mechanics/symbionts#共生亮茄">共生亮茄</a>。</p>
       </div>
     </article>
     <article class="mem-duel-side is-shadow">
@@ -39,7 +39,7 @@ import HomeStage from './.vitepress/theme/components/HomeStage.vue'
       <div class="mem-duel-text">
         <h3><a href="/mechanics/shadowmem">荒尹沐</a></h3>
         <p>被面具寄生的暗影 Boss。借影子与弹幕拉扯周旋，在消耗战中一步步拖垮对手。</p>
-        <p class="mem-duel-follow">洞穴掉落的「无主的先驱」能复活<a href="/mechanics/shadowmem-pet">友善荒尹沐</a>，也能把原版面具改造成<a href="/mechanics/symbionts#替身面具">替身面具</a>，让其他生物戴上助战。</p>
+        <p class="mem-duel-follow">在洞穴击败她掉落的「无主的先驱」能将尸体唤醒为<a href="/mechanics/shadowmem-pet">友善荒尹沐</a>，也能把原版面具改造成<a href="/mechanics/symbionts#替身面具">替身面具</a>，让其他生物戴上助战。</p>
       </div>
     </article>
   </div>

@@ -73,10 +73,10 @@ Seal Collars use a dedicated equipment slot exclusive to Mangem without occupyin
 
 | Tier | Crafting Tech | Default Recipe (Easy 0.5× / Hard 2× scales Tier-III extra materials only) | Beast Exit Sanity Reduction | Collar Removal HP Reduction |
 |---|---|---|---:|---:|
-| **Seal Collar Lv.I** | Character tab | Nightmare Fuel × 3 | None | None (−20% max HP) |
-| **Seal Collar Lv.II** | Science Machine | Seal Collar Lv.I × 1 + Beefalo Wool × 2 + Silk × 2 + Bunny Puff × 1 | **50%** | **50%** (−10% max HP) |
+| **Seal Collar Lv.I** | Character tab | Nightmare Fuel × 3 | None (−20% max Sanity) | None (−20% max HP) |
+| **Seal Collar Lv.II** | Science Machine | Seal Collar Lv.I × 1 + Beefalo Wool × 2 + Silk × 2 + Bunny Puff × 1 | **50%** (−10% max Sanity) | **50%** (−10% max HP) |
 | [封印项圈-凝神] (Lunar Collar) | [狐狸的凶宅] | Seal Collar Lv.II × 1 + Moon Shard × 10 + Moon Moth × 2 + Moon Rock × 4 | **100%** (no Sanity loss) | **50%** (−10% max HP) |
-| [恐惧具象·封印项圈] (Shadow Collar) | [狐狸的凶宅] | Seal Collar Lv.II × 1 + Thulecite × 4 + Nightmare Fuel × 6 + Living Log × 2 | **50%** | **100%** (no HP loss, stagger only) |
+| [恐惧具象·封印项圈] (Shadow Collar) | [狐狸的凶宅] | Seal Collar Lv.II × 1 + Thulecite × 4 + Nightmare Fuel × 6 + Living Log × 2 | **50%** (−10% max Sanity) | **100%** (no HP loss, stagger only) |
 
 </ComparisonTable>
 
@@ -91,7 +91,7 @@ Seal Collars use a dedicated equipment slot exclusive to Mangem without occupyin
 | **Form & removal costs** | Leaving [兽化] costs no Sanity (100% reduction); removing collar halves HP loss (50% reduction) | Removing collar costs no HP (100% reduction, stagger only); leaving [兽化] halves Sanity loss (50% reduction) |
 | **Faction & traits** | — | Shadow item carrying **Level 3** [暗影等级]; Greater Gestalts become actively hostile while worn |
 | **Ongoing recovery** | <StatRate stat="sanity">Sanity recovers by <strong>3.33</strong> per minute</StatRate>, stacking with hats. | While Soul is below max, <StatRate stat="sanity">Sanity drops by <strong>20</strong> per minute</StatRate>.<br><StatRate stat="soul">Soul recovers by <strong>0.125–0.50</strong> per second</StatRate>, with four rates based on current Sanity. |
-| **Recovery bonus** | Linearly boosts net-positive Sanity recovery by Soul missing from **raw max Soul** (**1.0×** at raw max, up to **1.5×** when empty; with [灵魂裂痕] or other cap penalties, full panel Soul still exceeds **1.0×**) | Linearly boosts Soul gain by **0%–+50%** with missing Sanity (**1.0×** at full Sanity, **1.5×** when empty; excludes Soul refunded when [友善的荒尹沐] dismisses living summons) |
+| **Recovery bonus** | Linearly boosts instant Sanity gains and net-positive ongoing Sanity regen by Soul missing from **raw max Soul** (**1.0×** at raw max, up to **1.5×** when empty; with [灵魂裂痕] or other cap penalties, full panel Soul still exceeds **1.0×**) | Linearly boosts Soul gain by **0%–+50%** with missing Sanity (**1.0×** at full Sanity, **1.5×** when empty; excludes Soul refunded when [友善的荒尹沐] dismisses living summons) |
 
 </div>
 
@@ -135,11 +135,11 @@ Crafted at [狐狸的凶宅], [电锯惊魂] combines fast chopping, meat and co
   ]"
   :details="[
     { label: 'Tech Unlock', value: 'Fox\'s Murder House' },
-    { label: 'Durability Use', value: '−2 per attack, −1 per chop (2.5× chop efficiency)' }
+    { label: 'Durability Use', value: '−2 per attack, −1 per chop (2.5× chop efficiency vs. ordinary Axe)' }
   ]"
 />
 
-- **Standard use**: hand equipment with **2.5×** chopping efficiency (same as Moon Glass Axe). Repairing with `Nightmare Fuel` restores **44** base durability per fuel (**66** after upgrading with `Shadow Atrium`).
+- **Standard use**: hand equipment dealing **2.5×** the chopping work per swing of a vanilla ordinary `Axe` (same as a `Moon Glass Axe`, felling a large tree in **6** swings). Repairing with `Nightmare Fuel` restores **44** base durability per fuel (**66** after upgrading with `Shadow Atrium`).
 - **Corpse & meat dismantling**: while equipped or held on the cursor, right-clicking a target dismantles it while **preserving the original item's freshness percentage**:
   - [芒芒的尸体]: splits into **1** [芒头], **2** [芒手], **1** [芒身], and **2** [芒腿] (costs **10** durability); the four limb types can be broken down further into **1** `Morsel` (**1** durability each).
   - **Standard meat & fish**: splits `Meat` or `Raw Fish` and their cooked / dried forms into **2** matching `Morsels` / `Fish Morsels` (raw / cooked / dried cost **3 / 1 / 2** durability).
@@ -157,7 +157,7 @@ Give the matching material directly to [电锯惊魂] to apply that upgrade perm
 | :--- | :--- | :--- |
 | [被囚禁的虚影] (off cooldown)<br>Adds suffix **` - Ascended`** | Max durability **+50** · Base planar damage **+10** (adds no [暗影等级]) | [电锯轰鸣] combo bonus damage becomes planar; with [刻印形态], applied [魂魄刻印] detonation deals **100% planar damage** |
 | `Shadow Atrium`<br>Renames base to **Heartstopper** | Max durability **+100** · [暗影等级] **+2** | Unlocks right-click toggling for [刻印形态]; raises `Nightmare Fuel` repair from **44** to **66** durability |
-| [无主的先驱] (compatible with legacy [被侵蚀的虚影])<br>Adds prefix **`Roar-Driven `** | Max durability **+50** · [暗影等级] **+2**<br>`49` Physical → **23 Physical + 26 Planar** | Doubles a single `Pure Horror`'s [电锯轰鸣] charge from **60 seconds** to **120 seconds** (cap **180 seconds → 360 seconds**) and restores **44** durability |
+| [无主的先驱] (compatible with legacy [被侵蚀的虚影])<br>Adds prefix **`Roar-Driven `** | Max durability **+50** · [暗影等级] **+2**<br>`49` Physical → **23 Physical + 26 Planar** | Doubles a single `Pure Horror`'s [电锯轰鸣] charge from **60 seconds** to **120 seconds** (cap **180 seconds → 360 seconds**), and makes each `Pure Horror` fed thereafter also restore **44** chainsaw durability (feeding before this upgrade restores none) |
 
 </div>
 
@@ -207,7 +207,7 @@ Mangem can separate her head and body: standard [分头行动] uses [电锯惊�
   - **Safe reattach (over 10 Soul before acting)**: spends **10** [灵魂值] and panics panicable creatures within **10 units** for **3 seconds**.
   - **Forced reattach (10 grogginess penalty)**: triggers immediately when acting with **10** or less Soul (under **10** spends no Soul; an exact **10** empties Soul first), when ongoing drain empties Soul, or when head and body exceed **25 units** apart.
 - **Recall body** [#别捣鼓了，回来！]during standard Head Out, while your body is chasing an enemy or performing assigned work, right-click yourself with [别捣鼓了，回来！] to make it drop aggro, cancel work, and return to your side.
-- **Soul upkeep & halved recovery** **all [灵魂值] recovery is halved** while separated, and by default <StatRate stat="soul">Soul drains by <strong>0.5</strong> points per second</StatRate> (adjustable in [Server Settings: Head Out Drain Rate](/en/mechanics/settings#灵魂与刻印); set to **0** to disable ongoing drain).
+- **Soul upkeep & halved recovery** during both separation modes ([分头行动] and [身体力行]), **all [灵魂值] recovery is halved**, and by default <StatRate stat="soul">Soul drains by <strong>0.5</strong> points per second</StatRate> (adjustable in [Server Settings: Head Out Drain Rate](/en/mechanics/settings#灵魂与刻印); set to **0** to disable ongoing drain).
 - **Distance Sanity drain** while separated, <StatRate stat="sanity">Sanity drops by <strong>1</strong> point per second</StatRate> (**60** points per minute); within **10 units**, your other half's Sanity aura offsets this drain, leaving nearly zero loss up close and approaching **60** points per minute at range.
 - **Glimmerflies & disconnect reattach** remaining [闪萤] stacks on the separated half merge back onto the main body on reattach. Disconnecting or changing characters at the Celestial Portal automatically reattaches and returns gear (ordinary disconnects still apply the forced-reattach grogginess penalty).
 
@@ -222,7 +222,7 @@ While separated, gear in the corresponding slots transfers directly onto the sep
 
 ### Head & Body Roles {#头部与身体的分工表现}
 
-Both separation modes **halve the body's damage multiplier** and give its attacks **splash damage**; as soon as either half enters combat, both count as in combat (out of combat, enemies do not actively attack the body follower or stationary head). Their piloted half, damage routing, and daily limits differ as follows:
+Both separation modes **reduce the body's physical damage to 50%** of its unseparated value (planar damage is unreduced) and give its basic attacks **splash damage**; as soon as either half enters combat, both count as in combat (out of combat, enemies do not actively attack the body follower or stationary head). Their piloted half, damage routing, and daily limits differ as follows:
 
 <div class="archive-illustrated">
 
@@ -239,7 +239,7 @@ Both separation modes **halve the body's damage multiplier** and give its attack
 | **Damage taken** | Body takes no Health loss; post-armor and post-mitigation damage converts in full into player [灵魂值] loss | Hits on the headless body convert post-mitigation damage into [灵魂值] loss; **hits on the stationary head deduct Health directly** |
 | **Movement & poise** | Head ignores terrain and collision; cannot mount creatures | Headless body gains **hit-stun immunity**; cannot mount creatures |
 | **Beast unarmed cadence** | Body inherits [兽化] / [怨灵]; auto-attacks hit every **8 frames** in Classic mode (~**0.27 s**, **3.75 hits/s**, range **2.5**) or every **12 frames** in Modern mode (**0.40 s**, **2.5 hits/s**, range **2.0**), see [Barehanded Attack Cadence](/en/mechanics/core#beast-combat) | Uses the player's own [Barehanded Attack Cadence](/en/mechanics/core#beast-combat) |
-| **Detection & vision** | Head detection range shrinks to **8 units** (**5 units** with [幽灵体质], multiplying with [捕猎姿态]) | Hides [怨灵光轮] automatically; no [暗影观察者] obstruction under **8 units**, deepens across **8–20 units**, and peaks across **20–25 units** |
+| **Detection & vision** | Hostile creatures' aggro detection range on the head is capped at **8 units** (**5 units** with [幽灵体质]; ×0.6 in [捕猎姿态] to **4.8 / 3 units**) | Headless body shares the same **8 / 5-unit** aggro detection cap; hides [怨灵光轮] automatically; no [暗影观察者] obstruction under **8 units**, deepens across **8–20 units**, and peaks across **20–25 units** |
 | **Eating** | Head eats normally | Headless body cannot eat directly; feed food to the stationary head |
 
 </div>
@@ -262,7 +262,7 @@ Both separation modes **halve the body's damage multiplier** and give its attack
 
 - **[野兽体质]** command the body in [兽化] to chop, mine, hammer, dig, pick, and collect; chopping/mining/hammering runs every **7 frames** (~**0.23 s**, ~**4.3 actions/s**) regardless of combat mode (each new order requires **≥ 15** Sanity and spends **5** Sanity; see [Beastly Constitution](/en/mechanics/skilltree#mem_skill_instinct_beastly)).
 - **[精准度“优化”]** Beast Form unarmed damage bonuses (`+5% / +10% / +15%`) sync live to the body follower in standard Head Out.
-- **[幽灵体质]** shrinks detached detection range to **5 units**, and separating makes terror-type (such as `Crawling Horrors` and `Terrorbeaks`) and nightmare-type shadow creatures and [潜伏恐惧] targeting you within **30 units** drop aggro and flee in panic for **5 seconds**.
+- **[幽灵体质]** while separated, lowers the hostile aggro detection cap on your piloted half (head or headless body) from **8 units** to **5 units**, and separating makes terror-type (such as `Crawling Horrors` and `Terrorbeaks`) and nightmare-type shadow creatures and [潜伏恐惧] targeting you within **30 units** drop aggro and flee in panic for **5 seconds**.
 - **[魂魄逸散]** grants a **1-second** protection window after the body takes a hit, reducing subsequent damage taken during that window by **−80%**; also unlocks [身体力行] (see [Spirit Dissipation Details](/en/mechanics/skilltree#mem_spirit_link)).
 
 </div>
@@ -303,4 +303,4 @@ Equipping an unbroken vanilla `W.A.R.B.I.S. Head Gear` alongside either exclusiv
   - **Follower refusal**: neither [友善的芒伊月] nor [友善的荒尹沐] accepts `Queen's Torch`.
 - **`King's Staff`**:
   - **Force Shadow Parasitism**: outside [位面封锁], right-clicking an un-embalmed [芒芒的尸体] with an off-cooldown, fully corrupted (**100**) `King's Staff` starts the **7-second** [暗影位面寄生] countdown (putting the staff on a **30-second** cooldown); see [Planar Parasitism](/en/mechanics/enemies#def-位面寄生).
-  - **Empower [友善的荒尹沐]**: holding an unbroken `King's Staff` grants **Level 4** [暗影等级] and **1.3×** squad move speed (auto-suppressing fire projectiles if socketed with a `Red Gem`); full corruption adds **+6** [暗影等级] and **1.5×** labor speed, and further boosts wisp bounces and Resurrected Type scaling in [魂魄棋手] mode; see [Friendly Mangmire: Shadow Level Inheritance](/en/mechanics/shadowmem-pet#人偶武装·收集) and [Labor Speedup](/en/mechanics/shadowmem-pet#shadow-pet-staff).
+  - **Empower [友善的荒尹沐]**: holding an unbroken `King's Staff` grants **Level 4** [暗影等级] and raises move speed to **1.3×** for **Mangmire herself, her Body, and her shadows** in standard mode (auto-suppressing fire projectiles if socketed with a `Red Gem`); full corruption adds **+6** [暗影等级], raises single-action work output and picking/pickup animation speed for her Body and shadows to **1.5×** of normal, and further boosts wisp bounces and Resurrected Type scaling in [魂魄棋手] mode; see [Friendly Mangmire: Shadow Level Inheritance](/en/mechanics/shadowmem-pet#人偶武装·收集) and [Labor Speedup](/en/mechanics/shadowmem-pet#shadow-pet-staff).

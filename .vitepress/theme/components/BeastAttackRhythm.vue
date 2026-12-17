@@ -22,7 +22,7 @@ const fmt = f => (Number.isInteger(rate(f)) ? rate(f) : (Math.round(rate(f) * 10
 <template>
   <figure class="beast-rhythm">
     <div class="beast-rhythm-legend">
-      <span v-for="m in modes" :key="m.key" :class="`is-${m.key}`"><i aria-hidden="true" />{{ t(m.label) }} · {{ t('攻击距离') }} {{ m.range }}</span>
+      <span v-for="m in modes" :key="m.key" :class="`is-${m.key}`"><i aria-hidden="true" />{{ t(m.label) }} · {{ t('攻击距离') }} {{ m.range }} {{ t('码') }}</span>
     </div>
     <div v-for="row in rows" :key="row.label" class="beast-rhythm-row">
       <p class="beast-rhythm-label">{{ t(row.label) }}</p>

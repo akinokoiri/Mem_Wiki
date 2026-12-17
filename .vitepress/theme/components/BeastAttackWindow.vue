@@ -55,7 +55,7 @@ const perSec = f => +(FPS / f).toFixed(2)
       </div>
       <p class="beast-window-count">
         <strong>{{ isEnglish ? `Hit ${row.n}, walk 1` : `打 ${row.n} 走 1` }}</strong>
-        <span v-if="row.key !== 'vanilla'" class="beast-window-gain" :class="{ 'is-up': row.gain > 0 }">{{ row.gain > 0 ? '+' : row.gain === 0 ? '±' : '' }}{{ row.gain }}%</span>
+        <span v-if="row.key !== 'vanilla'" class="beast-window-gain" :class="{ 'is-up': row.gain > 0 }" :title="t('相对「原版近战 · 长按 F」的命中次数变化')">{{ row.gain > 0 ? '+' : row.gain === 0 ? '±' : '' }}{{ row.gain }}%</span>
         <small>{{ isEnglish ? `+${row.next} frames for one more` : `再长 ${row.next} 帧多一下` }}</small>
       </p>
     </div>
@@ -66,7 +66,7 @@ const perSec = f => +(FPS / f).toFixed(2)
       </label>
       <button type="button" :disabled="win === PRESET" @click="win = PRESET">{{ t('龙蝇：原版打 6 走 1') }}</button>
     </div>
-    <figcaption>{{ t('理想情况：已站在攻击距离内、没有网络延迟，只计算落在窗口内的命中；淡色是来不及命中的那一下。实战中走位、距离和延迟会让窗口变短，但对每种打法的影响相同，所以多出的刀数基本不变。原版按普通近战武器计算。') }}</figcaption>
+    <figcaption>{{ t('理想情况：已站在攻击距离内、没有网络延迟，只计算落在窗口内的命中；淡色是来不及命中的那一下，右侧百分比表示相对「原版近战 · 长按 F」的命中次数变化。实战中走位、距离和延迟会让窗口变短，但对每种打法的影响相同，所以多出的刀数基本不变。原版按普通近战武器计算。') }}</figcaption>
   </figure>
 </template>
 

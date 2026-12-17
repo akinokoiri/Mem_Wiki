@@ -1,7 +1,6 @@
 <script setup>
-// A boss page's phase navigation. Segments are sized by the share of health each
-// phase covers (`span`), link to the phase's section and light up as the reader
-// scrolls through it. The rail stays under the top bar while the fight is being read.
+// The phase overview stays in the article on narrow screens.
+import MobileContents from './MobileContents.vue'
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 
 const props = defineProps({
@@ -18,6 +17,11 @@ let targets = []
 
 const measure = () => {
   frame = 0
+  if (window.innerWidth < 1280) {
+    stuck.value = false
+    current.value = null
+    return
+  }
   if (railRef.value) {
     const style = window.getComputedStyle(railRef.value)
     const stickyTop = parseFloat(style.top) || 0
@@ -51,6 +55,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <MobileContents :items="[...phases, ...links]" />
   <nav ref="railRef" class="phase-rail" :class="{ 'is-stuck': stuck }" :aria-label="label">
     <ol class="phase-rail-phases">
       <li v-for="phase in phases" :key="phase.id" :data-tone="phase.tone" :class="{ 'is-current': current === phase.id }" :style="{ flexGrow: phase.span }">

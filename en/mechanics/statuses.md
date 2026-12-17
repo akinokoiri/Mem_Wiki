@@ -79,7 +79,7 @@ A **3.0-second** lunar fire debuff dealing **10** base [月能灼烧伤害]/s (h
 
 - **Against players**: <StatRate stat="sanity">Sanity recovers <strong>15</strong> points per second</StatRate>, and the burn continuously applies [极限催眠] heavy slow (clears drowsiness on expiry).
 - **Against non-player creatures**: slows movement speed to **0.6×**; panicable creatures and shadow creatures panic throughout the burn (recovering ~**1 second** after it ends; hostile [荒尹沐]'s faction breaks free after at most **3 seconds** with brief immunity).
-- **Multi-source priority**: timers track independently per source and apply the highest active multiplier, preventing low-multiplier (`0.2×`) friendly burns from overwriting full enemy damage.
+- **Multi-source priority**: timers track independently per source and apply the highest active multiplier, preventing low-multiplier friendly burns (such as `0.2×` friendly-fire burns from [引导信标] lasers) from overwriting full enemy damage.
 - **Maxed crown cleanse & immunity**: wearing an `Enlightened Crown` socketed with **5** Celestial Jewels immediately cleanses and continuously blocks this debuff; see [Equipment: Enlightened Crown Interactions](/en/mechanics/equipment#启迪之冠与天体珠宝联动).
 
 Sources: [芒伊月]'s [虚影侵蚀区], [月能激光], certain melee attacks, [常规型敌意虚影-耀斑], etc.
@@ -107,7 +107,7 @@ A combat debuff that strips planar resistance or amplifies damage taken:
 - **Core effect**: removes planar entity resistance (vanilla square-root mitigation against non-planar damage); targets without planar entity resistance instead take **+20% (1.20×)** damage.
 - **Duration**: base **12.0 seconds** (non-stacking; extends initial duration to **24.0 seconds** if the target's innate and equipped planar defense totals **≥ 20**). Wearing an `Enlightened Crown` socketed with `Celestial Jewels` lets triggered crown gestalts or [引导信标] "Halo" hits extend remaining duration on an already Downgraded target (up to **24.0 seconds**); see [Equipment: Enlightened Crown Interactions](/en/mechanics/equipment#启迪之冠与天体珠宝联动).
 - **Not blocked by Enlightened Crown**: a **5**-Celestial-Jewel `Enlightened Crown` **neither blocks nor cleanses** this debuff.
-- **Origin Coordination exemption**: while [本源协调] is active, [友善的芒伊月] is exempt from the resistance-strip and vulnerability penalties (still keeping the **50%** chance to gain Rage when Downgraded, plus the ripple spread below).
+- **Origin Coordination exemption**: once her owner has unlocked and activated the [本源协调] skill, [友善的芒伊月] is permanently exempt from the resistance-strip and vulnerability penalties (no crystal synergy toggle required; still keeping the **50%** chance to gain Rage when Downgraded, plus the ripple spread below).
 - **Planar Entity Ripple**: when [芒伊月] or [友善的芒伊月] carries this debuff, landing a melee hit clears her own Downgrade and spreads [位面实体降格] within **8 units** of the struck target (see [Friendly Mangelune: Planar Entity Ripple](/en/mechanics/yue-pet#位面实体涟漪) for ally exemptions).
 
 Sources: [天基激光], [常规型敌意虚影-耀斑], etc.
@@ -161,7 +161,7 @@ Stackable mark on a target detonated by damaging [鬼火].
 
 #### Kill Recovery & Glimmerflies Gain {#击杀恢复与返层}
 
-- **Kill recovery**: if detonation damage directly kills the target, Soul users recover `mark cost × stacks × 2` Soul (default single cost **3**); non-Soul users recover `max Health × stacks × 2%` Health (hostile [荒尹沐]'s own kill healing is halved to **×0.5**).
+- **Kill recovery**: if detonation damage directly kills the target, a **detonator** with Soul recovers **6** Soul per stack (calculated from server setting `Dreadsaw Mark Soul Cost × 2`, default cost **3**); a **detonator** without Soul recovers `max Health × stacks × 2%` Health (hostile [荒尹沐]'s own kill healing is halved to **×0.5**).
 - **Glimmerflies on detonation**: players, friendly followers, split bodies, and Mangmire's faction automatically gain equal stacks of [闪萤] upon detonating [魂魄刻印] (unlike the old version, this does not require learning [灵魂实体专精]).
 
 </section>
@@ -196,12 +196,14 @@ After learning [灵魂实体专精] III, [闪萤] restores Soul or Health on **n
 <div class="imprint-recovery">
 <section aria-labelledby="imprint-soul-recovery">
 <p id="imprint-soul-recovery" class="imprint-label">Units with Soul → Restore Soul</p>
-<p class="imprint-equation">Single Mark Cost × Dissipated Stacks</p>
+<p class="imprint-equation">Dissipated Stacks × 3 Soul</p>
 
 | Dissipated Stacks | Bonus Recovery |
 | :--- | :--- |
 | 5–9 stacks | **+5%** max Soul |
 | ≥ 10 stacks | **+10%** max Soul |
+
+<p class="archive-table-note">Regardless of how Glimmerflies were gained, base Soul restored per stack follows the server setting "Dreadsaw: Mark Cost" (default <strong>3</strong>).</p>
 
 </section>
 <section aria-labelledby="imprint-health-recovery">
@@ -239,7 +241,7 @@ Timed combo state activated by feeding `Pure Horror` to [电锯惊魂] (shows a 
 | With Hostless Herald upgrade | **+120 s** | **360 s** | Restores **44** durability immediately |
 
 - **Combo damage**: +1 stack per hit (uncapped), `+1 Physical` per stack by default, or `+1 Planar` per stack after the Imprisoned Gestalt upgrade.
-- **Stack decay**: pausing for 1 second decays 1, 2, 3… stacks per second, taking a hit halves stacks, and holding [闪萤] pauses time-based decay.
+- **Stack decay**: pausing for 1 second decays 1, 2, 3… stacks per second, taking a hit halves the wielder's current combo stacks, and holding [闪萤] pauses time-based decay.
 
 See [Equipment: Dreadsaw](/en/mechanics/equipment#dreadsaw) for the three upgrades and their combinations.
 
@@ -259,7 +261,7 @@ Normal deaths leave [灵魂震荡] and [灵魂裂痕]; [灵魂出窍] adds no So
 
 <MediaCard position="right" manual src="/videos/soul-shock-shadow-heart-cure.webm" caption="Clearing Soul Shock with a Shadow Atrium" width="220px" :intrinsic-width="640" :intrinsic-height="704" />
 
-<p class="archive-rule-summary"><span>Health · Sanity · Soul Caps</span><span>Per death <strong>125%</strong></span><span>Cumulative cap <strong>225%</strong></span><span>Floor per stat <strong>25%</strong></span></p>
+<p class="archive-rule-summary"><span>Health · Sanity · Soul Caps</span><span>Combined cut <strong>125%</strong> per death</span><span>Cumulative cap <strong>225%</strong></span><span>Floor per stat <strong>25%</strong></span></p>
 
 <div class="archive-rules">
 
@@ -291,7 +293,7 @@ Normal deaths leave [灵魂震荡] and [灵魂裂痕]; [灵魂出窍] adds no So
 
 ### [#完美复活][#再一次的机会]One More Chance {#再一次的机会}
 
-Granted when reviving inside the [死亡回归] window or by haunting [芒芒的坟墓] (lasts **30.0 seconds**: bright light for the first 10s, soft light for the remaining 20s), clearing prior [灵魂震荡] and adding **+25%** to [最低三维比例].
+Granted when reviving inside the [死亡回归] window or by haunting [芒芒的坟墓] (lasts **30.0 seconds**: bright light for the first 10s, soft light for the remaining 20s), clearing prior [灵魂震荡] and raising [最低三维比例] for that revival by **+25 percentage points**.
 
 - **First 10 seconds**: enemy detection range shrinks to **5 units** (stacks with [捕猎姿态]), and every second you automatically pick up nearby ground items, equipping gear into open slots (backpacks prioritized).
 - **Full 30 seconds**: **+30%** movement speed, built-in light, and low-Sanity [嘲讽] disabled; ends early on death.
@@ -349,7 +351,7 @@ Granted by eating [凉拌脑花] for **300 seconds (5 minutes)**:
 ### [#强壮搬运]Strong Porter · [#工作高效]High Efficiency {#强壮搬运-·-工作高效}
 
 - **[强壮搬运]**: granted by eating [星期四特惠套餐] for **480 seconds (1 day)**, removing movement penalties while carrying heavy objects.
-- **[工作高效]**: granted by eating [红烧芒肘], matching the vanilla work-efficiency buff with no extra downsides.
+- **[工作高效]**: granted by eating [红烧芒肘] for **240 seconds (4 minutes / half a day)**, raising Chop, Mine, and Hammer work efficiency to **2×** (matching vanilla `Honey Crystals` seasoning with no extra downsides).
 
 </section>
 
@@ -399,7 +401,7 @@ These entries are live status-bar indicators (**purple bar**) tracking ongoing f
 
 ### [#分头行动状态]Head Out {#分头行动}
 
-Ongoing (`∞`), covering both standard [分头行动] and [身体力行]. By default, <StatRate stat="soul">Soul drains <strong>0.5</strong> points per second</StatRate>. Soul recovery is halved, and Sanity drops faster the farther you move from your body. Head Out ends when you reattach, exceed its range, or run out of Soul. See [Equipment: Head Out](/en/mechanics/equipment#head-out).
+Ongoing (`∞`), covering both standard [分头行动] and [身体力行]. By default, <StatRate stat="soul">Soul drains <strong>0.5</strong> points per second</StatRate>. All positive Soul gain is halved, and Sanity drains faster the farther apart your head and body are. Head Out ends when you reattach, exceed its range, or run out of Soul. See [Equipment: Head Out](/en/mechanics/equipment#head-out).
 
 </section>
 

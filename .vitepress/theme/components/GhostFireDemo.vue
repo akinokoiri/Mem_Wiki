@@ -133,7 +133,7 @@ onBeforeUnmount(() => {
       <g v-if="searchPoint">
         <circle v-if="stage.bounces > 0" :cx="searchPoint.x" :cy="searchPoint.y" :r="ghostFireRules.range * ghostFireRules.pixelsPerUnit" class="original-range" />
         <circle :cx="searchPoint.x" :cy="searchPoint.y" :r="searchRadius" class="search-range" />
-        <text :x="searchPoint.x" :y="Math.max(64, searchPoint.y - range * ghostFireRules.pixelsPerUnit + 28)" text-anchor="middle" class="range-label">{{ t("索敌") }} {{ format(range) }}</text>
+        <text :x="searchPoint.x" :y="Math.max(64, searchPoint.y - range * ghostFireRules.pixelsPerUnit + 28)" text-anchor="middle" class="range-label">{{ t("索敌") }} {{ format(range) }} {{ t("码") }}</text>
         <line v-if="stage.next" :x1="searchPoint.x" :y1="searchPoint.y" :x2="actorById[stage.next].x" :y2="actorById[stage.next].y" class="selected-route" />
       </g>
       <line v-for="(flight, index) in completedFlights" :key="index" :x1="actorById[flight.from].x" :y1="actorById[flight.from].y" :x2="actorById[flight.to].x" :y2="actorById[flight.to].y" class="travelled-route" />
@@ -161,8 +161,8 @@ onBeforeUnmount(() => {
     </svg>
 
     <div class="fire-metrics">
-      <div><span>{{ t("飞行速度") }}</span><strong>×{{ format(multiplier) }}</strong><small>{{ format(ghostFireRules.speed * multiplier) }} {{ t("/ 基准 7") }}</small></div>
-      <div><span>{{ stage.kind === 'search' ? t('本次索敌范围') : t('下一次索敌范围') }}</span><strong>{{ format(range) }}</strong><small>{{ t("基准 10 · +") }}{{ stage.bounces * 10 }}%</small></div>
+      <div><span>{{ t("飞行速度") }}</span><strong>×{{ format(multiplier) }}</strong><small>{{ format(ghostFireRules.speed * multiplier) }} {{ t("/ 基准 7 码/秒") }}</small></div>
+      <div><span>{{ stage.kind === 'search' ? t('本次索敌范围') : t('下一次索敌范围') }}</span><strong>{{ format(range) }} <small>{{ t("码") }}</small></strong><small>{{ t("基准 10 码 · +") }}{{ stage.bounces * 10 }}%</small></div>
       <div><span>{{ t("已弹射") }}</span><strong>{{ stage.bounces }} <small>/ {{ ghostFireRules.bounces }}</small></strong><small>{{ t("剩余") }} {{ ghostFireRules.bounces - stage.bounces }} {{ t("次") }}</small></div>
     </div>
 
@@ -173,7 +173,7 @@ onBeforeUnmount(() => {
     <div class="fire-footer">
       <span class="fire-legend"><i></i> {{ t("本轮范围") }} <i class="legend-original"></i> {{ t("原始范围") }}</span>
     </div>
-    <p class="fire-note">{{ t("本例 C 为 40 血、D 为 30 血，每次命中敌人造成 10 伤害，友军不受伤。距离按比例绘制；飞行放慢，索敌时停顿便于阅读。施放不要求空手（手持启用中的 AOE 瞄准装备或目标存在其他右键交互动作时自动让位），发起者本人不参与回跳，普通续跳也会跳过 6 种原版环境小鸟。") }}</p>
+    <p class="fire-note">{{ t("本例 C 为 40 血、D 为 30 血，每次命中敌人造成 10 伤害，友军不受伤。距离按比例绘制；飞行放慢，索敌时停顿便于阅读。施放不要求空手（手持启用中的 AOE 瞄准装备或目标存在其他右键交互动作时自动让位），发起者本人不参与回跳，自动弹射也会跳过普通环境飞鸟。") }}</p>
   </section>
 </template>
 

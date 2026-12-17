@@ -58,7 +58,7 @@ Hold an off-cooldown [被囚禁的虚影] and use "Parasitize" on an unburnt eli
 <div class="archive-rules">
 
 - **Growth light & morning watering and fertilizing** emits constant growth light within **8.0 units**, and waters and fertilizes nearby farm plots each morning — normally **`+35` moisture and `+4` to all three nutrients**; doubled the morning after a Full Moon, Cave Full Moon, or Celestial Champion night to **`+70` moisture and `+8` to all three nutrients**.
-- **Moon Moth spawning** spawns 1 `Moon Moth` nearby every **35 seconds** on a Full Moon night, or whenever it kills a [有灵魂的生物] with **`> 150` max Health** (**12-second** internal cooldown), pausing once **5** moths exist within **15 units**.
+- **Moon Moth spawning** spawns 1 `Moon Moth` nearby every **35 seconds** on a Full Moon night, or whenever **the core or its Symbiotic Vine** kills a [有灵魂的生物] with **`> 150` max Health** (**12-second** internal cooldown), pausing once **5** moths exist within **15 units**.
 - **Guard targeting & multi-plant fire spreading** **12-unit** search radius (drops lock beyond **22 units**):
   - **Auto-aggro targets**: Lord of the Fruit Flies and hostile Fruit Flies, Shadow Thralls and corporeal rift shadows, Ruins nightmare creatures, monsters attacking players or allies, and **manifested sanity shadow creatures aggroed on players or allies**; ignores non-aggroed sanity hallucinations and `Bone Helm` neutral shadow creatures, and **slain shadow creatures drop** `Nightmare Fuel` **normally**.
   - **Multi-plant fire spreading**: when acquiring a new target, prioritizes enemies within **15 units** targeted by fewer than **3** allied plants, choosing the nearest target only once all of them already have **3**. Plants already in combat do not switch mid-fight to spread fire, retargeting only when hit in melee by another enemy (**20-second** cooldown).
@@ -69,7 +69,7 @@ Hold an off-cooldown [被囚禁的虚影] and use "Parasitize" on an unburnt eli
 
 ### Reclaim Cooldown & Combat Death {#收回冷却-vs-战死损失}
 
-- **Right-click "Recall Gestalt"**: interaction reach is extended by **1.0 unit** (making it easy to reclaim past adjacent crops). Reclaiming restores the original plant intact and returns [被囚禁的虚影] on a **480–960-second** recharge cooldown — lower remaining HP means a longer cooldown, which [芒式修补] can clear early; see [Reclaim Cooldown](/en/mechanics/yue#收回充能冷却与硬锁) for the exact formula and restrictions.
+- **Right-click "Recall Gestalt"**: interaction reach is **1.0 unit** farther than standard close-range actions (making it easy to reclaim past adjacent crops). Reclaiming restores the original plant intact and returns [被囚禁的虚影] on a **480–960-second** recharge cooldown — lower remaining HP means a longer cooldown, which [芒式修补] can clear early; see [Reclaim Cooldown](/en/mechanics/yue#收回充能冷却与硬锁) for the exact formula and restrictions.
 - **Death at zero HP**: restores the original plant and drops `Brightshade Husk ×2 + Leafy Meat ×2`, **without refunding [被囚禁的虚影]**.
 
 ---
@@ -89,7 +89,7 @@ Whenever a wild `Deadly Brightshade` exists or emerges within **12 units** of a 
 
 <ComparisonTable label-id="致郁亮茄">
 
-| Debuff | Depressed Brightshade / Depressed Vine Effect |
+| Debuff | Depressed Brightshade / Depressed Vine Effect (vs. wild Deadly Brightshade) |
 | :--- | :--- |
 | **Physical Attack** | Core and vine physical damage **`×0.5`** (planar damage unchanged) |
 | **Vine Health** | Vine and weak-point segment max HP **`×0.5`** (`200 → 100`) |
@@ -155,7 +155,7 @@ Placing [替身面具] on a whitelisted creature immediately clears aggro and tu
   - **Standby orbiting & escort alerts**: while waiting for a melee slot or on attack cooldown, they orbit within roughly **12 units** around the owner and keep about **10 units** from the enemy (expanding up to roughly **14 units** if recently hit from afar by that target). Out of combat, if past **12 units** from the owner, they run back within **6 units**; taking a hit also alerts friendly followers under the same owner to engage.
   - **Native habits preserved**: `Rock Lobsters` and `Cave Spiders` keep shell hiding, and `Spitters` keep ranged kiting.
 - **Possession on death (25% free transfer)** — When an understudy creature dies in combat, if the killer is an unparasitized hostile creature from the eligible list above, [替身面具] has a **25%** chance to fly onto the killer's head and possess it as a new understudy creature (knocking off existing headgear and clearing aggro) with **zero masque durability spent**; otherwise, it spends **1** durability and drops onto the ground.
-- **Excluded from Resurrected Types** — [替身面具] takes over a living creature directly (without dying and reviving), so an understudy creature's death grants **`0`** progress toward [死体精通] or [魂魄棋手] `Resurrected Types` (even if the creature is a `Shattered Spider`, `Mutated Merm`, or unmasked or transferred mid-life). Only if its corpse after death is revived by a vanilla `Herald of Tenebrau` / `Void Masque` into a true masked creature does killing that reborn life count normally.
+- **Excluded from Resurrected Types** — [替身面具] takes over a living creature directly (without dying and reviving), so an understudy creature's death **does not count toward** [死体精通] or [魂魄棋手] `Resurrected Types` (even if the creature is a `Shattered Spider`, `Mutated Merm`, or unmasked or transferred mid-life); only if an understudy creature is killed by hostile [荒尹沐] and revived with a Void Masque into a hostile masked creature does killing that hostile masked creature count normally.
 - **Muting & chorus echo** — No longer speaks its native voice lines; whenever the owner speaks or chats, nearby understudy creatures share a **20%** chance to echo a broken, stuttering version of the owner's line in unison (with a **10%** chance upon triggering to chant vanilla Herald of Tenebrau prayers instead).
 - **Follows after switching characters** — After switching characters at the Celestial Portal, walking within **40 units** of your previous understudy creatures makes them follow again automatically; if you are already at your cap, excess understudy creatures die on the spot, spending **1** masque durability and dropping the mask onto the ground.
 

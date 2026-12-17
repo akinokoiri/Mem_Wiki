@@ -99,8 +99,8 @@ export const SECOND_PERSON_NODES = [
       en: 'Keep-inventory death this time — haunt your corpse to come back, with no revival debuffs.',
     },
     unsaid: {
-      zh: '主动出窍仍会留下灵魂裂痕（默认 +25%，按难度预设）。',
-      en: 'Voluntary detachment still leaves a Soul Rift (+25% by default, based on difficulty preset).',
+      zh: '主动出窍仍会留下灵魂裂痕（默认每次压低 25% 灵魂上限，随难度预设变化）。',
+      en: 'Voluntary detachment still leaves a Soul Rift (reduces max Soul by 25% each time by default, varying with difficulty preset).',
     },
   },
   {

@@ -346,5 +346,5 @@ test('BeaconGrowthCalc, SageGrowthCalc, ChainsawBuilder, MoonP2MeleeDiagram, and
   ].join('\n')
   assert.doesNotMatch(ghostVisibleAndAria, /\p{Script=Han}/u, 'GhostFireDemo EN leaked Han')
   assert.match(ghostHtml, /does not require bare hands/)
-  assert.match(ghostHtml, /6 vanilla ambient birds/)
+  assert.match(ghostHtml, /ordinary ambient birds/)
 })
