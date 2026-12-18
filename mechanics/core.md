@@ -184,7 +184,7 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 
 #### [#灵魂出窍]灵魂出窍
 
-存活且未骑乘时，在 **5 秒内连按两次** <kbd>C</kbd> 确认即可主动死亡（首次按键仅提示确认），身上物品**不会掉落**。以此方式死亡后复活**不新增[灵魂震荡]**，但仍按当前难度增加[灵魂裂痕]（可被[魂墙(技能)]免疫）。处于[分头行动]期间，<kbd>C</kbd> 键改为**接头**。
+存活且未骑乘、未滑冰时，在 **5 秒内连按两次** <kbd>C</kbd> 确认即可主动死亡（首次按键仅提示确认），身上物品**不会掉落**。以此方式死亡后复活**不新增[灵魂震荡]**，但仍按当前难度增加[灵魂裂痕]（可被[魂墙(技能)]免疫）。处于[分头行动]期间，<kbd>C</kbd> 键改为**接头**。
 
 <SecondPersonCue scene="detach" />
 
@@ -216,7 +216,7 @@ import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
 
 ### [#兽化]<DSTIcon icon="beast" />2. 兽化 {#_2-兽化形态-狐狸}
 
-按 <kbd>V</kbd> 切换兽化。兽化擅长赶路、空手作战与采集，但饱食度消耗翻倍，且只能穿戴特定装备。
+按 <kbd>V</kbd> 切换兽化（滑冰期间无法切换）。兽化擅长赶路、空手作战与采集，但饱食度消耗翻倍，且只能穿戴特定装备。
 
 <nav class="archive-section-index" aria-label="兽化章节导航">
 

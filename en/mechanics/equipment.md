@@ -49,7 +49,7 @@ Seal Collars use a dedicated equipment slot exclusive to Mangem without occupyin
 - **Inventory size**: Mangem's base inventory has **14 slots** (vanilla characters have **15**).
 - **No conflict with headgear**: `Enlightened Crown`, `Bone Helm`, `Miner Hat`, `Gardeneer Hat`, goggles, and other hats equip directly in the head slot with independent armor, lighting, and night vision without interfering with Seal Collars.
 - **Beast Form equipment rules**: the collar slot works normally in [兽化], while the head slot continues to follow [Beast Form equipment restrictions](/en/mechanics/core#beast-equipment).
-- **Nine-slot equipment bar compatibility**: compatible with the nine-slot equipment bar mod (`workshop-3776018992`, verified on `v0.8.86`); extended slots likewise follow Beast Form auto-unequipping, [暗影观察者] immunity, `Enlightened Crown` Celestial Jewel interactions, and Head Out gear transfers.
+- **Nine-slot equipment bar compatibility**: compatible with the nine-slot equipment bar mod (`workshop-3776018992`, verified on `v0.8.86` and `v0.9.0`); extended slots likewise follow Beast Form auto-unequipping, [暗影观察者] immunity, `Enlightened Crown` Celestial Jewel interactions, and Head Out gear transfers.
 
 ## [#封印项圈]<DSTIcon icon="collar" />Seal Collar {#seal-collar}
 
@@ -237,7 +237,7 @@ Both separation modes **reduce the body's physical damage to 50%** of its unsepa
 | Aspect | Standard [分头行动] (Pilot Head · Body Follows) | [身体力行] (Pilot Body · Head Stays Put) |
 | :--- | :--- | :--- |
 | **Damage taken** | Body takes no Health loss; post-armor and post-mitigation damage converts in full into player [灵魂值] loss | Hits on the headless body convert post-mitigation damage into [灵魂值] loss; **hits on the stationary head deduct Health directly** |
-| **Movement & poise** | Head ignores terrain and collision; cannot mount creatures | Headless body gains **hit-stun immunity**; cannot mount creatures |
+| **Movement & poise** | Head ignores terrain and collision; cannot mount creatures or ice skate | Headless body gains **hit-stun immunity**; cannot mount creatures |
 | **Beast unarmed cadence** | Body inherits [兽化] / [怨灵]; auto-attacks hit every **8 frames** in Classic mode (~**0.27 s**, **3.75 hits/s**, range **2.5**) or every **12 frames** in Modern mode (**0.40 s**, **2.5 hits/s**, range **2.0**), see [Barehanded Attack Cadence](/en/mechanics/core#beast-combat) | Uses the player's own [Barehanded Attack Cadence](/en/mechanics/core#beast-combat) |
 | **Detection & vision** | Hostile creatures' aggro detection range on the head is capped at **8 units** (**5 units** with [幽灵体质]; ×0.6 in [捕猎姿态] to **4.8 / 3 units**) | Headless body shares the same **8 / 5-unit** aggro detection cap; hides [怨灵光轮] automatically; no [暗影观察者] obstruction under **8 units**, deepens across **8–20 units**, and peaks across **20–25 units** |
 | **Eating** | Head eats normally | Headless body cannot eat directly; feed food to the stationary head |

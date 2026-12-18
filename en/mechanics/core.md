@@ -184,7 +184,7 @@ Unlike the old version, `Resurrection Weakness`, `Surging Heart Core`, and `Eter
 
 #### [#灵魂出窍]Out of Body Experience {#灵魂出窍}
 
-While alive and unmounted, **press <kbd>C</kbd> twice within 5 seconds** to confirm voluntary death (the first press only prompts confirmation) **without dropping items**. Reviving from detachment **adds no new [灵魂震荡]**, though it still adds [灵魂裂痕] per current difficulty (blocked by [魂墙(技能)]). During [分头行动], <kbd>C</kbd> instead **reattaches**.
+While alive, unmounted, and not ice skating, **press <kbd>C</kbd> twice within 5 seconds** to confirm voluntary death (the first press only prompts confirmation) **without dropping items**. Reviving from detachment **adds no new [灵魂震荡]**, though it still adds [灵魂裂痕] per current difficulty (blocked by [魂墙(技能)]). During [分头行动], <kbd>C</kbd> instead **reattaches**.
 
 <SecondPersonCue scene="detach" />
 
@@ -216,7 +216,7 @@ Mangem's baseline is **Human Form**; press <kbd>V</kbd> to toggle [兽化]; remo
 
 ### [#兽化]<DSTIcon icon="beast" />2. Beast Form {#_2-兽化形态-狐狸}
 
-Press <kbd>V</kbd> to enter Beast Form. Excels at mobility, barehanded combat, and gathering, but enforces an equipment whitelist and doubles hunger drain.
+Press <kbd>V</kbd> to toggle Beast Form (cannot be toggled while ice skating). Excels at mobility, barehanded combat, and gathering, but enforces an equipment whitelist and doubles hunger drain.
 
 <nav class="archive-section-index" aria-label="Beast Form section links">
 

@@ -14,36 +14,93 @@ next:
 # Changelog {#whats-new}
 
 <SectionRail :items="[
-  { id: 'v2026-12', label: '2026.12.16 Update' },
-  { id: 'latest-renames', label: 'Renames & Fixes' },
+  { id: 'v2026-12-18', label: '2026.12.18 Update' },
+  { id: 'latest-fixes', label: 'Bug Fixes' },
   { id: 'history', label: 'Version Archive' }
 ]" />
 
 This page records version updates in reverse chronological order; expand current terminology renames, bug fixes, or historical releases on demand. **Active stats and full mechanic rules for the current version are always authoritative on their dedicated Wiki pages**; this page serves only as a change overview and old-versus-new numeric comparison.
 
-## 2026.12.16 · Follower Mechanics, Boss Fights & Status Rules {#v2026-12}
+## 2026.12.18 · Winter's Feast Support, Caustic Gestalts & Combat Polish {#v2026-12-18}
 
-### Update Highlights {#latest-highlights}
+### Release Highlights {#latest-highlights}
 
 <div class="archive-rules">
 
-- **Server & In-Game UI** Server difficulty is reorganized into four presets — Casual / Standard (Default) / Hard / Co-op — plus Custom; adds a draggable bottom-left [Info Overlay](/en/mechanics/interface#info-overlay), live awakening progress in the skill tree, [Companion Bond Info](/en/mechanics/interface#bond-tile-info), and new ink status-bar timers. See [Character, Equipment & Interface Settings](#latest-character-ui).
-- **Followers & Tactical Modes** [友善的芒伊月] adds [Lunar Planar Resonance](/en/mechanics/yue-pet#lunar-planar-resonance), while [引导信标] shifts to two-tier crafting growth, distinct mobile and channeling signal radii, and infinite-durability "Godsend" gear; [友善的荒尹沐] shifts to four-tier [暗影等级] scaling, while [魂魄棋手]'s "Long Think" becomes continuous stationing and unlocks planar damage earlier. See [Friendly Followers & Tactical Modes](#latest-followers).
-- **Bosses & Caustic Snares** [启迪陷阱-焦散] and allied [支援型启迪陷阱-焦散] deal [月能灼烧伤害] on impact, during pulses, and when they explode. All [天基激光] variants now follow the same rules for boat damage. Hostile [芒伊月] refines distance management, counterattack telegraphs in reflective armor, and supply-pod anti-snatch rules, while hostile [荒尹沐] lets players actively block marking magenta homing Ghost Fires. See [Boss Fight Adjustments](#latest-bosses).
-- **Status Effects & Targeting** Removes blanket immunity to freezing, burning, shock, and external teleportation on bosses and followers (including detached bodies), unifying explosion and escalating freeze resistances while adding laser unfreezing, shadow melee pursuit when Mangmire's floating head is frozen, and automatic return when followers or split units are teleported far away, plus unified threat retention, five-tier escort order, and continuous kiting. See [Shared Combat Mechanics](#latest-combat).
-- **Controls & Loadouts** Right-click [鬼火] no longer requires empty hands and automatically skips ambient birds, all five exclusive dishes accept cooked ingredients, maxed [电锯惊魂] [暗影等级] is tuned back to **5**, resurrected-creature kill eligibility is unified, and both exclusive W.A.R.B.I.S. armors gain wearing synergy with `W.A.R.B.I.S. Head Gear`. See [Character, Equipment & Interface Settings](#latest-character-ui).
+- **2026 Winter's Feast Support & Dialogue** Supports ice skating with `Frosted Fin Cap` and `Elf Cap`, disabling [兽化] and [灵魂出窍] while skating and updating the bottom key-hint bar immediately; adds bilingual lines for Winter's Feast, missing vanilla entries, and caustic Greater Gestalts. See [1. Character, Equipment & Interface](#latest-character-ui).
+- **Caustic Snare Laser Detonation Spawns Greater Gestalts** Any laser hitting a grounded [启迪陷阱-焦散] or [支援型启迪陷阱-焦散] deals **30** [月能灼烧伤害] and releases **1** corresponding caustic Greater Gestalt aligned with the snare's faction to hunt enemies. See [2. Friendly Followers & Tactics](#latest-followers) and [3. Boss Encounter Adjustments](#latest-bosses).
+- **[W.A.R.B.I.S.盔甲-过载] & Nine-Slot Compatibility** Multi-target melee swings share **1** **2-stack** voltage payment and **10-hop** chain pool, unifying hostile and friendly [芒伊月]'s electrified [近战反击] ignition and **0.53-second** knockback shock stun; Nine-Slot Equipment support updates to `v0.9.0`. See [1. Character, Equipment & Interface](#latest-character-ui).
+- **Hostile [芒伊月] Phase Two [跳劈] Aim Lock** Phase Two [跳劈] now locks target ground coordinates when the wind-up starts instead of re-tracking at wind-up end and takeoff, letting early lateral dodging reliably avoid impact. See [3. Boss Encounter Adjustments](#latest-bosses).
 
 </div>
 
-::: warning Legacy Save Compatibility & Important Reminders {#latest-warnings}
+### 1. Character, Equipment & Interface {#latest-character-ui}
+
+- **Winter's Feast Ice-Skating Compatibility & Key-Hint Bar Refresh**: Keeps form transitions safe while skating and keeps the bottom key-hint bar aligned with currently usable actions. See [Character Mechanics](/en/mechanics/core) and [Interface, Keys & Guide](/en/mechanics/interface).
+  - **Skill boundaries while skating**: While actively ice skating on water or ice with `Frosted Fin Cap` or `Elf Cap`, [兽化] and [灵魂出窍] are disabled (pressing Detach while skating also clears the pending **5-second** double-tap confirmation), while `Reattach` and [四象离魂] stay usable; standard [分头行动] cannot ice skate.
+  - **Instant key-hint bar refresh**: Starting or stopping ice skating immediately refreshes the bottom skill key-hint bar, hiding currently unavailable [兽化], Exit Beast Form, and Detach prompts; when **0** entries remain visible, the entire bar hides automatically.
+- **Winter's Feast & Vanilla Bilingual Dialogue Completion**: Adds **44** new and **1** revised (**50** lines total) bilingual dialogue entries covering **2026** Winter's Feast items, creatures, and buffs plus missing vanilla entries (trunks, gifting, crowns, mosquitoes, and food buffs), and adds generic plus Mangem inspection lines for **Standard Greater Gestalt - Caustic** and **Support Greater Gestalt - Caustic**.
+- **Nine-Slot Equipment Mod Compatibility Upgrade**: Verified compatibility with Nine-Slot Equipment (`workshop-3776018992`) updates from `v0.8.86 → v0.8.86`, `v0.9.0`, supporting the updated body appearance layout and crown visibility toggle while syncing cross-slot `Enlightened Crown` detection and lunacy head/face visuals on both the main body and the [身体力行] head. See [Equipment: Dedicated Collar Slot](/en/mechanics/equipment#collar-slot).
+- **[W.A.R.B.I.S.盔甲-过载] Multi-Target Shock Sharing & Unified Counter Effects**: Stabilizes multi-target melee shock value and unifies confirmed-hit effects across hostile and friendly electrified melee counterattacks. See [Mangelune: W.A.R.B.I.S. Armor - Overcharge](/en/mechanics/yue#warbis-overcharge).
+  - **Shared shock across a cleave**: At **3** or more total voltage stacks, a melee swing hitting multiple targets spends **1** payment of **2** voltage stacks to electrify every struck target, sharing one chain-lightning pool of up to **10** hops while each target retains its own base damage.
+  - **Unified electrified [近战反击]**: Confirmed direct hits from both hostile and friendly [芒伊月] wearing this armor now ignore insulation to force-ignite the target (blocked or invulnerable hits no longer ignite) and apply roughly a **0.53-second** shock stun to non-insulated players during the knockback slide.
+
+### 2. Friendly Followers & Tactics {#latest-followers}
+
+- **[支援型启迪陷阱-焦散] Laser Detonation Spawns Allied Greater Gestalts**: Gives grounded [引导信标] allied snares a follow-up pursuit threat when triggered by any laser. See [Friendly Mangelune & Guidance Beacon](/en/mechanics/yue-pet) and [Mangelune: Ways to Set Off a Snare Early](/en/mechanics/yue#caustic-snare-detonation).
+  - **Laser detonation & faction rule**: Any laser hitting a grounded [支援型启迪陷阱-焦散] (including [天基激光], [月能激光], Celestial Champion's beam, and Scrappy Werepig's laser cannon) resolves its **30** [月能灼烧伤害] burst and spawns **1** allied **Support Greater Gestalt - Caustic**; the snare alone decides faction, even when detonated by an enemy laser.
+  - **Allied caustic Greater Gestalt stats & exclusions**: Has **200** Health and lasts up to **30 seconds**, prioritizing the owner's current target, re-acquiring targets if a charge misses, and dealing **90** physical damage plus [月光灼烧] before dissipating; mining it in **3** hits or letting it expire spawns no Gestalt.
+- **[友善的芒伊月] Electrified [近战反击] Alignment**: During timed melee mode, confirmed direct hits from electrified [近战反击] while wearing [W.A.R.B.I.S.盔甲-过载] now match hostile Mangelune by ignoring insulation to force-ignite the target and applying roughly a **0.53-second** knockback shock stun to non-insulated players. See [Mangelune: W.A.R.B.I.S. Armor - Overcharge](/en/mechanics/yue#warbis-overcharge).
+
+### 3. Boss Encounter Adjustments {#latest-bosses}
+
+- **[启迪陷阱-焦散] Laser Detonation Spawns Hostile Greater Gestalts**: Creates a clear chain-reaction hazard between grounded hostile caustic snares and beams, rewarding timely snare clearing and careful beam positioning. See [Mangelune: Ways to Set Off a Snare Early](/en/mechanics/yue#caustic-snare-detonation).
+  - **Laser detonation rule**: Any laser hitting a grounded [启迪陷阱-焦散] (dropped by hostile [芒伊月] or an exposed spoofed signal) uniformly resolves its **30** [月能灼烧伤害] burst and spawns **1** hostile **Standard Greater Gestalt - Caustic**; the snare alone decides faction, so your own laser still releases a hostile Gestalt from an enemy or spoofed-signal snare.
+  - **Hostile caustic Greater Gestalt stats & exclusions**: Has **200** Health and lasts up to **30 seconds**, re-acquiring targets if a charge misses and dealing **90** physical damage plus [月光灼烧] before dissipating; mining it in **3** hits, letting it expire, or shattering immediately on a direct impact within **1 unit** spawns no Gestalt; vanilla [启迪陷阱] behavior is unchanged.
+- **Hostile [芒伊月] Phase Two [跳劈] Aim Lock**: Phase Two [跳劈] now locks target ground coordinates once when the wind-up starts instead of re-reading live position at wind-up end and takeoff, letting early lateral movement reliably dodge the landing zone. See [Mangelune: Beast Harnessing Moonlight](/en/mechanics/yue#利用月光的野兽).
+
+<details class="archive-disclosure">
+<summary><span id="latest-fixes" class="dst-anchor"></span>Bug Fixes (5)<span class="disclosure-description">Corpse revival &amp; W.A.R.B.I.S. pooled FX, skating collision &amp; drownable restore, Overcharge cleave chain &amp; counter ignition, Nine-Slot v0.9.0 bridge · Expand on demand</span></summary>
+<div class="archive-disclosure-body">
+
+- Fixed [芒芒的尸体] revival FX attaching an extra `DECOR` tag to **2026** server-side pooled FX entities and causing errors.
+- Fixed [W.A.R.B.I.S.盔甲-过载] and [W.A.R.B.I.S.盔甲-加速] steam FX using legacy parent attachment that could disrupt pooled FX entities when the wearer is removed.
+- Fixed ending [分头行动] (`Reattach`) or reviving via a corpse while ice skating erroneously resetting shore collision and drownable state.
+- Fixed [W.A.R.B.I.S.盔甲-过载] multi-target melee cleave chain lightning sharing one target's base damage and unconfirmed counterattack hits erroneously triggering ignition.
+- Fixed the [身体力行] appearance bridge breaking and `Enlightened Crown` head/face visuals desyncing when lit or extinguished after Nine-Slot Equipment (`workshop-3776018992`) updated to `v0.9.0`.
+
+</div>
+</details>
+
+## Historical Version Archive {#history}
+
+<details class="archive-disclosure">
+<summary><span id="v2026-12" class="dst-anchor"></span>2026.12.16 · Follower Mechanics, Boss Fights &amp; Status Rules<span class="disclosure-description">Four server presets &amp; Info Overlay, Guidance Beacon &amp; Soul Chessmaster updates, caustic snares &amp; freeze/fire/shock/teleport rules, renames &amp; 12 fixes · Expand on demand</span></summary>
+<div class="archive-disclosure-body">
+
+Below is the historical archive from the **2026.12.16** release; several caustic snare and Overcharge armor details were further adjusted in **2026.12.18** above, so always consult each mechanic's dedicated page for active rules.
+
+##### Update Highlights {#v2026-12-highlights}
+
+<div class="archive-rules">
+
+- **Server & In-Game UI** Server difficulty is reorganized into four presets — Casual / Standard (Default) / Hard / Co-op — plus Custom; adds a draggable bottom-left [Info Overlay](/en/mechanics/interface#info-overlay), live awakening progress in the skill tree, [Companion Bond Info](/en/mechanics/interface#bond-tile-info), and new ink status-bar timers. See [Character, Equipment & Interface Settings](#v2026-12-character-ui).
+- **Followers & Tactical Modes** [友善的芒伊月] adds [Lunar Planar Resonance](/en/mechanics/yue-pet#lunar-planar-resonance), while [引导信标] shifts to two-tier crafting growth, distinct mobile and channeling signal radii, and infinite-durability "Godsend" gear; [友善的荒尹沐] shifts to four-tier [暗影等级] scaling, while [魂魄棋手]'s "Long Think" becomes continuous stationing and unlocks planar damage earlier. See [Friendly Followers & Tactical Modes](#v2026-12-followers).
+- **Bosses & Caustic Snares** [启迪陷阱-焦散] and allied [支援型启迪陷阱-焦散] deal [月能灼烧伤害] on impact, during pulses, and when they explode. All [天基激光] variants now follow the same rules for boat damage. Hostile [芒伊月] refines distance management, counterattack telegraphs in reflective armor, and supply-pod anti-snatch rules, while hostile [荒尹沐] lets players actively block marking magenta homing Ghost Fires. See [Boss Fight Adjustments](#v2026-12-bosses).
+- **Status Effects & Targeting** Removes blanket immunity to freezing, burning, shock, and external teleportation on bosses and followers (including detached bodies), unifying explosion and escalating freeze resistances while adding laser unfreezing, shadow melee pursuit when Mangmire's floating head is frozen, and automatic return when followers or split units are teleported far away, plus unified threat retention, five-tier escort order, and continuous kiting. See [Shared Combat Mechanics](#v2026-12-combat).
+- **Controls & Loadouts** Right-click [鬼火] no longer requires empty hands and automatically skips ambient birds, all five exclusive dishes accept cooked ingredients, maxed [电锯惊魂] [暗影等级] is tuned back to **5**, resurrected-creature kill eligibility is unified, and both exclusive W.A.R.B.I.S. armors gain wearing synergy with `W.A.R.B.I.S. Head Gear`. See [Character, Equipment & Interface Settings](#v2026-12-character-ui).
+
+</div>
+
+::: warning Legacy Save Compatibility & Important Reminders {#v2026-12-warnings}
 - **Older saves on Normal now use Custom.** You can start the world directly and keep all saved settings without saving them again. See [Server Settings](/en/mechanics/settings#难度预设).
 - **[友善的荒尹沐] is no longer immune to fire damage**: Both [友善的荒尹沐]'s main body and detached [身体(友善的荒尹沐)] are no longer immune to fire damage, and no burnable boss or follower carries built-in fire damage reduction — while burning, they radiate heat outward like ordinary creatures and can ignite nearby flammables (automatically steering clear of persistent ground fires out of combat). See [Status Effects: Freeze, Fire, Shock & Teleport Rules](/en/mechanics/statuses#ice-fire-rules).
 - **Certain landing and swap moves extinguish Campfires and Fire Pits**: [跳劈] landings from hostile or friendly [芒伊月] (**5.5-unit** radius), as well as the takeoff and landing points of hostile [荒尹沐]'s blinks/swaps and [魂魄棋手]'s "Transpose" (**4.8-unit** radius), extinguish all flames in range at once and empty `Campfire` and `Fire Pit` fuel (routine teleports by [友善的荒尹沐] and [友善的沐尹荒] no longer extinguish fires). See [Status Effects: Freeze, Fire, Shock & Teleport Rules](/en/mechanics/statuses#ice-fire-rules).
 :::
 
-### Character, Equipment & Interface Settings {#latest-character-ui}
+##### Character, Equipment & Interface Settings {#v2026-12-character-ui}
 
-#### Server Presets & In-Game Interface {#latest-presets-ui}
+###### Server Presets & In-Game Interface {#v2026-12-presets-ui}
 
 Separates server difficulty into four clear solo and co-op presets, and brings routine status checks and awakening progress readouts into non-intrusive in-game HUD elements.
 
@@ -53,7 +110,7 @@ Separates server difficulty into four clear solo and co-op presets, and brings r
 - **Expanded local settings & [Companion Bond Info](/en/mechanics/interface#bond-tile-info)**: `ESC → Options → Mangem Mod Settings` expands from **13 → 15** options (plus **6** skill keybinds), adding "Info overlay position" and "Companion Bond Info". By default, token inventory slots show the bound follower's current Health percentage along the bottom in green, yellow, or red; switching to "Detailed" adds active shadow count, available on-field Ghost Fire count, dual mini durability bars for standard Mangelune's head and body armor, or [引导信标]'s next passive recovery countdown along the top of the slot.
 - **New ink status-bar entries**: Adds remaining-duration timers for [启迪强化] and [天启强化]; [魂魄刻印] protected during [魂魄棋手]'s "Long Think" displays `∞`. See [Interface, Keys & Guide](/en/mechanics/interface#in-game-settings) and [Status Effects](/en/mechanics/statuses#status-bar-guide).
 
-#### Controls, Dishes & Awakening Eligibility {#latest-controls-dishes}
+###### Controls, Dishes & Awakening Eligibility {#v2026-12-controls-dishes}
 
 - **[鬼火] no longer requires empty hands**: Right-clicking enemies to launch bouncing [鬼火] now works while holding ordinary weapons or tools (automatically yielding to active area-targeting or charging gear and never overriding right-click interactions other than inspect or walk); automatic bounces no longer target Crows, Redbirds, Snowbirds, Canaries, Quagmire Pigeons, or `Puffins` (**6** ambient bird species, while still bouncing normally onto lunar-mutated birds and `Crystal-Crested Buzzards`). See [Character Mechanics: Ghost Fire](/en/mechanics/core#def-鬼火).
 - **Exclusive dishes accept cooked ingredients**: All **5** exclusive dishes can now be cooked with raw or roasted [芒芒的肢体] and cooked variants of their paired ingredients — [红烧芒肘] accepts `Roasted Garlic` and `Roasted Onion`, [凉拌脑花] accepts `Roasted Pepper`, and [星期四特惠套餐] accepts `Fried Drumstick` and `Koalefant Trunk Steak`. See [Items & Food](/en/mechanics/items#_4-食物与料理).
@@ -62,7 +119,7 @@ Separates server difficulty into four clear solo and co-op presets, and brings r
   - **Included & excluded creatures**: Covers **13** vanilla lunar-mutated or possessed creatures, **2** friendly follower main bodies (excluding detached body and shadows), and masked creatures revived by vanilla `Herald of Tenebrau` (`Void Masque`); excludes living understudy creatures converted via [替身面具], `Deadly Brightshade`, [共生亮茄], `Bright-Eyed Frog`, and both hostile bosses.
   - **Solo point total & legacy save backfill**: Defeating every listed creature once solo records **31** types (worth **31** effective [魂魄棋手] growth points at the default **1×** "Tactics: Growth Rate"; when [魂魄棋手] herself holds a fully corrupted `King's Staff`, she gains **+3** bonus points, up to **34**); older saves keep existing progress and automatically credit previously missed vanilla masked creatures.
 
-#### Core Equipment & Vanilla Headgear Synergy {#latest-equipment-synergy}
+###### Core Equipment & Vanilla Headgear Synergy {#v2026-12-equipment-synergy}
 
 - **[电锯惊魂] maxed [暗影等级] tuned down**: Max-upgraded [暗影等级] changes from **7 → 5** (base **1**, `Shadow Atrium` and `Roar-Driven ` each **+2**, ` - Ascended` adjusted from **+2 → 0**), lowering non-Mangem wielders' Sanity drain while holding a maxed Dreadsaw from **21 → 15** per minute. See [Equipment: Dreadsaw](/en/mechanics/equipment#dreadsaw).
 - **[位面实体降格] duration cap raised**: Initial [位面实体降格] duration against targets with **≥ 20** total planar defense, as well as the extension cap from `Enlightened Crown` projectiles (**1–5** socketed `Celestial Jewels`) or [引导信标] "Halo" [虚影侵蚀区], increases uniformly from **18 seconds → 24 seconds** (each hit still extends duration by **0.4 seconds** per Celestial Jewel). See [Status Effects: Planar Entity Downgrade](/en/mechanics/statuses#def-位面实体降格).
@@ -71,9 +128,9 @@ Separates server difficulty into four clear solo and co-op presets, and brings r
   - **[W.A.R.B.I.S.盔甲-过载] headgear synergy**: Deploys a persistent **3-unit** high-voltage static field; while the headgear's locked target is within **3 units**, it automatically deals **25** base electric damage with **4-unit** chain lightning every **6 → 3 seconds** across lock tiers **0–3**.
   - **[W.A.R.B.I.S.盔甲-过载] arc telegraph & ally protection**: Before a follower or hostile [芒伊月] in Overcharge armor fires a max-charge straight electric arc, a **0.55-second** ground warning track now appears along the locked direction, and hostile boss discharges no longer hit her own-side spawns.
 
-### Friendly Followers & Tactical Modes {#latest-followers}
+##### Friendly Followers & Tactical Modes {#v2026-12-followers}
 
-#### Guidance Beacon {#latest-guidance-beacon}
+###### Guidance Beacon {#v2026-12-guidance-beacon}
 
 Lowers routine tactical casting costs, separates mobile versus stationary channeling radii, and strengthens mid-to-high-tier positional support and healing coordination. See [Friendly Mangelune & Guidance Beacon](/en/mechanics/yue-pet#def-引导信标).
 
@@ -86,7 +143,7 @@ Lowers routine tactical casting costs, separates mobile versus stationary channe
   - **"Heavenly Host"**: Drops meteors around a **14-unit** ring (**5** meteors under [启迪强化], or **10** meteors in two opposing half-rings under [天启强化], spawning allied [增援型敌意虚影-耀斑] and [支援型启迪陷阱-焦散]), and additionally dispatches **4** [支援型修复虚影] under [启迪强化] and [天启强化] (each restoring **6%** max Health on arrival; under [天启强化], each initial gestalt that completes healing sends **1** replacement, up to **8** total per cast).
   - **"Fixed Star"**: Expands suppression field radius from **14 units → 20 units**, speeds up guard-gestalt firing intervals from **0.4 seconds → 0.27 seconds**, and raises greater guard gestalt base damage from **60 → 90**; during [启迪强化] and [天启强化], it also launches **3** predictive waves of up to **5** [支援型启迪陷阱-焦散] each based on enemy movement.
 
-#### Friendly Mangelune (Standard Mode) {#latest-friendly-yue}
+###### Friendly Mangelune (Standard Mode) {#v2026-12-friendly-yue}
 
 Provides reliable planar damage conversion for lunar planar loadouts while improving multi-target ranged volleys and timed-melee combo flow. See [Friendly Mangelune & Guidance Beacon](/en/mechanics/yue-pet#yue-pet-combat).
 
@@ -95,7 +152,7 @@ Provides reliable planar damage conversion for lunar planar loadouts while impro
 - **Standard command wheel & temporary-armor unequip guard**: "Orbital Reinforcement" cost drops from **50 → 40** Soul; triggering the **5%** signal-exposure mishap on "Orbital Reinforcement" or "Broadcast Coordinates" now sets that order's cooldown to **3 seconds**; "Broadcast Coordinates" removes its `0.2×` (`1/5` damage) friendly-fire protection, now dealing full damage to allies; reviving the follower into a fresh token starts all three cooldown orders on full cooldown; temporary armors that dissolve when removed now require the **5-second** double right-click confirmation on the follower.
 - **Refuses shadow equipment**: [友善的芒伊月] now refuses shadow equipment and any gear carrying a [暗影等级] (both when handed directly and via token warp; see [Friendly Mangelune: Doll Armament](/en/mechanics/yue-pet#人偶武装)).
 
-#### Friendly Mangmire (Standard Mode) {#latest-friendly-shadowmem}
+###### Friendly Mangmire (Standard Mode) {#v2026-12-friendly-shadowmem}
 
 Speeds up early-to-mid-game gear stat inheritance and gives high-Shadow-Level builds a clear progression of Soul-cost discounts and Ghost Fire damage scaling. See [Friendly Mangmire & Soul Chessmaster](/en/mechanics/shadowmem-pet#shadow-pet-empower).
 
@@ -107,7 +164,7 @@ Speeds up early-to-mid-game gear stat inheritance and gives high-Shadow-Level bu
 - **`King's Staff` adjustment & labor Health drain**: Holding an uncorrupted `King's Staff` returns to vanilla Shadow Level **4** (removing the extra **+3**, while fully corrupted still totals **10**) and blocks `Red Gem` fireballs; active labor [暗影负载] Health drain on the main body decreases from **0.5 → 0.45** per working unit per second.
 - **Head Out body damage sharing**: During Head Out, [身体(友善的荒尹沐)] transfers a flat **50%** of post-mitigation damage taken to Mangmire's main body.
 
-#### Soul Chessmaster {#latest-soul-chessmaster}
+###### Soul Chessmaster {#v2026-12-soul-chessmaster}
 
 Lets players hold and end "Long Think" stationing freely around combat flow, unlocks mid-game planar bonuses earlier, and eliminates Health loss when wisps return out of combat. See [Friendly Mangmire & Soul Chessmaster: Soul Chessmaster](/en/mechanics/shadowmem-pet#sage-mode).
 
@@ -115,9 +172,9 @@ Lets players hold and end "Long Think" stationing freely around combat flow, unl
 - **Lower unlock threshold for planar damage**: Effective resurrected-creature kill points required to unlock planar marks plus chain-detonation and "Long Think" planar bonuses decrease from **20 → 12** (keeping **16%** bonus Ghost Fire direct-hit damage per point above **20**); planar-sourced damage resolved during the delayed detonation period splits **50% physical + 50% planar**.
 - **Full Health refund on returning wisps & running formation**: All Ghost Fires flying back to the main body out of combat now refund **100%** of the Health actually spent when created (removing the return penalty on promoted wisps); the **4** tactical shadows now run into place when reforming their diamond formation.
 
-### Boss Fight Adjustments {#latest-bosses}
+##### Boss Fight Adjustments {#v2026-12-bosses}
 
-#### Caustic Snares & Orbital Laser Boat Damage {#latest-snares-lasers}
+###### Caustic Snares & Orbital Laser Boat Damage {#v2026-12-snares-lasers}
 
 Meteors now explode on a direct hit. Snares left on the ground give a warning before they explode. All Orbital Laser variants now follow the same rules for damage to boats.
 
@@ -127,7 +184,7 @@ Meteors now explode on a direct hit. Snares left on the ground give a warning be
   - **Blast warning** The snare stops pulsing **1 second** before it explodes on its own. Its light draws inward and a warning sounds. The explosion deals **30** damage whether the snare expires or someone mines it. Snares from hostile airstrikes or an exposed signal drop no `Moon Shards`.
 - **Unified [天基激光] boat damage**: All hostile and allied [天基激光] variants (including **7-column** sweep arrays, tracking spirals, stationary spirals, and Guidance Beacon "Zenith") now uniformly deal **15** hull damage and open a small leak when hitting boats. See [Mangelune: Orbital Laser](/en/mechanics/yue#def-天基激光).
 
-#### Hostile Mangelune {#latest-hostile-yue}
+###### Hostile Mangelune {#v2026-12-hostile-yue}
 
 Sharpens range management against close versus ranged weapons and gives melee players wearing reflective armor clearer reaction time to dodge. See [Mangelune](/en/mechanics/yue#def-芒伊月).
 
@@ -136,13 +193,13 @@ Sharpens range management against close versus ranged weapons and gives melee pl
 - **Stronger transition suppression field**: Her **20-unit** transition suppression field speeds up guard-gestalt firing intervals from **0.5 seconds → 0.27 seconds** and raises greater guard gestalt base damage from **60 → 90** (retaining her primary target across phase transitions, with boss-side spawns never damaging one another).
 - **Armor pool, [月光龙鳞甲-碎晶] & supply-pod anti-snatch lock**: Removes `Thulecite Suit` from the pre-rift base armor pool; changes [月光龙鳞甲-碎晶] initial shard ammo on equip from **8 → 0**, and when the boss dies permanently in that armor each ingredient in the world's active recipe rolls independently at **80%** to drop; each hostile Mangelune triggers her special response and calls a replacement pod only the **first time her supply pod is opened early** by a player, after which all subsequent supply pods for that boss are encrypted and can no longer be opened early.
 
-#### Hostile Mangmire {#latest-hostile-shadowmem}
+###### Hostile Mangmire {#v2026-12-hostile-shadowmem}
 
 - **Players can actively block marking magenta homing Ghost Fires**: Living players within **1.8 units** can now step into the flight path to block Mangmire's magenta marking Ghost Fires for teammates (including volleys stockpiled every **6 seconds** by the Phase Two floating head and wisps relaying between shadow nodes); blocked wisps dissipate immediately on contact, dealing **0.5×** standard Ghost Fire damage and applying **1** non-detonating [魂魄刻印] stack (keeping **5** bounces when targeting non-player creatures). See [Mangmire: Ghost Fire Relay](/en/mechanics/shadowmem#鬼火传递).
 
-### Shared Combat Mechanics {#latest-combat}
+##### Shared Combat Mechanics {#v2026-12-combat}
 
-#### Threat Retention, Follower Escort Order & Continuous Kiting {#latest-aggro-kiting}
+###### Threat Retention, Follower Escort Order & Continuous Kiting {#v2026-12-aggro-kiting}
 
 <span id="cross-system-combat" class="dst-anchor"></span>Stabilizes aggro ownership in co-op and multi-follower fights, unifies follower escort order, and makes ranged follower and understudy movement smoother.
 
@@ -151,7 +208,7 @@ Sharpens range management against close versus ranged weapons and gives melee pl
 - **Continuous kiting for ranged followers & understudy creatures**: Ranged [友善的芒伊月], standard [友善的沐尹荒], and standby understudy creatures move continuously around targets at safe spacing during attack cooldowns, automatically reversing direction along coastlines or terrain edges (understudy creatures keep roughly **10 units** of safe distance by default, expanding up to roughly **14 units** after taking hits from farther away). See [Followers Overview: Shared Commands & Protection Rules](/en/mechanics/followers#common-command) and [Understudy Creatures](/en/mechanics/symbionts#understudy-squad).
 - **Knockback against large creatures** Both hostile and friendly Mangelune can push back some large creatures that resist normal knockback. When Melee Counterattack or a knockback hit of Triple Strike connects, a mobile target slides back without interrupting its current action. Heavier creatures slide a shorter distance.
 
-#### Freezing, Burning, Shock & External Teleportation {#latest-freeze-fire}
+###### Freezing, Burning, Shock & External Teleportation {#v2026-12-freeze-fire}
 
 Removes blanket immunity to freezing, burning, electric shock, and external teleportation on bosses and followers — keeping existing control, elemental, and teleport items and skills meaningful in boss fights instead of rendering them useless through flat immunity, while balancing combat with resistances and out-of-combat fire avoidance. See [Status Effects: Freeze, Fire, Shock & Teleport Rules](/en/mechanics/statuses#ice-fire-rules).
 
@@ -162,9 +219,7 @@ Removes blanket immunity to freezing, burning, electric shock, and external tele
 - **Command-wheel lock & channeling interruption rules**: While either friendly follower is frozen, her command wheel locks temporarily in both standard and tactical modes and cannot break freeze early via "Ascension" or "Hibernate"; during stationary Channeling, [友善的芒伊月] is immune to electric shock interruption, but being frozen still ends Channeling immediately and refunds any unexploded flare.
 - **Lunar laser unfreezing & independent burn system**: Direct hits from [天基激光] and [月能激光] unfreeze targets immediately; [月能灼烧伤害] and ordinary fire operate independently, neither igniting nor extinguishing each other.
 
-<details class="archive-disclosure">
-<summary><span id="latest-renames" class="dst-anchor"></span>Current Terminology Renames (5 Items)<span class="disclosure-description">Assimilate, Enlightening Snare - Caustic / Support Enlightening Snare - Caustic, Prowl, Station Guard, Body · Expand on demand</span></summary>
-<div class="archive-disclosure-body">
+##### <span id="latest-renames" class="dst-anchor"></span>Terminology Renames (5 Items) {#v2026-12-renames}
 
 <div class="archive-stack-table">
 
@@ -178,12 +233,8 @@ Removes blanket immunity to freezing, burning, electric shock, and external tele
 
 </div>
 
-</div>
-</details>
 
-<details class="archive-disclosure">
-<summary><span id="latest-fixes" class="dst-anchor"></span>Current Bug Fixes &amp; Performance Optimizations (12 Items)<span class="disclosure-description">Config switches, mask parasitism &amp; death resolution, boss &amp; follower fixes, death announcements &amp; audio footprint · Expand on demand</span></summary>
-<div class="archive-disclosure-body">
+##### Bug Fixes & Performance Optimizations (12 Items) {#v2026-12-fixes}
 
 - Fixed an issue where Anti-Rollback Penalty could differ from the server setting. Switching difficulty presets now leaves this setting unchanged.
 - Fixed deaths caused by vanilla `Herald of Tenebrau` parasitism skipping death stat records and [灵魂裂痕] calculation, as well as non-parasitized deaths such as mounted deaths failing to leave [芒芒的尸体].
@@ -198,10 +249,9 @@ Removes blanket immunity to freezing, burning, electric shock, and external tele
 - Added several non-combat idle animations and inspection easter-egg interactions for [友善的芒伊月] and [友善的荒尹沐] without affecting combat or labor.
 - Compressed mod audio files and switched audio assets to on-demand loading, reducing mod download size and runtime memory usage.
 
+
 </div>
 </details>
-
-## Historical Version Archive {#history}
 
 <details class="archive-disclosure">
 <summary><span id="v2026-11-29" class="dst-anchor"></span>2026.11.29 · Mangem Reborn: Gospel &amp; Masque<span class="disclosure-description">Initial Guidance Beacon &amp; Soul Chessmaster, Symbiotic Brightshade &amp; Understudy's Masque, dedicated Collar slot, in-game settings &amp; Second Person guidance, rework renames &amp; moved mechanics · Expand on demand</span></summary>

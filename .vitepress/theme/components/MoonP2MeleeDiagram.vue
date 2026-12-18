@@ -3,9 +3,10 @@
 // stategraphs/SGmem_yue_combat.lua and prefabs/mem_yue.lua
 // (player_attack_leap.zip: atk_leap_pre 13 frames, atk_leap 35 frames;
 // werewilba_actions.zip: combo swings 19 frames).
-// Leap: attack_leap_pre uses segmented pre-dash speed by initial distance:
+// Leap: attack_leap_pre locks the target's ground position on enter and uses
+// segmented pre-dash speed by initial distance:
 // >=6 units: 10 u/s, 4–6 units: 4 u/s, <4 units: 0 u/s (stopped by body contact).
-// At takeoff it locks the target's position:
+// At takeoff it measures remaining distance d from takeoff to the locked spot:
 //   d >= 6: speed = clamp(d / 0.4, 15, 60) => jump distance clamp(d, 6, 24)
 //   d <  6: speed = clamp(max(0, d - 0.5) / 0.4, 6, 60) => jump clamp(d - 0.5, 2.4, 24)
 // Frame 12: damage within 3.5, Lunar Burn within 2.5 (only when lunar rifts are active).
@@ -48,7 +49,7 @@ const move = ref('still')       // still | side | away
 const when = ref('pre')         // pre | takeoff
 const speed = ref(6)
 
-// Segmented pre-dash speed from BeginLeapPreLunge (SGmem_yue_combat.lua:502-511)
+// Segmented pre-dash speed from BeginLeapPreLunge (SGmem_yue_combat.lua:814-831)
 const preSpeed = computed(() => start.value >= 6 ? 10 : (start.value >= 4 ? 4 : 0))
 
 // player position at frame f (f from -PRE)
@@ -85,13 +86,13 @@ const preDash = f => {
   return u
 }
 const takeoff = computed(() => ({ u: preDash(0), w: 0 }))
-const lock = computed(() => player(0))
+const lock = computed(() => player(-PRE))
 const dir = computed(() => {
   const dx = lock.value.u - takeoff.value.u, dw = lock.value.w - takeoff.value.w
   const d = Math.hypot(dx, dw) || 1
   return { u: dx / d, w: dw / d, d }
 })
-// Segmented takeoff jump distance from attack_leap onenter (SGmem_yue_combat.lua:606-613)
+// Segmented takeoff jump distance from attack_leap onenter (SGmem_yue_combat.lua:932-946)
 const jump = computed(() => {
   const d = dir.value.d
   if (d >= 6) return Math.min(24, Math.max(6, d))
@@ -125,10 +126,10 @@ const phase = computed(() => {
   const v = f.value
   if (v < -PRE) return isEnglish.value ? 'Ready' : '准备'
   if (v < 0) {
-    if (preSpeed.value === 0) return isEnglish.value ? 'Wind-up: stationary (< 4 units, no pre-dash)' : '前摇：原地蓄力（< 4 码不前滑）'
-    return isEnglish.value ? `Wind-up: pre-dash at ${preSpeed.value} units/s` : `前摇：以 ${preSpeed.value} 码/秒朝你前滑`
+    if (preSpeed.value === 0) return isEnglish.value ? 'Wind-up: position locked, stationary (< 4 units, no pre-dash)' : '前摇：已锁定位置，原地蓄力（< 4 码不前滑）'
+    return isEnglish.value ? `Wind-up: position locked, pre-dash at ${preSpeed.value} units/s` : `前摇：已锁定位置，以 ${preSpeed.value} 码/秒朝锁定点前滑`
   }
-  if (v < LAND) return isEnglish.value ? 'In the air: landing spot is locked' : '起跳：落点已锁定'
+  if (v < LAND) return isEnglish.value ? 'In the air: leaping toward the locked spot' : '起跳：朝锁定点跃进'
   if (v < SLIDE_AT) return isEnglish.value ? 'Landing check' : '落地判定'
   return isEnglish.value ? 'Slides on (no damage)' : '前滑（无伤害）'
 })
@@ -337,23 +338,23 @@ onBeforeUnmount(() => {
     </div>
 
     <template v-if="tab === 'leap'">
-      <svg viewBox="0 0 640 340" role="img" :aria-label="t('跳劈动画：前摇期间按初始距离调整前滑，起跳时锁定目标位置，跃进 0.4 秒后落地，对 3.5 码内造成伤害，月亮裂隙开启时中心 2.5 码内附加月光灼烧。')">
+      <svg viewBox="0 0 640 340" role="img" :aria-label="t('跳劈动画：前摇开始时锁定目标位置并按初始距离调整前滑，起跳后朝锁定点跃进 0.4 秒落地，对 3.5 码内造成伤害，月亮裂隙开启时中心 2.5 码内附加月光灼烧。')">
         <defs>
           <pattern id="moon-leap-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="md-hatch" /></pattern>
           <marker id="moon-leap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="md-ink-fill" /></marker>
         </defs>
         <line :x1="px(0)" :y1="BY" :x2="px(21)" :y2="BY" class="md-guide" />
 
-        <!-- landing zone: dashed outline once locked, filled when it lands -->
+        <!-- landing zone: dashed outline at takeoff, filled when it lands -->
         <g v-if="f >= 0" class="ml-zone" :class="{ 'is-live': landed }">
           <circle :cx="px(landing.u)" :cy="py(landing.w)" :r="OUTER * S" class="ml-outer" />
           <circle :cx="px(landing.u)" :cy="py(landing.w)" :r="INNER * S" class="ml-inner" />
         </g>
-        <g v-if="f >= 0">
+        <g v-if="f >= -PRE">
           <circle :cx="px(lock.u)" :cy="py(lock.w)" r="12" class="ml-lock" />
           <text :x="px(lock.u)" :y="py(lock.w) + 28" text-anchor="middle" class="md-note ml-halo">{{ t('锁定点') }}</text>
-          <path :d="`M${px(takeoff.u)} ${py(takeoff.w)}L${px(landing.u)} ${py(landing.w)}`" class="ml-flight" />
         </g>
+        <path v-if="f >= 0" :d="`M${px(takeoff.u)} ${py(takeoff.w)}L${px(landing.u)} ${py(landing.w)}`" class="ml-flight" />
 
         <!-- player -->
         <g class="ml-player" :class="landed ? `is-${outcome}` : ''" :transform="`translate(${px(P.u)} ${py(P.w)})`">
@@ -371,7 +372,7 @@ onBeforeUnmount(() => {
         <text x="16" y="24" class="md-label">{{ phase }}</text>
         <text x="624" y="24" text-anchor="end" class="md-note">{{ frameText }}</text>
         <text v-if="landed" x="16" y="48" class="md-label ml-result" :class="`is-${outcome}`">{{ outcomeText }}</text>
-        <text v-if="f >= 0" x="624" y="48" text-anchor="end" class="md-note">{{ isEnglish ? `Takeoff distance ${fmt(dir.d)} → jump ${fmt(jump)} units` : `起跳距离 ${fmt(dir.d)} 码 → 跳跃 ${fmt(jump)} 码` }}</text>
+        <text v-if="f >= 0" x="624" y="48" text-anchor="end" class="md-note">{{ isEnglish ? `Takeoff to lock ${fmt(dir.d)} → jump ${fmt(jump)} units` : `起跳距锁定点 ${fmt(dir.d)} 码 → 跳跃 ${fmt(jump)} 码` }}</text>
       </svg>
 
       <div class="ml-timeline" aria-hidden="true">
@@ -397,7 +398,7 @@ onBeforeUnmount(() => {
         </div>
         <button type="button" class="ml-play" @click="togglePlay">{{ playing ? t('暂停演示') : t('播放演示') }}</button>
       </div>
-      <figcaption>{{ t('按游戏内节奏放慢 3 倍播放。起跳时锁定目标位置，近距离起跳会自动缩短跳跃距离（最短仍跳 2.4 码）以避免越过目标。空中跃进约 0.4 秒，常规跑速只够跑开约 2.4 码；落地对 3.5 码内造成伤害并扑灭 5.5 码内所有火焰与营火，月亮裂隙开启时中心 2.5 码内命中目标还会附加月光灼烧。') }}</figcaption>
+      <figcaption>{{ t('按游戏内节奏放慢 3 倍播放。前摇开始时即锁定目标位置，不会追踪后续横向走位；起跳时按到锁定点的剩余距离计算跳跃，近距离会自动缩短跳跃距离（最短仍跳 2.4 码）以避免越过锁定点。若等起跳后才跑，空中跃进约 0.4 秒内常规跑速只够跑开约 2.4 码；落地对 3.5 码内造成伤害并扑灭 5.5 码内所有火焰与营火，月亮裂隙开启时中心 2.5 码内命中目标还会附加月光灼烧。') }}</figcaption>
     </template>
 
     <template v-else-if="tab === 'combo'">

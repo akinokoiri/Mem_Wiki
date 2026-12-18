@@ -203,7 +203,7 @@ P2 no longer pauses to regroup and keeps **super armor** throughout non-weakened
 - **[#三连击][三连击] (70% base chance)**: three consecutive lunging slashes, each hitting a **`180°` frontal arc of radius `3` units (plus target hitbox)** for melee damage and knocking targets back (never applies Lunar Burn; an electrified swing from [W.A.R.B.I.S.盔甲-过载]'s 3-stack melee shock stuns non-insulated targets in place instead of knocking them back). Finishing swing 3 puts her into **10 seconds** of weakness (move speed multiplied by `0.6×` down to `6.6`) and makes her retreat immediately.
 - **[#跳劈][跳劈] (30% base chance, 10–12-unit takeoff range)**:
   - **Campfire-extinguishing hazard**: **landing indiscriminately extinguishes all flames and smoldering within `5.5 units`, completely emptying fuel from player-placed Campfires and Fire Pits.**
-  - **Damage & pity**: invincible from takeoff through landing glide, dealing melee area damage within **3.5 units** on impact (no knockback); while Lunar Rifts are open, adds **+15** planar damage and applies [月光灼烧] to living targets within **2.5 units** of the landing center. At close range, she shortens her leap to a minimum of **2.4 units**. After **3** consecutive non-leap attacks, her next attack is always a leap.
+  - **Damage & pity**: invincible from takeoff through landing glide, dealing melee area damage within **3.5 units** on impact (no knockback); while Lunar Rifts are open, adds **+15** planar damage and applies [月光灼烧] to living targets within **2.5 units** of the landing center. She locks the target's position when the wind-up begins and does not track later lateral movement; at close range, she shortens her leap to a minimum of **2.4 units**. After **3** consecutive non-leap attacks, her next attack is always a leap.
 - **Non-weakened distant counter (`≥ 4` units, primary target only)**: taking an attack from her **current primary target** at `≥ 4` units outside weakness has a **90%** chance to retaliate immediately with [跳劈] (shares a **3.0-second** cooldown with melee counter; ranged attacks from other targets do not trigger it).
 
 <MoonP2MeleeDiagram />
@@ -337,7 +337,7 @@ The wearer builds voltage through combat and incoming hits; reaching **6** stack
 - **Overcharge discharges (`≥ 6` total stacks in Overcharge)** (hostile boss shocks skip boss-faction units; see [Total War](#moon-total-war) for multi-target scaling):
   - **Attack straight arc (spends 3 stacks)**: locks origin and facing with a **0.55-second** ground telegraph (does not track movement), firing a **28-unit**-long arc with a **0.8-unit** half-width (**50** base electric damage).
   - **Counter shock ring on hit (spends 3 stacks)**: taking `≥ 20` pre-reduction damage that causes actual HP loss unleashes a **4-unit** shock ring (**25** base electric damage).
-- **3-stack melee shock**: outside charge-up at `≥ 3` total stacks (when not firing a **28-unit** arc), melee swings spend **2 stacks** to electrify the hit. An electrified swing of [三连击] stuns non-insulated targets in place instead of knocking them back; when hostile Mangelune triggers this on [近战反击], the hit also **ignores insulation to force-ignite the target** (non-insulated players additionally suffer a roughly **0.53-second** shock stun during the knockback slide).
+- **3-stack melee shock**: outside charge-up at `≥ 3` total stacks (when not firing a **28-unit** arc), a melee swing spends **2 stacks** once to electrify every target hit in that swing, sharing one chain-lightning hop pool (up to **10** hops total). An electrified swing of [三连击] stuns non-insulated targets in place instead of knocking them back; when hostile or friendly Mangelune lands an electrified [近战反击], each confirmed hit also **ignores insulation to force-ignite the target** (when hitting a non-insulated player, the target additionally suffers a roughly **0.53-second** shock stun during the knockback slide).
 - **Chain lightning hops**: any electrified hit against a non-insulated target jumps every **0.08 seconds** to the nearest unhit non-insulated enemy within **4 units** (hops 1, 2, and 3 onward have base damage equal to **50% / 25% / 10%** of the chain-starting attack's base panel damage, before applying each struck target's own electric multiplier); starts with **4** hops, with a chance equal to the source target's wetness ratio (**0%–100%**) on each hop from a wet target not to spend a hop, up to **10** hops max.
 - **Player electric scaling**: against players, vanilla bonus electric damage (**+50%** dry, **+150%** fully wet) is halved, bringing the total multiplier to **1.25×** dry and **1.75×** fully wet (base damage is unchanged).
 
@@ -466,9 +466,14 @@ Each hit ignores physical armor, accounts for lunar resistance and planar defens
 
 #### Ways to set off a snare early {#caustic-snare-detonation}
 
-- **Mining** The snare explodes after **3** hits with a pickaxe.
-- **Mangelune's lasers** Hostile Mangelune's [天基激光] detonates the snare. Her [月能激光] leaves it intact. Neither summons a Gestalt.
-- **Celestial Champion and Scrappy Werepig lasers** When either laser hits the snare, it detonates the snare and summons a normal Gestalt at the same spot.
+- **Mining** The snare explodes after **3** hits with a pickaxe. Mining, natural expiry and other non-laser attacks never release a Gestalt.
+- **Lasers** An [天基激光], a [月能激光], the Celestial Champion’s beam or the Scrappy Werepig’s laser cannon can detonate a snare on the ground. Each snare releases one Greater Gestalt where it stood.
+
+**The snare determines which side the Greater Gestalt fights for.** Even your own laser can release a **Standard Greater Gestalt - Caustic** from a hostile snare or one dropped when your spoofed signal is exposed. If hostile Mangelune deployed the snare, the Gestalt initially prioritizes her target. You can also lure an enemy laser over a [支援型启迪陷阱-焦散] to release a **Support Greater Gestalt - Caustic** that prioritizes your current target.
+
+Both variants have **200 Health** and last up to **30 seconds**. If a charge misses, the Gestalt looks for a target again. A hit deals **90 physical damage** and applies [月光灼烧], then the Gestalt dissipates.
+
+Only the Celestial Champion’s and the Scrappy Werepig’s lasers release a normal Gestalt from a vanilla Enlightening Snare.
 
 </div>
 </div>
