@@ -14,16 +14,34 @@ next:
 # Changelog {#whats-new}
 
 <SectionRail :items="[
-  { id: 'v2026-12-18', label: '2026.12.18 Update' },
+  { id: 'v2026-12-19', label: '2026.12.19 Update' },
   { id: 'latest-fixes', label: 'Bug Fixes' },
   { id: 'history', label: 'Version Archive' }
 ]" />
 
 This page records version updates in reverse chronological order; expand current terminology renames, bug fixes, or historical releases on demand. **Active stats and full mechanic rules for the current version are always authoritative on their dedicated Wiki pages**; this page serves only as a change overview and old-versus-new numeric comparison.
 
-## 2026.12.18 · Winter's Feast Support, Caustic Gestalts & Combat Polish {#v2026-12-18}
+## 2026.12.19 · Guidance Beacon and Understudy's Masque Fixes {#v2026-12-19}
 
-### Release Highlights {#latest-highlights}
+This hotfix addresses casting errors with the [引导信标] and a problem with new followers after the [替身面具] changes hands. Soul costs, cooldowns and the chance of possession are unchanged.
+
+<details class="archive-disclosure">
+<summary><span id="latest-fixes" class="dst-anchor"></span>Bug Fixes (2)<span class="disclosure-description">Zenith, Fixed Star and how allies react to a new understudy</span></summary>
+<div class="archive-disclosure-body">
+
+- Fixed an error that could occur when using the [Guidance Beacon](/en/mechanics/yue-pet#guiding-beacon) to cast Zenith or casting Fixed Star while channeling.
+- Fixed a case where, after the masque possessed an [understudy creature’s killer](/en/mechanics/symbionts#understudy-squad), the new understudy would not immediately follow its owner and the owner and other followers could keep attacking it.
+
+</div>
+</details>
+
+## Historical Version Archive {#history}
+
+<details class="archive-disclosure">
+<summary><span id="v2026-12-18" class="dst-anchor"></span>2026.12.18 · Winter's Feast Support, Caustic Gestalts &amp; Combat Polish<span class="disclosure-description">Ice skating, Caustic Greater Gestalts, Overcharge armor and Leap Strike</span></summary>
+<div class="archive-disclosure-body">
+
+##### Release Highlights {#latest-highlights}
 
 <div class="archive-rules">
 
@@ -34,7 +52,7 @@ This page records version updates in reverse chronological order; expand current
 
 </div>
 
-### 1. Character, Equipment & Interface {#latest-character-ui}
+##### 1. Character, Equipment & Interface {#latest-character-ui}
 
 - **Winter's Feast Ice-Skating Compatibility & Key-Hint Bar Refresh**: Keeps form transitions safe while skating and keeps the bottom key-hint bar aligned with currently usable actions. See [Character Mechanics](/en/mechanics/core) and [Interface, Keys & Guide](/en/mechanics/interface).
   - **Skill boundaries while skating**: While actively ice skating on water or ice with `Frosted Fin Cap` or `Elf Cap`, [兽化] and [灵魂出窍] are disabled (pressing Detach while skating also clears the pending **5-second** double-tap confirmation), while `Reattach` and [四象离魂] stay usable; standard [分头行动] cannot ice skate.
@@ -45,34 +63,30 @@ This page records version updates in reverse chronological order; expand current
   - **Shared shock across a cleave**: At **3** or more total voltage stacks, a melee swing hitting multiple targets spends **1** payment of **2** voltage stacks to electrify every struck target, sharing one chain-lightning pool of up to **10** hops while each target retains its own base damage.
   - **Unified electrified [近战反击]**: Confirmed direct hits from both hostile and friendly [芒伊月] wearing this armor now ignore insulation to force-ignite the target (blocked or invulnerable hits no longer ignite) and apply roughly a **0.53-second** shock stun to non-insulated players during the knockback slide.
 
-### 2. Friendly Followers & Tactics {#latest-followers}
+##### 2. Friendly Followers & Tactics {#latest-followers}
 
 - **[支援型启迪陷阱-焦散] Laser Detonation Spawns Allied Greater Gestalts**: Gives grounded [引导信标] allied snares a follow-up pursuit threat when triggered by any laser. See [Friendly Mangelune & Guidance Beacon](/en/mechanics/yue-pet) and [Mangelune: Ways to Set Off a Snare Early](/en/mechanics/yue#caustic-snare-detonation).
   - **Laser detonation & faction rule**: Any laser hitting a grounded [支援型启迪陷阱-焦散] (including [天基激光], [月能激光], Celestial Champion's beam, and Scrappy Werepig's laser cannon) resolves its **30** [月能灼烧伤害] burst and spawns **1** allied **Support Greater Gestalt - Caustic**; the snare alone decides faction, even when detonated by an enemy laser.
   - **Allied caustic Greater Gestalt stats & exclusions**: Has **200** Health and lasts up to **30 seconds**, prioritizing the owner's current target, re-acquiring targets if a charge misses, and dealing **90** physical damage plus [月光灼烧] before dissipating; mining it in **3** hits or letting it expire spawns no Gestalt.
 - **[友善的芒伊月] Electrified [近战反击] Alignment**: During timed melee mode, confirmed direct hits from electrified [近战反击] while wearing [W.A.R.B.I.S.盔甲-过载] now match hostile Mangelune by ignoring insulation to force-ignite the target and applying roughly a **0.53-second** knockback shock stun to non-insulated players. See [Mangelune: W.A.R.B.I.S. Armor - Overcharge](/en/mechanics/yue#warbis-overcharge).
 
-### 3. Boss Encounter Adjustments {#latest-bosses}
+##### 3. Boss Encounter Adjustments {#latest-bosses}
 
 - **[启迪陷阱-焦散] Laser Detonation Spawns Hostile Greater Gestalts**: Creates a clear chain-reaction hazard between grounded hostile caustic snares and beams, rewarding timely snare clearing and careful beam positioning. See [Mangelune: Ways to Set Off a Snare Early](/en/mechanics/yue#caustic-snare-detonation).
   - **Laser detonation rule**: Any laser hitting a grounded [启迪陷阱-焦散] (dropped by hostile [芒伊月] or an exposed spoofed signal) uniformly resolves its **30** [月能灼烧伤害] burst and spawns **1** hostile **Standard Greater Gestalt - Caustic**; the snare alone decides faction, so your own laser still releases a hostile Gestalt from an enemy or spoofed-signal snare.
   - **Hostile caustic Greater Gestalt stats & exclusions**: Has **200** Health and lasts up to **30 seconds**, re-acquiring targets if a charge misses and dealing **90** physical damage plus [月光灼烧] before dissipating; mining it in **3** hits, letting it expire, or shattering immediately on a direct impact within **1 unit** spawns no Gestalt; vanilla [启迪陷阱] behavior is unchanged.
 - **Hostile [芒伊月] Phase Two [跳劈] Aim Lock**: Phase Two [跳劈] now locks target ground coordinates once when the wind-up starts instead of re-reading live position at wind-up end and takeoff, letting early lateral movement reliably dodge the landing zone. See [Mangelune: Beast Harnessing Moonlight](/en/mechanics/yue#利用月光的野兽).
 
-<details class="archive-disclosure">
-<summary><span id="latest-fixes" class="dst-anchor"></span>Bug Fixes (5)<span class="disclosure-description">Corpse revival &amp; W.A.R.B.I.S. pooled FX, skating collision &amp; drownable restore, Overcharge cleave chain &amp; counter ignition, Nine-Slot v0.9.0 bridge · Expand on demand</span></summary>
-<div class="archive-disclosure-body">
+##### Bug Fixes (5) {#v2026-12-18-fixes}
 
-- Fixed [芒芒的尸体] revival FX attaching an extra `DECOR` tag to **2026** server-side pooled FX entities and causing errors.
-- Fixed [W.A.R.B.I.S.盔甲-过载] and [W.A.R.B.I.S.盔甲-加速] steam FX using legacy parent attachment that could disrupt pooled FX entities when the wearer is removed.
-- Fixed ending [分头行动] (`Reattach`) or reviving via a corpse while ice skating erroneously resetting shore collision and drownable state.
-- Fixed [W.A.R.B.I.S.盔甲-过载] multi-target melee cleave chain lightning sharing one target's base damage and unconfirmed counterattack hits erroneously triggering ignition.
+- Fixed [芒芒的尸体] revival FX triggering errors in the **2026** game update.
+- Fixed steam FX from [W.A.R.B.I.S.盔甲-过载] and [W.A.R.B.I.S.盔甲-加速] lingering and interfering with later effects when the wearer leaves the scene or is removed.
+- Fixed ending [分头行动] (`Reattach`) or reviving via a corpse while ice skating causing unintended shoreline collisions or drowning.
+- Fixed [W.A.R.B.I.S.盔甲-过载] multi-target melee chain lightning sharing a single target's base damage, and blocked or missed counterattacks still erroneously igniting targets.
 - Fixed the [身体力行] appearance bridge breaking and `Enlightened Crown` head/face visuals desyncing when lit or extinguished after Nine-Slot Equipment (`workshop-3776018992`) updated to `v0.9.0`.
 
 </div>
 </details>
-
-## Historical Version Archive {#history}
 
 <details class="archive-disclosure">
 <summary><span id="v2026-12" class="dst-anchor"></span>2026.12.16 · Follower Mechanics, Boss Fights &amp; Status Rules<span class="disclosure-description">Four server presets &amp; Info Overlay, Guidance Beacon &amp; Soul Chessmaster updates, caustic snares &amp; freeze/fire/shock/teleport rules, renames &amp; 12 fixes · Expand on demand</span></summary>
