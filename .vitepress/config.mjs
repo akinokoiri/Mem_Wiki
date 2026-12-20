@@ -108,8 +108,8 @@ export default defineConfig({
     },
 
     footer: {
-      message: 'Released under the <a href="https://github.com/akinokoiri/Mem_Wiki/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>. | <a href="https://github.com/akinokoiri/Mem_Wiki/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a>',
-      copyright: 'Copyright © 2026-present akinokoiri <br/> <a href="https://www.netlify.com" target="_blank" rel="noopener">Deploys by Netlify</a>'
+      message: 'Released under the <a href="https://github.com/akinokoiri/Mem_Wiki/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MITNC-1.0</a>. | <a href="https://github.com/akinokoiri/Mem_Wiki/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a>',
+      copyright: 'Copyright © 2026-present akinokoiri'
     },
 
     search: {

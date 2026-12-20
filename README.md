@@ -1,16 +1,14 @@
 # Mem-Wiki (芒伊木 Wiki)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Deploys by Netlify](https://www.netlify.com/img/global/badges/netlify-color-accent.svg)](https://www.netlify.com)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
-> **A non-commercial, open-source community Wiki project for the "Don't Starve Together" mod.**
+[Mem-Wiki](https://memwiki.105024.xyz) is a volunteer-run guide to the 芒伊木 mod for Don't Starve Together, built with [VitePress](https://vitepress.dev/).
 
-This repository hosts the source code for the Mem-Wiki documentation website. It is built using [VitePress](https://vitepress.dev/) and is deployed via the [Netlify Open Source Plan](https://www.netlify.com/legal/open-source-policy/). 
+## License
 
-## 🛡️ License & Open Source
+Mem-Wiki's original code and documentation are available under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Section 2 excludes Anthropic and related parties from the license grant. Redistributors must preserve this exclusion.
 
-This project is licensed under the [MIT License](LICENSE) - see the LICENSE file for details.
-This is a volunteer-driven, non-commercial community project designed to help players understand and enjoy the mod. 
+Third-party materials remain subject to their own terms, including [Noto Sans SC](public/fonts/noto-sans-sc-LICENSE.txt). Earlier versions released under MIT retain that license.
 
 ## 🤝 Code of Conduct
 
