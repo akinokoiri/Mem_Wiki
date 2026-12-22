@@ -464,37 +464,37 @@ onBeforeUnmount(() => {
 .stage-dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-muted); }
 .stage-dot.is-regen { background: var(--ink-lunar); }
 .stage-dot.is-overflow,
-.stage-dot.is-release { background: #7a5fb0; }
+.stage-dot.is-release { background: var(--ink-pool); }
 .stage-dot.is-hit { background: var(--ink-danger); }
 .soul-cycle > svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; font-family: var(--ink-font); }
 .sc-ink { fill: var(--ink-text); }
 .sc-ink-lunar { fill: var(--ink-lunar); }
-.sc-ink-pool { fill: #7a5fb0; }
+.sc-ink-pool { fill: var(--ink-pool); }
 .sc-path { fill: none; stroke: var(--ink-text); stroke-width: 1.6; transition: stroke .2s ease, stroke-width .2s ease, opacity .2s ease; }
 .sc-path.is-active-lunar { stroke: var(--ink-lunar); stroke-width: 2.4; }
-.sc-path.is-active-pool { stroke: #7a5fb0; stroke-width: 2.4; }
+.sc-path.is-active-pool { stroke: var(--ink-pool); stroke-width: 2.4; }
 .sc-path.is-blocked { stroke: var(--ink-muted); stroke-dasharray: 4 4; opacity: .65; }
 .sc-dashed { stroke-dasharray: 6 5; }
 .sc-label { fill: var(--ink-text); font-size: 13px; font-weight: 600; }
 .sc-note { fill: var(--ink-secondary); font-size: 12px; }
 .sc-cd-note { fill: var(--ink-danger); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.sc-rate { fill: #7a5fb0; font-weight: 800; }
+.sc-rate { fill: var(--ink-pool); font-weight: 800; }
 .sc-node circle { fill: var(--ink-paper); stroke: var(--ink-stroke); stroke-width: 1.5; transition: stroke .15s ease, stroke-width .15s ease; }
 .sc-node.is-hit circle { stroke: var(--ink-danger); stroke-width: 2.6; }
 .sc-node-title { fill: var(--ink-text); font-size: 13px; font-weight: 700; }
 .sc-value { fill: var(--ink-secondary); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .sc-hit-float { fill: var(--ink-danger); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.sc-water { fill: color-mix(in srgb, #7a5fb0 34%, transparent); }
+.sc-water { fill: color-mix(in srgb, var(--ink-pool) 34%, transparent); }
 .sc-bead-lunar { fill: var(--ink-lunar); }
-.sc-bead-pool { fill: #7a5fb0; }
-.sc-event-pill rect { fill: color-mix(in srgb, #7a5fb0 14%, var(--ink-paper)); stroke: color-mix(in srgb, #7a5fb0 45%, var(--ink-line)); stroke-width: 1; }
+.sc-bead-pool { fill: var(--ink-pool); }
+.sc-event-pill rect { fill: color-mix(in srgb, var(--ink-pool) 14%, var(--ink-paper)); stroke: color-mix(in srgb, var(--ink-pool) 45%, var(--ink-line)); stroke-width: 1; }
 .sc-event-pill text { fill: var(--ink-text); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .soul-cycle-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 24px; margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--ink-line); }
 .ink-archive .vp-doc .soul-cycle-title { margin: 0 0 8px; color: var(--ink-text); font-size: 14px; font-weight: 700; }
 .soul-pool-chart svg { display: block; width: 100%; max-width: 340px; height: auto; font-family: var(--ink-font); }
 .sc-axis { stroke: var(--ink-line); stroke-width: 1; }
-.sc-area { fill: color-mix(in srgb, #7a5fb0 14%, transparent); }
-.sc-curve { fill: none; stroke: #7a5fb0; stroke-width: 2; }
+.sc-area { fill: color-mix(in srgb, var(--ink-pool) 14%, transparent); }
+.sc-curve { fill: none; stroke: var(--ink-pool); stroke-width: 2; }
 .sc-mark { stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 3 3; }
 .sc-tick { fill: var(--ink-secondary); font-size: 11px; }
 .ink-archive .vp-doc .soul-cycle-note { margin: 6px 0 0; color: var(--ink-secondary); font-size: 13px; line-height: 1.6; }

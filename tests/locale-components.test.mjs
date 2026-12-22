@@ -13,6 +13,7 @@ import * as routing from '../.vitepress/data/locale-routing.js'
 import * as skills from '../.vitepress/data/skill-presentation.js'
 import * as skillLinks from '../.vitepress/data/skill-links.js'
 import * as ghostFireDemo from '../.vitepress/data/ghost-fire-demo.js'
+import * as dstBadge from '../.vitepress/data/dst-badge.js'
 import { SKILL_NODES } from '../.vitepress/data/skilltree.js'
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8')
@@ -45,6 +46,7 @@ function fixture(language) {
       vue: Vue, vitepress, './icons.js': icons,
       '../../data/locale.js': locale, '../data/locale.js': locale,
       '../../data/term-previews.js': previews, '../../data/terms-en.js': terms,
+      '../../data/dst-badge.js': dstBadge,
       '../../data/ghost-fire-demo.js': ghostFireDemo,
       '../theme/components/icons.js': icons, '../data/skill-presentation.js': skills,
       '../data/skilltree.js': { SKILL_NODES }, '../data/skill-links.js': skillLinks,

@@ -200,8 +200,37 @@
 .mem-home-social img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0); opacity: .55; }
 .dark .mem-home-social img { filter: brightness(0) invert(1); }
 .mem-home-social a:hover img { opacity: .85; }
-.mem-easter-egg { color: transparent; font-size: 12px; user-select: none; cursor: help; transition: color .4s; }
-.mem-easter-egg:hover { color: var(--ink-muted); }
+.mem-easter-egg {
+  display: inline-block;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 2px 6px;
+  border-radius: 3px;
+  user-select: none;
+  cursor: pointer;
+  transition: color .4s;
+}
+.mem-easter-egg:not(:hover):not(:focus-visible):not(.is-revealed) {
+  font-size: 0;
+  line-height: 0;
+}
+.mem-easter-egg:not(:hover):not(:focus-visible):not(.is-revealed)::before {
+  content: "···";
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  letter-spacing: 0.18em;
+}
+.mem-easter-egg:hover,
+.mem-easter-egg:focus-visible,
+.mem-easter-egg.is-revealed {
+  color: var(--ink-muted);
+}
+.mem-easter-egg:focus-visible {
+  outline: 2px solid var(--ink-link);
+  outline-offset: 2px;
+}
 
 @media (max-width: 960px) {
   .mem-duel-grid { grid-template-columns: minmax(0, 1fr); margin-top: 8px; }

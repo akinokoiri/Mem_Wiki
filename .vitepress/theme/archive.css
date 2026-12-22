@@ -19,7 +19,8 @@
   --ink-stroke: #8c7861;
   --ink-link: #1c6e75;
   --ink-reading-link: var(--ink-link);
-  --ink-rule: #b8aa91;
+  --ink-rule: #8a7962;
+  --ink-pool: #6d52a3;
   --ink-focus-bg: #ddeeed;
   --ink-lunar: #1c6e75;
   --ink-lunar-soft: #ddeeed;
@@ -92,7 +93,8 @@
   --ink-line: #2c3442;
   --ink-stroke: #6f7c91;
   --ink-link: #6fd0d4;
-  --ink-rule: #465268;
+  --ink-rule: #6b788e;
+  --ink-pool: #b39be0;
   --ink-focus-bg: #1a3338;
   --ink-lunar: #6fd0d4;
   --ink-lunar-soft: #1a3338;
