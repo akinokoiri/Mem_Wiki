@@ -59,6 +59,7 @@
       </div>
 
       <div class="results-container">
+        <LiveStatus visually-hidden :message="resultAnnouncement" :debounce="250" />
         <div class="result-row border-dash">
           <span class="result-label">{{ t("修补成功率") }}</span>
           <span v-if="isStack && !canInitiate" class="result-val">
@@ -127,6 +128,7 @@
 import { useWikiLocale } from '../../data/locale.js'
 const { t } = useWikiLocale()
 import { ref, computed, useId } from 'vue'
+import LiveStatus from './LiveStatus.vue'
 
 const sliderId = useId()
 
@@ -198,6 +200,23 @@ const penaltySoul = computed(() => {
     return Math.floor(Math.max(0, 70 - Math.abs(successChance.value - 70)) + 0.5)
   }
   return 0
+})
+
+const resultAnnouncement = computed(() => {
+  if (isStack.value && !canInitiate.value) {
+    return `${t('修补成功率')} ${t('未发动（不掷骰）')} · ${t('需工具耐久')} ≥ ${requiredUses.value} · ${t('工具耐久不足，不会掷骰且不触发奖惩；下方卡片仅作发动后的条件预览。')}`
+  }
+  const parts = [`${t('修补成功率')} ${successChance.value}%`]
+  if (isStack.value) {
+    parts.push(`${t('成功时工具消耗')} ${stackSuccessCost.value} ${t('点')}`)
+    parts.push(`${t('修补')} ${repairedCount.value} / ${clampedStackSize.value} · ${t('整组新鲜度')} → ${refreshedFreshness.value}%`)
+  } else {
+    parts.push(`${t('工具消耗耐久')} ${singleToolCost.value} ${t('点')}`)
+    if (mode.value === 'new' && singleToolCost.value === 0) {
+      parts.push(t('目标剩余 70%（30% 成功率）时实际耗 0 点工具耐久，但发动仍需工具剩余耐久 ≥ 1。'))
+    }
+  }
+  return parts.join(' · ')
 })
 </script>
 

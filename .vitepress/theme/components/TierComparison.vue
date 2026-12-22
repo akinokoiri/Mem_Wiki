@@ -1,6 +1,7 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useWikiLocale } from '../../data/locale.js'
+import ToggleButtonGroup from './ToggleButtonGroup.vue'
 
 const { t } = useWikiLocale()
 
@@ -24,35 +25,26 @@ const props = defineProps({
 
 const emit = defineEmits(['select'])
 const filterKey = ref('all')
+const filterItems = computed(() => [
+  { key: 'all', value: 'all', label: t('全部对比') },
+  ...props.tierLabels.map(tier => ({
+    key: tier.key,
+    value: tier.key,
+    label: t(tier.label),
+  })),
+])
 </script>
 
 <template>
   <div class="tier-matrix">
     <div class="tier-matrix-toolbar">
-      <div class="tier-filter-tabs" role="tablist" :aria-label="t('按阶位筛选')">
-        <button
-          type="button"
-          role="tab"
-          class="tier-filter-btn"
-          :class="{ 'is-active': filterKey === 'all' }"
-          :aria-selected="filterKey === 'all'"
-          @click="filterKey = 'all'"
-        >
-          {{ t('全部对比') }}
-        </button>
-        <button
-          v-for="tier in tierLabels"
-          :key="tier.key"
-          type="button"
-          role="tab"
-          class="tier-filter-btn"
-          :class="{ 'is-active': filterKey === tier.key }"
-          :aria-selected="filterKey === tier.key"
-          @click="filterKey = tier.key"
-        >
-          {{ t(tier.label) }}
-        </button>
-      </div>
+      <ToggleButtonGroup
+        v-model="filterKey"
+        class="tier-filter-tabs"
+        :items="filterItems"
+        :label="t('按阶位筛选')"
+        button-class="tier-filter-btn"
+      />
       <span v-if="liveHint" class="tier-live-pill">{{ t(liveHint) }}</span>
     </div>
 

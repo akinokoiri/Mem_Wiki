@@ -2,6 +2,8 @@
 import { ref, computed } from 'vue'
 import { withBase } from 'vitepress'
 import { useWikiLocale } from '../../data/locale.js'
+import LiveStatus from './LiveStatus.vue'
+import ToggleButtonGroup from './ToggleButtonGroup.vue'
 
 const { isEnglish, t } = useWikiLocale()
 
@@ -63,6 +65,16 @@ const applyPreset = (p, h, v) => {
   hasH.value = h
   hasV.value = v
 }
+
+const presetItems = computed(() => [
+  { key: 'base', value: 'base', label: t('初始形态'), pressed: !hasP.value && !hasH.value && !hasV.value, flags: [false, false, false] },
+  { key: 'heart', value: 'heart', label: t('仅暗影心房'), pressed: !hasP.value && hasH.value && !hasV.value, flags: [false, true, false] },
+  { key: 'all', value: 'all', label: t('三项全满'), pressed: hasP.value && hasH.value && hasV.value, flags: [true, true, true] },
+])
+
+const onSelectPreset = (item) => applyPreset(...item.flags)
+
+const resultAnnouncement = computed(() => `${stats.value.name} (${stats.value.moduleSummary})`)
 </script>
 
 <template>
@@ -72,11 +84,13 @@ const applyPreset = (p, h, v) => {
         <h4>{{ t('电锯 8 形态组合器') }}</h4>
         <p>{{ t('勾选已给予的永久升级材料，查看对应形态名称、耐久上限、伤害构成与充能修补变化。') }}</p>
       </div>
-      <div class="cb-presets">
-        <button type="button" class="cb-preset" :class="{ 'is-active': !hasP && !hasH && !hasV }" @click="applyPreset(false, false, false)">{{ t('初始形态') }}</button>
-        <button type="button" class="cb-preset" :class="{ 'is-active': !hasP && hasH && !hasV }" @click="applyPreset(false, true, false)">{{ t('仅暗影心房') }}</button>
-        <button type="button" class="cb-preset" :class="{ 'is-active': hasP && hasH && hasV }" @click="applyPreset(true, true, true)">{{ t('三项全满') }}</button>
-      </div>
+      <ToggleButtonGroup
+        class="cb-presets"
+        :items="presetItems"
+        :label="isEnglish ? 'Form presets' : '常用形态预设'"
+        button-class="cb-preset"
+        @select="onSelectPreset"
+      />
     </header>
 
     <div class="cb-toggles">
@@ -120,6 +134,7 @@ const applyPreset = (p, h, v) => {
     </div>
 
     <div class="cb-result">
+      <LiveStatus visually-hidden :message="resultAnnouncement" :debounce="150" />
       <div class="cb-result-title">
         <div class="cb-result-heading">
           <img class="cb-form-icon" :src="stats.iconSrc" :alt="stats.name" width="44" height="44" />
@@ -195,7 +210,7 @@ const applyPreset = (p, h, v) => {
   flex-wrap: wrap;
   gap: 6px;
 }
-.cb-preset {
+.cb-presets :deep(.cb-preset) {
   min-height: 36px;
   padding: 0 12px;
   border: 1px solid var(--ink-line);
@@ -206,7 +221,7 @@ const applyPreset = (p, h, v) => {
   font-weight: 600;
   cursor: pointer;
 }
-.cb-preset.is-active {
+.cb-presets :deep(.cb-preset.is-active) {
   border-color: var(--ink-lunar);
   background: var(--ink-lunar);
   color: var(--ink-on-accent);
