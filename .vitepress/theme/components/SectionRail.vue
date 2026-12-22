@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import MobileContents from './MobileContents.vue'
 import { getScrollOffset } from 'vitepress'
 import { useWikiLocale } from '../../data/locale.js'
+import { focusProgrammatically } from '../focus-utils.js'
 
 const { t } = useWikiLocale()
 
@@ -243,12 +244,26 @@ const jumpTo = (id) => {
   if (!id) return
   const el = document.getElementById(id)
   if (!el) return
+  const target = el.closest?.('h2, h3, h4') || el
   const offset = 112
   const top = window.scrollY + el.getBoundingClientRect().top - offset
+  const nextHash = `#${encodeURIComponent(id)}`
+  if (typeof window.history?.pushState === 'function') {
+    let currentHashId = ''
+    try {
+      currentHashId = decodeURIComponent((window.location?.hash || '').slice(1))
+    } catch {
+      currentHashId = (window.location?.hash || '').slice(1)
+    }
+    if (currentHashId !== id) {
+      window.history.pushState(null, '', nextHash)
+    }
+  }
   window.scrollTo({
     top: Math.max(0, top),
     behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
   })
+  focusProgrammatically(target, { preventScroll: true })
 }
 
 watch(() => props.items, () => nextTick(() => {

@@ -2,6 +2,7 @@
 import { nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { useData } from 'vitepress'
 import { useWikiLocale } from '../../data/locale.js'
+import { focusProgrammatically } from '../focus-utils.js'
 
 const props = defineProps({ items: { type: Array, required: true } })
 const { theme, frontmatter } = useData()
@@ -66,7 +67,24 @@ function close() {
 
 function follow(entry) {
   close()
-  entry.el.focus({ preventScroll: true })
+  focusProgrammatically(entry?.el, { preventScroll: true })
+}
+
+function returnToTop() {
+  close()
+  if (typeof window !== 'undefined') {
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    })
+  }
+  if (typeof document !== 'undefined') {
+    const topTarget = document.querySelector('.vp-doc h1, main h1')
+      || document.getElementById('VPContent')
+      || document.querySelector('main')
+      || trigger.value
+    focusProgrammatically(topTarget, { preventScroll: true })
+  }
 }
 
 function dismiss(event) {
@@ -152,7 +170,7 @@ onBeforeUnmount(() => {
             <a v-for="sub in chapter.children" :key="sub.id" :href="`#${sub.id}`" @click="follow(sub)">{{ sub.label }}</a>
           </div>
         </div>
-        <a href="#" class="contents-top" @click="close">{{ theme.returnToTopLabel }}</a>
+        <a href="#" class="contents-top" @click.prevent="returnToTop">{{ theme.returnToTopLabel }}</a>
       </div>
       <span class="contents-progress" aria-hidden="true" :style="{ transform: `scaleX(${progress})` }" />
     </nav>
