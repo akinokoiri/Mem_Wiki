@@ -1,0 +1,50 @@
+.dst-noun {
+  --dst-theme-h: 199;
+  --dst-theme-s: 92%;
+  --dst-theme-l: 60%;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 0.9em;
+  padding: 1px 6px;
+  margin: 0 2px;
+  border-radius: 4px;
+
+  /* Glassmorphism & HSL Gradient variables */
+  background: linear-gradient(135deg, hsla(var(--dst-theme-h), var(--dst-theme-s), var(--dst-theme-l), 0.08), hsla(var(--dst-theme-h), var(--dst-theme-s), var(--dst-theme-l), 0.18));
+  border: 1px solid hsla(var(--dst-theme-h), var(--dst-theme-s), var(--dst-theme-l), 0.3);
+  color: hsl(var(--dst-theme-h), var(--dst-theme-s), var(--dst-theme-l)) !important;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  vertical-align: middle;
+  cursor: help;
+  position: relative;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.dst-noun.has-link {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.dst-noun:hover {
+  background: linear-gradient(135deg, hsla(var(--dst-theme-h), var(--dst-theme-s), var(--dst-theme-l), 0.1), hsla(var(--dst-theme-h), var(--dst-theme-s), var(--dst-theme-l), 0.25));
+  border-color: hsla(var(--dst-theme-h), var(--dst-theme-s), var(--dst-theme-l), 0.5);
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px hsla(var(--dst-theme-h), var(--dst-theme-s), var(--dst-theme-l), 0.35);
+}
+
+.noun-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  vertical-align: middle;
+  transition: transform 0.25s ease;
+}
+
+.dst-noun:hover .noun-icon {
+  transform: translateY(-1px) scale(1.1);
+}
