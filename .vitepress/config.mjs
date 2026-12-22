@@ -10,8 +10,10 @@ import { termDisplayNamesZh } from './data/terms-zh.js'
 import { termTranslations } from './data/terms-en.js'
 import { renderDstBadgeHtml } from './data/dst-badge.js'
 import { buildNav, buildSidebar } from './data/site-navigation.js'
-import { wikiFonts } from '../scripts/wiki-fonts.mjs'
+import { fontCharacters, wikiFonts } from '../scripts/wiki-fonts.mjs'
 import { deferSearchIndex } from '../scripts/defer-search-index.mjs'
+import { createStandaloneCss } from '../scripts/standalone-css.mjs'
+import { resolveStandaloneStyles } from './data/standalone-styles.js'
 
 const mechanicsDir = fileURLToPath(new URL('../mechanics', import.meta.url))
 const enMechanicsDir = fileURLToPath(new URL('../en/mechanics', import.meta.url))
@@ -23,6 +25,9 @@ const scanMechanicsSlugs = (dir) => new Set(
 const zhMechanicsPages = scanMechanicsSlugs(mechanicsDir)
 const enMechanicsPages = scanMechanicsSlugs(enMechanicsDir)
 const miniSearchConfig = { ...wikiSearchOptions }
+let cachedBuildFontCharacters
+const getBuildFontCharacters = (dir) => (cachedBuildFontCharacters ??= fontCharacters(dir))
+const standaloneCss = createStandaloneCss({ fontCharacters: getBuildFontCharacters })
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -48,10 +53,26 @@ export default defineConfig({
     // Keep even small font subsets independently cacheable and avoid paying
     // for embedded web fonts when the reader has the same font installed.
     build: { assetsInlineLimit: file => file.endsWith('.woff2') ? false : undefined },
-    plugins: [wikiFonts(), deferSearchIndex(miniSearchConfig)],
+    plugins: [
+      wikiFonts({ fontCharacters: getBuildFontCharacters }),
+      standaloneCss.plugin,
+      deferSearchIndex(miniSearchConfig),
+    ],
     define: {
       __WIKI_MECHANICS_PAGES__: JSON.stringify([...zhMechanicsPages]),
     },
+  },
+  transformHead({ pageData, siteData }) {
+    const manifest = standaloneCss.getManifest()
+    const keys = resolveStandaloneStyles({
+      route: pageData.relativePath,
+      pageClass: pageData.frontmatter?.pageClass ?? '',
+      base: siteData.base,
+    })
+    return keys
+      .map(key => manifest[key])
+      .filter(Boolean)
+      .map(href => ['link', { rel: 'preload stylesheet', href, as: 'style' }])
   },
   vue: {
     template: {
