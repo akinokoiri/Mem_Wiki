@@ -307,7 +307,7 @@
 
 .sp-yue-trigger:focus-visible,
 .sp-yue-heimu:focus-visible {
-  outline: 1.5px solid var(--sp-shimmer-edge);
+  outline: var(--ink-focus-width) solid var(--ink-focus-ring);
   outline-offset: 2px;
 }
 

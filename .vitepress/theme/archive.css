@@ -22,6 +22,9 @@
   --ink-rule: #8a7962;
   --ink-pool: #6d52a3;
   --ink-focus-bg: #ddeeed;
+  --ink-focus-ring: #1c6e75;
+  --ink-focus-width: 2px;
+  --ink-focus-offset: 4px;
   --ink-lunar: #1c6e75;
   --ink-lunar-soft: #ddeeed;
   --ink-masque: #9a3548;
@@ -96,6 +99,7 @@
   --ink-rule: #6b788e;
   --ink-pool: #b39be0;
   --ink-focus-bg: #1a3338;
+  --ink-focus-ring: #6fd0d4;
   --ink-lunar: #6fd0d4;
   --ink-lunar-soft: #1a3338;
   --ink-masque: #e37c8e;
@@ -116,8 +120,8 @@
 body:has(.ink-archive) { background: var(--ink-paper); }
 .ink-archive { color: var(--ink-text); font-family: var(--ink-font); }
 .ink-archive :focus-visible {
-  outline: 2px solid var(--ink-link);
-  outline-offset: 4px;
+  outline: var(--ink-focus-width) solid var(--ink-focus-ring);
+  outline-offset: var(--ink-focus-offset);
   border-radius: 2px;
 }
 .ink-archive .VPNavBar :focus-visible { outline-offset: -2px; }
@@ -498,7 +502,7 @@ body:has(.ink-archive) { background: var(--ink-paper); }
    position visible without drawing a frame through floated media. */
 .ink-archive .vp-doc :is(h1, h2, h3, h4, h5, h6)[tabindex="-1"]:focus-visible {
   outline: none;
-  box-shadow: -3px 0 0 var(--ink-link);
+  box-shadow: -3px 0 0 var(--ink-focus-ring);
 }
 .ink-archive .dst-highlight-pulse { animation-name: ink-target; }
 @keyframes ink-target { 0%, 65% { background: var(--ink-focus-bg); } 100% { background: transparent; } }

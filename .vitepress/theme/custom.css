@@ -477,7 +477,6 @@ body {
   box-shadow: 0 4px 20px var(--ink-shadow), 0 0 0 1px var(--ink-line);
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   user-select: none;
-  overflow: hidden;
 }
 
 .return-capsule:hover {
@@ -496,6 +495,7 @@ body {
   align-items: center;
   gap: 8px;
   padding: 10px 16px 10px 20px;
+  border-radius: 30px 0 0 30px;
   cursor: pointer;
 }
 
@@ -525,6 +525,7 @@ body {
 
 .return-capsule-close {
   padding: 10px 20px 10px 16px;
+  border-radius: 0 30px 30px 0;
   cursor: pointer;
   font-size: 18px;
   line-height: 1;
@@ -535,6 +536,19 @@ body {
 .return-capsule-close:hover {
   opacity: 1;
   background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.return-capsule .return-capsule-main:focus-visible {
+  outline: var(--ink-focus-width) solid var(--ink-focus-ring);
+  outline-offset: -2px;
+  border-radius: 30px 0 0 30px;
+}
+
+.return-capsule .return-capsule-close:focus-visible {
+  opacity: 1;
+  outline: var(--ink-focus-width) solid var(--ink-focus-ring);
+  outline-offset: -2px;
+  border-radius: 0 30px 30px 0;
 }
 
 @media (max-width: 768px) {

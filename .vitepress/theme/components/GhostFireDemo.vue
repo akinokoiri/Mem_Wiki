@@ -1,10 +1,13 @@
 <script setup>
 import { useWikiLocale } from '../../data/locale.js'
 const { t, isEnglish } = useWikiLocale()
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { actorById, fireActors, fireMultiplier, fireStages, flightPosition, ghostFireRules, initialFireHealth, stageDuration } from '../../data/ghost-fire-demo.js'
+import { focusProgrammatically } from '../focus-utils.js'
 
 const root = ref(null)
+const playButton = ref(null)
+const nextButton = ref(null)
 const stageIndex = ref(0)
 const elapsed = ref(0)
 const playing = ref(false)
@@ -81,6 +84,11 @@ function next() {
   stageIndex.value = Math.min(fireStages.length - 1, stageIndex.value + 1)
   // A manual step shows the complete frame, with no movement required.
   elapsed.value = stageDuration(stage.value)
+  if (finished.value) {
+    nextTick(() => {
+      focusProgrammatically(playButton.value)
+    })
+  }
 }
 
 function replay() {
@@ -92,6 +100,14 @@ function replay() {
 watch([playing, visible], ([isPlaying, isVisible]) => {
   stopFrame()
   if (isPlaying && isVisible) frame = requestAnimationFrame(tick)
+})
+
+watch(finished, (isFinished) => {
+  if (isFinished && typeof document !== 'undefined' && document.activeElement === nextButton.value) {
+    nextTick(() => {
+      focusProgrammatically(playButton.value)
+    })
+  }
 })
 
 onMounted(() => {
@@ -120,8 +136,8 @@ onBeforeUnmount(() => {
         <p class="fire-title">{{ t("友军接力，够到远处敌人") }}</p>
       </div>
       <div class="fire-controls">
-        <button type="button" class="fire-play" @click="play">{{ playing ? t('暂停演示') : finished ? t('再次播放') : t('播放演示') }}</button>
-        <button type="button" :disabled="finished" @click="next">{{ t("下一步") }}</button>
+        <button ref="playButton" type="button" class="fire-play" @click="play">{{ playing ? t('暂停演示') : finished ? t('再次播放') : t('播放演示') }}</button>
+        <button ref="nextButton" type="button" :disabled="finished" @click="next">{{ t("下一步") }}</button>
         <button type="button" @click="replay">{{ t("重播") }}</button>
       </div>
     </header>
