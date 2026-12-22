@@ -17,7 +17,6 @@ import './home.css'
 import './reborn-components.css'
 import './second-person.css'
 import SectionRail from './components/SectionRail.vue'
-import SecondPersonCue from './components/SecondPersonCue.vue'
 import CreatureDossier from './components/CreatureDossier.vue'
 import ComparisonTable from './components/ComparisonTable.vue'
 import DST from './components/DST.vue'
@@ -27,7 +26,6 @@ import DSTIcon from './components/DSTIcon.vue'
 import ReturnCapsule from './components/ReturnCapsule.vue'
 import TermPreview from './components/TermPreview.vue'
 
-import { resolveMovedAnchor } from '../data/moved-anchors.js'
 import { createOutlineFollower } from './outline-follow.js'
 import { createSpoilerEnhancer } from './spoiler-events.js'
 import { h, nextTick } from 'vue'
@@ -54,7 +52,6 @@ export default {
     app.component('MediaCard', MediaCard)
     app.component('DSTIcon', DSTIcon)
     app.component('SectionRail', SectionRail)
-    app.component('SecondPersonCue', SecondPersonCue)
 
     if (typeof window !== 'undefined') {
       let currentActiveUrl = location.href
@@ -124,11 +121,37 @@ export default {
         return pathname.replace(/\.html$/, '').replace(/\/$/, '')
       }
 
+      let movedAnchorsPromise = null
+      const loadMovedAnchors = () => {
+        if (!movedAnchorsPromise) {
+          movedAnchorsPromise = import('../data/moved-anchors.js').catch(error => {
+            movedAnchorsPromise = null
+            throw error
+          })
+        }
+        return movedAnchorsPromise
+      }
+
       // Forward old deep links for any split mechanics page (both zh and /en/)
       // and same-page renamed anchors (e.g. statuses#def-闪耀刻印 -> #def-闪萤).
-      const forwardMovedAnchor = () => {
-        if (!location.hash) return false
-        const target = resolveMovedAnchor(location.pathname, location.hash, {
+      const forwardMovedAnchor = async () => {
+        const { pathname, hash } = location
+        if (!hash) return false
+        let anchorId
+        try {
+          anchorId = decodeURIComponent(hash.slice(1))
+        } catch {
+          return false
+        }
+        if (!anchorId || document.getElementById(anchorId)) return false
+        let resolveMovedAnchor
+        try {
+          ;({ resolveMovedAnchor } = await loadMovedAnchors())
+        } catch {
+          return false
+        }
+        if (location.pathname !== pathname || location.hash !== hash) return false
+        const target = resolveMovedAnchor(pathname, hash, {
           hasElement: id => Boolean(document.getElementById(id)),
           availablePages: availableMechanicsPages,
         })
@@ -137,12 +160,15 @@ export default {
         return true
       }
 
-      window.addEventListener('hashchange', () => { if (!forwardMovedAnchor()) triggerHighlight() })
+      const handleHashNavigation = async () => {
+        if (!(await forwardMovedAnchor())) triggerHighlight()
+      }
+
+      window.addEventListener('hashchange', () => { void handleHashNavigation() })
       router.onAfterRouteChanged = () => {
         currentActiveUrl = location.href
         bindOutlineFollower()
-        if (forwardMovedAnchor()) return
-        triggerHighlight()
+        void handleHashNavigation()
       }
 
       // VitePress handles link clicks in window capture, before document capture.
@@ -234,7 +260,7 @@ export default {
 
       // trigger on initial load
       bindOutlineFollower()
-      setTimeout(() => { if (!forwardMovedAnchor()) triggerHighlight() }, 500)
+      setTimeout(() => { void handleHashNavigation() }, 500)
     }
   }
 }

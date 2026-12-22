@@ -57,9 +57,18 @@ function fixture(language) {
   const SkillTreeSimulator = component('../.vitepress/components/SkillTreeSimulator.vue', {
     './SkillTreeNode.vue': SkillTreeNode,
   })
+  const LazyVideo = component('../.vitepress/theme/components/LazyVideo.vue', {
+    '../visible-video.js': { observeVideo: () => () => {} },
+  })
+  const ShowcaseBlock = component('../.vitepress/theme/components/ShowcaseBlock.vue', {
+    './LazyVideo.vue': LazyVideo,
+  })
   return {
     lang,
     DST: component('../.vitepress/theme/components/DST.vue'),
+    DSTIcon: component('../.vitepress/theme/components/DSTIcon.vue'),
+    LazyVideo,
+    ShowcaseBlock,
     SkillSummary: component('../.vitepress/components/SkillSummary.vue'),
     SkillTreeNode,
     SkillTreeSimulator,
@@ -567,5 +576,58 @@ for (const language of ['zh-CN', 'en-US']) {
     if (language === 'en-US') {
       assert.doesNotMatch(text(root), /\p{Script=Han}/u, 'SkillTreeSimulator EN leaked Han')
     }
+  })
+
+  test(`${language}: DSTIcon is decorative by default and supports optional informative label`, async () => {
+    const { DSTIcon } = fixture(language)
+    const decorativeHtml = await renderToString(Vue.createSSRApp({
+      setup: () => () => Vue.h(DSTIcon, { icon: 'qjdxy' }),
+    }))
+    assert.match(decorativeHtml, /\balt(?:="")?(?=[\s>])/)
+    assert.doesNotMatch(decorativeHtml, /\balt="[^"]+"/)
+    assert.match(decorativeHtml, /\baria-hidden="true"/)
+    assert.doesNotMatch(decorativeHtml, /\btitle=/)
+
+    const informativeHtml = await renderToString(Vue.createSSRApp({
+      setup: () => () => Vue.h(DSTIcon, { icon: 'soul', label: '灵魂值' }),
+    }))
+    const expectedAlt = language === 'en-US' ? 'Soul' : '灵魂值'
+    assert.match(informativeHtml, new RegExp(`alt="${expectedAlt}"`))
+    assert.doesNotMatch(informativeHtml, /\baria-hidden=/)
+    assert.doesNotMatch(informativeHtml, /\btitle=/)
+  })
+
+  test(`${language}: ShowcaseBlock binds aria-labelledby from slot heading and honors explicit videoLabel`, async () => {
+    const { ShowcaseBlock } = fixture(language)
+    const labelledByHtml = await renderToString(Vue.createSSRApp({
+      setup: () => () => Vue.h(ShowcaseBlock, { video: '/videos/66hl_web.webm' }, {
+        default: () => [
+          Vue.h('h4', { id: '_66号令' }, language === 'en-US' ? 'Orbit Drop' : '轨道投送'),
+          Vue.h('p', 'Demo text'),
+        ],
+      }),
+    }))
+    assert.match(labelledByHtml, /<video[^>]*aria-labelledby="_66号令"/)
+    assert.doesNotMatch(labelledByHtml, /<video[^>]*aria-label=/)
+
+    const staticHeadingHtml = await renderToString(Vue.createSSRApp({
+      setup: () => () => Vue.h(ShowcaseBlock, { video: '/videos/qmzz_web.webm' }, {
+        default: () => [
+          Vue.createStaticVNode('<h4 id="全面战争" tabindex="-1">Total War</h4><p>Demo</p>', 2),
+        ],
+      }),
+    }))
+    assert.match(staticHeadingHtml, /<video[^>]*aria-labelledby="全面战争"/)
+
+    const customLabel = language === 'en-US' ? 'Orbit Drop gameplay demo' : '轨道投送实机演示'
+    const explicitLabelHtml = await renderToString(Vue.createSSRApp({
+      setup: () => () => Vue.h(ShowcaseBlock, { video: '/videos/66hl_web.webm', videoLabel: customLabel }, {
+        default: () => [
+          Vue.h('h4', { id: '_66号令' }, language === 'en-US' ? 'Orbit Drop' : '轨道投送'),
+        ],
+      }),
+    }))
+    assert.match(explicitLabelHtml, new RegExp(`<video[^>]*aria-label="${customLabel}"`))
+    assert.doesNotMatch(explicitLabelHtml, /<video[^>]*aria-labelledby=/)
   })
 }

@@ -459,6 +459,8 @@ test('SectionRail renders safely during SSR without browser globals', async () =
       items: [{ id: 'intro', label: 'Overview' }],
     }),
   }))
-  assert.match(html, /class="section-rail"/)
+  assert.match(html, /<div class="section-rail"/)
+  assert.doesNotMatch(html, /<nav[^>]*class="section-rail"/)
+  assert.doesNotMatch(html, /class="section-rail"[^>]*aria-label=/)
   assert.match(html, /Overview/)
 })

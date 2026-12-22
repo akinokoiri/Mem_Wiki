@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { AWAKENING, AWAKENING_CMD, LOCK_RULES, skillPresentation, skillTitle, startingSkills } from '../.vitepress/data/skill-presentation.js'
 import { PLAN_B_SIDEBAR_GROUPS } from '../.vitepress/data/site-navigation.js'
 import { SKILL_NODES } from '../.vitepress/data/skilltree.js'
-import { termDescriptionsEn, termTranslations } from '../.vitepress/data/terms-en.js'
+import { termDescriptionsEn } from '../.vitepress/data/term-previews-en.js'
+import { termTranslations } from '../.vitepress/data/terms-en.js'
 import { uiTranslations } from '../.vitepress/data/ui-en.js'
 
 test('approved names retain separate canonical identities', () => {

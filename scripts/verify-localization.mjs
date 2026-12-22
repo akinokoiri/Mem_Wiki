@@ -3,7 +3,8 @@ import path from 'node:path'
 import assert from 'node:assert/strict'
 import { nounMap, linkMap } from '../.vitepress/theme/components/icons.js'
 import { termDescriptions } from '../.vitepress/data/term-previews.js'
-import { termTranslations, termDescriptionsEn } from '../.vitepress/data/terms-en.js'
+import { termDescriptionsEn } from '../.vitepress/data/term-previews-en.js'
+import { termTranslations } from '../.vitepress/data/terms-en.js'
 
 const root = path.resolve(import.meta.dirname, '..')
 const sources = ['index.md', ...readdirSync(path.join(root, 'mechanics'), { recursive: true }).filter(file => file.endsWith('.md')).map(file => `mechanics/${file}`)]

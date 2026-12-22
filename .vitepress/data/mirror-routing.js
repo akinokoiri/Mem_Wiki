@@ -32,15 +32,15 @@ export function mirrorUi(hostname = '', english = false) {
       origin: toPrimary ? PRIMARY_ORIGIN : FALLBACK_ORIGIN,
       label: toPrimary ? 'CF Line' : 'Mirror',
       ariaLabel: toPrimary
-        ? 'Switch to Cloudflare primary mirror on this page'
-        : 'Switch to Netlify backup mirror on this page',
+        ? 'CF Line: Switch to Cloudflare primary mirror on this page'
+        : 'Mirror: Switch to Netlify backup mirror on this page',
     }
   }
   return {
     origin: toPrimary ? PRIMARY_ORIGIN : FALLBACK_ORIGIN,
     label: toPrimary ? 'CF 线路' : '备用线路',
     ariaLabel: toPrimary
-      ? '切换到 Cloudflare 主线路，保留当前页面'
-      : '切换到 Netlify 备用线路，保留当前页面',
+      ? 'CF 线路：切换到 Cloudflare 主线路，保留当前页面'
+      : '备用线路：切换到 Netlify 备用线路，保留当前页面',
   }
 }

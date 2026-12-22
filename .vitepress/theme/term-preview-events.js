@@ -1,4 +1,4 @@
-import { getTermPreview } from '../data/term-previews.js'
+import { getTermPreviewKey } from '../data/term-preview-keys.js'
 
 export const TERM_PREVIEW_EVENT = 'mem-wiki-preview-term'
 
@@ -7,7 +7,7 @@ const recordPointer = event => { pointerType = event.pointerType }
 const interceptClick = event => {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   const element = event.target instanceof Element ? event.target.closest('[data-term-preview]') : null
-  if (!element || !getTermPreview(element.dataset.termPreview)) return
+  if (!element || !getTermPreviewKey(element.dataset.termPreview)) return
   if (element.tagName === 'BUTTON') {
     event.preventDefault()
     event.stopImmediatePropagation()

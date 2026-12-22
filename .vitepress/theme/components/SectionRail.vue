@@ -279,11 +279,10 @@ onBeforeUnmount(() => {
 
 <template>
   <MobileContents :items="items" />
-  <nav
+  <div
     ref="railRef"
     class="section-rail"
     :class="{ 'is-stuck': isStuck }"
-    :aria-label="t(label)"
   >
     <div class="section-rail-surface">
       <!-- Wide screens (>=1280px, where VitePress right-hand outline is visible): compact current heading + reading progress, revealed only once scrolled past page title -->
@@ -323,5 +322,5 @@ onBeforeUnmount(() => {
         <span class="section-rail-fill" :style="{ transform: `scaleX(${progress.toFixed(4)})` }" />
       </div>
     </div>
-  </nav>
+  </div>
 </template>

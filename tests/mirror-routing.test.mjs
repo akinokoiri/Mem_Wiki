@@ -46,3 +46,21 @@ test('mirror UI labels stay localized with zero Chinese characters on English pa
     assert.ok(zh.label.length > 0 && zh.ariaLabel.length > 0)
   }
 })
+
+test('mirror UI accessible labels start with and contain their visible labels across all hosts and locales', () => {
+  for (const host of ['', 'memwiki.105024.xyz', 'mem-mod-wiki.netlify.app']) {
+    for (const english of [true, false]) {
+      const { label, ariaLabel } = mirrorUi(host, english)
+      const normalizedLabel = label.toLowerCase()
+      const normalizedAria = ariaLabel.toLowerCase()
+      assert.ok(
+        normalizedAria.includes(normalizedLabel),
+        `Expected ariaLabel "${ariaLabel}" to contain visible label "${label}" (host=${host || 'default'}, english=${english})`
+      )
+      assert.ok(
+        normalizedAria.startsWith(normalizedLabel),
+        `Expected ariaLabel "${ariaLabel}" to start with visible label "${label}" (host=${host || 'default'}, english=${english})`
+      )
+    }
+  }
+})

@@ -19,6 +19,7 @@ import BeastAttackWindow from '../.vitepress/theme/components/BeastAttackWindow.
 import SoulCycleDiagram from '../.vitepress/theme/components/SoulCycleDiagram.vue'
 import SoulContinuationSimulator from '../.vitepress/theme/components/SoulContinuationSimulator.vue'
 import GhostFireDemo from '../.vitepress/theme/components/GhostFireDemo.vue'
+import SecondPersonCue from '../.vitepress/theme/components/SecondPersonCue.vue'
 </script>
 
 <header class="archive-profile-heading">

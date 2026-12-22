@@ -23,16 +23,17 @@
     <div class="calc-body">
       <div class="slider-container">
         <div class="slider-header">
-          <span>{{ targetType === 'stack' ? t("堆叠易腐物当前新鲜度") : t("目标物品剩余耐久") }}</span>
+          <label :for="sliderId">{{ targetType === 'stack' ? t("堆叠易腐物当前新鲜度") : t("目标物品剩余耐久") }}</label>
           <span class="slider-val">{{ currentDur }}%</span>
         </div>
         <input 
+          :id="sliderId"
           type="range" 
           v-model.number="currentDur" 
           min="0" 
           max="99" 
           class="dur-slider"
-          :aria-label="t('目标物品剩余耐久百分比')"
+          :aria-valuetext="currentDur + '%'"
         />
         <div class="slider-labels">
           <span>{{ targetType === 'stack' ? t("0% (腐烂边缘)") : t("0% (破损)") }}</span>
@@ -125,7 +126,9 @@
 <script setup>
 import { useWikiLocale } from '../../data/locale.js'
 const { t } = useWikiLocale()
-import { ref, computed } from 'vue'
+import { ref, computed, useId } from 'vue'
+
+const sliderId = useId()
 
 // Verified against mods/mem_plus/scripts/components/mem_repair.lua:92-139, 264-313.
 const currentDur = ref(50)
