@@ -5,13 +5,20 @@ export const TERM_PREVIEW_EVENT = 'mem-wiki-preview-term'
 let pointerType = 'mouse'
 const recordPointer = event => { pointerType = event.pointerType }
 const interceptClick = event => {
-  if (event.detail === 0 || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-  if (pointerType !== 'touch' && !window.matchMedia('(hover: none)').matches) return
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   const element = event.target instanceof Element ? event.target.closest('[data-term-preview]') : null
   if (!element || !getTermPreview(element.dataset.termPreview)) return
+  if (element.tagName === 'BUTTON') {
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    window.dispatchEvent(new CustomEvent(TERM_PREVIEW_EVENT, { detail: { element, moveFocus: true } }))
+    return
+  }
+  if (event.detail === 0) return
+  if (pointerType !== 'touch' && !window.matchMedia('(hover: none)').matches) return
   event.preventDefault()
   event.stopImmediatePropagation()
-  window.dispatchEvent(new CustomEvent(TERM_PREVIEW_EVENT, { detail: element }))
+  window.dispatchEvent(new CustomEvent(TERM_PREVIEW_EVENT, { detail: { element, moveFocus: true } }))
 }
 
 // Theme imports run before VitePress installs its window capture navigation handler.

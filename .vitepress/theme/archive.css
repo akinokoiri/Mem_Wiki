@@ -222,13 +222,20 @@ body:has(.ink-archive) { background: var(--ink-paper); }
   box-shadow: none;
   text-shadow: none;
   transform: none;
+  font-family: inherit;
   font-size: 1em;
   font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  appearance: none;
   cursor: inherit;
   vertical-align: baseline;
 }
 /* The legacy chip hover (hue gradient, glow, lift) does not apply in running text. */
 .ink-archive .vp-doc .dst-noun:hover { background: none; box-shadow: none; transform: none; }
+.ink-archive .vp-doc button.dst-noun { cursor: pointer; }
+.ink-archive .vp-doc button.dst-noun:focus-visible { outline: 2px solid var(--ink-reading-link); outline-offset: 2px; border-radius: 2px; }
 .ink-archive .vp-doc .dst-noun.has-link { color: var(--ink-reading-link) !important; font-weight: 400; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink-reading-link) 40%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .ink-archive .vp-doc .dst-noun.has-link:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 .ink-archive .vp-doc .dst-noun:not(.has-link) { font-weight: 600; white-space: nowrap; }

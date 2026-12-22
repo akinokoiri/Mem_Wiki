@@ -199,6 +199,19 @@ test('English numeric resource labels preserve authored values and canonical pre
   assert.equal(health.props['data-term-preview'], undefined)
 })
 
+test('DST.vue renders non-link preview terms as native buttons with aria-expanded="false"', async () => {
+  const { DST } = fixture('en-US')
+  const html = await renderToString(Vue.createSSRApp({
+    setup: () => () => Vue.h('div', [
+      Vue.h(DST, { term: '芒伊木' }, { default: () => '芒伊木' }),
+      Vue.h(DST, { term: '生命值', icon: 'health' }, { default: () => '生命值' }),
+    ]),
+  }))
+  assert.match(html, /<button type="button" class="dst-noun"[^>]*data-term-preview="芒伊木" aria-expanded="false">/)
+  assert.doesNotMatch(html, /<span[^>]*data-term-preview=/)
+  assert.match(html, /<span class="dst-noun"[^>]*title="Base-game stat \/ term">/)
+})
+
 test('click-only language activation refreshes the actual URL before the router capture listener', () => {
   const listeners = []
   const window = {

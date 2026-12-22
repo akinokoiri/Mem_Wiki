@@ -1,11 +1,13 @@
 <template>
   <component
     :is="badge.tag"
+    :type="badge.type"
     :href="badge.href ? withBase(badge.href) : undefined"
     :class="badge.classes"
     :style="badge.themeStyle"
     :title="badge.title"
     :data-term-preview="badge.dataTermPreview"
+    :aria-expanded="badge.ariaExpanded"
     :tabindex="badge.tabindex"
   >
     <img v-if="badge.showIcon" :src="withBase(badge.iconSrc)" class="noun-icon" alt="" @error="handleImageError" />
