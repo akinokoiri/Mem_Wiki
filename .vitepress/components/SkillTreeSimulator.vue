@@ -3,16 +3,24 @@
     <div class="skilltree-divider" aria-hidden="true"></div>
     <div class="skill-tree-stage">
       <slot name="tree-header" />
-      <div class="skill-tree-board">
-        <div class="tree-caption"><span>{{ t("技能树") }}</span><span>{{ t("剩余") }} <strong>{{ availablePoints }}</strong> {{ t("洞察") }}</span></div>
-        <div class="simulator-scaler" @click="resetSelection">
-          <div class="simulator-canvas">
-            <div class="content-layer">
-              <div class="skilltree-container">
-                <img :src="withBase('/skills/mem_background/mem_background.webp')" class="bg-img" draggable="false" alt="" />
-                <SkillTreeNode v-for="node in SKILL_NODES" :key="node.id" :node="node"
-                  :status="getNodeStatus(node.id)" :is-focused="selectedNodeId === node.id"
-                  @click="handleNodeClick" @dblclick="handleNodeDoubleClick" @rightclick="handleNodeRightClick" />
+      <div class="skill-tree-board" @keydown.escape="resetSelection">
+        <div class="tree-caption">
+          <span>{{ t("技能树") }}</span>
+          <div class="tree-caption-actions">
+            <button v-if="selectedNodeId" type="button" class="tree-clear-btn" @click="resetSelection">{{ t("取消选择") }}</button>
+            <span class="tree-points">{{ t("剩余") }} <strong>{{ availablePoints }}</strong> {{ t("洞察") }}</span>
+          </div>
+        </div>
+        <div class="simulator-viewport">
+          <div class="simulator-scaler" @click="resetSelection">
+            <div class="simulator-canvas">
+              <div class="content-layer">
+                <div class="skilltree-container">
+                  <img :src="withBase('/skills/mem_background/mem_background.webp')" class="bg-img" draggable="false" alt="" aria-hidden="true" />
+                  <SkillTreeNode v-for="node in SKILL_NODES" :key="node.id" :node="node"
+                    :status="getNodeStatus(node.id)" :is-focused="selectedNodeId === node.id"
+                    @click="handleNodeClick" @dblclick="handleNodeDoubleClick" @rightclick="handleNodeRightClick" />
+                </div>
               </div>
             </div>
           </div>
@@ -95,12 +103,17 @@ defineExpose({
 .skilltree-divider::after { content: ""; position: absolute; top: 0; left: 2px; width: 16px; height: 20px; background: var(--ink-stroke); -webkit-mask: url(/ui/soul-flame.svg) center / contain no-repeat; mask: url(/ui/soul-flame.svg) center / contain no-repeat; }
 .skill-tree-stage { width: 100%; min-width: 0; }
 .skill-tree-board { width: 100%; min-width: 0; padding: 18px; border: 1px solid #6b5c47; border-radius: 5px; background: radial-gradient(ellipse at 45% 0%, #514536, #322c25 85%); box-shadow: inset 0 0 0 1px #d4b98914, 0 6px 16px #241d1414; }
-.simulator-scaler { position: relative; width: 100%; aspect-ratio: 521 / 320; margin-top: 16px; }
+.simulator-viewport { width: 100%; overflow-x: auto; margin-top: 16px; }
+.simulator-scaler { position: relative; width: 100%; min-width: 400px; aspect-ratio: 521 / 320; }
 .simulator-canvas, .content-layer, .skilltree-container { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; filter: grayscale(1) brightness(.84) sepia(.65) saturate(.75); }
-.tree-caption { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid #d4b98933; color: #e0d1b6; font-size: 14px; }
+.tree-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid #d4b98933; color: #e0d1b6; font-size: 14px; }
 .tree-caption > span:first-child { font-size: 15px; font-weight: 700; }
-.tree-caption > span:last-child { padding: 2px 8px; border: 1px solid #9e876a66; border-radius: 3px; background: #201a1440; font-size: 12px; }
+.tree-caption-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tree-points { padding: 2px 6px; border: 1px solid #9e876a66; border-radius: 3px; background: #201a1440; font-size: 12px; white-space: nowrap; }
+.tree-clear-btn { min-height: 24px; padding: 2px 7px; border: 1px solid #b89d7688; border-radius: 3px; background: #201a1466; color: #f0e3ca; font-size: 12px; line-height: 1.4; white-space: nowrap; cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+.tree-clear-btn:hover { border-color: #f0cc85; background: #2b231b99; }
+.tree-clear-btn:focus-visible { outline: 2px solid #f0cc85; outline-offset: 2px; }
 .tree-caption strong { color: #f0cc85; }
 .vp-doc .tree-help { margin: 14px 0 0; color: #cbbc9f; font-size: 12px; line-height: 1.7; }
 @container wiki-content (max-width: 900px) {
