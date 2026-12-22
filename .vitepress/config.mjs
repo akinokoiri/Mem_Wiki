@@ -35,6 +35,16 @@ export default defineConfig({
     ['script', {}, "try{var h=document.documentElement;if(sessionStorage.getItem('mem-curtain')==='1')h.classList.add('mem-curtain-seen');if(/^\\/(en\\/?)?(index\\.html)?$/.test(location.pathname)&&!location.hash){h.classList.add('mem-stage-top','mem-stage-search-on')}}catch(e){}"],
   ],
   vite: {
+    resolve: {
+      alias: [
+        {
+          find: /^.*\/VPNavBarSearchButton\.vue$/,
+          replacement: fileURLToPath(
+            new URL('./theme/components/VPNavBarSearchButton.vue', import.meta.url)
+          ),
+        },
+      ],
+    },
     // Keep even small font subsets independently cacheable and avoid paying
     // for embedded web fonts when the reader has the same font installed.
     build: { assetsInlineLimit: file => file.endsWith('.woff2') ? false : undefined },

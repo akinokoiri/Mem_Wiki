@@ -19,7 +19,6 @@ const copy = zh
       title: '芒伊木-重制：福音与假面',
       tagline: '《饥荒：联机版》人物「芒伊木」模组 Wiki',
       search: '搜索机制、物品、技能、随从或配置项',
-      searchLabel: '搜索 Wiki',
       routes: [
         { href: '/mechanics/quick-start', name: '极速上手', note: '第一次玩芒伊木', primary: true },
         { href: '/mechanics/whats-new', name: '大更新导览', note: '更新前玩过，看改了什么' },
@@ -29,7 +28,6 @@ const copy = zh
       title: 'Mangem Reborn: Gospel & Masque',
       tagline: "Mod wiki for the Don't Starve Together character Mangem",
       search: 'Search mechanics, items, skills, followers or settings',
-      searchLabel: 'Search the Wiki',
       routes: [
         { href: '/en/mechanics/quick-start', name: 'Quick Start', note: 'New to Mangem', primary: true },
         { href: '/en/mechanics/whats-new', name: "What's New", note: 'Played before this update' },
@@ -138,11 +136,11 @@ onMounted(() => {
 
     <div class="mem-stage-bill">
       <p class="mem-stage-tagline">{{ copy.tagline }}</p>
-      <button ref="searchBtn" type="button" class="mem-stage-search" :aria-label="copy.searchLabel" @click="openSearch">
+      <button ref="searchBtn" type="button" class="mem-stage-search" aria-keyshortcuts="Control+K Meta+K" @click="openSearch">
         <svg class="mem-cut" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.4 5 L99.7 1 L99.4 96 L0.2 99.4 Z" vector-effect="non-scaling-stroke" /></svg>
         <svg class="mem-stage-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.6-3.6" /></svg>
         <span>{{ copy.search }}</span>
-        <kbd>Ctrl K</kbd>
+        <kbd aria-hidden="true">Ctrl K</kbd>
       </button>
       <nav class="mem-stage-routes" :aria-label="zh ? '从这里开始' : 'Start here'">
         <a v-for="r in copy.routes" :key="r.href" :href="r.href" :class="{ 'is-primary': r.primary }">
