@@ -1,7 +1,29 @@
-import { globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createHash, randomUUID } from 'node:crypto'
+import { globSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import subsetFont from 'subset-font'
+
+const require = createRequire(import.meta.url)
+const SUBSET_FONT_VERSION = require('subset-font/package.json').version
+const SUBSET_OPTIONS = Object.freeze({
+  targetFormat: 'woff2',
+  // Keep the original axes, hints, layout and license.
+  preserveNameIds: [0, 7, 8, 9, 11, 13, 14],
+})
+
+function subsetCacheKey(sourceBytes, usedText, options, subsetFontVersion) {
+  const hash = createHash('sha256')
+  hash.update(sourceBytes)
+  hash.update('\0')
+  hash.update(usedText, 'utf8')
+  hash.update('\0')
+  hash.update(JSON.stringify(options), 'utf8')
+  hash.update('\0')
+  hash.update(String(subsetFontVersion), 'utf8')
+  return hash.digest('hex')
+}
 
 export function unicodeRanges(value) {
   return value.split(',').map(part => {
@@ -62,7 +84,7 @@ export function displayCharacters(root) {
   return sortChars(titles + homeTexts + secondPersonTexts + ASCII)
 }
 
-async function subsetFontsource(ctx, { css, id, characters, label, root }) {
+async function subsetFontsource(ctx, { css, id, characters, label, root, subsetFont: runSubsetFont = subsetFont }) {
   ctx.emitFile({
     type: 'asset', name: `${label.replace(/\W+/g, '-').toLowerCase()}-OFL.txt`,
     source: readFileSync(resolve(dirname(id), 'LICENSE')),
@@ -81,14 +103,32 @@ async function subsetFontsource(ctx, { css, id, characters, label, root }) {
     if (!used.length) continue
     const source = rule.match(/url\(([^)]+?\.woff2)\)/)[1]
     const filename = source.split('/').pop()
-    const output = resolve(outDir, filename)
-    const font = await subsetFont(readFileSync(resolve(dirname(id), source)), used.join(''), {
-      targetFormat: 'woff2',
-      // Keep the original axes, hints, layout and license.
-      preserveNameIds: [0, 7, 8, 9, 11, 13, 14],
-    })
-    writeFileSync(output, font)
-    bytes += font.length
+    const sourceBytes = readFileSync(resolve(dirname(id), source))
+    const usedText = used.join('')
+    const cacheKey = subsetCacheKey(sourceBytes, usedText, SUBSET_OPTIONS, SUBSET_FONT_VERSION)
+    const cacheFilename = filename.replace(/\.woff2$/i, `-${cacheKey}.woff2`)
+    const output = resolve(outDir, cacheFilename)
+    let cachedSize = 0
+    try {
+      const stat = statSync(output)
+      if (stat.isFile() && stat.size > 0) cachedSize = stat.size
+    } catch (err) {
+      if (err?.code !== 'ENOENT') throw err
+    }
+    if (cachedSize > 0) {
+      bytes += cachedSize
+    } else {
+      const font = await runSubsetFont(sourceBytes, usedText, SUBSET_OPTIONS)
+      const tempOutput = resolve(outDir, `${cacheFilename}.${process.pid}.${randomUUID()}.tmp`)
+      try {
+        writeFileSync(tempOutput, font)
+        renameSync(tempOutput, output)
+      } catch (err) {
+        rmSync(tempOutput, { force: true })
+        throw err
+      }
+      bytes += font.length
+    }
     rules.push(rule
       // Only the generated WOFF2 exists; drop any WOFF fallback, keep the format hint.
       .replace(/,\s*url\([^)]+\.woff\)\s*format\(['"]woff['"]\)/, '')
@@ -99,13 +139,18 @@ async function subsetFontsource(ctx, { css, id, characters, label, root }) {
   return rules.join('\n')
 }
 
-export function wikiFonts() {
-  const root = fileURLToPath(new URL('../', import.meta.url))
+export function wikiFonts(options = {}) {
+  const root = options.root ?? fileURLToPath(new URL('../', import.meta.url))
+  const readFontCharacters = options.fontCharacters ?? fontCharacters
+  const readDisplayCharacters = options.displayCharacters ?? displayCharacters
+  const runSubsetFont = options.subsetFont ?? subsetFont
   const generated = {}
+  let cachedFontCharacters
+  const getFontCharacters = () => (cachedFontCharacters ??= readFontCharacters(root))
   const faces = [
-    { match: '/@fontsource-variable/noto-sans/index.css', label: 'Noto Sans', characters: () => fontCharacters(root) },
-    { match: '/@fontsource-variable/noto-sans-sc/index.css', label: 'Noto Sans SC', characters: () => fontCharacters(root) },
-    { match: '/@fontsource/zcool-qingke-huangyou/400.css', label: 'ZCOOL QingKe HuangYou', characters: () => displayCharacters(root) },
+    { match: '/@fontsource-variable/noto-sans/index.css', label: 'Noto Sans', characters: getFontCharacters },
+    { match: '/@fontsource-variable/noto-sans-sc/index.css', label: 'Noto Sans SC', characters: getFontCharacters },
+    { match: '/@fontsource/zcool-qingke-huangyou/400.css', label: 'ZCOOL QingKe HuangYou', characters: () => readDisplayCharacters(root) },
   ]
   return {
     name: 'wiki-font-subsets',
@@ -115,7 +160,14 @@ export function wikiFonts() {
     async transform(css, id) {
       const face = faces.find(item => id.replaceAll('\\', '/').endsWith(item.match))
       if (!face) return
-      generated[face.match] ??= subsetFontsource(this, { css, id, characters: face.characters(), label: face.label, root })
+      generated[face.match] ??= subsetFontsource(this, {
+        css,
+        id,
+        characters: face.characters(),
+        label: face.label,
+        root,
+        subsetFont: runSubsetFont,
+      })
       return { code: await generated[face.match], map: null }
     },
   }
