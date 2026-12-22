@@ -1,21 +1,111 @@
-// VitePress 1.6 mounts its search dialog and opens the full MiniSearch index
-// together. Keep the stock dialog, keyboard shortcuts and saved-query support.
+import { fileURLToPath } from 'node:url'
+
+const searchClientModule = fileURLToPath(
+  new URL('../.vitepress/theme/wiki-search-client.js', import.meta.url)
+).replaceAll('\\', '/')
+
+// VitePress 1.6 mounts its search dialog and parses the full MiniSearch index
+// synchronously on the main thread. Defer index loading until the first query
+// and offload MiniSearch.loadJSON + index.search to a Web Worker with fallback.
 export function deferSearchIndex() {
   return {
     name: 'wiki-defer-search-index',
     enforce: 'pre',
     transform(source, id) {
       if (!id.replaceAll('\\', '/').endsWith('/vitepress/dist/client/theme-default/components/VPLocalSearchBox.vue')) return
-      const indexStart = 'const searchIndex = computedAsync(async () =>'
+
+      const miniSearchImport = "import MiniSearch, { type SearchResult } from 'minisearch'"
+      const searchIndexBlock = `const searchIndex = computedAsync(async () =>
+  markRaw(
+    MiniSearch.loadJSON<Result>(
+      (await searchIndexData.value[localeIndex.value]?.())?.default,
+      {
+        fields: ['title', 'titles', 'text'],
+        storeFields: ['title', 'titles'],
+        searchOptions: {
+          fuzzy: 0.2,
+          prefix: true,
+          boost: { title: 4, text: 2, titles: 1 },
+          ...(theme.value.search?.provider === 'local' &&
+            theme.value.search.options?.miniSearch?.searchOptions)
+        },
+        ...(theme.value.search?.provider === 'local' &&
+          theme.value.search.options?.miniSearch?.options)
+      }
+    )
+  )
+)`
       const queryReady = 'const showDetailedList = '
-      if (!source.includes(indexStart) || !source.includes(queryReady)) {
+      const debouncedWatchStart = 'debouncedWatch('
+      const searchExecutionBlock = `    // Search
+    results.value = index
+      .search(filterTextValue)
+      .slice(0, 16) as (SearchResult & Result)[]
+    enableNoResults.value = true`
+
+      const normalized = source.replaceAll('\r\n', '\n')
+      const requiredAnchors = [
+        miniSearchImport,
+        searchIndexBlock,
+        queryReady,
+        debouncedWatchStart,
+        searchExecutionBlock,
+      ]
+      if (requiredAnchors.some((anchor) => !normalized.includes(anchor))) {
         this.warn('VitePress search component changed; keeping its default index loading behavior.')
         return
       }
-      // Latch once per dialog so every keystroke reuses the same parsed index.
-      return source
-        .replace(indexStart, `const indexRequested = ref(false)\n${indexStart} !indexRequested.value ? undefined :`)
-        .replace(queryReady, `watch(filterText, query => { if (query.trim()) indexRequested.value = true }, { immediate: true })\n\n${queryReady}`)
+
+      const workerIndexBlock = `const indexRequested = ref(false)
+const searchBridge = createWikiSearchBridge()
+onBeforeUnmount(() => {
+  searchBridge.dispose()
+})
+const searchIndex = computedAsync(async () => {
+  if (!indexRequested.value) return undefined
+  const indexJson = (await searchIndexData.value[localeIndex.value]?.())?.default
+  if (!indexJson) return undefined
+  const miniSearchConfig = theme.value.search?.provider === 'local'
+    ? theme.value.search.options?.miniSearch
+    : undefined
+  return markRaw(
+    await searchBridge.loadIndex(indexJson, {
+      fields: ['title', 'titles', 'text'],
+      storeFields: ['title', 'titles'],
+      searchOptions: {
+        fuzzy: 0.2,
+        prefix: true,
+        boost: { title: 4, text: 2, titles: 1 },
+        ...miniSearchConfig?.searchOptions
+      },
+      ...miniSearchConfig?.options
+    })
+  )
+})`
+
+      const asyncSearchExecutionBlock = `    // Search
+    const requestId = ++latestSearchRequestId
+    const searchResults = await index.search(filterTextValue, 16)
+    if (canceled || requestId !== latestSearchRequestId || searchResults === null) return
+    results.value = searchResults as (SearchResult & Result)[]
+    enableNoResults.value = true`
+
+      // Latch once per dialog so every keystroke reuses the same worker-backed index.
+      return normalized
+        .replace(
+          miniSearchImport,
+          `${miniSearchImport}\nimport { createWikiSearchBridge } from ${JSON.stringify(searchClientModule)}`
+        )
+        .replace(searchIndexBlock, workerIndexBlock)
+        .replace(
+          queryReady,
+          `watch(filterText, query => { if (query.trim()) indexRequested.value = true }, { immediate: true })\n\n${queryReady}`
+        )
+        .replace(
+          debouncedWatchStart,
+          `let latestSearchRequestId = 0\n\n${debouncedWatchStart}`
+        )
+        .replace(searchExecutionBlock, asyncSearchExecutionBlock)
     },
   }
 }
