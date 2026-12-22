@@ -19,16 +19,47 @@ import { nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute, withBase } from 'vitepress'
 import { computed, watch } from 'vue'
 import { useWikiLocale } from '../../data/locale.js'
-import { termTranslations, termDescriptionsEn } from '../../data/terms-en.js'
+import { termTranslations } from '../../data/terms-en.js'
 import { aliasMap } from './icons.js'
 const { isEnglish, t, localizeLink } = useWikiLocale()
-import { getTermPreview } from '../../data/term-previews.js'
 import { TERM_PREVIEW_EVENT } from '../term-preview-events.js'
+
+let termPreviewsPromise = null
+let termPreviewsEnPromise = null
+const termDescriptionsEn = ref(null)
+
+const loadTermPreviews = () => {
+  if (!termPreviewsPromise) {
+    termPreviewsPromise = import('../../data/term-previews.js').catch(error => {
+      termPreviewsPromise = null
+      throw error
+    })
+  }
+  return termPreviewsPromise
+}
+const loadTermPreviewsEn = () => {
+  if (!termPreviewsEnPromise) {
+    termPreviewsEnPromise = import('../../data/term-previews-en.js')
+      .then(mod => {
+        termDescriptionsEn.value = mod.termDescriptionsEn
+        return mod.termDescriptionsEn
+      })
+      .catch(error => {
+        termPreviewsEnPromise = null
+        throw error
+      })
+  }
+  return termPreviewsEnPromise
+}
 
 const route = useRoute()
 const preview = ref(null)
 const previewLabel = computed(() => isEnglish.value ? termTranslations[preview.value?.term] || preview.value?.term : t(preview.value?.term))
-const previewDescription = computed(() => isEnglish.value ? termDescriptionsEn[preview.value?.term] || termDescriptionsEn[aliasMap[preview.value?.term]] || preview.value?.description : preview.value?.description)
+const previewDescription = computed(() => {
+  if (!isEnglish.value) return preview.value?.description
+  const enDescriptions = termDescriptionsEn.value
+  return enDescriptions?.[preview.value?.term] || enDescriptions?.[aliasMap[preview.value?.term]] || preview.value?.description
+})
 const panel = ref(null)
 const position = ref({})
 let anchor = null
@@ -36,10 +67,12 @@ let openTimer = null
 let closeTimer = null
 let pointerInside = false
 let suppressFocus = false
+let showRequestId = 0
 
 const findTerm = target => target instanceof Element ? target.closest('[data-term-preview]') : null
 const cancelClose = () => { clearTimeout(closeTimer); closeTimer = null }
 const hide = () => {
+  showRequestId++
   clearTimeout(openTimer)
   cancelClose()
   preview.value = null
@@ -79,13 +112,30 @@ const updatePosition = () => {
 const show = async element => {
   clearTimeout(openTimer)
   cancelClose()
-  const definition = getTermPreview(element.dataset.termPreview)
-  if (!definition) return
+  const requestId = ++showRequestId
+  const termKey = element?.dataset?.termPreview
+  if (!termKey) return
   if (anchor !== element) anchor?.removeAttribute('aria-describedby')
   anchor = element
+  let termPreviewsMod
+  try {
+    const loads = [loadTermPreviews()]
+    if (isEnglish.value) loads.push(loadTermPreviewsEn())
+    ;[termPreviewsMod] = await Promise.all(loads)
+  } catch {
+    if (requestId === showRequestId && anchor === element) anchor = null
+    return
+  }
+  if (requestId !== showRequestId || !element.isConnected) return
+  const definition = termPreviewsMod.getTermPreview(termKey)
+  if (!definition) {
+    if (anchor === element) anchor = null
+    return
+  }
   anchor.setAttribute('aria-describedby', 'term-preview-summary')
   preview.value = definition
   await nextTick()
+  if (requestId !== showRequestId) return
   updatePosition()
 }
 const onPointerOver = event => {
