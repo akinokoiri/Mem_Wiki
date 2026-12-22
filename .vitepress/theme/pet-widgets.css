@@ -731,26 +731,30 @@
   display: block;
 }
 
-.tier-thead {
+.tier-thead-group {
   display: none;
+}
+
+.tier-row-group {
+  position: relative;
+  border-bottom: 1px solid var(--ink-rule);
+}
+
+.tier-row-group:last-child {
+  border-bottom: 0;
+}
+
+.tier-row-group.is-focused {
+  box-shadow: inset 3px 0 0 var(--ink-lunar);
 }
 
 .tier-row {
   position: relative;
   padding: 0;
   border: 0;
-  border-bottom: 1px solid var(--ink-rule);
   border-radius: 0;
   background: transparent;
   cursor: pointer;
-}
-
-.tier-row:last-child {
-  border-bottom: 0;
-}
-
-.tier-row.is-focused {
-  box-shadow: inset 3px 0 0 var(--ink-lunar);
 }
 
 .tier-row-meta {
@@ -776,6 +780,25 @@
   margin: 0;
   font-size: 16px;
   font-weight: 800;
+}
+
+.tier-row-select {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tier-row-select:focus-visible {
+  outline: 2px solid var(--ink-lunar);
+  outline-offset: 2px;
 }
 
 .tier-req-pill {
@@ -811,11 +834,6 @@
 .tier-row-kpis small {
   font-size: 11.5px;
   color: var(--ink-muted);
-}
-
-.tier-cells {
-  display: flex;
-  flex-direction: column;
 }
 
 .tier-cell {
@@ -903,6 +921,10 @@
 }
 
 @container tier-matrix (min-width: 760px) {
+  .tier-thead-group {
+    display: block;
+  }
+
   .tier-thead {
     display: grid;
     grid-template-columns: 168px repeat(3, minmax(0, 1fr));
@@ -962,10 +984,6 @@
     gap: 3px;
   }
 
-  .tier-cells:not(.is-single) {
-    display: contents;
-  }
-
   .tier-cell {
     padding: 14px;
     border-top: 0;
@@ -977,12 +995,8 @@
   }
 
   /* Column headers already show 常态 / 启迪 / 天启 in full comparison view */
-  .tier-cells:not(.is-single) .tier-cell-label {
+  .tier-row:not(.is-filtered) .tier-cell-label {
     display: none;
-  }
-
-  .tier-boundary {
-    grid-column: 1 / -1;
   }
 }
 
@@ -1484,7 +1498,7 @@
   color: var(--ink-secondary);
 }
 
-.bc-metrics dd {
+.bc-metrics dd:not(.metric-note) {
   margin: 4px 0 3px;
   font-size: 23px;
   font-weight: 800;
@@ -1493,15 +1507,15 @@
   color: var(--ink-text);
 }
 
-.bc-metrics > div.is-active dd {
+.bc-metrics > div.is-active dd:not(.metric-note) {
   color: var(--ink-lunar);
 }
 
-.bc-metrics > div.is-planar dd {
+.bc-metrics > div.is-planar dd:not(.metric-note) {
   color: var(--ink-brass);
 }
 
-.bc-metrics > div.is-overflow dd {
+.bc-metrics > div.is-overflow dd:not(.metric-note) {
   color: var(--ink-masque);
 }
 
@@ -1511,9 +1525,11 @@
   color: var(--ink-muted);
 }
 
-.bc-metrics > div > small {
+.bc-metrics > div > dd.metric-note {
   display: block;
+  margin: 0;
   font-size: 11.5px;
+  font-weight: 400;
   line-height: 1.4;
   color: var(--ink-muted);
   overflow-wrap: anywhere;
@@ -1607,7 +1623,7 @@
   column-gap: 16px;
 }
 
-.bc-cd-list.is-num-cols li {
+.bc-cd-list.is-num-cols > [role="row"] {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
@@ -1618,18 +1634,18 @@
   font-variant-numeric: tabular-nums;
 }
 
-.bc-cd-list.is-num-cols li.bc-cd-head {
+.bc-cd-list.is-num-cols .bc-cd-head {
   padding: 0 0 5px;
   font-size: 11.5px;
   font-weight: 600;
   color: var(--ink-muted);
 }
 
-.bc-cd-list.is-num-cols li.bc-cd-head > span + span {
+.bc-cd-list.is-num-cols .bc-cd-head > span + span {
   text-align: right;
 }
 
-.bc-cd-list.is-num-cols li:last-child {
+.bc-cd-list.is-num-cols > [role="row"]:last-child {
   padding-bottom: 0;
   border-bottom: 0;
 }
@@ -1781,12 +1797,12 @@
     row-gap: 2px;
     padding: 10px 14px;
   }
-  .bc-metrics dd {
+  .bc-metrics dd:not(.metric-note) {
     margin: 0;
     font-size: 19px;
     text-align: right;
   }
-  .bc-metrics > div > small {
+  .bc-metrics > div > dd.metric-note {
     grid-column: 1 / -1;
     font-size: 11px;
     line-height: 1.35;
