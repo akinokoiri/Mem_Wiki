@@ -8,10 +8,12 @@ export function localizeWikiLink(link, english = false) {
   if (!/^\/(?:mechanics(?:\/|$)|$|index(?:\.html)?(?:[?#]|$))/.test(path)) return link
   return english ? `/en${path}` : path
 }
+const COUNTERPART_BASE = 'https://wiki.invalid'
 export function counterpartUrl(url) {
-  const parsed = new URL(url, 'https://wiki.invalid')
+  const parsed = new URL(url, COUNTERPART_BASE)
   parsed.pathname = isEnglishPath(parsed.pathname)
-    ? parsed.pathname.replace(/^\/en(?=\/|$)/, '') || '/'
+    ? (parsed.pathname.replace(/^\/en(?=\/|$)/, '') || '/').replace(/^\/+/, '/')
     : `/en${parsed.pathname}`
-  return `${parsed.pathname}${parsed.search}${parsed.hash}`
+  const target = `${parsed.pathname}${parsed.search}${parsed.hash}`
+  return new URL(target, COUNTERPART_BASE).origin === COUNTERPART_BASE ? target : '/'
 }

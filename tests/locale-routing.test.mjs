@@ -15,6 +15,26 @@ test('locale switch preserves page, selected skill, encoded detail hash and quer
   }
 })
 
+test('counterpartUrl normalizes repeated leading slashes and keeps every result same-origin', () => {
+  const siteOrigin = 'https://wiki.example'
+  const cases = [
+    ['/en//example.invalid/test', '/example.invalid/test'],
+    ['/en///example.invalid/test', '/example.invalid/test'],
+    ['https://wiki.example/en/\\example.invalid/test', '/example.invalid/test'],
+    [`${siteOrigin}/en//example.invalid/test?from=wiki#section`, '/example.invalid/test?from=wiki#section'],
+    ['/en', '/'],
+    ['/en/', '/'],
+    ['/en//', '/'],
+    ['/en?from=wiki#section', '/?from=wiki#section'],
+  ]
+  for (const [input, expected] of cases) {
+    const output = counterpartUrl(input)
+    assert.equal(output, expected)
+    assert.ok(output.startsWith('/') && !output.startsWith('//'), `expected single leading slash for ${input}, got ${output}`)
+    assert.equal(new URL(output, siteOrigin).origin, siteOrigin)
+  }
+})
+
 test('locale detection does not mistake unrelated English-looking prefixes for English', () => {
   assert.equal(isEnglishPath('/en/'), true)
   assert.equal(isEnglishPath('/en/mechanics/core.html'), true)

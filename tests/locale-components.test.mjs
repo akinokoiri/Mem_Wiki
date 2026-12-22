@@ -204,6 +204,30 @@ test('click-only language activation refreshes the actual URL before the router 
   assert.match(routerDestination, /\?view=details/)
 })
 
+test('click-only language activation ignores non-relative or protocol-relative targets', () => {
+  const listeners = []
+  const window = {
+    addEventListener: (type, listener, capture) => { listeners.push({ type, listener, capture }) },
+    removeEventListener: () => {},
+  }
+  const location = { href: 'https://wiki.example/en//example.invalid/test' }
+  class Element {
+    constructor(anchor) { this.anchor = anchor }
+    closest(selector) { return selector === 'a.wiki-language-switch' ? this.anchor : null }
+  }
+  const source = injectImports(read('../.vitepress/theme/language-switch-events.js'))
+    .replaceAll('import.meta.hot', 'undefined')
+  for (const unsafeTarget of ['//example.invalid/test', 'https://example.invalid/test', '/\\example.invalid/test']) {
+    listeners.length = 0
+    new Function('dependencies', 'window', 'Element', 'location', source)({
+      '../data/locale-routing.js': { counterpartUrl: () => unsafeTarget },
+    }, window, Element, location)
+    const anchor = { href: '/safe-fallback' }
+    listeners[0].listener({ target: new Element(anchor) })
+    assert.equal(anchor.href, '/safe-fallback')
+  }
+})
+
  test('approved Chinese display label retains canonical skill identity', async () => {
  const { DST } = fixture('zh-CN')
  const html = await renderToString(Vue.h(DST, { term: '意识转移', icon: 'ftxd' }, { default: () => '意识转移' }))
