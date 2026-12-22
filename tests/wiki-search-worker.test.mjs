@@ -277,3 +277,30 @@ test('deferSearchIndex patches stock VPLocalSearchBox.vue and fails safe on unex
   assert.equal(fallbackResult, undefined)
   assert.equal(fallbackWarnings.length, 1)
 })
+
+test('CSP-stripped options still preserve Chinese fallback search and SSR closeBundle strips function options', async () => {
+  const { json } = buildSerializedIndex([
+    { id: 'soul', title: '灵魂回声', text: '灵魂回响可在暗影与鬼火之间传递。' },
+  ])
+  // Simulate window.__VP_SITE_DATA__ after SSR closeBundle strips miniSearchConfig.options
+  const strippedOptions = {
+    fields: ['title', 'titles', 'text'],
+    storeFields: ['title', 'titles'],
+    searchOptions: { fuzzy: 0.2, prefix: true, boost: { title: 4, text: 2, titles: 1 } },
+  }
+  const bridge = createWikiSearchBridge({ createWorker: () => null })
+  const handle = await bridge.loadIndex(json, strippedOptions)
+  const results = await handle.search('魂回', 16)
+  assert.equal(results.at(0)?.id, 'soul')
+  bridge.dispose()
+
+  const configCopy = { ...wikiSearchOptions }
+  const plugin = deferSearchIndex(configCopy)
+  plugin.configResolved({ command: 'build', build: { ssr: false } })
+  plugin.closeBundle()
+  assert.ok(configCopy.options, 'client build must keep miniSearchConfig.options for SSR indexing')
+
+  plugin.configResolved({ command: 'build', build: { ssr: true } })
+  plugin.closeBundle()
+  assert.equal(configCopy.options, undefined, 'SSR closeBundle must strip miniSearchConfig.options before HTML emit')
+})

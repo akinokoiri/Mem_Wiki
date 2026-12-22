@@ -79,8 +79,12 @@ function isPortablePattern(pattern) {
   if (!pattern.includes('*')) {
     return true
   }
-  // Only a single trailing `/*` prefix splat (and not blanket `/*`).
-  return pattern.endsWith('/*') && pattern.indexOf('*') === pattern.length - 1 && pattern.length > 2
+  // Only a single trailing `/*` splat (including global `/*`).
+  return pattern.endsWith('/*') && pattern.indexOf('*') === pattern.length - 1
+}
+
+function hasCacheControl(rule) {
+  return rule.headers.some(h => h.name.toLowerCase() === 'cache-control')
 }
 
 function matchesPattern(pattern, urlPath) {
@@ -149,12 +153,13 @@ function collectSourceHtmlRoutes() {
 }
 
 function assertPublicMediaCoverage(rules, mediaFiles) {
+  const cacheRules = rules.filter(hasCacheControl)
   const uncovered = []
   const multiMatched = []
   const badDirectives = []
 
   for (const file of mediaFiles) {
-    const matching = rules.filter(rule => matchesPattern(rule.pattern, file))
+    const matching = cacheRules.filter(rule => matchesPattern(rule.pattern, file))
     if (matching.length === 0) {
       uncovered.push(file)
       continue
@@ -180,22 +185,23 @@ function assertPublicMediaCoverage(rules, mediaFiles) {
   }
 
   assert.deepEqual(uncovered, [], `Uncovered static media files in public/: ${uncovered.join(', ')}`)
-  assert.deepEqual(multiMatched, [], `Static media files matched multiple rules: ${multiMatched.join('; ')}`)
+  assert.deepEqual(multiMatched, [], `Static media files matched multiple Cache-Control rules: ${multiMatched.join('; ')}`)
   assert.deepEqual(badDirectives, [], `Invalid Cache-Control directives on public/ media: ${badDirectives.join('; ')}`)
 }
 
 function assertNoHtmlCollisions(rules, htmlRoutes) {
+  const cacheRules = rules.filter(hasCacheControl)
   const collisions = []
   for (const htmlRoute of htmlRoutes) {
     for (const variant of expandHtmlRouteVariants(htmlRoute)) {
-      for (const rule of rules) {
+      for (const rule of cacheRules) {
         if (matchesPattern(rule.pattern, variant)) {
           collisions.push(`${variant} matched ${rule.pattern}`)
         }
       }
     }
   }
-  assert.deepEqual(collisions, [], `HTML routes must not match any public/_headers rule: ${collisions.join('; ')}`)
+  assert.deepEqual(collisions, [], `HTML routes must not match any Cache-Control rule in public/_headers: ${collisions.join('; ')}`)
 }
 
 test('public/_headers uses portable Cloudflare Pages and Netlify syntax within limits', () => {
@@ -287,6 +293,73 @@ test('zero HTML routes collide with any rule in public/_headers', () => {
       readFileSync(headersPath, 'utf8'),
       '.vitepress/dist/_headers must match public/_headers verbatim'
     )
+
+    const builtIndexHtml = readFileSync(path.join(distDir, 'index.html'), 'utf8')
+    assert.doesNotMatch(
+      builtIndexHtml,
+      /deserializeFunctions|_vp-fn_|new Function\(/,
+      '.vitepress/dist/index.html must not require unsafe-eval via VitePress function deserialization'
+    )
+  }
+})
+
+test('public/_headers defines global /* security headers and baseline CSP without Cache-Control', () => {
+  const rules = parseHeadersFile(readFileSync(headersPath, 'utf8'))
+  const globalRule = rules.find(rule => rule.pattern === '/*')
+  assert.ok(globalRule, 'public/_headers must define a global /* security header block')
+  assert.equal(hasCacheControl(globalRule), false, 'global /* block must not set Cache-Control')
+
+  const headers = new Map()
+  for (const header of globalRule.headers) {
+    const key = header.name.toLowerCase()
+    assert.ok(!headers.has(key), `Duplicate header ${header.name} in global /* block`)
+    headers.set(key, header.value)
+  }
+
+  assert.equal(headers.get('x-content-type-options'), 'nosniff')
+  assert.equal(headers.get('x-frame-options'), 'DENY')
+  assert.equal(headers.get('referrer-policy'), 'strict-origin-when-cross-origin')
+
+  const permissionsPolicy = headers.get('permissions-policy')
+  assert.ok(permissionsPolicy, 'global /* block must set Permissions-Policy')
+  for (const feature of ['camera=()', 'microphone=()', 'geolocation=()', 'payment=()']) {
+    assert.ok(
+      permissionsPolicy.includes(feature),
+      `Permissions-Policy must disable ${feature} (got: ${permissionsPolicy})`
+    )
+  }
+
+  const csp = headers.get('content-security-policy')
+  assert.ok(csp, 'global /* block must set Content-Security-Policy')
+  const directives = new Map(
+    csp
+      .split(';')
+      .map(part => part.trim())
+      .filter(Boolean)
+      .map(part => {
+        const [name, ...values] = part.split(/\s+/)
+        return [name.toLowerCase(), values.join(' ')]
+      })
+  )
+
+  const expectedDirectives = {
+    'default-src': "'self'",
+    'base-uri': "'self'",
+    'form-action': "'self'",
+    'frame-ancestors': "'none'",
+    'object-src': "'none'",
+    'img-src': "'self' data:",
+    'font-src': "'self'",
+    'media-src': "'self'",
+    'style-src': "'self' 'unsafe-inline'",
+    'script-src': "'self' 'unsafe-inline'",
+  }
+  for (const [directive, expectedValue] of Object.entries(expectedDirectives)) {
+    assert.equal(
+      directives.get(directive),
+      expectedValue,
+      `CSP directive ${directive} mismatch`
+    )
   }
 })
 
@@ -303,8 +376,14 @@ test('validation helpers catch uncovered media files, HTML route collisions, and
     /HTML routes must not match/
   )
 
+  const badGlobalCacheRules = parseHeadersFile('/*\n  Cache-Control: public, max-age=86400, stale-while-revalidate=604800\n')
+  assert.throws(
+    () => assertNoHtmlCollisions(badGlobalCacheRules, ['/index.html']),
+    /HTML routes must not match/
+  )
+
   assert.equal(isPortablePattern('/*.webp'), false)
-  assert.equal(isPortablePattern('/*'), false)
+  assert.equal(isPortablePattern('/*'), true)
   assert.equal(isPortablePattern('/mechanics/:slug'), false)
   assert.equal(isPortablePattern('/icons/*'), true)
   assert.equal(isPortablePattern('/mechanics/soul-mark-vfx.webp'), true)

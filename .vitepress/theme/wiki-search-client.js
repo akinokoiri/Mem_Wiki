@@ -1,4 +1,5 @@
 import MiniSearch from 'minisearch'
+import { wikiSearchOptions } from '../data/wiki-search.js'
 
 function cloneSerializableSearchOptions(searchOptions) {
   if (!searchOptions || typeof searchOptions !== 'object') return {}
@@ -22,7 +23,10 @@ function defaultCreateWorker() {
 }
 
 function defaultLoadFallback(indexJson, options) {
-  return MiniSearch.loadJSON(indexJson, options)
+  return MiniSearch.loadJSON(indexJson, {
+    ...wikiSearchOptions.options,
+    ...options,
+  })
 }
 
 export function createWikiSearchBridge({

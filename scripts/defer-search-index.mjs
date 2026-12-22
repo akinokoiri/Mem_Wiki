@@ -5,12 +5,18 @@ const searchClientModule = fileURLToPath(
 ).replaceAll('\\', '/')
 
 // VitePress 1.6 mounts its search dialog and parses the full MiniSearch index
-// synchronously on the main thread. Defer index loading until the first query
-// and offload MiniSearch.loadJSON + index.search to a Web Worker with fallback.
-export function deferSearchIndex() {
+// synchronously on the main thread, and serializes custom MiniSearch functions
+// into `_vp-fn_` / `new Function()` (blocked by strict CSP). Defer index
+// loading until the first query, offload MiniSearch to a Web Worker with
+// statically imported options, and strip function options before HTML emit.
+export function deferSearchIndex(miniSearchConfig) {
+  let isSsrBuild = false
   return {
     name: 'wiki-defer-search-index',
     enforce: 'pre',
+    configResolved(config) {
+      isSsrBuild = config.command === 'build' && Boolean(config.build?.ssr)
+    },
     transform(source, id) {
       if (!id.replaceAll('\\', '/').endsWith('/vitepress/dist/client/theme-default/components/VPLocalSearchBox.vue')) return
 
@@ -106,6 +112,14 @@ const searchIndex = computedAsync(async () => {
           `let latestSearchRequestId = 0\n\n${debouncedWatchStart}`
         )
         .replace(searchExecutionBlock, asyncSearchExecutionBlock)
+    },
+    closeBundle() {
+      // By the time the SSR bundle finishes, localSearchPlugin has already built
+      // the index. Stripping function options before HTML rendering keeps
+      // window.__VP_SITE_DATA__ pure JSON without `new Function()` eval.
+      if (isSsrBuild && miniSearchConfig) {
+        delete miniSearchConfig.options
+      }
     },
   }
 }

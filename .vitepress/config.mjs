@@ -22,6 +22,7 @@ const scanMechanicsSlugs = (dir) => new Set(
 )
 const zhMechanicsPages = scanMechanicsSlugs(mechanicsDir)
 const enMechanicsPages = scanMechanicsSlugs(enMechanicsDir)
+const miniSearchConfig = { ...wikiSearchOptions }
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -37,7 +38,7 @@ export default defineConfig({
     // Keep even small font subsets independently cacheable and avoid paying
     // for embedded web fonts when the reader has the same font installed.
     build: { assetsInlineLimit: file => file.endsWith('.woff2') ? false : undefined },
-    plugins: [wikiFonts(), deferSearchIndex()],
+    plugins: [wikiFonts(), deferSearchIndex(miniSearchConfig)],
     define: {
       __WIKI_MECHANICS_PAGES__: JSON.stringify([...zhMechanicsPages]),
     },
@@ -123,7 +124,7 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
-        miniSearch: wikiSearchOptions,
+        miniSearch: miniSearchConfig,
         locales: {
           en: { translations: {
             button: { buttonText: 'Search', buttonAriaLabel: 'Search the Wiki' },
