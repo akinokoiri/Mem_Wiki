@@ -62,10 +62,15 @@ export default defineConfig({
         nav: buildNav({ english: true, existingPages: enMechanicsPages }),
         sidebar: buildSidebar({ english: true, existingPages: enMechanicsPages }),
         outline: { label: 'On this page', level: [2, 3] },
+        skipToContentLabel: 'Skip to content',
         sidebarMenuLabel: 'Menu', returnToTopLabel: 'Back to top',
         darkModeSwitchLabel: 'Appearance', lightModeSwitchTitle: 'Switch to light theme',
         darkModeSwitchTitle: 'Switch to dark theme', langMenuLabel: 'Change language',
         docFooter: { prev: 'Previous page', next: 'Next page' },
+        footer: {
+          message: 'Released under the <a href="https://github.com/akinokoiri/Mem_Wiki/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MITNC-1.0</a>. | <a href="https://github.com/akinokoiri/Mem_Wiki/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a>',
+          copyright: 'Copyright © 2026-present akinokoiri'
+        },
         notFound: { title: 'PAGE NOT FOUND', quote: 'This page could not be found. Return to the Wiki to continue exploring.', linkLabel: 'Go to home', linkText: 'Take me home' }
       }
     },
@@ -105,6 +110,7 @@ export default defineConfig({
       level: [2, 3]
     },
     
+    skipToContentLabel: '跳至正文',
     sidebarMenuLabel: '页面导航',
     returnToTopLabel: '回到顶部',
     darkModeSwitchLabel: '外观',
@@ -117,8 +123,8 @@ export default defineConfig({
     },
 
     footer: {
-      message: 'Released under the <a href="https://github.com/akinokoiri/Mem_Wiki/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MITNC-1.0</a>. | <a href="https://github.com/akinokoiri/Mem_Wiki/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a>',
-      copyright: 'Copyright © 2026-present akinokoiri'
+      message: '基于 <a href="https://github.com/akinokoiri/Mem_Wiki/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><span lang="en">MITNC-1.0</span></a> 协议发布 · <a href="https://github.com/akinokoiri/Mem_Wiki/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">行为准则</a>',
+      copyright: '版权所有 © 2026 至今 <span lang="en">akinokoiri</span>'
     },
 
     search: {

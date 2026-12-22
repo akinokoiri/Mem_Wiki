@@ -3,7 +3,11 @@ import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import { withBase } from 'vitepress'
 import { observeVideo } from '../visible-video.js'
 
-const props = defineProps({ src: { type: String, required: true } })
+const props = defineProps({
+  src: { type: String, required: true },
+  ariaLabel: { type: String, default: '' },
+  ariaLabelledby: { type: String, default: '' },
+})
 const video = ref(null)
 const isPaused = ref(true)
 let stop
@@ -67,5 +71,13 @@ defineExpose({ video, isPaused, toggle })
 </script>
 
 <template>
-  <video ref="video" preload="none" loop muted playsinline></video>
+  <video
+    ref="video"
+    preload="none"
+    loop
+    muted
+    playsinline
+    :aria-label="ariaLabel || undefined"
+    :aria-labelledby="ariaLabelledby || undefined"
+  ></video>
 </template>

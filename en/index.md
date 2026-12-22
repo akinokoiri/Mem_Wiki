@@ -10,6 +10,8 @@ description: "Don't Starve Together mod reference for Mangem Reborn: Gospel & Ma
 import HomeStage from '../.vitepress/theme/components/HomeStage.vue'
 </script>
 
+<main>
+
 <HomeStage lang="en" />
 
 <div class="mem-home">
@@ -60,12 +62,14 @@ import HomeStage from '../.vitepress/theme/components/HomeStage.vue'
   </ul>
 </nav>
 
-<footer class="mem-home-foot">
+<div class="mem-home-foot">
   <span class="mem-home-social">
     <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3734900216" target="_blank" rel="noopener" aria-label="Steam Workshop" title="Steam Workshop"><img src="/steam.svg" alt="" /></a>
     <a href="https://space.bilibili.com/415674" target="_blank" rel="noopener" aria-label="Author's Bilibili page" title="Author's Bilibili page"><img src="/bilibili.svg" alt="" /></a>
   </span>
   <span class="mem-easter-egg">This is just a home page with nothing substantial on it. If you're reading this note, you're a big silly.</span>
-</footer>
+</div>
 
 </div>
+
+</main>
