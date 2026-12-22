@@ -29,6 +29,7 @@ import TermPreview from './components/TermPreview.vue'
 
 import { resolveMovedAnchor } from '../data/moved-anchors.js'
 import { createOutlineFollower } from './outline-follow.js'
+import { createSpoilerEnhancer } from './spoiler-events.js'
 import { h, nextTick } from 'vue'
 import { getScrollOffset } from 'vitepress'
 
@@ -58,10 +59,15 @@ export default {
     if (typeof window !== 'undefined') {
       let currentActiveUrl = location.href
       const outlineFollower = createOutlineFollower()
+      const spoilerEnhancer = createSpoilerEnhancer()
       const bindOutlineFollower = () => {
         nextTick(() => {
           outlineFollower.bind()
-          requestAnimationFrame(() => outlineFollower.bind())
+          spoilerEnhancer.bind()
+          requestAnimationFrame(() => {
+            outlineFollower.bind()
+            spoilerEnhancer.bind()
+          })
         })
       }
 

@@ -1256,7 +1256,7 @@
   min-height: 30px;
   max-width: 100%;
   padding: 0 26px 0 9px;
-  border: 1px solid color-mix(in srgb, var(--ink-rule) 72%, var(--ink-line));
+  border: 1px solid var(--ink-rule);
   border-radius: 5px;
   background-color: var(--ink-surface);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.75 4.5L6 7.75L9.25 4.5' stroke='%23686056' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -1851,7 +1851,7 @@
 }
 
 .bwb-t1 {
-  background: #7d776d;
+  background: #6e685f;
   color: #ffffff;
 }
 

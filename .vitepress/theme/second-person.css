@@ -13,7 +13,7 @@
   --sp-shimmer-edge: rgb(168 122 44 / 0.24);
   --sp-veil-bg: color-mix(in srgb, var(--ink-soft) 86%, #ede0c4 14%);
   --sp-veil-bg-hover: color-mix(in srgb, var(--ink-soft) 72%, #e6d4ad 28%);
-  --sp-veil-text: #73654e;
+  --sp-veil-text: #635641;
 }
 
 .dark {
@@ -176,14 +176,12 @@
   font-family: var(--ink-font);
   font-size: 11.5px;
   color: var(--ink-muted);
-  opacity: 0.68;
   cursor: pointer;
-  transition: opacity 160ms ease, color 160ms ease;
+  transition: color 160ms ease;
 }
 
 .sp-table-replay:hover,
 .sp-table-replay:focus-visible {
-  opacity: 1;
   color: var(--ink-text);
 }
 
