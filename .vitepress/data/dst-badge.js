@@ -94,8 +94,11 @@ export function resolveDstBadge({
   if (targetLink) classes.push('has-link')
   if (repeat) classes.push('is-repeat')
 
+  const isButton = Boolean(!targetLink && previewTerm)
+
   return {
-    tag: targetLink ? 'a' : 'span',
+    tag: targetLink ? 'a' : (isButton ? 'button' : 'span'),
+    type: isButton ? 'button' : undefined,
     href,
     hasLink: Boolean(targetLink),
     repeat: Boolean(repeat),
@@ -104,7 +107,8 @@ export function resolveDstBadge({
     styleText,
     title: previewTerm ? undefined : hoverTitle,
     dataTermPreview: previewTerm ?? undefined,
-    tabindex: previewTerm && !targetLink ? 0 : undefined,
+    ariaExpanded: isButton ? 'false' : undefined,
+    tabindex: undefined,
     showIcon: !hideIcon && !repeat,
     iconSrc,
     label,
@@ -114,11 +118,13 @@ export function resolveDstBadge({
 export function renderDstBadgeHtml(options) {
   const badge = resolveDstBadge(options)
   const attrs = []
+  if (badge.type !== undefined) attrs.push(`type="${escapeHtml(badge.type)}"`)
   if (badge.href !== undefined) attrs.push(`href="${escapeHtml(badge.href)}"`)
   attrs.push(`class="${badge.classes.join(' ')}"`)
   attrs.push(`style="${escapeHtml(badge.styleText)}"`)
   if (badge.title !== undefined) attrs.push(`title="${escapeHtml(badge.title)}"`)
   if (badge.dataTermPreview !== undefined) attrs.push(`data-term-preview="${escapeHtml(badge.dataTermPreview)}"`)
+  if (badge.ariaExpanded !== undefined) attrs.push(`aria-expanded="${escapeHtml(badge.ariaExpanded)}"`)
   if (badge.tabindex !== undefined) attrs.push(`tabindex="${escapeHtml(badge.tabindex)}"`)
   const iconHtml = badge.showIcon
     ? `<img src="${escapeHtml(badge.iconSrc)}" class="noun-icon" alt="">`

@@ -82,6 +82,23 @@ test('markdown autolink emits static HTML (not <DST> tags), escapes HTML/mustach
   assert.match(prefixedHtml, /src="\/wiki\/icons\/icon_soul\.webp"/)
 })
 
+test('non-link preview terms render as native buttons with aria-expanded="false" instead of roleless spans', () => {
+  const badge = resolveDstBadge({ term: '芒伊木', english: false })
+  assert.equal(badge.tag, 'button')
+  assert.equal(badge.type, 'button')
+  assert.equal(badge.ariaExpanded, 'false')
+  assert.equal(badge.tabindex, undefined)
+  assert.equal(badge.dataTermPreview, '芒伊木')
+
+  const html = renderDstBadgeHtml({ term: '芒伊木', english: false })
+  assert.match(html, /^<button type="button" class="dst-noun"[^>]*data-term-preview="芒伊木" aria-expanded="false">/)
+  assert.doesNotMatch(html, /\btabindex=/)
+
+  const rendered = md.render('[芒伊木] 与 [生命值]', { relativePath: 'mechanics/core.md' })
+  assert.match(rendered, /<button type="button" class="dst-noun"[^>]*data-term-preview="芒伊木" aria-expanded="false">/)
+  assert.match(rendered, /<span class="dst-noun"[^>]*title="官方属性\/词条">/)
+})
+
 test('every icon path in icons.js exists under public/', () => {
   const publicDir = path.resolve(import.meta.dirname, '../public')
   for (const [key, iconPath] of Object.entries(iconMap)) {

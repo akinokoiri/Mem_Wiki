@@ -6,8 +6,11 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  font-family: inherit;
   font-weight: 600;
   font-size: 0.9em;
+  line-height: inherit;
+  appearance: none;
   padding: 1px 6px;
   margin: 0 2px;
   border-radius: 4px;

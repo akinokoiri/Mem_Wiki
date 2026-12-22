@@ -146,6 +146,80 @@ test('chainsaw marking mode, soul resource, and new canonical names resolve prev
   assert.equal(getTermPreview('无灵魂生物'), null)
 })
 
+test('term-preview-events dispatches moveFocus for button activations and touch taps without blocking synthetic link clicks', () => {
+  const listeners = new Map()
+  const dispatched = []
+  let hoverNone = false
+  const win = {
+    addEventListener: (type, listener) => listeners.set(type, listener),
+    removeEventListener: () => {},
+    matchMedia: () => ({ matches: hoverNone }),
+    dispatchEvent: event => dispatched.push(event),
+  }
+  class FakeElement {
+    constructor(tagName, term) {
+      this.tagName = tagName
+      this.dataset = { termPreview: term }
+    }
+    closest(selector) { return selector === '[data-term-preview]' ? this : null }
+  }
+  class FakeCustomEvent {
+    constructor(type, init) { this.type = type; this.detail = init?.detail }
+  }
+  const source = readFileSync(new URL('../.vitepress/theme/term-preview-events.js', import.meta.url), 'utf8')
+    .replace(/import\s*\{[^}]+\}\s*from\s*['"][^'"]+['"];?/, 'const { getTermPreviewKey } = dependencies;')
+    .replace(/export\s+const\s+TERM_PREVIEW_EVENT/, 'const TERM_PREVIEW_EVENT')
+    .replaceAll('import.meta.hot', 'undefined')
+  new Function('dependencies', 'window', 'Element', 'CustomEvent', source)(
+    { getTermPreviewKey }, win, FakeElement, FakeCustomEvent,
+  )
+
+  const pointerdown = listeners.get('pointerdown')
+  const click = listeners.get('click')
+  assert.ok(pointerdown && click)
+
+  const makeEvent = (target, overrides = {}) => {
+    const ev = {
+      target, detail: 1, button: 0, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false,
+      defaultPrevented: false, stopped: false,
+      preventDefault() { this.defaultPrevented = true },
+      stopImmediatePropagation() { this.stopped = true },
+      ...overrides,
+    }
+    return ev
+  }
+
+  // 1. Keyboard activation (detail === 0) on a non-link <button> trigger dispatches moveFocus: true
+  const btn = new FakeElement('BUTTON', '芒伊木')
+  const kbBtnEvent = makeEvent(btn, { detail: 0 })
+  click(kbBtnEvent)
+  assert.equal(kbBtnEvent.defaultPrevented, true)
+  assert.equal(kbBtnEvent.stopped, true)
+  assert.deepEqual(dispatched.at(-1)?.detail, { element: btn, moveFocus: true })
+
+  // 2. Mouse click on a linked <a> trigger is NOT intercepted
+  pointerdown({ pointerType: 'mouse' })
+  const link = new FakeElement('A', '灵魂值')
+  const mouseLinkEvent = makeEvent(link, { detail: 1 })
+  click(mouseLinkEvent)
+  assert.equal(mouseLinkEvent.defaultPrevented, false)
+  assert.equal(dispatched.length, 1)
+
+  // 3. Touch tap on a linked <a> trigger intercepts and dispatches moveFocus: true
+  pointerdown({ pointerType: 'touch' })
+  const touchLinkEvent = makeEvent(link, { detail: 1 })
+  click(touchLinkEvent)
+  assert.equal(touchLinkEvent.defaultPrevented, true)
+  assert.deepEqual(dispatched.at(-1)?.detail, { element: link, moveFocus: true })
+
+  // 4. Synthetic original.click() (detail === 0) on <a> is NOT intercepted so ReturnCapsule works
+  hoverNone = true
+  const syntheticLinkEvent = makeEvent(link, { detail: 0 })
+  click(syntheticLinkEvent)
+  assert.equal(syntheticLinkEvent.defaultPrevented, false)
+  assert.equal(dispatched.length, 2)
+})
+
 test('registered mod nouns have summaries instead of falling back to a native title', () => {
   const missing = Object.entries(nounMap)
     .filter(([, icon]) => !officialTerms.includes(icon))

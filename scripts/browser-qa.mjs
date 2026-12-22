@@ -7,7 +7,7 @@ import path from 'node:path'
 import { startWikiPreview } from './preview.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const defaultPages = ['/', '/mechanics/quick-start.html', '/mechanics/skilltree.html', '/en/mechanics/skilltree.html']
+const defaultPages = ['/', '/mechanics/quick-start.html', '/mechanics/core.html', '/mechanics/skilltree.html', '/en/mechanics/skilltree.html']
 const viewports = [
   { name: 'desktop', width: 1440, height: 900, mobile: false },
   { name: 'mobile', width: 390, height: 844, mobile: true },
@@ -80,6 +80,10 @@ function normalizeRoute(route) {
 
 function isSkillTreeRoute(route) {
   return /^\/(?:en\/)?mechanics\/skilltree$/.test(normalizeRoute(route))
+}
+
+function isCoreMechanicsRoute(route) {
+  return /^\/(?:en\/)?mechanics\/core$/.test(normalizeRoute(route))
 }
 
 async function pressKey(send, { key, code, keyCode, text, modifiers = 0 }) {
@@ -200,6 +204,258 @@ export async function checkSkillTreeKeyboard(send, timeoutMs = 5_000) {
   if (check.error) return check
 
   return { targetId }
+}
+
+function termPreviewState() {
+  const panel = document.getElementById('term-preview-panel')
+  const active = document.activeElement
+  const closeBtn = panel?.querySelector('.term-preview-heading button') ?? null
+  const detailLink = panel?.querySelector('a[href]') ?? null
+  const expanded = document.querySelector('[data-term-preview][aria-expanded="true"]')
+  return {
+    open: Boolean(panel),
+    role: panel?.getAttribute('role') ?? null,
+    labelledBy: panel?.getAttribute('aria-labelledby') ?? null,
+    placement: panel?.dataset?.placement ?? null,
+    expandedTerm: expanded?.dataset?.termPreview ?? null,
+    expandedTag: expanded?.tagName ?? null,
+    expandedControls: expanded?.getAttribute('aria-controls') ?? null,
+    activeTag: active?.tagName ?? null,
+    activeTerm: active?.dataset?.termPreview ?? null,
+    activeInPanel: Boolean(panel && active && panel.contains(active)),
+    activeIsPanel: active === panel,
+    activeIsClose: active === closeBtn,
+    activeIsDetail: active === detailLink,
+  }
+}
+
+async function waitForTermPreviewState(send, predicate, description, timeoutMs) {
+  const deadline = Date.now() + timeoutMs
+  let last
+  do {
+    const { result } = await send('Runtime.evaluate', { expression: '(' + termPreviewState + ')()', returnByValue: true })
+    last = result.value
+    if (last && predicate(last)) return { state: last }
+    if (Date.now() >= deadline) {
+      return {
+        error: `${description} (open=${last?.open}, active=${last?.activeTag}, inPanel=${last?.activeInPanel}, isClose=${last?.activeIsClose}, isDetail=${last?.activeIsDetail}, term=${last?.activeTerm})`,
+      }
+    }
+    await delay(25)
+  } while (true)
+}
+
+export async function checkTermPreviewAccessibility(send, timeoutMs = 5_000) {
+  await send('Emulation.setFocusEmulationEnabled', { enabled: true })
+  // 1. Verify no roleless <span data-term-preview> triggers exist and find a linked trigger + next tabbable element.
+  const { result: auditResult } = await send('Runtime.evaluate', {
+    expression: `(() => {
+      const spans = document.querySelectorAll('span[data-term-preview]').length
+      const buttons = [...document.querySelectorAll('button[data-term-preview]')]
+      const invalidButtons = buttons.filter(b => b.getAttribute('type') !== 'button' || b.getAttribute('aria-expanded') !== 'false').length
+      const links = [...document.querySelectorAll('.vp-doc a[data-term-preview]')]
+      const target = links.find(a => {
+        if (a.closest('details:not([open])')) return false
+        try {
+          const url = new URL(a.href, location.href)
+          return url.origin === location.origin && url.pathname !== location.pathname
+        } catch { return false }
+      }) || links[0]
+      if (!target) return { error: 'no linked [data-term-preview] trigger found' }
+      target.scrollIntoView({ block: 'center' })
+      target.focus()
+      return {
+        spans,
+        buttonCount: buttons.length,
+        invalidButtons,
+        targetTerm: target.dataset.termPreview,
+      }
+    })()`,
+    returnByValue: true,
+  })
+  const audit = auditResult?.value
+  if (!audit || audit.error) return { error: audit?.error || 'failed to inspect term preview triggers' }
+  if (audit.spans > 0) return { error: `found ${audit.spans} roleless <span data-term-preview> triggers` }
+  if (audit.invalidButtons > 0) return { error: `found ${audit.invalidButtons} non-link button triggers missing type="button" or aria-expanded="false"` }
+
+  const tabKey = { key: 'Tab', code: 'Tab', keyCode: 9 }
+  const shiftTabKey = { key: 'Tab', code: 'Tab', keyCode: 9, modifiers: 8 }
+  const escapeKey = { key: 'Escape', code: 'Escape', keyCode: 27 }
+  const enterKey = { key: 'Enter', code: 'Enter', keyCode: 13, text: '\r' }
+
+  // 2. Focus on linked trigger opens dialog with ARIA attributes without stealing focus.
+  let check = await waitForTermPreviewState(
+    send,
+    s => s.open && s.role === 'dialog' && s.labelledBy === 'term-preview-title'
+      && s.expandedControls === 'term-preview-panel' && !s.activeInPanel && s.activeTerm === audit.targetTerm,
+    'focusing linked term did not open dialog with expected ARIA without stealing focus',
+    timeoutMs,
+  )
+  if (check.error) return check
+
+  // 3. Tab moves to close button, Shift+Tab returns to trigger, Tab -> close -> Tab -> detail link -> Tab -> closes and moves to next article element.
+  await pressKey(send, tabKey)
+  check = await waitForTermPreviewState(send, s => s.open && s.activeIsClose, 'Tab from trigger did not focus dialog close button', timeoutMs)
+  if (check.error) return check
+
+  await pressKey(send, shiftTabKey)
+  check = await waitForTermPreviewState(send, s => s.open && !s.activeInPanel && s.activeTerm === audit.targetTerm, 'Shift+Tab from close button did not return focus to trigger', timeoutMs)
+  if (check.error) return check
+
+  await pressKey(send, tabKey)
+  check = await waitForTermPreviewState(send, s => s.open && s.activeIsClose, 'second Tab from trigger did not focus dialog close button', timeoutMs)
+  if (check.error) return check
+
+  await pressKey(send, tabKey)
+  check = await waitForTermPreviewState(send, s => s.open && s.activeIsDetail, 'Tab from close button did not focus detail link', timeoutMs)
+  if (check.error) return check
+
+  await pressKey(send, tabKey)
+  check = await waitForTermPreviewState(
+    send,
+    s => (!s.open || s.expandedTerm !== audit.targetTerm) && !s.activeInPanel && s.activeTerm !== audit.targetTerm && s.activeTag !== 'BODY',
+    'Tab past detail link did not close dialog and move to next element',
+    timeoutMs,
+  )
+  if (check.error) return check
+
+  // 4. Re-focus trigger, Tab into dialog, press Escape -> closes dialog and restores focus to trigger.
+  await send('Runtime.evaluate', {
+    expression: `(() => {
+      const target = [...document.querySelectorAll('.vp-doc a[data-term-preview]')].find(a => a.dataset.termPreview === ${JSON.stringify(audit.targetTerm)})
+      target?.focus()
+    })()`,
+  })
+  check = await waitForTermPreviewState(send, s => s.open, 're-focusing trigger did not reopen dialog', timeoutMs)
+  if (check.error) return check
+
+  await pressKey(send, tabKey)
+  check = await waitForTermPreviewState(send, s => s.open && s.activeIsClose, 'Tab into dialog before Escape failed', timeoutMs)
+  if (check.error) return check
+
+  await pressKey(send, escapeKey)
+  check = await waitForTermPreviewState(
+    send,
+    s => !s.open && s.expandedControls === null && s.activeTerm === audit.targetTerm,
+    'Escape from dialog did not close and restore focus to trigger',
+    timeoutMs,
+  )
+  if (check.error) return check
+
+  // 5. Non-link button trigger activation via Enter moves focus into dialog, Escape restores focus to button.
+  if (audit.buttonCount > 0) {
+    const { result: btnTermResult } = await send('Runtime.evaluate', {
+      expression: `(() => {
+        const buttons = [...document.querySelectorAll('button[data-term-preview]')]
+        const btn = buttons.find(b => !b.closest('details:not([open])')) || buttons[0]
+        if (!btn) return null
+        let disclosure = btn.closest('details')
+        while (disclosure) {
+          disclosure.open = true
+          disclosure = disclosure.parentElement?.closest('details')
+        }
+        btn.scrollIntoView({ block: 'center' })
+        btn.focus()
+        return btn.dataset.termPreview
+      })()`,
+      returnByValue: true,
+    })
+    const btnTerm = btnTermResult?.value
+    if (btnTerm) {
+      await pressKey(send, enterKey)
+      check = await waitForTermPreviewState(send, s => s.open && s.activeInPanel, 'Enter on non-link button trigger did not move focus into dialog', timeoutMs)
+      if (check.error) return check
+
+      await pressKey(send, escapeKey)
+      check = await waitForTermPreviewState(
+        send,
+        s => !s.open && s.activeTag === 'BUTTON' && s.activeTerm === btnTerm,
+        'Escape from button preview did not restore focus to button trigger',
+        timeoutMs,
+      )
+      if (check.error) return check
+    }
+  }
+
+  // 6. Touch tap on a linked trigger opens dialog and moves focus into the dialog.
+  await send('Runtime.evaluate', {
+    expression: `(() => {
+      const target = [...document.querySelectorAll('.vp-doc a[data-term-preview]')].find(a => a.dataset.termPreview === ${JSON.stringify(audit.targetTerm)})
+      if (!target) return
+      target.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' }))
+      target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, button: 0 }))
+    })()`,
+  })
+  check = await waitForTermPreviewState(send, s => s.open && s.activeInPanel, 'touch tap on linked trigger did not move focus into dialog', timeoutMs)
+  if (check.error) return check
+
+  await pressKey(send, escapeKey)
+  check = await waitForTermPreviewState(send, s => !s.open, 'Escape after touch tap did not close dialog', timeoutMs)
+  if (check.error) return check
+
+  // 7. Pointer hover persistence across the 8px gap + focusout while hovering.
+  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1, y: 1 })
+  const { result: hoverCoordsResult } = await send('Runtime.evaluate', {
+    expression: `(() => {
+      document.activeElement?.blur?.()
+      const target = [...document.querySelectorAll('.vp-doc a[data-term-preview]')].find(
+        a => !a.closest('details:not([open])') && a.dataset.termPreview === ${JSON.stringify(audit.targetTerm)}
+      )
+      if (!target) return null
+      target.scrollIntoView({ block: 'center' })
+      const r = target.getClientRects()[0] || target.getBoundingClientRect()
+      return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }
+    })()`,
+    returnByValue: true,
+  })
+  const hoverCoords = hoverCoordsResult?.value
+  if (!hoverCoords) return { error: 'could not measure trigger coordinates for hover check' }
+
+  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: hoverCoords.x, y: hoverCoords.y })
+  check = await waitForTermPreviewState(send, s => s.open, 'hovering over trigger did not open dialog', timeoutMs)
+  if (check.error) return check
+
+  const { result: panelCoordsResult } = await send('Runtime.evaluate', {
+    expression: `(() => {
+      const panel = document.getElementById('term-preview-panel')
+      if (!panel) return null
+      const r = panel.getBoundingClientRect()
+      return { x: Math.round(r.left + Math.min(r.width / 2, 40)), y: Math.round(r.top + 16), top: Math.round(r.top), placement: panel.dataset.placement }
+    })()`,
+    returnByValue: true,
+  })
+  const panelCoords = panelCoordsResult?.value
+  if (!panelCoords) return { error: 'could not measure panel coordinates for hover bridge check' }
+
+  // Move slowly across the 8px gap in 5 steps (60ms each = 300ms total > old 160ms timer).
+  for (let i = 1; i <= 5; i++) {
+    const x = Math.round(hoverCoords.x + ((panelCoords.x - hoverCoords.x) * i) / 5)
+    const y = Math.round(hoverCoords.y + ((panelCoords.y - hoverCoords.y) * i) / 5)
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y })
+    await delay(60)
+  }
+  // Fire focusout while pointer is inside panel and wait past the 280ms close delay.
+  await send('Runtime.evaluate', {
+    expression: `document.getElementById('term-preview-panel')?.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }))`,
+  })
+  await delay(340)
+  check = await waitForTermPreviewState(send, s => s.open, 'dialog closed prematurely during slow hover across gap or focusout while hovered', 500)
+  if (check.error) return check
+
+  // 8. ReturnCapsule click forwarding from the dialog detail link.
+  const { result: returnUrlResult } = await send('Runtime.evaluate', {
+    expression: `(() => {
+      sessionStorage.removeItem('mem_wiki_return_url')
+      const detail = document.querySelector('#term-preview-panel a[href]')
+      if (!detail) return null
+      detail.click()
+      return sessionStorage.getItem('mem_wiki_return_url')
+    })()`,
+    returnByValue: true,
+  })
+  if (!returnUrlResult?.value) return { error: 'clicking preview detail link did not record ReturnCapsule sessionStorage state' }
+
+  return { targetTerm: audit.targetTerm, buttonCount: audit.buttonCount }
 }
 
 function pageState() {
@@ -336,6 +592,17 @@ export async function runBrowserQa({ pages = defaultPages, screenshots = false, 
                 let shot = ''
                 try { shot = ' — ' + await saveScreenshot() } catch {}
                 console.error('FAIL ' + page + ' keyboard — ' + kb.error + shot)
+              } else {
+                passed++
+              }
+            }
+            if (viewport.name === 'desktop' && theme === 'light' && isCoreMechanicsRoute(page)) {
+              const tp = await checkTermPreviewAccessibility(send, timeoutMs)
+              if (tp.error) {
+                failed++
+                let shot = ''
+                try { shot = ' — ' + await saveScreenshot() } catch {}
+                console.error('FAIL ' + page + ' term-preview — ' + tp.error + shot)
               } else {
                 passed++
               }
