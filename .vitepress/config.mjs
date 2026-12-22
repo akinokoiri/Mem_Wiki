@@ -8,6 +8,7 @@ import { wikiSearchOptions } from './data/wiki-search.js'
 import { skillTitle } from './data/skill-presentation.js'
 import { termDisplayNamesZh } from './data/terms-zh.js'
 import { termTranslations } from './data/terms-en.js'
+import { renderDstBadgeHtml } from './data/dst-badge.js'
 import { buildNav, buildSidebar } from './data/site-navigation.js'
 import { wikiFonts } from '../scripts/wiki-fonts.mjs'
 import { deferSearchIndex } from '../scripts/defer-search-index.mjs'
@@ -39,6 +40,13 @@ export default defineConfig({
     plugins: [wikiFonts(), deferSearchIndex()],
     define: {
       __WIKI_MECHANICS_PAGES__: JSON.stringify([...zhMechanicsPages]),
+    },
+  },
+  vue: {
+    template: {
+      transformAssetUrls: {
+        includeAbsolute: false,
+      },
     },
   },
   buildEnd(siteConfig) {
@@ -317,12 +325,16 @@ export default defineConfig({
                     const key = nounMap[lowerNoun] || nounMap[noun] || 'mod';
                     
                     const htmlToken = new state.Token('html_inline', '', 0);
-                    const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
                     const english = (state.env.relativePath || '').startsWith('en/');
-                    const label = english ? (termTranslations[noun] || noun) : (termDisplayNamesZh[noun] || noun);
                     const repeat = !inHeading && tableDepth === 0 && seenTerms.has(noun)
                     if (!inHeading && tableDepth === 0) seenTerms.add(noun)
-                    htmlToken.content = `<DST term="${escape(noun)}" icon="${key}"${repeat ? ' repeat' : ''}>${escape(label)}</DST>`;
+                    htmlToken.content = renderDstBadgeHtml({
+                      term: noun,
+                      icon: key,
+                      english,
+                      repeat,
+                      base: state.env?.base || '/',
+                    });
                     newChildren.push(htmlToken);
                     
                     lastIndex = endIndex;
