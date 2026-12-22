@@ -18,7 +18,7 @@ function prepare(event) { sync(); event.currentTarget.href = withBase(counterpar
 <template>
   <a v-if="!homeOnly || home" class="wiki-language-switch" :class="{ 'wiki-language-home': homeOnly }"
     :href="href" :lang="english ? 'zh-CN' : 'en'" :hreflang="english ? 'zh-CN' : 'en'"
-    :aria-label="english ? '切换到中文，保留当前页面' : 'Switch to English on this page'"
+    :aria-label="english ? '切换到中文，保留当前页面' : 'EN: Switch to English on this page'"
     @pointerenter="sync" @focus="sync" @pointerdown="prepare" @keydown.enter="prepare" @click.capture="prepare">
     {{ english ? '中文' : 'EN' }}
   </a>
