@@ -51,9 +51,14 @@ function compileSfc(file, deps = {}) {
     '../data/skill-presentation.js': skills,
     '../../data/soul-continuation.js': soulContinuation,
     '../../data/ghost-fire-demo.js': ghostFireDemo,
+    ...sharedSfcDeps,
     ...deps,
   })
 }
+
+const sharedSfcDeps = {}
+sharedSfcDeps['./ToggleButtonGroup.vue'] = compileSfc('../.vitepress/theme/components/ToggleButtonGroup.vue')
+sharedSfcDeps['./LiveStatus.vue'] = compileSfc('../.vitepress/theme/components/LiveStatus.vue')
 
 function createMockElement(tagName, { tabIndex = -1, attrs = {}, disabled = false } = {}) {
   const attrMap = new Map(Object.entries(attrs))
@@ -398,7 +403,7 @@ test('StatusFilterBar moves focus to .sf-input when .sf-reset is clicked and unm
     app.mount(ui.root)
     await Vue.nextTick()
 
-    const tabs = ui.findAll(ui.root, n => n.type === 'button' && n.props?.role === 'tab')
+    const tabs = ui.findAll(ui.root, n => n.type === 'button' && String(n.props?.class || '').includes('sf-tab'))
     const input = ui.find(ui.root, n => n.props?.class === 'sf-input')
     assert.ok(tabs.length > 1 && input)
 

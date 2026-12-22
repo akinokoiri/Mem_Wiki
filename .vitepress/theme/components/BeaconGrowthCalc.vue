@@ -1,6 +1,8 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useWikiLocale } from '../../data/locale.js'
+import LiveStatus from './LiveStatus.vue'
+import ToggleButtonGroup from './ToggleButtonGroup.vue'
 
 const { t } = useWikiLocale()
 
@@ -82,6 +84,12 @@ const presets = computed(() => [
   { label: growthMult.value === 1 ? '200 种（激光伤害 +15%）' : '200 种', value: 200 },
 ])
 
+const presetItems = computed(() => presets.value.map(p => ({
+  key: p.value,
+  value: p.value,
+  label: t(p.label),
+})))
+
 // Tiered fixed soul costs from Rules.Cost(command, mode):
 // Base 15 / 15 / 30 / 30 / 60; Normal -20%, Enlightened -10%, Revelation -10% for α/β and 0% for others.
 const sampleCds = computed(() => [
@@ -158,9 +166,13 @@ const supplyPools = [
             <strong :class="`is-${stats.stage}`">{{ count }}</strong>
             <small v-if="stats.growthMult !== 1" class="bc-formula-inline">({{ t('等效') }} {{ fmtNum(stats.effectiveCount) }} {{ t('点') }})</small>
           </label>
-          <span class="bc-stage-pill" :class="`is-${stats.stage}`">
-            {{ stagePillText }}
-          </span>
+          <LiveStatus
+            tag="span"
+            class="bc-stage-pill"
+            :class="`is-${stats.stage}`"
+            :message="stagePillText"
+            :debounce="250"
+          />
         </div>
 
         <div class="bc-track-wrap">
@@ -191,18 +203,13 @@ const supplyPools = [
           </div>
         </div>
 
-        <div class="bc-presets" role="group" :aria-label="t('常用制作数预设')">
-          <button
-            v-for="p in presets"
-            :key="p.value"
-            type="button"
-            class="bc-preset"
-            :class="{ 'is-active': count === p.value }"
-            @click="count = p.value"
-          >
-            {{ t(p.label) }}
-          </button>
-        </div>
+        <ToggleButtonGroup
+          v-model="count"
+          class="bc-presets"
+          :items="presetItems"
+          :label="t('常用制作数预设')"
+          button-class="bc-preset"
+        />
       </div>
     </div>
 
@@ -210,35 +217,35 @@ const supplyPools = [
       <div :class="{ 'is-active': stats.cdrPct > 0 }">
         <dt>{{ t('冷却缩减') }}</dt>
         <dd>{{ formatReduction(stats.cdrPct) }}</dd>
-        <small>{{ t('1～80 等效点每点 −0.5%，上限 −40%') }}</small>
+        <dd class="metric-note">{{ t('1～80 等效点每点 −0.5%，上限 −40%') }}</dd>
       </div>
       <div :class="{ 'is-active': stats.stage === 's3', 'is-overflow': stats.stage === 's3' }">
         <dt>{{ t('天基／月能激光直接伤害加成') }}</dt>
         <dd>{{ formatBonus(stats.damageBonusPct) }}</dd>
-        <small>{{ t('超过 80 等效点每 8 点 +1%（仅天基与月能激光），无上限') }}</small>
+        <dd class="metric-note">{{ t('超过 80 等效点每 8 点 +1%（仅天基与月能激光），无上限') }}</dd>
       </div>
       <div :class="{ 'is-active': isChanneling, 'is-planar': isChanneling }">
         <dt>{{ t('统一信号半径') }}</dt>
         <dd>{{ isChanneling ? t('28 码') : t('14 码') }}</dd>
-        <small>{{ isChanneling ? t('站定引导态：充能速度 ×2，覆盖指令施放、启蒙区域、护主反击与被动回复') : t('移动支援态：充能速度 ×1，覆盖指令施放、护主反击与被动回复') }}</small>
+        <dd class="metric-note">{{ isChanneling ? t('站定引导态：充能速度 ×2，覆盖指令施放、启蒙区域、护主反击与被动回复') : t('移动支援态：充能速度 ×1，覆盖指令施放、护主反击与被动回复') }}</dd>
       </div>
     </dl>
 
     <div class="bc-panels">
       <div class="bc-panel">
-        <h4>{{ t('单层充能耗时与分档灵魂消耗') }}</h4>
-        <ul class="bc-cd-list is-num-cols">
-          <li class="bc-cd-head" aria-hidden="true">
-            <span>{{ t('战术') }}</span>
-            <span>{{ t('单层充能耗时') }}</span>
-            <span>{{ t('无启迪 / 启迪 / 天启') }}</span>
-          </li>
-          <li v-for="row in sampleCds" :key="row.name">
-            <span class="bc-row-name">{{ t(row.name) }}</span>
-            <span class="bc-row-val"><strong>{{ row.effCd }}s</strong> <small>/ {{ row.base }}s</small></span>
-            <span class="bc-row-val"><strong>{{ row.costs }}</strong></span>
-          </li>
-        </ul>
+        <h4 id="bc-cd-heading">{{ t('单层充能耗时与分档灵魂消耗') }}</h4>
+        <div class="bc-cd-list is-num-cols" role="table" aria-labelledby="bc-cd-heading">
+          <div class="bc-cd-head" role="row">
+            <span role="columnheader">{{ t('战术') }}</span>
+            <span role="columnheader">{{ t('单层充能耗时') }}</span>
+            <span role="columnheader">{{ t('无启迪 / 启迪 / 天启') }}</span>
+          </div>
+          <div v-for="row in sampleCds" :key="row.name" role="row">
+            <span class="bc-row-name" role="rowheader">{{ t(row.name) }}</span>
+            <span class="bc-row-val" role="cell"><strong>{{ row.effCd }}s</strong> <small>/ {{ row.base }}s</small></span>
+            <span class="bc-row-val" role="cell"><strong>{{ row.costs }}</strong></span>
+          </div>
+        </div>
         <p class="bc-panel-note">{{ t('灵魂消耗与制作成长无关，仅按施放时的强化档位固定结算（中天、月晕为 12 / 13.5 / 13.5 点；星援、天赐为 24 / 27 / 30 点；镇星为 48 / 54 / 60 点）。') }}</p>
       </div>
 

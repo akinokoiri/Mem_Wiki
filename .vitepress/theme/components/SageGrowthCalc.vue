@@ -1,6 +1,8 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useWikiLocale } from '../../data/locale.js'
+import LiveStatus from './LiveStatus.vue'
+import ToggleButtonGroup from './ToggleButtonGroup.vue'
 
 const { t } = useWikiLocale()
 
@@ -98,6 +100,30 @@ const applyPreset = (p) => {
 const isPresetActive = (p) => (
   growth.value === p.value && (p.caneMode === undefined || caneMode.value === p.caneMode)
 )
+
+const presetItems = computed(() => presets.value.map(p => ({
+  key: p.label,
+  value: p.value,
+  label: t(p.label),
+  pressed: isPresetActive(p),
+  caneMode: p.caneMode,
+})))
+
+const growthStageText = computed(() => (
+  stats.value.effective > 20
+    ? t('位面升级已解锁 · 超过 20 点后每点直击伤害 +16%')
+    : stats.value.maxCdr
+      ? t('满冷却缩减 · 位面升级已解锁')
+      : stats.value.planarUnlocked
+        ? t('已解锁位面升级 · 继续累积冷却缩减')
+        : t('累积冷却缩减（上限 40%）')
+))
+
+const hpStageText = computed(() => (
+  hpPercent.value <= 25
+    ? t('低生命极限：制造鬼火最快、耗血最低 · 弃子格挡翻倍')
+    : t('常规鬼火制造区间')
+))
 </script>
 
 <template>
@@ -152,9 +178,13 @@ const isPresetActive = (p) => (
               ({{ stats.baseGrowth }}<template v-if="stats.mult !== 1"> × {{ stats.mult }}</template><template v-if="stats.isCorruptedCane"> + 3</template>)
             </small>
           </label>
-          <span class="bc-stage-pill" :class="stats.effective > 20 ? 'is-s3' : stats.planarUnlocked ? 'is-s2' : 'is-s1'">
-            {{ stats.effective > 20 ? t('位面升级已解锁 · 超过 20 点后每点直击伤害 +16%') : stats.maxCdr ? t('满冷却缩减 · 位面升级已解锁') : stats.planarUnlocked ? t('已解锁位面升级 · 继续累积冷却缩减') : t('累积冷却缩减（上限 40%）') }}
-          </span>
+          <LiveStatus
+            tag="span"
+            class="bc-stage-pill"
+            :class="stats.effective > 20 ? 'is-s3' : stats.planarUnlocked ? 'is-s2' : 'is-s1'"
+            :message="growthStageText"
+            :debounce="250"
+          />
         </div>
 
         <div class="bc-track-wrap">
@@ -189,18 +219,13 @@ const isPresetActive = (p) => (
           </div>
         </div>
 
-        <div class="bc-presets" role="group" :aria-label="t('常用复生种类预设')">
-          <button
-            v-for="p in presets"
-            :key="p.label"
-            type="button"
-            class="bc-preset"
-            :class="{ 'is-active': isPresetActive(p) }"
-            @click="applyPreset(p)"
-          >
-            {{ t(p.label) }}
-          </button>
-        </div>
+        <ToggleButtonGroup
+          class="bc-presets"
+          :items="presetItems"
+          :label="t('常用复生种类预设')"
+          button-class="bc-preset"
+          @select="applyPreset"
+        />
       </div>
 
       <div class="bc-slider-box">
@@ -209,9 +234,13 @@ const isPresetActive = (p) => (
             <span>{{ t('荒尹沐当前生命比例') }}</span>
             <strong :class="hpPercent <= 25 ? 'is-s3' : 'is-s1'">{{ hpPercent }}%</strong>
           </label>
-          <span class="bc-stage-pill" :class="hpPercent <= 25 ? 'is-s3' : 'is-s1'">
-            {{ hpPercent <= 25 ? t('低生命极限：制造鬼火最快、耗血最低 · 弃子格挡翻倍') : t('常规鬼火制造区间') }}
-          </span>
+          <LiveStatus
+            tag="span"
+            class="bc-stage-pill"
+            :class="hpPercent <= 25 ? 'is-s3' : 'is-s1'"
+            :message="hpStageText"
+            :debounce="250"
+          />
         </div>
 
         <div class="bc-track-wrap">
@@ -251,17 +280,17 @@ const isPresetActive = (p) => (
       <div :class="{ 'is-active': stats.capacity > 1 }">
         <dt>{{ t('鬼火库存上限') }}</dt>
         <dd>{{ stats.capacity }} <small v-if="stats.capacity > 9">({{ t('环绕最多可见 9 颗') }})</small></dd>
-        <small>{{ t('基础 1 + 每满 4 种 +1') }} · {{ t('初始弹射') }} {{ stats.baseBounces }}</small>
+        <dd class="metric-note">{{ t('基础 1 + 每满 4 种 +1') }} · {{ t('初始弹射') }} {{ stats.baseBounces }}</dd>
       </div>
       <div :class="{ 'is-active': stats.cdrPct > 0, 'is-planar': stats.planarUnlocked }">
         <dt>{{ t('棋局冷却缩减') }}</dt>
         <dd>{{ stats.cdrPct <= 0 ? '0%' : `−${stats.cdrPct}%` }}</dd>
-        <small>{{ stats.planarUnlocked ? t('每点 −2%（上限 −40%）；满 12 点解锁位面刻印与奖励（延迟引爆窗内位面部分按 50% 物理 + 50% 位面折算）') : t('每点 −2%（上限 −40%）；未满 12 点为物理伤害') }}</small>
+        <dd class="metric-note">{{ stats.planarUnlocked ? t('每点 −2%（上限 −40%）；满 12 点解锁位面刻印与奖励（延迟引爆窗内位面部分按 50% 物理 + 50% 位面折算）') : t('每点 −2%（上限 −40%）；未满 12 点为物理伤害') }}</dd>
       </div>
       <div :class="{ 'is-active': stats.effective > 20, 'is-overflow': stats.effective > 20 }">
         <dt>{{ t('鬼火直击倍率') }}</dt>
         <dd>{{ stats.overflowMult.toFixed(2) }}×</dd>
-        <small>{{ stats.overflowPct > 0 ? `+${stats.overflowPct}%` : t('超过 20 后每多 1 点 +16%') }}</small>
+        <dd class="metric-note">{{ stats.overflowPct > 0 ? `+${stats.overflowPct}%` : t('超过 20 后每多 1 点 +16%') }}</dd>
       </div>
     </dl>
 

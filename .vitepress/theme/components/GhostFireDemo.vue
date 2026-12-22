@@ -4,6 +4,7 @@ const { t, isEnglish } = useWikiLocale()
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { actorById, fireActors, fireMultiplier, fireStages, flightPosition, ghostFireRules, initialFireHealth, stageDuration } from '../../data/ghost-fire-demo.js'
 import { focusProgrammatically } from '../focus-utils.js'
+import LiveStatus from './LiveStatus.vue'
 
 const root = ref(null)
 const playButton = ref(null)
@@ -12,10 +13,12 @@ const stageIndex = ref(0)
 const elapsed = ref(0)
 const playing = ref(false)
 const visible = ref(false)
+const manualStepped = ref(false)
 const stage = computed(() => fireStages[stageIndex.value])
 const multiplier = computed(() => fireMultiplier(stage.value.bounces))
 const range = computed(() => ghostFireRules.range * multiplier.value)
 const finished = computed(() => stage.value.kind === 'done')
+const captionLiveActive = computed(() => !playing.value && (manualStepped.value || finished.value))
 const progress = computed(() => Math.min(1, elapsed.value / stageDuration(stage.value)))
 const projectile = computed(() => stage.value.kind === 'flight' ? flightPosition(stage.value, progress.value) : actorById[stage.value.at || 'caster'])
 const tail = computed(() => stage.value.kind === 'flight' ? flightPosition(stage.value, Math.max(0, progress.value - 0.13)) : projectile.value)
@@ -76,11 +79,14 @@ function play() {
     stageIndex.value = 1
     elapsed.value = 0
   }
-  playing.value = !playing.value
+  const nextPlaying = !playing.value
+  if (nextPlaying) manualStepped.value = false
+  playing.value = nextPlaying
 }
 
 function next() {
   playing.value = false
+  manualStepped.value = true
   stageIndex.value = Math.min(fireStages.length - 1, stageIndex.value + 1)
   // A manual step shows the complete frame, with no movement required.
   elapsed.value = stageDuration(stage.value)
@@ -94,6 +100,7 @@ function next() {
 function replay() {
   stageIndex.value = 1
   elapsed.value = 0
+  manualStepped.value = false
   playing.value = true
 }
 
@@ -182,10 +189,10 @@ onBeforeUnmount(() => {
       <div><span>{{ t("已弹射") }}</span><strong>{{ stage.bounces }} <small>/ {{ ghostFireRules.bounces }}</small></strong><small>{{ t("剩余") }} {{ ghostFireRules.bounces - stage.bounces }} {{ t("次") }}</small></div>
     </div>
 
-    <div class="fire-caption" role="status" aria-live="polite" aria-atomic="true">
+    <LiveStatus tag="div" class="fire-caption" :active="captionLiveActive">
       <strong>{{ t(stage.title) }}</strong>
       <p>{{ t(stage.description) }}</p>
-    </div>
+    </LiveStatus>
     <div class="fire-footer">
       <span class="fire-legend"><i></i> {{ t("本轮范围") }} <i class="legend-original"></i> {{ t("原始范围") }}</span>
     </div>

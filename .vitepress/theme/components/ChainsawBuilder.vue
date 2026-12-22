@@ -2,6 +2,8 @@
 import { ref, computed } from 'vue'
 import { withBase } from 'vitepress'
 import { useWikiLocale } from '../../data/locale.js'
+import LiveStatus from './LiveStatus.vue'
+import ToggleButtonGroup from './ToggleButtonGroup.vue'
 
 const { isEnglish, t } = useWikiLocale()
 
@@ -63,6 +65,16 @@ const applyPreset = (p, h, v) => {
   hasH.value = h
   hasV.value = v
 }
+
+const presetItems = computed(() => [
+  { key: 'base', value: 'base', label: t('初始形态'), pressed: !hasP.value && !hasH.value && !hasV.value, flags: [false, false, false] },
+  { key: 'heart', value: 'heart', label: t('仅暗影心房'), pressed: !hasP.value && hasH.value && !hasV.value, flags: [false, true, false] },
+  { key: 'all', value: 'all', label: t('三项全满'), pressed: hasP.value && hasH.value && hasV.value, flags: [true, true, true] },
+])
+
+const onSelectPreset = (item) => applyPreset(...item.flags)
+
+const resultAnnouncement = computed(() => `${stats.value.name} (${stats.value.moduleSummary})`)
 </script>
 
 <template>
@@ -72,11 +84,13 @@ const applyPreset = (p, h, v) => {
         <h4>{{ t('电锯 8 形态组合器') }}</h4>
         <p>{{ t('勾选已给予的永久升级材料，查看对应形态名称、耐久上限、伤害构成与充能修补变化。') }}</p>
       </div>
-      <div class="cb-presets">
-        <button type="button" class="cb-preset" :class="{ 'is-active': !hasP && !hasH && !hasV }" @click="applyPreset(false, false, false)">{{ t('初始形态') }}</button>
-        <button type="button" class="cb-preset" :class="{ 'is-active': !hasP && hasH && !hasV }" @click="applyPreset(false, true, false)">{{ t('仅暗影心房') }}</button>
-        <button type="button" class="cb-preset" :class="{ 'is-active': hasP && hasH && hasV }" @click="applyPreset(true, true, true)">{{ t('三项全满') }}</button>
-      </div>
+      <ToggleButtonGroup
+        class="cb-presets"
+        :items="presetItems"
+        :label="isEnglish ? 'Form presets' : '常用形态预设'"
+        button-class="cb-preset"
+        @select="onSelectPreset"
+      />
     </header>
 
     <div class="cb-toggles">
@@ -120,6 +134,7 @@ const applyPreset = (p, h, v) => {
     </div>
 
     <div class="cb-result">
+      <LiveStatus visually-hidden :message="resultAnnouncement" :debounce="150" />
       <div class="cb-result-title">
         <div class="cb-result-heading">
           <img class="cb-form-icon" :src="stats.iconSrc" :alt="stats.name" width="44" height="44" />
@@ -132,32 +147,32 @@ const applyPreset = (p, h, v) => {
         <div>
           <dt>{{ t('耐久上限') }}</dt>
           <dd>{{ stats.maxDurability }}</dd>
-          <small>{{ t('普攻耗 2 / 砍树耗 1') }}</small>
+          <dd class="metric-note">{{ t('普攻耗 2 / 砍树耗 1') }}</dd>
         </div>
         <div>
           <dt>{{ t('基础伤害') }}</dt>
           <dd>{{ stats.physical }} + {{ stats.planar }}</dd>
-          <small>{{ t('物理') }} {{ stats.physical }} / {{ t('位面') }} {{ stats.planar }}</small>
+          <dd class="metric-note">{{ t('物理') }} {{ stats.physical }} / {{ t('位面') }} {{ stats.planar }}</dd>
         </div>
         <div>
           <dt>{{ t('连击加成') }}</dt>
           <dd>+1 / {{ t('层') }}</dd>
-          <small>{{ t(stats.comboType) }}</small>
+          <dd class="metric-note">{{ t(stats.comboType) }}</dd>
         </div>
         <div>
           <dt>{{ t('暗影等级') }}</dt>
           <dd>{{ stats.shadowLevel }}</dd>
-          <small>{{ isEnglish ? 'Sanity drain for other wearers:' : '其他角色装备时，理智每分钟流失' }} <strong>{{ stats.otherSanityDrain }}</strong>{{ isEnglish ? '/min' : ' 点' }} ({{ t('芒伊木豁免') }})</small>
+          <dd class="metric-note">{{ isEnglish ? 'Sanity drain for other wearers:' : '其他角色装备时，理智每分钟流失' }} <strong>{{ stats.otherSanityDrain }}</strong>{{ isEnglish ? '/min' : ' 点' }} ({{ t('芒伊木豁免') }})</dd>
         </div>
         <div>
           <dt>{{ t('纯粹恐惧充能') }}</dt>
           <dd>+{{ stats.fuelGain }}s</dd>
-          <small>{{ t('上限') }} {{ stats.fuelCap }}s{{ stats.fuelRepair ? ` · ${t('回耐久')} +${stats.fuelRepair}` : '' }}</small>
+          <dd class="metric-note">{{ t('上限') }} {{ stats.fuelCap }}s{{ stats.fuelRepair ? ` · ${t('回耐久')} +${stats.fuelRepair}` : '' }}</dd>
         </div>
         <div>
           <dt>{{ t('噩梦燃料修补') }}</dt>
           <dd>+{{ stats.repairBase }}</dd>
-          <small>{{ stats.unlocksMark ? t(hasP ? '右键开关刻印形态（引爆转位面）' : '右键开关刻印形态') : t('未解锁刻印形态') }}</small>
+          <dd class="metric-note">{{ stats.unlocksMark ? t(hasP ? '右键开关刻印形态（引爆转位面）' : '右键开关刻印形态') : t('未解锁刻印形态') }}</dd>
         </div>
       </dl>
     </div>
@@ -195,7 +210,7 @@ const applyPreset = (p, h, v) => {
   flex-wrap: wrap;
   gap: 6px;
 }
-.cb-preset {
+.cb-presets :deep(.cb-preset) {
   min-height: 36px;
   padding: 0 12px;
   border: 1px solid var(--ink-line);
@@ -206,7 +221,7 @@ const applyPreset = (p, h, v) => {
   font-weight: 600;
   cursor: pointer;
 }
-.cb-preset.is-active {
+.cb-presets :deep(.cb-preset.is-active) {
   border-color: var(--ink-lunar);
   background: var(--ink-lunar);
   color: var(--ink-on-accent);
@@ -370,15 +385,17 @@ const applyPreset = (p, h, v) => {
   font-size: 12px;
   color: var(--ink-muted);
 }
-.cb-metrics dd {
+.cb-metrics dd:not(.metric-note) {
   margin: 3px 0 2px;
   font-size: 18px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   color: var(--ink-text);
 }
-.cb-metrics small {
+.cb-metrics dd.metric-note {
+  margin: 0;
   font-size: 11.5px;
+  font-weight: 400;
   line-height: 1.45;
   color: var(--ink-secondary);
 }
@@ -410,10 +427,10 @@ const applyPreset = (p, h, v) => {
     padding: 8px 9px;
     background: var(--ink-paper);
   }
-  .cb-metrics dd {
+  .cb-metrics dd:not(.metric-note) {
     font-size: 16px;
   }
-  .cb-metrics small {
+  .cb-metrics dd.metric-note {
     font-size: 11px;
   }
 }
@@ -436,10 +453,10 @@ const applyPreset = (p, h, v) => {
     padding: 8px 9px;
     background: var(--ink-paper);
   }
-  .cb-metrics dd {
+  .cb-metrics dd:not(.metric-note) {
     font-size: 16px;
   }
-  .cb-metrics small {
+  .cb-metrics dd.metric-note {
     font-size: 11px;
   }
 }
