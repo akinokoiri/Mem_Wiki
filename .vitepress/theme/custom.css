@@ -324,19 +324,45 @@ body {
   }
 }
 
-/* 黑幕 (Heimu) - 鼠标悬停显示文字 */
+/* 黑幕 (Heimu) - 悬停、键盘聚焦或点击显示文字 */
 .heimu {
   background-color: var(--mem-text-1);
-  color: var(--mem-text-1);
+  color: var(--mem-bg);
   text-shadow: none;
-  transition: color 0.3s ease;
-  cursor: help;
-  padding: 0 2px;
-  border-radius: 2px;
+  transition: color 0.3s ease, background-color 0.3s ease;
+  cursor: pointer;
+  padding: 0 4px;
+  border-radius: 3px;
 }
 
-.heimu:hover {
+.heimu:not(.sp-yue-heimu):not(:hover):not(:focus-visible):not(.is-revealed) {
+  display: inline-block;
+  font-size: 0;
+  line-height: normal;
+  vertical-align: baseline;
+}
+
+.heimu:not(.sp-yue-heimu):not(:hover):not(:focus-visible):not(.is-revealed) * {
+  font-size: 0;
+}
+
+.heimu:not(.sp-yue-heimu):not(:hover):not(:focus-visible):not(.is-revealed)::before {
+  content: "···";
+  font-size: 0.875rem;
+  line-height: 1.4;
   color: var(--mem-bg);
+  letter-spacing: 0.12em;
+}
+
+.heimu:hover,
+.heimu:focus-visible,
+.heimu.is-revealed {
+  color: var(--mem-bg);
+}
+
+.heimu:not(.sp-yue-heimu):focus-visible {
+  outline: 2px solid var(--ink-link);
+  outline-offset: 2px;
 }
 
 /* ============================================================

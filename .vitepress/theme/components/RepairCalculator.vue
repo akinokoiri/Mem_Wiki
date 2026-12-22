@@ -465,7 +465,10 @@ const penaltySoul = computed(() => {
 }
 
 .details-section.is-preview {
-  opacity: 0.58;
+  padding: 6px;
+  border: 1px dashed var(--ink-rule);
+  border-radius: 6px;
+  background: var(--ink-soft);
 }
 
 .calc-hint {
