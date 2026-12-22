@@ -280,17 +280,17 @@ const hpStageText = computed(() => (
       <div :class="{ 'is-active': stats.capacity > 1 }">
         <dt>{{ t('鬼火库存上限') }}</dt>
         <dd>{{ stats.capacity }} <small v-if="stats.capacity > 9">({{ t('环绕最多可见 9 颗') }})</small></dd>
-        <small>{{ t('基础 1 + 每满 4 种 +1') }} · {{ t('初始弹射') }} {{ stats.baseBounces }}</small>
+        <dd class="metric-note">{{ t('基础 1 + 每满 4 种 +1') }} · {{ t('初始弹射') }} {{ stats.baseBounces }}</dd>
       </div>
       <div :class="{ 'is-active': stats.cdrPct > 0, 'is-planar': stats.planarUnlocked }">
         <dt>{{ t('棋局冷却缩减') }}</dt>
         <dd>{{ stats.cdrPct <= 0 ? '0%' : `−${stats.cdrPct}%` }}</dd>
-        <small>{{ stats.planarUnlocked ? t('每点 −2%（上限 −40%）；满 12 点解锁位面刻印与奖励（延迟引爆窗内位面部分按 50% 物理 + 50% 位面折算）') : t('每点 −2%（上限 −40%）；未满 12 点为物理伤害') }}</small>
+        <dd class="metric-note">{{ stats.planarUnlocked ? t('每点 −2%（上限 −40%）；满 12 点解锁位面刻印与奖励（延迟引爆窗内位面部分按 50% 物理 + 50% 位面折算）') : t('每点 −2%（上限 −40%）；未满 12 点为物理伤害') }}</dd>
       </div>
       <div :class="{ 'is-active': stats.effective > 20, 'is-overflow': stats.effective > 20 }">
         <dt>{{ t('鬼火直击倍率') }}</dt>
         <dd>{{ stats.overflowMult.toFixed(2) }}×</dd>
-        <small>{{ stats.overflowPct > 0 ? `+${stats.overflowPct}%` : t('超过 20 后每多 1 点 +16%') }}</small>
+        <dd class="metric-note">{{ stats.overflowPct > 0 ? `+${stats.overflowPct}%` : t('超过 20 后每多 1 点 +16%') }}</dd>
       </div>
     </dl>
 
