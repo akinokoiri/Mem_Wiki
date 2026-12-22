@@ -1,6 +1,8 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useWikiLocale } from '../../data/locale.js'
+import LiveStatus from './LiveStatus.vue'
+import ToggleButtonGroup from './ToggleButtonGroup.vue'
 
 const { t } = useWikiLocale()
 
@@ -82,6 +84,12 @@ const presets = computed(() => [
   { label: growthMult.value === 1 ? '200 种（激光伤害 +15%）' : '200 种', value: 200 },
 ])
 
+const presetItems = computed(() => presets.value.map(p => ({
+  key: p.value,
+  value: p.value,
+  label: t(p.label),
+})))
+
 // Tiered fixed soul costs from Rules.Cost(command, mode):
 // Base 15 / 15 / 30 / 30 / 60; Normal -20%, Enlightened -10%, Revelation -10% for α/β and 0% for others.
 const sampleCds = computed(() => [
@@ -158,9 +166,13 @@ const supplyPools = [
             <strong :class="`is-${stats.stage}`">{{ count }}</strong>
             <small v-if="stats.growthMult !== 1" class="bc-formula-inline">({{ t('等效') }} {{ fmtNum(stats.effectiveCount) }} {{ t('点') }})</small>
           </label>
-          <span class="bc-stage-pill" :class="`is-${stats.stage}`">
-            {{ stagePillText }}
-          </span>
+          <LiveStatus
+            tag="span"
+            class="bc-stage-pill"
+            :class="`is-${stats.stage}`"
+            :message="stagePillText"
+            :debounce="250"
+          />
         </div>
 
         <div class="bc-track-wrap">
@@ -191,18 +203,13 @@ const supplyPools = [
           </div>
         </div>
 
-        <div class="bc-presets" role="group" :aria-label="t('常用制作数预设')">
-          <button
-            v-for="p in presets"
-            :key="p.value"
-            type="button"
-            class="bc-preset"
-            :class="{ 'is-active': count === p.value }"
-            @click="count = p.value"
-          >
-            {{ t(p.label) }}
-          </button>
-        </div>
+        <ToggleButtonGroup
+          v-model="count"
+          class="bc-presets"
+          :items="presetItems"
+          :label="t('常用制作数预设')"
+          button-class="bc-preset"
+        />
       </div>
     </div>
 

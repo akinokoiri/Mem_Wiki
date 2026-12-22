@@ -53,6 +53,13 @@ function fixture(language) {
       ...extra,
     })
   }
+  const ToggleButtonGroup = component('../.vitepress/theme/components/ToggleButtonGroup.vue')
+  const LiveStatus = component('../.vitepress/theme/components/LiveStatus.vue')
+  const sharedPrimitives = {
+    './ToggleButtonGroup.vue': ToggleButtonGroup,
+    './LiveStatus.vue': LiveStatus,
+    '../theme/components/LiveStatus.vue': LiveStatus,
+  }
   const SkillTreeNode = component('../.vitepress/components/SkillTreeNode.vue')
   const SkillTreeSimulator = component('../.vitepress/components/SkillTreeSimulator.vue', {
     './SkillTreeNode.vue': SkillTreeNode,
@@ -65,6 +72,8 @@ function fixture(language) {
   })
   return {
     lang,
+    ToggleButtonGroup,
+    LiveStatus,
     DST: component('../.vitepress/theme/components/DST.vue'),
     DSTIcon: component('../.vitepress/theme/components/DSTIcon.vue'),
     LazyVideo,
@@ -72,12 +81,32 @@ function fixture(language) {
     SkillSummary: component('../.vitepress/components/SkillSummary.vue'),
     SkillTreeNode,
     SkillTreeSimulator,
-    BeaconGrowthCalc: component('../.vitepress/theme/components/BeaconGrowthCalc.vue'),
-    SageGrowthCalc: component('../.vitepress/theme/components/SageGrowthCalc.vue'),
-    ChainsawBuilder: component('../.vitepress/theme/components/ChainsawBuilder.vue'),
-    TierComparison: component('../.vitepress/theme/components/TierComparison.vue'),
+    StatusFilterBar: component('../.vitepress/theme/components/StatusFilterBar.vue', sharedPrimitives),
+    TierComparison: component('../.vitepress/theme/components/TierComparison.vue', sharedPrimitives),
+    BeaconGrowthCalc: component('../.vitepress/theme/components/BeaconGrowthCalc.vue', sharedPrimitives),
+    SageGrowthCalc: component('../.vitepress/theme/components/SageGrowthCalc.vue', sharedPrimitives),
+    ChainsawBuilder: component('../.vitepress/theme/components/ChainsawBuilder.vue', sharedPrimitives),
+    RepairCalculator: component('../.vitepress/theme/components/RepairCalculator.vue', sharedPrimitives),
     MoonP2MeleeDiagram: component('../.vitepress/theme/components/MoonP2MeleeDiagram.vue'),
-    GhostFireDemo: component('../.vitepress/theme/components/GhostFireDemo.vue'),
+    GhostFireDemo: component('../.vitepress/theme/components/GhostFireDemo.vue', sharedPrimitives),
+    createSkillDetailPanel(zhMap = {}, enMap = {}) {
+      const { descriptor } = parse(read('../.vitepress/components/SkillDetailPanel.vue'), { filename: 'SkillDetailPanel.vue' })
+      const script = compileScript(descriptor, {
+        id: 'SkillDetailPanel.vue', inlineTemplate: true,
+        templateOptions: { compilerOptions: { hoistStatic: false } },
+      })
+      const source = injectImports(script.content)
+        .replace(/import\.meta\.glob\(['"]\.\.\/\.\.\/mechanics\/skills_desc\/\*\.md['"]\)/, 'dependencies.__zhDesc')
+        .replace(/import\.meta\.glob\(['"]\.\.\/\.\.\/en\/mechanics\/skills_desc\/\*\.md['"]\)/, 'dependencies.__enDesc')
+        .replace('export default', 'return')
+      return new Function('dependencies', source)({
+        vue: Vue,
+        '../data/locale.js': locale,
+        '../theme/components/LiveStatus.vue': LiveStatus,
+        __zhDesc: zhMap,
+        __enDesc: enMap,
+      })
+    },
   }
 }
 
@@ -89,6 +118,8 @@ function renderer() {
     const el = {
       type, text, props: {}, style: {}, children: [], parent: null,
       addEventListener() {}, removeEventListener() {},
+      getRootNode() { return el },
+      get options() { return el.children.filter(c => c.type === 'option') },
       focus(options) { active = el; el.lastFocusOptions = options },
     }
     return el
@@ -631,7 +662,267 @@ for (const language of ['zh-CN', 'en-US']) {
     assert.match(explicitLabelHtml, new RegExp(`<video[^>]*aria-label="${customLabel}"`))
     assert.doesNotMatch(explicitLabelHtml, /<video[^>]*aria-labelledby=/)
   })
+
+  test(`${language}: StatusFilterBar and TierComparison emit toggle button groups without tablist roles`, async t => {
+    const prevWindow = globalThis.window
+    const prevDocument = globalThis.Document
+    const prevShadowRoot = globalThis.ShadowRoot
+    globalThis.window = { location: { hash: '' }, addEventListener() {}, removeEventListener() {} }
+    globalThis.Document = class Document {}
+    globalThis.ShadowRoot = class ShadowRoot {}
+    t.after(() => {
+      globalThis.window = prevWindow
+      globalThis.Document = prevDocument
+      globalThis.ShadowRoot = prevShadowRoot
+    })
+
+    const { StatusFilterBar, TierComparison } = fixture(language)
+
+    const { host: sfHost, root: sfRoot } = renderer()
+    const sfApp = sfHost.createApp({ setup: () => () => Vue.h(StatusFilterBar) })
+    sfApp.mount(sfRoot)
+    const { host: tcHost, root: tcRoot } = renderer()
+    const tcApp = tcHost.createApp({
+      setup: () => () => Vue.h(TierComparison, {
+        rows: [{ id: 'cmd1', name: '中天', tier1: 'A', tier2: 'B', tier3: 'C' }],
+      }),
+    })
+    tcApp.mount(tcRoot)
+    try {
+      const sfGroup = descendants(sfRoot).find(n => n.props?.role === 'group')
+      assert.ok(sfGroup, `${language}: StatusFilterBar should render role="group"`)
+      assert.equal(descendants(sfRoot).some(n => n.props?.role === 'tablist' || n.props?.role === 'tab'), false)
+      const sfButtons = descendants(sfGroup).filter(n => n.type === 'button')
+      assert.equal(sfButtons.length, 6)
+      assert.equal(sfButtons[0].props['aria-pressed'], 'true')
+      assert.equal(sfButtons[1].props['aria-pressed'], 'false')
+      sfButtons[1].props.onClick?.()
+      await Vue.nextTick()
+      assert.equal(sfButtons[0].props['aria-pressed'], 'false')
+      assert.equal(sfButtons[1].props['aria-pressed'], 'true')
+
+      const tcGroup = descendants(tcRoot).find(n => n.props?.role === 'group')
+      assert.ok(tcGroup, `${language}: TierComparison should render role="group"`)
+      assert.equal(descendants(tcRoot).some(n => n.props?.role === 'tablist' || n.props?.role === 'tab'), false)
+      const tcButtons = descendants(tcGroup).filter(n => n.type === 'button')
+      assert.equal(tcButtons.length, 4)
+      assert.equal(tcButtons[0].props['aria-pressed'], 'true')
+      assert.equal(tcButtons[2].props['aria-pressed'], 'false')
+      tcButtons[2].props.onClick?.()
+      await Vue.nextTick()
+      assert.equal(tcButtons[0].props['aria-pressed'], 'false')
+      assert.equal(tcButtons[2].props['aria-pressed'], 'true')
+    } finally {
+      sfApp.unmount()
+      tcApp.unmount()
+    }
+  })
+
+  test(`${language}: Calculator presets expose accurate aria-pressed and persistent live status regions`, async t => {
+    const prevDocument = globalThis.Document
+    const prevShadowRoot = globalThis.ShadowRoot
+    globalThis.Document = class Document {}
+    globalThis.ShadowRoot = class ShadowRoot {}
+    t.after(() => {
+      globalThis.Document = prevDocument
+      globalThis.ShadowRoot = prevShadowRoot
+    })
+
+    const { BeaconGrowthCalc, SageGrowthCalc, ChainsawBuilder, RepairCalculator } = fixture(language)
+
+    // BeaconGrowthCalc
+    const { host: bHost, root: bRoot } = renderer()
+    const bApp = bHost.createApp({ setup: () => () => Vue.h(BeaconGrowthCalc) })
+    bApp.mount(bRoot)
+    t.after(() => bApp.unmount())
+    const bPresets = descendants(bRoot).filter(n => n.type === 'button' && String(n.props.class || '').includes('bc-preset'))
+    assert.equal(bPresets.length, 5)
+    assert.equal(bPresets.filter(b => b.props['aria-pressed'] === 'true').length, 1)
+    const bStatus = descendants(bRoot).find(n => n.props?.role === 'status')
+    assert.ok(bStatus, `${language}: BeaconGrowthCalc should mount role="status"`)
+    assert.equal(bStatus.props['aria-live'], 'polite')
+    bPresets[0].props.onClick?.()
+    await Vue.nextTick()
+    assert.equal(bPresets[0].props['aria-pressed'], 'true')
+    assert.equal(bPresets[1].props['aria-pressed'], 'false')
+
+    // SageGrowthCalc
+    const { host: sHost, root: sRoot } = renderer()
+    const sApp = sHost.createApp({ setup: () => () => Vue.h(SageGrowthCalc) })
+    sApp.mount(sRoot)
+    t.after(() => sApp.unmount())
+    const sPresets = descendants(sRoot).filter(n => n.type === 'button' && String(n.props.class || '').includes('bc-preset'))
+    assert.equal(sPresets.length, 5)
+    assert.ok(sPresets.every(b => b.props['aria-pressed'] === 'false'))
+    sPresets[4].props.onClick?.()
+    await Vue.nextTick()
+    assert.equal(sPresets[4].props['aria-pressed'], 'true')
+    assert.equal(sPresets[3].props['aria-pressed'], 'false')
+    const sStatuses = descendants(sRoot).filter(n => n.props?.role === 'status')
+    assert.equal(sStatuses.length, 2, `${language}: SageGrowthCalc should mount two role="status" pills`)
+
+    // ChainsawBuilder
+    const { host: cHost, root: cRoot } = renderer()
+    const cApp = cHost.createApp({ setup: () => () => Vue.h(ChainsawBuilder) })
+    cApp.mount(cRoot)
+    t.after(() => cApp.unmount())
+    const cPresets = descendants(cRoot).filter(n => n.type === 'button' && String(n.props.class || '').includes('cb-preset'))
+    assert.equal(cPresets.length, 3)
+    assert.equal(cPresets[0].props['aria-pressed'], 'true')
+    assert.equal(cPresets[2].props['aria-pressed'], 'false')
+    cPresets[2].props.onClick?.()
+    await Vue.nextTick()
+    assert.equal(cPresets[0].props['aria-pressed'], 'false')
+    assert.equal(cPresets[2].props['aria-pressed'], 'true')
+    const cStatus = descendants(cRoot).find(n => n.props?.role === 'status')
+    assert.ok(cStatus, `${language}: ChainsawBuilder should mount role="status"`)
+    assert.equal(cStatus.props['aria-live'], 'polite')
+
+    // RepairCalculator
+    const repairHtml = await renderToString(Vue.createSSRApp({
+      setup: () => () => Vue.h(RepairCalculator),
+    }))
+    assert.match(repairHtml, /role="status"[^>]*aria-live="polite"/)
+    if (language === 'en-US') {
+      assert.doesNotMatch(repairHtml, /\p{Script=Han}/u, 'RepairCalculator EN leaked Han')
+    }
+  })
+
+  test(`${language}: SkillDetailPanel keeps status and alert live regions mounted across state transitions`, async t => {
+    let resolveReady
+    let rejectError
+    const makeMap = prefix => ({
+      [`${prefix}skill_ready.md`]: () => new Promise(resolve => { resolveReady = resolve }),
+      [`${prefix}skill_error.md`]: () => new Promise((_, reject) => { rejectError = reject }),
+    })
+    const { createSkillDetailPanel } = fixture(language)
+    const SkillDetailPanel = createSkillDetailPanel(
+      makeMap('../../mechanics/skills_desc/'),
+      makeMap('../../en/mechanics/skills_desc/'),
+    )
+
+    const skillId = Vue.ref('skill_ready')
+    const { host, root } = renderer()
+    const app = host.createApp({
+      setup: () => () => Vue.h(SkillDetailPanel, { skillId: skillId.value }),
+    })
+    app.mount(root)
+    t.after(() => app.unmount())
+
+    const statusNode = descendants(root).find(n => n.props?.role === 'status')
+    const alertNode = descendants(root).find(n => n.props?.role === 'alert')
+    assert.ok(statusNode, `${language}: status live region should be mounted during loading`)
+    assert.ok(alertNode, `${language}: alert live region should be mounted during loading`)
+    assert.equal(statusNode.props['aria-live'], 'polite')
+    assert.equal(alertNode.props['aria-live'], 'assertive')
+    assert.ok(text(statusNode).length > 0)
+    assert.equal(text(alertNode), '')
+
+    // Transition to ready: same DOM nodes stay mounted
+    resolveReady({ default: Vue.defineComponent({ render: () => Vue.h('div', 'Skill details') }) })
+    await Promise.resolve()
+    await Vue.nextTick()
+    assert.equal(descendants(root).find(n => n.props?.role === 'status'), statusNode)
+    assert.equal(descendants(root).find(n => n.props?.role === 'alert'), alertNode)
+    assert.equal(text(statusNode), '')
+
+    // Transition to missing
+    skillId.value = 'skill_missing'
+    await Vue.nextTick()
+    assert.equal(descendants(root).find(n => n.props?.role === 'status'), statusNode)
+    assert.ok(text(statusNode).length > 0)
+
+    // Transition to error
+    skillId.value = 'skill_error'
+    await Vue.nextTick()
+    rejectError(new Error('network'))
+    await Promise.resolve()
+    await Vue.nextTick()
+    assert.equal(descendants(root).find(n => n.props?.role === 'alert'), alertNode)
+    assert.ok(text(alertNode).length > 0)
+  })
+
+  test(`${language}: GhostFireDemo silences live announcements during playback and enables polite mode on manual step or completion`, async t => {
+    const prevRaf = globalThis.requestAnimationFrame
+    const prevCaf = globalThis.cancelAnimationFrame
+    const prevWindow = globalThis.window
+    const prevIO = globalThis.IntersectionObserver
+    let observerCallback
+    globalThis.requestAnimationFrame = () => 1
+    globalThis.cancelAnimationFrame = () => {}
+    globalThis.window = { matchMedia: () => ({ matches: false }) }
+    globalThis.IntersectionObserver = class {
+      constructor(cb) { observerCallback = cb }
+      observe() {}
+      disconnect() {}
+    }
+    t.after(() => {
+      globalThis.requestAnimationFrame = prevRaf
+      globalThis.cancelAnimationFrame = prevCaf
+      globalThis.window = prevWindow
+      globalThis.IntersectionObserver = prevIO
+    })
+
+    const { GhostFireDemo } = fixture(language)
+    const { host, root } = renderer()
+    const app = host.createApp({ setup: () => () => Vue.h(GhostFireDemo) })
+    app.mount(root)
+    try {
+      const caption = descendants(root).find(n => n.props?.role === 'status')
+      assert.ok(caption, `${language}: GhostFireDemo should mount role="status" caption`)
+      assert.equal(caption.props['aria-live'], 'off', `${language}: initial idle caption should be aria-live="off"`)
+
+      // Intersection auto-play starts playback while keeping aria-live="off"
+      observerCallback?.([{ isIntersecting: true }])
+      await Vue.nextTick()
+      assert.equal(caption.props['aria-live'], 'off', `${language}: intersection auto-play must keep aria-live="off"`)
+
+      const buttons = descendants(root).filter(n => n.type === 'button')
+      const [playBtn, nextBtn, replayBtn] = buttons
+
+      // Replay playback keeps aria-live="off"
+      replayBtn.props.onClick?.()
+      await Vue.nextTick()
+      assert.equal(caption.props['aria-live'], 'off', `${language}: playing caption must stay aria-live="off"`)
+
+      // Manual stepping switches to aria-live="polite"
+      nextBtn.props.onClick?.()
+      await Vue.nextTick()
+      assert.equal(caption.props['aria-live'], 'polite', `${language}: manual step should switch caption to aria-live="polite"`)
+
+      // Resuming playback silences live region again
+      playBtn.props.onClick?.()
+      await Vue.nextTick()
+      assert.equal(caption.props['aria-live'], 'off', `${language}: resuming play should return caption to aria-live="off"`)
+    } finally {
+      app.unmount()
+    }
+  })
 }
+
+test('LiveStatus debounces rapid message updates and cleans up timers', async t => {
+  const { LiveStatus } = fixture('en-US')
+  const msg = Vue.ref('Stage 1')
+  const { host, root } = renderer()
+  const app = host.createApp({
+    setup: () => () => Vue.h(LiveStatus, { message: msg.value, debounce: 40 }),
+  })
+  app.mount(root)
+  t.after(() => app.unmount())
+
+  const statusNode = descendants(root).find(n => n.props?.role === 'status')
+  assert.equal(text(statusNode), 'Stage 1')
+
+  msg.value = 'Stage 2'
+  await Vue.nextTick()
+  assert.equal(text(statusNode), 'Stage 1', 'should wait for debounce window')
+
+  msg.value = 'Stage 3'
+  await Vue.nextTick()
+  await new Promise(resolve => setTimeout(resolve, 65))
+  await Vue.nextTick()
+  assert.equal(text(statusNode), 'Stage 3', 'should settle on latest message after debounce')
+})
 
 test('calculator definition lists contain only dt/dd children inside dl wrapper divs and BeaconGrowthCalc exposes ARIA table roles', async () => {
   const { BeaconGrowthCalc, SageGrowthCalc, ChainsawBuilder } = fixture('zh-CN')
@@ -711,4 +1002,3 @@ test('TierComparison exposes ARIA table roles without aria-hidden headers and su
   assert.equal(selectButtons[0].props['aria-pressed'], false)
   assert.equal(selectButtons[1].props['aria-pressed'], true)
 })
-

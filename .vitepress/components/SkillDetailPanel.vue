@@ -1,7 +1,8 @@
 <script setup>
 import { useWikiLocale } from '../data/locale.js'
 const { t, isEnglish } = useWikiLocale()
-import { shallowRef, ref, watch, nextTick } from 'vue'
+import { computed, shallowRef, ref, watch, nextTick } from 'vue'
+import LiveStatus from '../theme/components/LiveStatus.vue'
 const props = defineProps({ skillId: String })
 const emit = defineEmits(['loaded'])
 const descriptions = import.meta.glob('../../mechanics/skills_desc/*.md')
@@ -29,13 +30,31 @@ async function load() {
   }
 }
 watch([() => props.skillId, isEnglish], load, { immediate: true })
+
+const statusMessage = computed(() => {
+  if (status.value === 'loading') return t('正在载入详细机制……')
+  if (status.value === 'missing') return t('此节点的详细说明尚未收录。')
+  return ''
+})
 </script>
 <template>
   <div class="skill-detail-panel" :aria-busy="status === 'loading'">
     <component v-if="content" :is="content" :key="`${isEnglish ? 'en' : 'zh'}-${skillId}`" class="skill-info" />
-    <p v-else-if="status === 'loading'" role="status">{{ t("正在载入详细机制……") }}</p>
-    <p v-else-if="status === 'missing'">{{ t("此节点的详细说明尚未收录。") }}</p>
-    <p v-else role="alert">{{ t("详细机制载入失败。") }}<button type="button" @click="load">{{ t("重新载入") }}</button></p>
+    <LiveStatus
+      tag="p"
+      role="status"
+      :message="statusMessage"
+      :visually-hidden="!statusMessage"
+    />
+    <LiveStatus
+      tag="p"
+      role="alert"
+      :visually-hidden="status !== 'error'"
+    >
+      <template v-if="status === 'error'">
+        {{ t("详细机制载入失败。") }}<button type="button" @click="load">{{ t("重新载入") }}</button>
+      </template>
+    </LiveStatus>
   </div>
 </template>
 <style scoped>

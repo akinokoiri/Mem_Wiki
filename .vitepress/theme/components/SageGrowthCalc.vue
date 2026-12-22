@@ -1,6 +1,8 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useWikiLocale } from '../../data/locale.js'
+import LiveStatus from './LiveStatus.vue'
+import ToggleButtonGroup from './ToggleButtonGroup.vue'
 
 const { t } = useWikiLocale()
 
@@ -98,6 +100,30 @@ const applyPreset = (p) => {
 const isPresetActive = (p) => (
   growth.value === p.value && (p.caneMode === undefined || caneMode.value === p.caneMode)
 )
+
+const presetItems = computed(() => presets.value.map(p => ({
+  key: p.label,
+  value: p.value,
+  label: t(p.label),
+  pressed: isPresetActive(p),
+  caneMode: p.caneMode,
+})))
+
+const growthStageText = computed(() => (
+  stats.value.effective > 20
+    ? t('位面升级已解锁 · 超过 20 点后每点直击伤害 +16%')
+    : stats.value.maxCdr
+      ? t('满冷却缩减 · 位面升级已解锁')
+      : stats.value.planarUnlocked
+        ? t('已解锁位面升级 · 继续累积冷却缩减')
+        : t('累积冷却缩减（上限 40%）')
+))
+
+const hpStageText = computed(() => (
+  hpPercent.value <= 25
+    ? t('低生命极限：制造鬼火最快、耗血最低 · 弃子格挡翻倍')
+    : t('常规鬼火制造区间')
+))
 </script>
 
 <template>
@@ -152,9 +178,13 @@ const isPresetActive = (p) => (
               ({{ stats.baseGrowth }}<template v-if="stats.mult !== 1"> × {{ stats.mult }}</template><template v-if="stats.isCorruptedCane"> + 3</template>)
             </small>
           </label>
-          <span class="bc-stage-pill" :class="stats.effective > 20 ? 'is-s3' : stats.planarUnlocked ? 'is-s2' : 'is-s1'">
-            {{ stats.effective > 20 ? t('位面升级已解锁 · 超过 20 点后每点直击伤害 +16%') : stats.maxCdr ? t('满冷却缩减 · 位面升级已解锁') : stats.planarUnlocked ? t('已解锁位面升级 · 继续累积冷却缩减') : t('累积冷却缩减（上限 40%）') }}
-          </span>
+          <LiveStatus
+            tag="span"
+            class="bc-stage-pill"
+            :class="stats.effective > 20 ? 'is-s3' : stats.planarUnlocked ? 'is-s2' : 'is-s1'"
+            :message="growthStageText"
+            :debounce="250"
+          />
         </div>
 
         <div class="bc-track-wrap">
@@ -189,18 +219,13 @@ const isPresetActive = (p) => (
           </div>
         </div>
 
-        <div class="bc-presets" role="group" :aria-label="t('常用复生种类预设')">
-          <button
-            v-for="p in presets"
-            :key="p.label"
-            type="button"
-            class="bc-preset"
-            :class="{ 'is-active': isPresetActive(p) }"
-            @click="applyPreset(p)"
-          >
-            {{ t(p.label) }}
-          </button>
-        </div>
+        <ToggleButtonGroup
+          class="bc-presets"
+          :items="presetItems"
+          :label="t('常用复生种类预设')"
+          button-class="bc-preset"
+          @select="applyPreset"
+        />
       </div>
 
       <div class="bc-slider-box">
@@ -209,9 +234,13 @@ const isPresetActive = (p) => (
             <span>{{ t('荒尹沐当前生命比例') }}</span>
             <strong :class="hpPercent <= 25 ? 'is-s3' : 'is-s1'">{{ hpPercent }}%</strong>
           </label>
-          <span class="bc-stage-pill" :class="hpPercent <= 25 ? 'is-s3' : 'is-s1'">
-            {{ hpPercent <= 25 ? t('低生命极限：制造鬼火最快、耗血最低 · 弃子格挡翻倍') : t('常规鬼火制造区间') }}
-          </span>
+          <LiveStatus
+            tag="span"
+            class="bc-stage-pill"
+            :class="hpPercent <= 25 ? 'is-s3' : 'is-s1'"
+            :message="hpStageText"
+            :debounce="250"
+          />
         </div>
 
         <div class="bc-track-wrap">
