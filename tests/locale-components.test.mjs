@@ -11,6 +11,7 @@ import * as terms from '../.vitepress/data/terms-en.js'
 import * as ui from '../.vitepress/data/ui-en.js'
 import * as routing from '../.vitepress/data/locale-routing.js'
 import * as skills from '../.vitepress/data/skill-presentation.js'
+import * as skillLinks from '../.vitepress/data/skill-links.js'
 import * as ghostFireDemo from '../.vitepress/data/ghost-fire-demo.js'
 import { SKILL_NODES } from '../.vitepress/data/skilltree.js'
 
@@ -20,8 +21,11 @@ const read = file => readFileSync(new URL(file, import.meta.url), 'utf8')
 // dependencies. The VitePress boundary supplies the current locale and root base;
 // translation, canonical identity, URLs and component logic all remain real.
 function injectImports(source) {
-  return source.replace(/import\s*\{([^}]+)\}\s*from\s*['"]([^'"]+)['"];?/g,
-    (_, names, module) => `const {${names.replace(/\s+as\s+/g, ': ')}} = dependencies[${JSON.stringify(module)}];`)
+  return source
+    .replace(/import\s*\{([^}]+)\}\s*from\s*['"]([^'"]+)['"];?/g,
+      (_, names, module) => `const {${names.replace(/\s+as\s+/g, ': ')}} = dependencies[${JSON.stringify(module)}];`)
+    .replace(/import\s+(\w+)\s+from\s*['"]([^'"]+)['"];?/g,
+      (_, name, module) => `const ${name} = dependencies[${JSON.stringify(module)}];`)
 }
 function fixture(language) {
   const lang = Vue.ref(language)
@@ -31,7 +35,7 @@ function fixture(language) {
   const locale = new Function('dependencies', `${localeSource}\nreturn { useWikiLocale };`)({
     vue: Vue, vitepress, './ui-en.js': ui, './terms-en.js': terms, './terms-zh.js': termsZh, './locale-routing.js': routing,
   })
-  function component(file) {
+  function component(file, extra = {}) {
     const { descriptor } = parse(read(file), { filename: file })
     const script = compileScript(descriptor, {
       id: file, inlineTemplate: true,
@@ -43,12 +47,20 @@ function fixture(language) {
       '../../data/term-previews.js': previews, '../../data/terms-en.js': terms,
       '../../data/ghost-fire-demo.js': ghostFireDemo,
       '../theme/components/icons.js': icons, '../data/skill-presentation.js': skills,
+      '../data/skilltree.js': { SKILL_NODES }, '../data/skill-links.js': skillLinks,
+      ...extra,
     })
   }
+  const SkillTreeNode = component('../.vitepress/components/SkillTreeNode.vue')
+  const SkillTreeSimulator = component('../.vitepress/components/SkillTreeSimulator.vue', {
+    './SkillTreeNode.vue': SkillTreeNode,
+  })
   return {
     lang,
     DST: component('../.vitepress/theme/components/DST.vue'),
     SkillSummary: component('../.vitepress/components/SkillSummary.vue'),
+    SkillTreeNode,
+    SkillTreeSimulator,
     BeaconGrowthCalc: component('../.vitepress/theme/components/BeaconGrowthCalc.vue'),
     SageGrowthCalc: component('../.vitepress/theme/components/SageGrowthCalc.vue'),
     ChainsawBuilder: component('../.vitepress/theme/components/ChainsawBuilder.vue'),
@@ -60,10 +72,15 @@ function fixture(language) {
 // A minimal in-memory Vue host exercises real updates and slot reuse without a
 // browser, network access, browser automation or a separate DOM dependency.
 function renderer() {
-  const node = (type, text = '') => ({
-    type, text, props: {}, children: [], parent: null,
-    addEventListener() {}, removeEventListener() {},
-  })
+  let active = null
+  const node = (type, text = '') => {
+    const el = {
+      type, text, props: {}, style: {}, children: [], parent: null,
+      addEventListener() {}, removeEventListener() {},
+      focus(options) { active = el; el.lastFocusOptions = options },
+    }
+    return el
+  }
   function insert(child, parent, anchor = null) {
     remove(child)
     child.parent = parent
@@ -73,6 +90,7 @@ function renderer() {
   }
   function remove(child) {
     if (!child.parent) return
+    if (active === child) active = null
     const siblings = child.parent.children
     const index = siblings.indexOf(child)
     if (index >= 0) siblings.splice(index, 1)
@@ -97,7 +115,12 @@ function renderer() {
       return [target, target]
     },
   })
-  return { host, root: node('root') }
+  return {
+    host,
+    root: node('root'),
+    get activeElement() { return active },
+    set activeElement(el) { active = el },
+  }
 }
 const descendants = root => root.children.flatMap(child => [child, ...descendants(child)])
 const text = target => target.type === '#comment' ? '' : target.text + target.children.map(text).join('')
@@ -372,3 +395,162 @@ test('BeaconGrowthCalc, SageGrowthCalc, ChainsawBuilder, MoonP2MeleeDiagram, and
   assert.match(ghostHtml, /does not require bare hands/)
   assert.match(ghostHtml, /ordinary ambient birds/)
 })
+
+for (const language of ['zh-CN', 'en-US']) {
+  test(`${language}: SkillTreeNode exposes native button semantics, localized status aria-labels, aria-current, and decorative images`, async t => {
+    const { SkillTreeNode } = fixture(language)
+    const status = Vue.ref('normal_selectable')
+    const isFocused = Vue.ref(false)
+    const currentNode = Vue.ref(SKILL_NODES.mem_skill_soul_fire_1)
+    const { host, root } = renderer()
+    const app = host.createApp({
+      setup: () => () => Vue.h(SkillTreeNode, {
+        node: currentNode.value,
+        status: status.value,
+        isFocused: isFocused.value,
+      }),
+    })
+    app.mount(root)
+    t.after(() => app.unmount())
+
+    const expectedStatuses = language === 'en-US'
+      ? {
+          normal_unlocked: 'Learned',
+          normal_selectable: 'Available to learn',
+          normal_unselected: 'Unavailable',
+          lock_open: 'Path unlocked',
+          lock_closed: 'Prerequisites unmet',
+        }
+      : {
+          normal_unlocked: '已学习',
+          normal_selectable: '可以学习',
+          normal_unselected: '不可学习',
+          lock_open: '路径已通',
+          lock_closed: '前置未满足',
+        }
+
+    const cases = [
+      ['mem_skill_soul_fire_1', 'normal_selectable', false],
+      ['mem_skill_soul_fire_1', 'normal_unlocked', true],
+      ['mem_skill_soul_fire_2', 'normal_unselected', false],
+      ['mem_skill_soul_lock_1', 'lock_closed', false],
+      ['mem_skill_soul_lock_1', 'lock_open', true],
+    ]
+
+    for (const [nodeId, nodeStatus, focused] of cases) {
+      currentNode.value = SKILL_NODES[nodeId]
+      status.value = nodeStatus
+      isFocused.value = focused
+      await Vue.nextTick()
+
+      const button = descendants(root).find(child => child.type === 'button')
+      assert.ok(button, `${language} ${nodeId}: expected native <button>`)
+      assert.equal(button.props.type, 'button')
+      assert.equal(button.props['aria-pressed'], undefined, `${language} ${nodeId}: should not set aria-pressed`)
+      assert.equal(button.props['aria-current'], focused ? 'true' : undefined, `${language} ${nodeId}: aria-current`)
+
+      const zhTitle = skills.skillTitle(nodeId)
+      const expectedTitle = language === 'en-US' ? ui.uiTranslations[zhTitle] : zhTitle
+      const expectedLabel = language === 'en-US'
+        ? `${expectedTitle}, ${expectedStatuses[nodeStatus]}`
+        : `${expectedTitle}，${expectedStatuses[nodeStatus]}`
+      assert.equal(button.props['aria-label'], expectedLabel, `${language} ${nodeId}: aria-label`)
+      if (language === 'en-US') {
+        assert.doesNotMatch(button.props['aria-label'], /\p{Script=Han}/u, `en-US ${nodeId}: Han leaked in aria-label`)
+      }
+
+      const imgs = descendants(button).filter(child => child.type === 'img')
+      assert.ok(imgs.length >= 2, `${language} ${nodeId}: expected decorative image layers`)
+      for (const img of imgs) {
+        assert.equal(img.props.alt, '')
+        assert.equal(img.props['aria-hidden'], 'true')
+      }
+    }
+  })
+
+  test(`${language}: SkillTreeSimulator supports Escape and clear-selection button with focus restoration`, async t => {
+    const { SkillTreeSimulator } = fixture(language)
+    const selectedEvents = []
+    const env = renderer()
+    const { host, root } = env
+    const originalDocument = globalThis.document
+    globalThis.document = { get activeElement() { return env.activeElement } }
+    t.after(() => { globalThis.document = originalDocument })
+    const app = host.createApp({
+      setup: () => () => Vue.h(SkillTreeSimulator, {
+        maxPoints: 15,
+        onSelect: id => selectedEvents.push(id),
+      }),
+    })
+    app.mount(root)
+    t.after(() => app.unmount())
+
+    const clearText = language === 'en-US' ? 'Clear selection' : '取消选择'
+    const findClearBtn = () => descendants(root).find(child => child.type === 'button' && child.props.class === 'tree-clear-btn')
+    const findNodeBtns = () => descendants(root).filter(child => child.type === 'button' && child.props.class === 'skill-node')
+    const board = descendants(root).find(child => child.props?.class === 'skill-tree-board')
+    assert.ok(board, `${language}: expected .skill-tree-board`)
+    assert.equal(findClearBtn(), undefined, `${language}: clear button should be hidden before selection`)
+
+    // Select a non-first node and verify aria-current + clear button visibility
+    const nodeBtns = findNodeBtns()
+    assert.ok(nodeBtns.length >= 2, `${language}: expected at least 2 skill-node buttons`)
+    const nodeBtn = nodeBtns[1]
+    nodeBtn.focus()
+    nodeBtn.props.onClick?.({ stopPropagation() {} })
+    await Vue.nextTick()
+    assert.equal(nodeBtn.props['aria-current'], 'true')
+    const clearBtn = findClearBtn()
+    assert.ok(clearBtn, `${language}: clear button should appear when a node is selected`)
+    assert.equal(text(clearBtn), clearText)
+
+    // Clear selection via Escape key while focused on the skill node keeps focus on the node
+    board.props.onKeydown?.({ key: 'Escape' })
+    await Vue.nextTick()
+    await Vue.nextTick()
+    assert.equal(nodeBtn.props['aria-current'], undefined)
+    assert.equal(findClearBtn(), undefined)
+    assert.equal(selectedEvents.at(-1), null)
+    assert.ok(env.activeElement === nodeBtn, `${language}: Escape on node should keep focus on that node`)
+
+    // Select again, focus the clear-selection button, activate it, and verify focus returns to the previously selected node
+    nodeBtn.props.onClick?.({ stopPropagation() {} })
+    await Vue.nextTick()
+    const clearBtnAgain = findClearBtn()
+    assert.ok(clearBtnAgain)
+    clearBtnAgain.focus()
+    clearBtnAgain.props.onClick?.()
+    await Vue.nextTick()
+    await Vue.nextTick()
+    assert.equal(nodeBtn.props['aria-current'], undefined)
+    assert.equal(findClearBtn(), undefined)
+    assert.equal(selectedEvents.at(-1), null)
+    assert.ok(env.activeElement === nodeBtn, `${language}: activating clear button should restore focus to the previously selected node`)
+    assert.deepEqual(nodeBtn.lastFocusOptions, { preventScroll: true })
+
+    // Escape while focused on the clear-selection button should also restore focus to the previously selected node
+    nodeBtn.props.onClick?.({ stopPropagation() {} })
+    await Vue.nextTick()
+    const clearBtnEscape = findClearBtn()
+    assert.ok(clearBtnEscape)
+    clearBtnEscape.focus()
+    board.props.onKeydown?.({ key: 'Escape' })
+    await Vue.nextTick()
+    await Vue.nextTick()
+    assert.equal(findClearBtn(), undefined)
+    assert.ok(env.activeElement === nodeBtn, `${language}: Escape on clear button should restore focus to the previously selected node`)
+
+    // Clearing selection when focus is elsewhere should not hijack focus back to the node
+    nodeBtn.props.onClick?.({ stopPropagation() {} })
+    await Vue.nextTick()
+    env.activeElement = root
+    findClearBtn().props.onClick?.()
+    await Vue.nextTick()
+    await Vue.nextTick()
+    assert.ok(env.activeElement === root, `${language}: clearing when clear button is unfocused should not hijack focus`)
+
+    if (language === 'en-US') {
+      assert.doesNotMatch(text(root), /\p{Script=Han}/u, 'SkillTreeSimulator EN leaked Han')
+    }
+  })
+}

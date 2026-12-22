@@ -1,34 +1,41 @@
 <template>
-  <div 
-    class="skill-node" 
-    role="button"
-    tabindex="0"
-    :aria-label="t(skillTitle(node.id))"
-    :aria-pressed="isFocused"
-    :title="t(skillTitle(node.id))"
+  <button
+    ref="buttonEl"
+    type="button"
+    class="skill-node"
+    :data-skill-id="node.id"
+    :aria-label="ariaLabel"
+    :aria-current="isFocused ? 'true' : undefined"
+    :title="titleLabel"
     :style="nodeStyle"
-    @keydown.enter.prevent.stop="handleClick"
-    @keydown.space.prevent.stop="handleClick"
     @click.stop="handleClick"
     @dblclick.stop="handleDoubleClick"
     @contextmenu.prevent.stop="handleRightClick"
     @mouseenter="onHover"
     @mouseleave="onLeave"
   >
-    <div class="node-content" :class="{ 'is-lock': node.isLock }">
-      <img :src="withBase(`/skills/office_icon/${statusImage}.webp`)" class="status-layer" alt="" />
-      <img v-if="!node.isLock" :src="withBase(`/skills/${node.icon}.webp`)" class="icon-layer" alt="" />
-      <img v-show="isFocused" :src="withBase(`/skills/office_icon/${frameImage}.webp`)" class="frame-layer" alt="" />
-    </div>
-  </div>
+    <span class="node-content" :class="{ 'is-lock': node.isLock }">
+      <img :src="withBase(`/skills/office_icon/${statusImage}.webp`)" class="status-layer" alt="" aria-hidden="true" />
+      <img v-if="!node.isLock" :src="withBase(`/skills/${node.icon}.webp`)" class="icon-layer" alt="" aria-hidden="true" />
+      <img v-show="isFocused" :src="withBase(`/skills/office_icon/${frameImage}.webp`)" class="frame-layer" alt="" aria-hidden="true" />
+    </span>
+  </button>
 </template>
 
 <script setup>
 import { useWikiLocale } from '../data/locale.js'
-const { t } = useWikiLocale()
-import { ref, computed } from 'vue';
+const { t, isEnglish } = useWikiLocale()
+import { ref, shallowRef, computed } from 'vue';
 import { withBase } from 'vitepress';
 import { skillTitle } from '../data/skill-presentation.js';
+
+const STATUS_LABELS = {
+  lock_open: '路径已通',
+  lock_closed: '前置未满足',
+  normal_unlocked: '已学习',
+  normal_selectable: '可以学习',
+  normal_unselected: '不可学习',
+};
 
 const props = defineProps({
   node: Object,
@@ -39,6 +46,15 @@ const props = defineProps({
 const emit = defineEmits(['click', 'dblclick', 'rightclick', 'hover', 'leave']);
 
 const isHovered = ref(false);
+const buttonEl = shallowRef(null);
+
+const titleLabel = computed(() => t(skillTitle(props.node.id)));
+const statusLabel = computed(() => t(STATUS_LABELS[props.status] || STATUS_LABELS.normal_unselected));
+const ariaLabel = computed(() => (
+  isEnglish.value
+    ? `${titleLabel.value}, ${statusLabel.value}`
+    : `${titleLabel.value}，${statusLabel.value}`
+));
 
 const statusImage = computed(() => {
   const hoverSuffix = isHovered.value ? '_over' : '';
@@ -99,6 +115,10 @@ const handleDoubleClick = () => {
 const handleRightClick = () => {
   emit('rightclick', props.node.id);
 };
+
+defineExpose({
+  focus: () => buttonEl.value?.focus?.({ preventScroll: true }),
+});
 </script>
 
 <style scoped>
@@ -107,7 +127,14 @@ const handleRightClick = () => {
   position: absolute;
   width: calc(100% * 32 / 521);
   height: calc(100% * 32 / 320);
+  min-width: 24px;
+  min-height: 24px;
   transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  line-height: 0;
   cursor: pointer;
 }
 

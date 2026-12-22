@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { checkPage, runCase } from '../scripts/browser-qa.mjs'
+import { checkPage, checkSkillTreeKeyboard, runCase } from '../scripts/browser-qa.mjs'
 
 const url = new URL('http://127.0.0.1:4173/en/mechanics/skilltree.html')
 const viewport = { width: 390, height: 844, mobile: true }
@@ -55,4 +55,47 @@ test('HTTP 404 and readiness timeout fail and request diagnostic screenshots', a
   assert.match(pending.error, /not ready/)
   assert.match(pending.screenshot, /^scratch\//)
   assert.equal(saveScreenshot.mock.callCount(), 2)
+})
+
+test('checkSkillTreeKeyboard verifies Enter/Escape focus restoration and catches focus drop to BODY', async () => {
+  const runFake = (restoreFocus) => {
+    const targetId = 'mem_skill_soul_fire_2'
+    let selectedId = null
+    let active = 'node'
+    return async (method, params) => {
+      if (method === 'Runtime.evaluate') {
+        if (params.expression.includes('querySelectorAll')) return { result: { value: targetId } }
+        return {
+          result: {
+            value: {
+              selectedId,
+              hasClearBtn: selectedId !== null,
+              activeTag: active === 'body' ? 'BODY' : 'BUTTON',
+              activeClass: active === 'clear' ? 'tree-clear-btn' : active === 'node' ? 'skill-node' : '',
+              activeSkillId: active === 'node' ? targetId : null,
+            },
+          },
+        }
+      }
+      if (method === 'Input.dispatchKeyEvent' && (params.type === 'keyDown' || params.type === 'rawKeyDown')) {
+        if (params.key === 'Tab' && params.modifiers === 8) active = 'clear'
+        else if (params.key === 'Enter') {
+          if (active === 'node') selectedId = targetId
+          else if (active === 'clear') {
+            selectedId = null
+            active = restoreFocus ? 'node' : 'body'
+          }
+        } else if (params.key === 'Escape') {
+          selectedId = null
+          if (active === 'clear') active = restoreFocus ? 'node' : 'body'
+        }
+      }
+      return {}
+    }
+  }
+
+  assert.deepEqual(await checkSkillTreeKeyboard(runFake(true), 100), { targetId: 'mem_skill_soul_fire_2' })
+  const broken = await checkSkillTreeKeyboard(runFake(false), 60)
+  assert.match(broken.error, /Enter on clear-selection button did not restore focus/)
+  assert.match(broken.error, /active=BODY/)
 })

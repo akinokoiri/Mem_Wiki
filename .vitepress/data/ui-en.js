@@ -37,6 +37,8 @@ export const uiTranslations = {
   "前置未满足": "Prerequisites unmet",
   "已学习": "Learned",
   "可以学习": "Available to learn",
+  "不可学习": "Unavailable",
+  "取消选择": "Clear selection",
   "洞察不足": "Insufficient Insight",
   "学习技能": "Learn skill",
   "退还此点": "Refund this point",
