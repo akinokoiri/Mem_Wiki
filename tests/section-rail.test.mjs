@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import * as Vue from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { parse, compileScript } from '@vue/compiler-sfc'
+import * as focusUtils from '../.vitepress/theme/focus-utils.js'
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8')
 
@@ -37,6 +38,7 @@ function compileSectionRail({ scrollOffset = 80 } = {}) {
     './MobileContents.vue': MobileContents,
     vitepress: { getScrollOffset: () => scrollOffset },
     '../../data/locale.js': { useWikiLocale: () => ({ t: value => value }) },
+    '../focus-utils.js': focusUtils,
   })
 }
 

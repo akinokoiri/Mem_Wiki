@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { useWikiLocale } from '../../data/locale.js'
+import { focusProgrammatically } from '../focus-utils.js'
 
 const { t } = useWikiLocale()
 
@@ -147,10 +148,12 @@ const pickSlot = (id) => {
 
 const jumpToDetail = (targetId) => {
   const el = document.getElementById(targetId)
-  if (el) el.scrollIntoView({
+  if (!el) return
+  el.scrollIntoView({
     behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     block: 'center',
   })
+  focusProgrammatically(el, { preventScroll: true })
 }
 </script>
 

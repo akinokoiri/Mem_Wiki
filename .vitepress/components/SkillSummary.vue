@@ -1,16 +1,38 @@
 <script setup>
 import { useWikiLocale } from '../data/locale.js'
 const { t, isEnglish } = useWikiLocale()
-import { computed } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { nounMap } from '../theme/components/icons.js'
 import { skillPresentation, skillTitle, skillIcon, evaluateSkillLock, startingSkills } from '../data/skill-presentation.js'
+import { focusProgrammatically } from '../theme/focus-utils.js'
 
 const props = defineProps({
   node: Object, points: Number, learned: Boolean,
   canLearn: Boolean, canRefund: Boolean, learnedIds: Set,
 })
 const emit = defineEmits(['learn', 'refund', 'reset', 'details', 'select'])
+const learnBtn = ref(null)
+const refundBtn = ref(null)
+const resetBtn = ref(null)
+
+async function handleLearn() {
+  emit('learn')
+  await nextTick()
+  if (!props.canLearn) {
+    const nextTarget = props.canRefund && refundBtn.value ? refundBtn.value : resetBtn.value
+    focusProgrammatically(nextTarget)
+  }
+}
+
+async function handleRefund() {
+  emit('refund')
+  await nextTick()
+  if (!props.canRefund) {
+    const nextTarget = props.canLearn && learnBtn.value ? learnBtn.value : resetBtn.value
+    focusProgrammatically(nextTarget)
+  }
+}
 const info = computed(() => skillPresentation(props.node?.id))
 const has = id => props.learnedIds?.has(id)
 const open = computed(() => props.node?.isLock && evaluateSkillLock(props.node.id, has))
@@ -85,10 +107,10 @@ const groupMet = group => group.skills.filter(has).length >= group.min
         <p class="skill-learning-state" role="status">{{ t("剩余") }} {{ points }} {{ t("洞察 ·") }} {{ node.isLock ? (open ? t('路径已通') : t('前置未满足')) : learned ? t('已学习') : canLearn ? t('可以学习') : points === 0 ? t('洞察不足') : t('前置未满足') }}</p>
         <div class="skill-control-buttons">
           <template v-if="!node.isLock">
-            <button type="button" class="skill-primary" :disabled="!canLearn" @click="emit('learn')">{{ learned ? t('已学习') : t('学习技能') }}</button>
-            <button type="button" :disabled="!canRefund" @click="emit('refund')">{{ t("退还此点") }}</button>
+            <button ref="learnBtn" type="button" class="skill-primary" :disabled="!canLearn" @click="handleLearn">{{ learned ? t('已学习') : t('学习技能') }}</button>
+            <button ref="refundBtn" type="button" :disabled="!canRefund" @click="handleRefund">{{ t("退还此点") }}</button>
           </template>
-          <button type="button" @click="emit('reset')">{{ t("重置洞察") }}</button>
+          <button ref="resetBtn" type="button" @click="emit('reset')">{{ t("重置洞察") }}</button>
         </div>
         <p v-if="learned && !canRefund" class="skill-hint">{{ t("后续技能仍依赖此节点，暂时无法单独退点。") }}</p>
         <button type="button" class="skill-read-more" @click="emit('details')">{{ node.isLock ? t('阅读觉醒说明') : t('阅读详细机制') }} <span aria-hidden="true">↓</span></button>
@@ -200,7 +222,7 @@ const groupMet = group => group.skills.filter(has).length >= group.min
 .vp-doc .skill-mouse-guide { border-top: 1px solid var(--ink-line); margin-top: 20px; padding-top: 14px; }
 .vp-doc .skill-guide { padding-left: 20px; margin: 8px 0; }
 .vp-doc .skill-guide li { margin: 8px 0; line-height: 1.7; font-size: 13px; }
-.vp-doc .skill-summary button:focus-visible { outline: 2px solid var(--ink-link); outline-offset: 3px; }
+.vp-doc .skill-summary button:focus-visible { outline: var(--ink-focus-width) solid var(--ink-focus-ring); outline-offset: 3px; }
 @container wiki-content (max-width: 760px) {
   .vp-doc .skill-summary-heading h2 { font-size: 24px; }
 }

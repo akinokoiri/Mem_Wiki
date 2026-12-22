@@ -1,6 +1,7 @@
 <script setup>
-import { computed, ref, onMounted, onBeforeUnmount, watch } from 'vue'
+import { computed, nextTick, ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useWikiLocale } from '../../data/locale.js'
+import { focusProgrammatically } from '../focus-utils.js'
 import ToggleButtonGroup from './ToggleButtonGroup.vue'
 
 const { t } = useWikiLocale()
@@ -25,6 +26,7 @@ const activeCategory = ref('all')
 const query = ref('')
 const matchCount = ref(null)
 const totalCount = ref(0)
+const searchInput = ref(null)
 
 const applyFilter = () => {
   if (typeof document === 'undefined') return
@@ -47,9 +49,14 @@ const applyFilter = () => {
   matchCount.value = visible
 }
 
-const resetFilter = () => {
+const resetFilter = ({ restoreFocus = false } = {}) => {
   activeCategory.value = 'all'
   query.value = ''
+  if (restoreFocus) {
+    nextTick(() => {
+      focusProgrammatically(searchInput.value)
+    })
+  }
 }
 
 const ensureHashVisible = () => {
@@ -89,6 +96,7 @@ onBeforeUnmount(() => {
 
     <div class="sf-search-row">
       <input
+        ref="searchInput"
         v-model="query"
         type="search"
         class="sf-input"
@@ -99,7 +107,7 @@ onBeforeUnmount(() => {
         v-if="activeCategory !== 'all' || query"
         type="button"
         class="sf-reset"
-        @click="resetFilter"
+        @click="resetFilter({ restoreFocus: true })"
       >
         {{ t('重置') }}
       </button>
@@ -158,7 +166,7 @@ onBeforeUnmount(() => {
   font-size: 14px;
 }
 .sf-input:focus-visible {
-  outline: 2px solid var(--ink-lunar);
+  outline: var(--ink-focus-width) solid var(--ink-focus-ring);
   outline-offset: 2px;
 }
 .sf-reset {

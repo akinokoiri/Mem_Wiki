@@ -403,7 +403,6 @@
 .cmd-wheel-node.has-icon:focus-visible {
   transform: translate(-50%, -50%) scale(1.04);
   z-index: 6;
-  outline: none;
 }
 
 .cmd-wheel-node.has-icon.is-active {

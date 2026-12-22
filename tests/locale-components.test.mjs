@@ -14,6 +14,7 @@ import * as skills from '../.vitepress/data/skill-presentation.js'
 import * as skillLinks from '../.vitepress/data/skill-links.js'
 import * as ghostFireDemo from '../.vitepress/data/ghost-fire-demo.js'
 import * as dstBadge from '../.vitepress/data/dst-badge.js'
+import * as focusUtils from '../.vitepress/theme/focus-utils.js'
 import { SKILL_NODES } from '../.vitepress/data/skilltree.js'
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8')
@@ -50,6 +51,7 @@ function fixture(language) {
       '../../data/ghost-fire-demo.js': ghostFireDemo,
       '../theme/components/icons.js': icons, '../data/skill-presentation.js': skills,
       '../data/skilltree.js': { SKILL_NODES }, '../data/skill-links.js': skillLinks,
+      '../focus-utils.js': focusUtils, '../theme/focus-utils.js': focusUtils,
       ...extra,
     })
   }

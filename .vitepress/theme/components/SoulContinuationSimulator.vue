@@ -1,9 +1,12 @@
 <script setup>
 import { useWikiLocale } from '../../data/locale.js'
 const { t, isEnglish } = useWikiLocale()
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { berserkMultiplier, damageAfterReduction, damagePresets, initialResources, simulateAttack } from '../../data/soul-continuation.js'
+import { focusProgrammatically } from '../focus-utils.js'
+
+const resetButton = ref(null)
 
 const resources = ref({ ...initialResources })
 const lastHit = ref(null)
@@ -83,6 +86,11 @@ function hit(preset) {
   resources.value = result.after
   hitCount.value++
   feedbackKey.value++
+  if (isDead.value) {
+    nextTick(() => {
+      focusProgrammatically(resetButton.value)
+    })
+  }
 }
 
 function reset() {
@@ -97,7 +105,7 @@ function reset() {
       <div>
         <p class="sim-title">{{ t("怨灵锁 1 血 · 受伤演示") }}</p>
       </div>
-      <button type="button" class="reset-button" :title="t('恢复三项资源，保留伤害与减伤设置')" @click="reset">{{ t("重置") }}</button>
+      <button ref="resetButton" type="button" class="reset-button" :title="t('恢复三项资源，保留伤害与减伤设置')" @click="reset">{{ t("重置") }}</button>
     </header>
 
     <div class="sim-resources">
@@ -257,7 +265,7 @@ function reset() {
 .sim-attacks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .attack-button { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 8px; min-height: 44px; padding: 12px 14px; border: 1.5px solid color-mix(in srgb, var(--ink-lunar) 30%, var(--ink-line)); border-radius: 8px; background: var(--ink-paper); text-align: left; cursor: pointer; box-shadow: 0 2px 0 color-mix(in srgb, var(--ink-text) 10%, transparent); transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease, box-shadow 140ms ease; }
 .attack-button:hover:enabled { border-color: var(--ink-lunar); background: color-mix(in srgb, var(--ink-lunar-soft) 52%, var(--ink-paper)); transform: translateY(-1px); box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--ink-lunar) 35%, transparent), 0 2px 0 color-mix(in srgb, var(--ink-lunar) 42%, transparent); }
-.attack-button:focus-visible { outline: 2px solid var(--ink-lunar); outline-offset: 2px; }
+.attack-button:focus-visible { outline: var(--ink-focus-width) solid var(--ink-focus-ring); outline-offset: 2px; }
 .attack-button:active:enabled { transform: translateY(1px); box-shadow: none; }
 .attack-button:disabled { opacity: .45; cursor: default; box-shadow: none; }
 .attacker-name { color: var(--ink-text); font-size: 14px; font-weight: 700; white-space: nowrap; }
