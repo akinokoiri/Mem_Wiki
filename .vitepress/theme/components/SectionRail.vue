@@ -18,6 +18,13 @@ const progress = ref(0)
 const isStuck = ref(false)
 let raf = 0
 let outlineObserver = null
+let docEl = null
+let outlineEl = null
+let sectionEls = []
+let h3BySection = []
+let headingById = new Map()
+let stickyTop = 0
+let cacheDirty = false
 
 const activeIndex = computed(() => {
   const idx = props.items.findIndex(item => item.id === activeId.value)
@@ -25,6 +32,16 @@ const activeIndex = computed(() => {
 })
 
 const activeItem = computed(() => props.items[activeIndex.value] || props.items[0] || null)
+
+const setActiveSub = (id, label) => {
+  if (!label) {
+    if (activeSub.value !== null) activeSub.value = null
+    return
+  }
+  const cur = activeSub.value
+  if (cur && cur.id === id && cur.label === label) return
+  activeSub.value = { id, label }
+}
 
 const extractHeadingText = (el) => {
   if (!el) return ''
@@ -42,8 +59,78 @@ const resolveSectionEl = (id) => {
   return el.closest('h2') || el
 }
 
-const syncFromOutline = (sectionEls) => {
-  const activeLink = document.querySelector('.VPDocAsideOutline .outline-link.active')
+const findSectionIndex = (targetHeading, targetEl = targetHeading) => {
+  let curIdx = -1
+  for (let i = 0; i < sectionEls.length; i++) {
+    const el = sectionEls[i]
+    if (!el) continue
+    if (el === targetHeading || el === targetEl) return i
+    if (el.compareDocumentPosition(targetHeading) & Node.DOCUMENT_POSITION_FOLLOWING) {
+      curIdx = i
+    }
+  }
+  return curIdx
+}
+
+const refreshCache = () => {
+  cacheDirty = false
+  if (typeof window === 'undefined' || typeof document === 'undefined') return
+
+  docEl = railRef.value?.closest('.vp-doc') || document.querySelector('.vp-doc')
+  const nextOutlineEl = document.querySelector('.VPDocAsideOutline')
+  if (nextOutlineEl !== outlineEl) {
+    outlineEl = nextOutlineEl
+    outlineObserver?.disconnect()
+    outlineObserver = null
+    if (outlineEl && typeof MutationObserver !== 'undefined') {
+      outlineObserver = new MutationObserver(onScroll)
+      outlineObserver.observe(outlineEl, { attributes: true, subtree: true, attributeFilter: ['class'] })
+    }
+  }
+
+  sectionEls = props.items.map(item => resolveSectionEl(item.id))
+  h3BySection = props.items.map(() => [])
+  headingById = new Map()
+
+  for (let i = 0; i < sectionEls.length; i++) {
+    const el = sectionEls[i]
+    if (!el) continue
+    const itemId = props.items[i]?.id || ''
+    const isH3 = el.tagName === 'H3'
+    const entry = {
+      el,
+      sectionIdx: i,
+      id: el.id || itemId,
+      label: isH3 ? extractHeadingText(el) : '',
+      isH3,
+    }
+    if (itemId) headingById.set(itemId, entry)
+    if (el.id && el.id !== itemId) headingById.set(el.id, entry)
+  }
+
+  if (docEl) {
+    const headings = Array.from(docEl.querySelectorAll('h3[id]')).filter(h => h.querySelector('.header-anchor'))
+    for (const h of headings) {
+      const sectionIdx = findSectionIndex(h)
+      const id = h.id || h.querySelector('[id]')?.id || ''
+      const entry = {
+        el: h,
+        sectionIdx,
+        id,
+        label: extractHeadingText(h),
+        isH3: true,
+      }
+      if (sectionIdx >= 0) h3BySection[sectionIdx].push(entry)
+      if (h.id && !headingById.has(h.id)) headingById.set(h.id, entry)
+      if (id && id !== h.id && !headingById.has(id)) headingById.set(id, entry)
+    }
+  }
+
+  stickyTop = railRef.value ? (parseFloat(window.getComputedStyle(railRef.value).top) || 0) : 0
+}
+
+const syncFromOutline = () => {
+  const activeLink = outlineEl ? outlineEl.querySelector('.outline-link.active') : null
   const href = activeLink?.getAttribute('href')
   if (!href || !href.startsWith('#')) return false
   let hashId = ''
@@ -52,30 +139,34 @@ const syncFromOutline = (sectionEls) => {
   } catch {
     hashId = href.slice(1)
   }
-  const targetEl = document.getElementById(hashId)
-  if (!targetEl) return false
-  const targetHeading = targetEl.closest('h2, h3') || targetEl
 
-  let curIdx = -1
-  for (let i = 0; i < sectionEls.length; i++) {
-    const el = sectionEls[i]
-    if (!el) continue
-    if (el === targetHeading || el === targetEl) {
-      curIdx = i
-      break
+  let entry = headingById.get(hashId)
+  if (entry === undefined) {
+    const targetEl = document.getElementById(hashId)
+    if (!targetEl) {
+      headingById.set(hashId, null)
+      return false
     }
-    if (el.compareDocumentPosition(targetHeading) & Node.DOCUMENT_POSITION_FOLLOWING) {
-      curIdx = i
+    const targetHeading = targetEl.closest('h2, h3') || targetEl
+    const sectionIdx = findSectionIndex(targetHeading, targetEl)
+    const isH3 = targetHeading.tagName === 'H3'
+    entry = {
+      el: targetHeading,
+      sectionIdx,
+      id: targetHeading.id || hashId,
+      label: isH3 ? extractHeadingText(targetHeading) : '',
+      isH3,
     }
+    headingById.set(hashId, entry)
   }
-  if (curIdx < 0) return false
+  if (!entry || entry.sectionIdx < 0) return false
 
-  activeId.value = props.items[curIdx]?.id || ''
-  if (targetHeading.tagName === 'H3') {
-    const text = extractHeadingText(targetHeading) || (activeLink.textContent || '').trim()
-    activeSub.value = text ? { id: targetHeading.id || hashId, label: text } : null
+  activeId.value = props.items[entry.sectionIdx]?.id || ''
+  if (entry.isH3) {
+    const text = entry.label || (activeLink.textContent || '').trim()
+    setActiveSub(text ? (entry.id || hashId) : '', text)
   } else {
-    activeSub.value = null
+    setActiveSub('', '')
   }
   return true
 }
@@ -85,14 +176,13 @@ const updateActive = () => {
   if (typeof window === 'undefined' || typeof document === 'undefined') return
 
   if (window.innerWidth < 1280) return
+  if (cacheDirty) refreshCache()
+
   const baseThreshold = Math.max(getScrollOffset() + 12, 112)
   const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
   const threshold = atBottom ? Math.max(baseThreshold, window.innerHeight * 0.65) : baseThreshold
 
-  const sectionEls = props.items.map(item => resolveSectionEl(item.id))
-  const docEl = railRef.value?.closest('.vp-doc') || document.querySelector('.vp-doc')
-
-  if (!syncFromOutline(sectionEls)) {
+  if (!syncFromOutline()) {
     let curIdx = 0
     for (let i = 0; i < sectionEls.length; i++) {
       const el = sectionEls[i]
@@ -105,33 +195,20 @@ const updateActive = () => {
 
     // Track active H3 inside the current H2 section
     const curEl = sectionEls[curIdx]
-    const nextEl = sectionEls.slice(curIdx + 1).find(Boolean) || null
 
-    let sub = null
+    let subEntry = null
     if (docEl && curEl && curEl.getBoundingClientRect().top <= threshold) {
-      const headings = Array.from(docEl.querySelectorAll('h3[id]')).filter(h => h.querySelector('.header-anchor'))
-      for (const h of headings) {
-        if (h.offsetParent === null) continue
-        const afterCur = Boolean(curEl.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)
-        if (!afterCur) continue
-        if (nextEl) {
-          const beforeNext = Boolean(h.compareDocumentPosition(nextEl) & Node.DOCUMENT_POSITION_FOLLOWING)
-          if (!beforeNext) break
-        }
-        if (h.getBoundingClientRect().top <= threshold) {
-          const text = extractHeadingText(h)
-          if (text) {
-            sub = {
-              id: h.id || h.querySelector('[id]')?.id || '',
-              label: text,
-            }
-          }
+      const headings = h3BySection[curIdx] || []
+      for (const entry of headings) {
+        if (entry.el.offsetParent === null) continue
+        if (entry.el.getBoundingClientRect().top <= threshold) {
+          if (entry.label) subEntry = entry
         } else {
           break
         }
       }
     }
-    activeSub.value = sub
+    setActiveSub(subEntry?.id || '', subEntry?.label || '')
   }
 
   // Reading progress across the article
@@ -149,13 +226,17 @@ const updateActive = () => {
   }
 
   if (railRef.value) {
-    const stickyTop = parseFloat(window.getComputedStyle(railRef.value).top) || 0
     isStuck.value = window.scrollY > 100 && railRef.value.getBoundingClientRect().top <= stickyTop + 2
   }
 }
 
 const onScroll = () => {
   if (!raf) raf = requestAnimationFrame(updateActive)
+}
+
+const onResize = () => {
+  cacheDirty = true
+  onScroll()
 }
 
 const jumpTo = (id) => {
@@ -170,23 +251,28 @@ const jumpTo = (id) => {
   })
 }
 
-watch(() => props.items, () => nextTick(updateActive))
+watch(() => props.items, () => nextTick(() => {
+  refreshCache()
+  updateActive()
+}))
 
 onMounted(() => {
+  refreshCache()
   updateActive()
   window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', onScroll, { passive: true })
-  const outlineEl = document.querySelector('.VPDocAsideOutline')
-  if (outlineEl && typeof MutationObserver !== 'undefined') {
-    outlineObserver = new MutationObserver(onScroll)
-    outlineObserver.observe(outlineEl, { attributes: true, subtree: true, attributeFilter: ['class'] })
-  }
+  window.addEventListener('resize', onResize, { passive: true })
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
-  window.removeEventListener('resize', onScroll)
+  window.removeEventListener('resize', onResize)
   outlineObserver?.disconnect()
+  outlineObserver = null
+  docEl = null
+  outlineEl = null
+  sectionEls = []
+  h3BySection = []
+  headingById.clear()
   if (raf) cancelAnimationFrame(raf)
 })
 </script>
