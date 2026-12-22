@@ -1,5 +1,5 @@
 import { iconMap, colorMap, linkMap, officialTerms, nounMap, iconToNounMap } from '../theme/components/icons.js'
-import { getTermPreview } from './term-previews.js'
+import { getTermPreviewKey } from './term-preview-keys.js'
 import { termTranslations } from './terms-en.js'
 import { termDisplayNamesZh } from './terms-zh.js'
 import { uiTranslations } from './ui-en.js'
@@ -40,7 +40,7 @@ export function resolveDstBadge({
     ? (termTranslations[nounText] || rawLabel)
     : (termDisplayNamesZh[rawLabel] ?? rawLabel)
 
-  const preview = getTermPreview(nounText, icon)
+  const previewTerm = getTermPreviewKey(nounText, icon)
   const isModifier = /^[+−-]?\d+/.test(nounText.trim())
   const iconKey = icon ? icon.toLowerCase().trim() : 'mod'
 
@@ -102,9 +102,9 @@ export function resolveDstBadge({
     classes,
     themeStyle,
     styleText,
-    title: preview ? undefined : hoverTitle,
-    dataTermPreview: preview?.term,
-    tabindex: preview && !targetLink ? 0 : undefined,
+    title: previewTerm ? undefined : hoverTitle,
+    dataTermPreview: previewTerm ?? undefined,
+    tabindex: previewTerm && !targetLink ? 0 : undefined,
     showIcon: !hideIcon && !repeat,
     iconSrc,
     label,

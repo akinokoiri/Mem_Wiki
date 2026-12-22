@@ -2,8 +2,23 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { getTermPreview, termDescriptions } from '../.vitepress/data/term-previews.js'
-import { termDescriptionsEn } from '../.vitepress/data/terms-en.js'
+import { getTermPreviewKey, termPreviewKeys } from '../.vitepress/data/term-preview-keys.js'
+import { termDescriptionsEn } from '../.vitepress/data/term-previews-en.js'
 import { linkMap, nounMap, officialTerms } from '../.vitepress/theme/components/icons.js'
+
+test('termPreviewKeys stays in exact parity with termDescriptions and getTermPreview', () => {
+  assert.deepEqual([...termPreviewKeys].sort(), Object.keys(termDescriptions).sort())
+  for (const [label, icon] of [
+    ['灵魂值系统', undefined],
+    ['灵魂振荡', undefined],
+    ['−0.2/s', 'soul'],
+    ['+5', 'health'],
+    ['没有这个词条', undefined],
+    ['', undefined],
+  ]) {
+    assert.equal(getTermPreviewKey(label, icon), getTermPreview(label, icon)?.term ?? null)
+  }
+})
 
 test('resource modifiers preview the resource rather than the literal numeric label', () => {
   for (const label of ['−0.2/s', '-0.2/s', '+30', '150']) {

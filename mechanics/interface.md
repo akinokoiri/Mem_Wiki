@@ -12,6 +12,7 @@ next:
 ---
 
 <script setup>
+import SecondPersonCue from '../.vitepress/theme/components/SecondPersonCue.vue'
 import SecondPersonTable from '../.vitepress/theme/components/SecondPersonTable.vue'
 </script>
 

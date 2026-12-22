@@ -15,6 +15,7 @@ next:
 import PhaseRail from '../../.vitepress/theme/components/PhaseRail.vue'
 import GestaltZoneDiagram from '../../.vitepress/theme/components/GestaltZoneDiagram.vue'
 import MoonP2MeleeDiagram from '../../.vitepress/theme/components/MoonP2MeleeDiagram.vue'
+import SecondPersonCue from '../../.vitepress/theme/components/SecondPersonCue.vue'
 </script>
 
 # [#芒伊月]Mangelune {#芒伊月}
