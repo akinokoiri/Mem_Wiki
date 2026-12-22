@@ -1,6 +1,6 @@
 <template>
   <div class="showcase-block" :class="{ reverse }">
-    <div class="showcase-text">
+    <div ref="textRef" class="showcase-text">
       <slot></slot>
     </div>
     <div
@@ -8,7 +8,14 @@
       :class="{ 'is-interactive': Boolean(video), 'is-paused': isPaused }"
       @click="video && togglePlay()"
     >
-      <LazyVideo v-if="video" ref="lazyVideo" :src="video" class="media-video" />
+      <LazyVideo
+        v-if="video"
+        ref="lazyVideo"
+        :src="video"
+        :aria-label="resolvedVideoLabel"
+        :aria-labelledby="resolvedVideoLabelledby"
+        class="media-video"
+      />
       <div v-else class="media-placeholder">{{ t("视频演示待补充") }}</div>
       <button
         v-if="video"
@@ -32,15 +39,67 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUpdated, ref, useId, useSlots } from 'vue'
 import { useWikiLocale } from '../../data/locale.js'
-const { t } = useWikiLocale()
 import LazyVideo from './LazyVideo.vue'
-defineProps({
+
+const { t } = useWikiLocale()
+const slots = useSlots()
+
+const props = defineProps({
   video: String,
-  reverse: Boolean
+  reverse: Boolean,
+  videoLabel: { type: String, default: '' },
 })
+
+const textRef = ref(null)
 const lazyVideo = ref(null)
+const mountedHeadingId = ref('')
+const fallbackHeadingId = `showcase-heading-${useId()}`
+
+const findHeadingId = (vnodes) => {
+  if (!Array.isArray(vnodes)) return ''
+  for (const vnode of vnodes) {
+    if (!vnode || typeof vnode !== 'object') continue
+    if (typeof vnode.type === 'string' && /^h[1-6]$/i.test(vnode.type)) {
+      const id = vnode.props?.id
+      if (typeof id === 'string' && id.trim()) return id.trim()
+    }
+    if (typeof vnode.children === 'string') {
+      const match = vnode.children.match(/<h[1-6]\b[^>]*\bid=(["'])([^"']+)\1/i)
+      if (match?.[2]) return match[2].trim()
+    }
+    if (Array.isArray(vnode.children)) {
+      const nested = findHeadingId(vnode.children)
+      if (nested) return nested
+    }
+  }
+  return ''
+}
+
+const syncHeadingId = () => {
+  const heading = textRef.value?.querySelector?.('h1, h2, h3, h4, h5, h6')
+  if (!heading) {
+    mountedHeadingId.value = ''
+    return
+  }
+  if (!heading.id) heading.id = fallbackHeadingId
+  mountedHeadingId.value = heading.id
+}
+
+onMounted(syncHeadingId)
+onUpdated(syncHeadingId)
+
+const resolvedVideoLabel = computed(() => {
+  const trimmed = props.videoLabel.trim()
+  return trimmed ? t(trimmed) : undefined
+})
+
+const resolvedVideoLabelledby = computed(() => {
+  if (resolvedVideoLabel.value) return undefined
+  return mountedHeadingId.value || findHeadingId(slots.default?.()) || undefined
+})
+
 const isPaused = computed(() => lazyVideo.value?.isPaused ?? true)
 const togglePlay = () => lazyVideo.value?.toggle()
 </script>

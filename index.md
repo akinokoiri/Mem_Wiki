@@ -10,6 +10,8 @@ description: "《饥荒：联机版》芒伊木-重制：福音与假面模组�
 import HomeStage from './.vitepress/theme/components/HomeStage.vue'
 </script>
 
+<main>
+
 <HomeStage />
 
 <div class="mem-home">
@@ -60,12 +62,14 @@ import HomeStage from './.vitepress/theme/components/HomeStage.vue'
   </ul>
 </nav>
 
-<footer class="mem-home-foot">
+<div class="mem-home-foot">
   <span class="mem-home-social">
     <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3734900216" target="_blank" rel="noopener" aria-label="Steam 创意工坊" title="Steam 创意工坊"><img src="/steam.svg" alt="" /></a>
     <a href="https://space.bilibili.com/415674" target="_blank" rel="noopener" aria-label="作者的 Bilibili 主页" title="作者的 Bilibili 主页"><img src="/bilibili.svg" alt="" /></a>
   </span>
   <span class="mem-easter-egg">这是一个首页，并没有什么实质性内容。如果你看到了这个说明，说明你是大笨蛋。</span>
-</footer>
+</div>
 
 </div>
+
+</main>
