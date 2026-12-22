@@ -78,6 +78,130 @@ function normalizeRoute(route) {
   return route.replace(/(?:\/index)?\.html$/, '').replace(/\/$/, '') || '/'
 }
 
+function isSkillTreeRoute(route) {
+  return /^\/(?:en\/)?mechanics\/skilltree$/.test(normalizeRoute(route))
+}
+
+async function pressKey(send, { key, code, keyCode, text, modifiers = 0 }) {
+  const base = { key, code, windowsVirtualKeyCode: keyCode, nativeVirtualKeyCode: keyCode, modifiers }
+  await send('Input.dispatchKeyEvent', text ? { type: 'keyDown', ...base, text, unmodifiedText: text } : { type: 'rawKeyDown', ...base })
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', ...base })
+}
+
+function skillTreeKeyboardState() {
+  const active = document.activeElement
+  const current = document.querySelector('button.skill-node[aria-current="true"]')
+  return {
+    selectedId: current?.dataset.skillId ?? null,
+    hasClearBtn: Boolean(document.querySelector('button.tree-clear-btn')),
+    activeTag: active?.tagName ?? null,
+    activeClass: active?.className ?? '',
+    activeSkillId: active?.dataset?.skillId ?? null,
+  }
+}
+
+async function waitForKeyboardState(send, predicate, description, timeoutMs) {
+  const deadline = Date.now() + timeoutMs
+  let last
+  do {
+    const { result } = await send('Runtime.evaluate', { expression: '(' + skillTreeKeyboardState + ')()', returnByValue: true })
+    last = result.value
+    if (last && predicate(last)) return { state: last }
+    if (Date.now() >= deadline) {
+      return {
+        error: `${description} (active=${last?.activeTag}${last?.activeClass ? '.' + last.activeClass : ''}, skill=${last?.activeSkillId}, selected=${last?.selectedId}, clearBtn=${last?.hasClearBtn})`,
+      }
+    }
+    await delay(25)
+  } while (true)
+}
+
+export async function checkSkillTreeKeyboard(send, timeoutMs = 5_000) {
+  const { result: initResult } = await send('Runtime.evaluate', {
+    expression: `(() => {
+      const nodes = [...document.querySelectorAll('button.skill-node')]
+      const target = nodes[1]
+      if (!target || !target.dataset.skillId) return null
+      target.focus()
+      return target.dataset.skillId
+    })()`,
+    returnByValue: true,
+  })
+  const targetId = initResult?.value
+  if (!targetId) return { error: 'could not focus a non-first skill node with data-skill-id' }
+
+  const enterKey = { key: 'Enter', code: 'Enter', keyCode: 13, text: '\r' }
+  const shiftTabKey = { key: 'Tab', code: 'Tab', keyCode: 9, modifiers: 8 }
+  const escapeKey = { key: 'Escape', code: 'Escape', keyCode: 27 }
+
+  // 1. Enter selects the focused skill node and reveals the clear-selection button.
+  await pressKey(send, enterKey)
+  let check = await waitForKeyboardState(send, s => s.selectedId === targetId && s.hasClearBtn, 'Enter did not select skill node', timeoutMs)
+  if (check.error) return check
+
+  // 2. Shift+Tab reaches the clear-selection button, and Enter restores focus to the selected node.
+  let reachedClear = false
+  for (let step = 0; step < 6; step++) {
+    await pressKey(send, shiftTabKey)
+    const { result } = await send('Runtime.evaluate', { expression: '(' + skillTreeKeyboardState + ')()', returnByValue: true })
+    if (result?.value?.activeClass?.split(/\s+/).includes('tree-clear-btn')) {
+      reachedClear = true
+      break
+    }
+  }
+  if (!reachedClear) return { error: 'Shift+Tab did not reach .tree-clear-btn' }
+
+  await pressKey(send, enterKey)
+  check = await waitForKeyboardState(
+    send,
+    s => !s.hasClearBtn && s.selectedId === null && s.activeSkillId === targetId,
+    'Enter on clear-selection button did not restore focus to the selected skill node',
+    timeoutMs,
+  )
+  if (check.error) return check
+
+  // 3. Re-select with Enter, then Escape on the skill node clears selection while keeping focus.
+  await pressKey(send, enterKey)
+  check = await waitForKeyboardState(send, s => s.selectedId === targetId && s.hasClearBtn, 'Enter did not re-select skill node', timeoutMs)
+  if (check.error) return check
+
+  await pressKey(send, escapeKey)
+  check = await waitForKeyboardState(
+    send,
+    s => !s.hasClearBtn && s.selectedId === null && s.activeSkillId === targetId,
+    'Escape on skill node did not preserve focus',
+    timeoutMs,
+  )
+  if (check.error) return check
+
+  // 4. Re-select, Shift+Tab to clear button, then Escape also restores focus to the selected node.
+  await pressKey(send, enterKey)
+  check = await waitForKeyboardState(send, s => s.selectedId === targetId && s.hasClearBtn, 'Enter did not select skill node before Escape-on-clear check', timeoutMs)
+  if (check.error) return check
+
+  reachedClear = false
+  for (let step = 0; step < 6; step++) {
+    await pressKey(send, shiftTabKey)
+    const { result } = await send('Runtime.evaluate', { expression: '(' + skillTreeKeyboardState + ')()', returnByValue: true })
+    if (result?.value?.activeClass?.split(/\s+/).includes('tree-clear-btn')) {
+      reachedClear = true
+      break
+    }
+  }
+  if (!reachedClear) return { error: 'Shift+Tab did not reach .tree-clear-btn before Escape check' }
+
+  await pressKey(send, escapeKey)
+  check = await waitForKeyboardState(
+    send,
+    s => !s.hasClearBtn && s.selectedId === null && s.activeSkillId === targetId,
+    'Escape on clear-selection button did not restore focus to the selected skill node',
+    timeoutMs,
+  )
+  if (check.error) return check
+
+  return { targetId }
+}
+
 function pageState() {
   const html = document.documentElement
   const heading = document.querySelector('#app .vp-doc h1, #app h1.mem-stage-title')
@@ -205,6 +329,17 @@ export async function runBrowserQa({ pages = defaultPages, screenshots = false, 
           } else {
             passed++
             if (state.screenshot) console.log('PASS ' + label + ' — ' + state.width + '/' + state.scrollWidth + 'px — ' + state.screenshot)
+            if (viewport.name === 'desktop' && theme === 'light' && isSkillTreeRoute(page)) {
+              const kb = await checkSkillTreeKeyboard(send, timeoutMs)
+              if (kb.error) {
+                failed++
+                let shot = ''
+                try { shot = ' — ' + await saveScreenshot() } catch {}
+                console.error('FAIL ' + page + ' keyboard — ' + kb.error + shot)
+              } else {
+                passed++
+              }
+            }
           }
         }
       }

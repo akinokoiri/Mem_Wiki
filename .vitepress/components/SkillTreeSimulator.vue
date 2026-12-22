@@ -7,7 +7,7 @@
         <div class="tree-caption">
           <span>{{ t("技能树") }}</span>
           <div class="tree-caption-actions">
-            <button v-if="selectedNodeId" type="button" class="tree-clear-btn" @click="resetSelection">{{ t("取消选择") }}</button>
+            <button v-if="selectedNodeId" ref="clearBtnEl" type="button" class="tree-clear-btn" @click="resetSelection">{{ t("取消选择") }}</button>
             <span class="tree-points">{{ t("剩余") }} <strong>{{ availablePoints }}</strong> {{ t("洞察") }}</span>
           </div>
         </div>
@@ -17,7 +17,7 @@
               <div class="content-layer">
                 <div class="skilltree-container">
                   <img :src="withBase('/skills/mem_background/mem_background.webp')" class="bg-img" draggable="false" alt="" aria-hidden="true" />
-                  <SkillTreeNode v-for="node in SKILL_NODES" :key="node.id" :node="node"
+                  <SkillTreeNode v-for="node in SKILL_NODES" :key="node.id" :ref="el => setNodeRef(node.id, el)" :node="node"
                     :status="getNodeStatus(node.id)" :is-focused="selectedNodeId === node.id"
                     @click="handleNodeClick" @dblclick="handleNodeDoubleClick" @rightclick="handleNodeRightClick" />
                 </div>
@@ -38,7 +38,7 @@
 <script setup>
 import { useWikiLocale } from '../data/locale.js'
 const { t } = useWikiLocale()
-import { ref, computed } from 'vue'
+import { ref, shallowRef, computed, nextTick } from 'vue'
 import { withBase } from 'vitepress'
 import { SKILL_NODES } from '../data/skilltree.js'
 import { resolveSkillId } from '../data/skill-links.js'
@@ -50,6 +50,12 @@ const emit = defineEmits(['select'])
 
 const unlockedSkills = ref(new Set())
 const selectedNodeId = ref(null)
+const clearBtnEl = shallowRef(null)
+const nodeRefs = new Map()
+function setNodeRef(id, el) {
+  if (el) nodeRefs.set(id, el)
+  else nodeRefs.delete(id)
+}
 const availablePoints = computed(() => props.maxPoints - unlockedSkills.value.size)
 const isSelectable = id => {
   const node = SKILL_NODES[id]
@@ -77,8 +83,20 @@ function handleNodeRightClick(id) {
   if (canRefundSkill(id, unlockedSkills.value)) unlockedSkills.value.delete(id)
 }
 function resetSelection() {
+  const previousNodeId = selectedNodeId.value
+  const shouldRestoreFocus = Boolean(
+    previousNodeId
+    && clearBtnEl.value
+    && typeof document !== 'undefined'
+    && document.activeElement === clearBtnEl.value
+  )
   selectedNodeId.value = null
   emit('select', null)
+  if (shouldRestoreFocus) {
+    nextTick(() => {
+      nodeRefs.get(previousNodeId)?.focus?.()
+    })
+  }
 }
 function resetSkills() {
   unlockedSkills.value.clear()

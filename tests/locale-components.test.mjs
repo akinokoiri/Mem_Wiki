@@ -72,10 +72,15 @@ function fixture(language) {
 // A minimal in-memory Vue host exercises real updates and slot reuse without a
 // browser, network access, browser automation or a separate DOM dependency.
 function renderer() {
-  const node = (type, text = '') => ({
-    type, text, props: {}, style: {}, children: [], parent: null,
-    addEventListener() {}, removeEventListener() {},
-  })
+  let active = null
+  const node = (type, text = '') => {
+    const el = {
+      type, text, props: {}, style: {}, children: [], parent: null,
+      addEventListener() {}, removeEventListener() {},
+      focus(options) { active = el; el.lastFocusOptions = options },
+    }
+    return el
+  }
   function insert(child, parent, anchor = null) {
     remove(child)
     child.parent = parent
@@ -85,6 +90,7 @@ function renderer() {
   }
   function remove(child) {
     if (!child.parent) return
+    if (active === child) active = null
     const siblings = child.parent.children
     const index = siblings.indexOf(child)
     if (index >= 0) siblings.splice(index, 1)
@@ -109,7 +115,12 @@ function renderer() {
       return [target, target]
     },
   })
-  return { host, root: node('root') }
+  return {
+    host,
+    root: node('root'),
+    get activeElement() { return active },
+    set activeElement(el) { active = el },
+  }
 }
 const descendants = root => root.children.flatMap(child => [child, ...descendants(child)])
 const text = target => target.type === '#comment' ? '' : target.text + target.children.map(text).join('')
@@ -433,10 +444,14 @@ for (const language of ['zh-CN', 'en-US']) {
     }
   })
 
-  test(`${language}: SkillTreeSimulator supports Escape and clear-selection button to reset selection`, async t => {
+  test(`${language}: SkillTreeSimulator supports Escape and clear-selection button with focus restoration`, async t => {
     const { SkillTreeSimulator } = fixture(language)
     const selectedEvents = []
-    const { host, root } = renderer()
+    const env = renderer()
+    const { host, root } = env
+    const originalDocument = globalThis.document
+    globalThis.document = { get activeElement() { return env.activeElement } }
+    t.after(() => { globalThis.document = originalDocument })
     const app = host.createApp({
       setup: () => () => Vue.h(SkillTreeSimulator, {
         maxPoints: 15,
@@ -448,14 +463,16 @@ for (const language of ['zh-CN', 'en-US']) {
 
     const clearText = language === 'en-US' ? 'Clear selection' : '取消选择'
     const findClearBtn = () => descendants(root).find(child => child.type === 'button' && child.props.class === 'tree-clear-btn')
-    const findNodeBtn = () => descendants(root).find(child => child.type === 'button' && child.props.class === 'skill-node')
+    const findNodeBtns = () => descendants(root).filter(child => child.type === 'button' && child.props.class === 'skill-node')
     const board = descendants(root).find(child => child.props?.class === 'skill-tree-board')
     assert.ok(board, `${language}: expected .skill-tree-board`)
     assert.equal(findClearBtn(), undefined, `${language}: clear button should be hidden before selection`)
 
-    // Select a node and verify aria-current + clear button visibility
-    const nodeBtn = findNodeBtn()
-    assert.ok(nodeBtn, `${language}: expected skill-node button`)
+    // Select a non-first node and verify aria-current + clear button visibility
+    const nodeBtns = findNodeBtns()
+    assert.ok(nodeBtns.length >= 2, `${language}: expected at least 2 skill-node buttons`)
+    const nodeBtn = nodeBtns[1]
+    nodeBtn.focus()
     nodeBtn.props.onClick?.({ stopPropagation() {} })
     await Vue.nextTick()
     assert.equal(nodeBtn.props['aria-current'], 'true')
@@ -463,23 +480,50 @@ for (const language of ['zh-CN', 'en-US']) {
     assert.ok(clearBtn, `${language}: clear button should appear when a node is selected`)
     assert.equal(text(clearBtn), clearText)
 
-    // Clear selection via Escape key on .skill-tree-board
+    // Clear selection via Escape key while focused on the skill node keeps focus on the node
     board.props.onKeydown?.({ key: 'Escape' })
+    await Vue.nextTick()
     await Vue.nextTick()
     assert.equal(nodeBtn.props['aria-current'], undefined)
     assert.equal(findClearBtn(), undefined)
     assert.equal(selectedEvents.at(-1), null)
+    assert.ok(env.activeElement === nodeBtn, `${language}: Escape on node should keep focus on that node`)
 
-    // Select again and clear via clear-selection button click
+    // Select again, focus the clear-selection button, activate it, and verify focus returns to the previously selected node
     nodeBtn.props.onClick?.({ stopPropagation() {} })
     await Vue.nextTick()
     const clearBtnAgain = findClearBtn()
     assert.ok(clearBtnAgain)
+    clearBtnAgain.focus()
     clearBtnAgain.props.onClick?.()
+    await Vue.nextTick()
     await Vue.nextTick()
     assert.equal(nodeBtn.props['aria-current'], undefined)
     assert.equal(findClearBtn(), undefined)
     assert.equal(selectedEvents.at(-1), null)
+    assert.ok(env.activeElement === nodeBtn, `${language}: activating clear button should restore focus to the previously selected node`)
+    assert.deepEqual(nodeBtn.lastFocusOptions, { preventScroll: true })
+
+    // Escape while focused on the clear-selection button should also restore focus to the previously selected node
+    nodeBtn.props.onClick?.({ stopPropagation() {} })
+    await Vue.nextTick()
+    const clearBtnEscape = findClearBtn()
+    assert.ok(clearBtnEscape)
+    clearBtnEscape.focus()
+    board.props.onKeydown?.({ key: 'Escape' })
+    await Vue.nextTick()
+    await Vue.nextTick()
+    assert.equal(findClearBtn(), undefined)
+    assert.ok(env.activeElement === nodeBtn, `${language}: Escape on clear button should restore focus to the previously selected node`)
+
+    // Clearing selection when focus is elsewhere should not hijack focus back to the node
+    nodeBtn.props.onClick?.({ stopPropagation() {} })
+    await Vue.nextTick()
+    env.activeElement = root
+    findClearBtn().props.onClick?.()
+    await Vue.nextTick()
+    await Vue.nextTick()
+    assert.ok(env.activeElement === root, `${language}: clearing when clear button is unfocused should not hijack focus`)
 
     if (language === 'en-US') {
       assert.doesNotMatch(text(root), /\p{Script=Han}/u, 'SkillTreeSimulator EN leaked Han')

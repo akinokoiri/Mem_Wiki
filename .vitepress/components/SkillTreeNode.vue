@@ -1,7 +1,9 @@
 <template>
   <button
+    ref="buttonEl"
     type="button"
     class="skill-node"
+    :data-skill-id="node.id"
     :aria-label="ariaLabel"
     :aria-current="isFocused ? 'true' : undefined"
     :title="titleLabel"
@@ -23,7 +25,7 @@
 <script setup>
 import { useWikiLocale } from '../data/locale.js'
 const { t, isEnglish } = useWikiLocale()
-import { ref, computed } from 'vue';
+import { ref, shallowRef, computed } from 'vue';
 import { withBase } from 'vitepress';
 import { skillTitle } from '../data/skill-presentation.js';
 
@@ -44,6 +46,7 @@ const props = defineProps({
 const emit = defineEmits(['click', 'dblclick', 'rightclick', 'hover', 'leave']);
 
 const isHovered = ref(false);
+const buttonEl = shallowRef(null);
 
 const titleLabel = computed(() => t(skillTitle(props.node.id)));
 const statusLabel = computed(() => t(STATUS_LABELS[props.status] || STATUS_LABELS.normal_unselected));
@@ -112,6 +115,10 @@ const handleDoubleClick = () => {
 const handleRightClick = () => {
   emit('rightclick', props.node.id);
 };
+
+defineExpose({
+  focus: () => buttonEl.value?.focus?.({ preventScroll: true }),
+});
 </script>
 
 <style scoped>
