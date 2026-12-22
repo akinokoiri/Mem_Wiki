@@ -1,4 +1,134 @@
-# Vite-generated assets have content hashes; public/ media keeps revalidation.
-# Shared by Cloudflare Pages and Netlify.
+# Vite-generated assets have content hashes; unhashed public/ media uses
+# bounded non-immutable caching; HTML routes keep host revalidation.
+# Shared by Cloudflare Pages and Netlify (exact paths and trailing /* only).
+
+# Hashed Vite bundles
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Standard media tier (1d fresh, 7d stale-while-revalidate)
+/icons/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/skills/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/home/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/ui/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/favicon.ico
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Stable media tier (7d fresh, 30d stale-while-revalidate)
+/videos/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/wheels/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+# Explicit mechanics images (never use /mechanics/* because mechanics/ also serves HTML)
+/mechanics/beacon-wheel-8.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mechanics/collar-dedicated-slot.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mechanics/corpse-blueprint-black.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mechanics/corpse-blueprint-blue.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mechanics/corpse-blueprint-white.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mechanics/esc-settings-panel.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mechanics/ghost-map-right-click.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mechanics/sage-wheel-10.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mechanics/shining-mark-evasion-vfx.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mechanics/soul-mark-vfx.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Explicit root public/ images (never use /* because root also serves HTML)
+/bilibili.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/box_4.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/box_6.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/box_bsdgm.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/box_hym.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/box_jisheng.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/box_sxlh.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/death2-54.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mem_card.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mem_dj-0.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mem_fm.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mem_hlxz_open-0.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mem_repair-0.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mem_ruinsnightmare.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mem_tomb_upgrader-0.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mem_yue.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mem_yue_pet.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/shadowmem.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/shadowmem_minion.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/shadowmem_minion_pet.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/shadowmem_pet.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/shadowmem_pet_body.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/steam.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/wall_segment-14.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

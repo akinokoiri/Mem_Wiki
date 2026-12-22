@@ -81,10 +81,15 @@ Build output and cache directories are generated locally and are not tracked
 in Git. A fresh checkout needs `npm ci` and a build, not committed HTML files.
 
 Only Vite's content-hashed `/assets/*` files use long-lived immutable browser
-caching. Shared cache headers and legacy URL redirects live in `public/_headers`
-and `public/_redirects` so Cloudflare Pages and Netlify stay in sync; HTML and
-unversioned `public/` media keep revalidation, so do not apply the immutable
-rule to `/skills/*` or `/videos/*`.
+caching (`max-age=31536000, immutable`). Shared cache headers and legacy URL
+redirects live in `public/_headers` and `public/_redirects` so Cloudflare Pages
+and Netlify stay in sync: unhashed `public/` media uses tiered non-immutable
+`Cache-Control` rules (`max-age=86400, stale-while-revalidate=604800` for
+`/icons/*`, `/skills/*`, `/home/*`, `/ui/*`, `/favicon.ico`, and explicit root
+or `/mechanics/` images; `max-age=604800, stale-while-revalidate=2592000` for
+`/videos/*` and `/wheels/*`), while HTML pages keep host revalidation. Do not
+apply `immutable` to unversioned `public/` media or add a blanket `/mechanics/*`
+rule.
 
 ### Dependency maintenance
 The `speech-rule-engine` override in `package.json` replaces its pinned XML parser
