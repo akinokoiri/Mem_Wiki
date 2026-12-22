@@ -75,6 +75,7 @@ function fixture(language) {
     BeaconGrowthCalc: component('../.vitepress/theme/components/BeaconGrowthCalc.vue'),
     SageGrowthCalc: component('../.vitepress/theme/components/SageGrowthCalc.vue'),
     ChainsawBuilder: component('../.vitepress/theme/components/ChainsawBuilder.vue'),
+    TierComparison: component('../.vitepress/theme/components/TierComparison.vue'),
     MoonP2MeleeDiagram: component('../.vitepress/theme/components/MoonP2MeleeDiagram.vue'),
     GhostFireDemo: component('../.vitepress/theme/components/GhostFireDemo.vue'),
   }
@@ -631,3 +632,83 @@ for (const language of ['zh-CN', 'en-US']) {
     assert.doesNotMatch(explicitLabelHtml, /<video[^>]*aria-labelledby=/)
   })
 }
+
+test('calculator definition lists contain only dt/dd children inside dl wrapper divs and BeaconGrowthCalc exposes ARIA table roles', async () => {
+  const { BeaconGrowthCalc, SageGrowthCalc, ChainsawBuilder } = fixture('zh-CN')
+  for (const [name, Comp] of [
+    ['BeaconGrowthCalc', BeaconGrowthCalc],
+    ['SageGrowthCalc', SageGrowthCalc],
+    ['ChainsawBuilder', ChainsawBuilder],
+  ]) {
+    const html = await renderToString(Vue.createSSRApp({ setup: () => () => Vue.h(Comp) }))
+    const dlMatch = html.match(/<dl class="(?:bc|cb)-metrics">([\s\S]*?)<\/dl>/)
+    assert.ok(dlMatch, `${name} should render metrics <dl>`)
+    const dlInner = dlMatch[1]
+    assert.match(dlInner, /<dd class="metric-note">/, `${name} should render metric notes as <dd class="metric-note">`)
+    assert.doesNotMatch(dlInner, /<\/dd>\s*<small\b/, `${name} must not place <small> directly beside <dd> inside <dl>`)
+  }
+
+  const beaconHtml = await renderToString(Vue.createSSRApp({ setup: () => () => Vue.h(BeaconGrowthCalc) }))
+  assert.match(beaconHtml, /<div class="bc-cd-list is-num-cols" role="table" aria-labelledby="bc-cd-heading">/)
+  assert.match(beaconHtml, /<div class="bc-cd-head" role="row">/)
+  assert.doesNotMatch(beaconHtml, /bc-cd-head[^>]*aria-hidden="true"/)
+  assert.match(beaconHtml, /<span role="columnheader">/)
+  assert.match(beaconHtml, /<span class="bc-row-name" role="rowheader">/)
+  assert.match(beaconHtml, /<span class="bc-row-val" role="cell">/)
+})
+
+test('TierComparison exposes ARIA table roles without aria-hidden headers and supports button row selection', async t => {
+  const { TierComparison } = fixture('zh-CN')
+  const rows = [
+    {
+      id: 'alpha',
+      name: '中天',
+      tier1: '常态说明',
+      tier2: '启迪说明',
+      tier3: '天启说明',
+      notes: '边界说明',
+    },
+    {
+      id: 'beta',
+      name: '月晕',
+      tier1: '常态说明2',
+      tier2: '启迪说明2',
+      tier3: '天启说明2',
+    },
+  ]
+  const activeId = Vue.ref('alpha')
+  const selectedEvents = []
+  const { host, root } = renderer()
+  const app = host.createApp({
+    setup: () => () => Vue.h(TierComparison, {
+      rows,
+      activeId: activeId.value,
+      onSelect: id => {
+        selectedEvents.push(id)
+        activeId.value = id
+      },
+    }),
+  })
+  app.mount(root)
+  t.after(() => app.unmount())
+
+  const table = descendants(root).find(el => el.props.class === 'tier-table-shell')
+  assert.equal(table?.props.role, 'table')
+  const thead = descendants(root).find(el => el.props.class === 'tier-thead')
+  assert.equal(thead?.props.role, 'row')
+  assert.equal(thead?.props['aria-hidden'], undefined)
+  const colHeaders = descendants(thead).filter(el => el.props.role === 'columnheader')
+  assert.equal(colHeaders.length, 4)
+
+  const selectButtons = descendants(root).filter(el => el.type === 'button' && el.props.class === 'tier-row-select')
+  assert.equal(selectButtons.length, 2)
+  assert.equal(selectButtons[0].props['aria-pressed'], true)
+  assert.equal(selectButtons[1].props['aria-pressed'], false)
+
+  selectButtons[1].props.onClick({ stopPropagation() {} })
+  await Vue.nextTick()
+  assert.deepEqual(selectedEvents, ['beta'])
+  assert.equal(selectButtons[0].props['aria-pressed'], false)
+  assert.equal(selectButtons[1].props['aria-pressed'], true)
+})
+
