@@ -218,8 +218,8 @@ test('theme stylesheets define shared high-contrast focus tokens and remove focu
   assert.match(archiveCss, /--ink-focus-offset:\s*4px/)
   assert.match(archiveCss, /\.ink-archive :focus-visible\s*\{[^}]*var\(--ink-focus-width\) solid var\(--ink-focus-ring\)/)
 
-  const rebornCss = read('../.vitepress/theme/reborn-components.css')
-  const iconFocusMatch = rebornCss.match(/\.cmd-wheel-node\.has-icon:hover,\s*\.cmd-wheel-node\.has-icon:focus-visible\s*\{[^}]*\}/)
+  const petWidgetsCss = read('../.vitepress/theme/pet-widgets.css')
+  const iconFocusMatch = petWidgetsCss.match(/\.cmd-wheel-node\.has-icon:hover,\s*\.cmd-wheel-node\.has-icon:focus-visible\s*\{[^}]*\}/)
   assert.ok(iconFocusMatch, 'icon wheel focus rule should exist')
   assert.doesNotMatch(iconFocusMatch[0], /outline:\s*none/)
 

@@ -32,6 +32,27 @@ export function unicodeRanges(value) {
   })
 }
 
+export function formatUnicodeRange(chars) {
+  const codePoints = [...new Set(Array.from(chars, char => char.codePointAt(0)))]
+    .sort((a, b) => a - b)
+  if (!codePoints.length) return ''
+  const parts = []
+  let start = codePoints[0]
+  let end = codePoints[0]
+  for (let i = 1; i < codePoints.length; i++) {
+    const code = codePoints[i]
+    if (code === end + 1) {
+      end = code
+    } else {
+      parts.push(start === end ? `U+${start.toString(16)}` : `U+${start.toString(16)}-${end.toString(16)}`)
+      start = code
+      end = code
+    }
+  }
+  parts.push(start === end ? `U+${start.toString(16)}` : `U+${start.toString(16)}-${end.toString(16)}`)
+  return parts.join(',')
+}
+
 const ASCII = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('')
 const sortChars = text => [...new Set(text)].sort((a, b) => a.codePointAt(0) - b.codePointAt(0))
 const unescapeJs = text => text.replace(/\\u\{([\da-f]+)\}|\\u([\da-f]{4})/gi,
@@ -84,7 +105,7 @@ export function displayCharacters(root) {
   return sortChars(titles + homeTexts + secondPersonTexts + ASCII)
 }
 
-async function subsetFontsource(ctx, { css, id, characters, label, root, subsetFont: runSubsetFont = subsetFont }) {
+export async function subsetFontsource(ctx, { css, id, characters, label, root, subsetFont: runSubsetFont = subsetFont, resolveUrl }) {
   ctx.emitFile({
     type: 'asset', name: `${label.replace(/\W+/g, '-').toLowerCase()}-OFL.txt`,
     source: readFileSync(resolve(dirname(id), 'LICENSE')),
@@ -129,11 +150,12 @@ async function subsetFontsource(ctx, { css, id, characters, label, root, subsetF
       }
       bytes += font.length
     }
+    const targetUrl = resolveUrl ? resolveUrl(output, filename) : output.replaceAll('\\', '/')
     rules.push(rule
       // Only the generated WOFF2 exists; drop any WOFF fallback, keep the format hint.
       .replace(/,\s*url\([^)]+\.woff\)\s*format\(['"]woff['"]\)/, '')
-      .replace(source, output.replaceAll('\\', '/'))
-      .replace(/unicode-range:[^;]+/, `unicode-range: ${used.map(char => 'U+' + char.codePointAt(0).toString(16)).join(',')}`))
+      .replace(source, targetUrl)
+      .replace(/unicode-range:[^;]+/, `unicode-range: ${formatUnicodeRange(used)}`))
   }
   console.log(`${label}: ${rules.length} site subsets, ${(bytes / 1024).toFixed(1)} KiB total (loaded by Unicode range).`)
   return rules.join('\n')

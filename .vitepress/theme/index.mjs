@@ -4,18 +4,13 @@ import MirrorSwitch from './components/MirrorSwitch.vue'
 import './term-preview-events.js'
 import './language-switch-events.js'
 import '@fontsource-variable/noto-sans'
-import '@fontsource-variable/noto-sans-sc'
 import '@fontsource/zcool-qingke-huangyou/400.css'
 import './custom.css'
 import './dst-noun.css'
 import './archive.css'
-import './items.css'
-import './enemies.css'
-import './statuses.css'
-import './settings.css'
-import './home.css'
 import './reborn-components.css'
-import './second-person.css'
+import standaloneCssManifest from 'virtual:standalone-css'
+import { createStandaloneStyleLoader } from './standalone-style-loader.js'
 import SectionRail from './components/SectionRail.vue'
 import CreatureDossier from './components/CreatureDossier.vue'
 import ComparisonTable from './components/ComparisonTable.vue'
@@ -54,6 +49,14 @@ export default {
     app.component('SectionRail', SectionRail)
 
     if (typeof window !== 'undefined') {
+      const ensureRouteStyles = createStandaloneStyleLoader({
+        manifest: standaloneCssManifest,
+        base: import.meta.env.BASE_URL || '/',
+      })
+      void ensureRouteStyles(location.pathname)
+      router.onBeforeRouteChange = (to) => ensureRouteStyles(to)
+      router.onBeforePageLoad = (to) => ensureRouteStyles(to)
+
       let currentActiveUrl = location.href
       const outlineFollower = createOutlineFollower()
       const spoilerEnhancer = createSpoilerEnhancer()

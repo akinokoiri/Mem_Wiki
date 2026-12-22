@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileS
 import { tmpdir } from 'node:os'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { displayCharacters, fontCharacters, wikiFonts } from '../scripts/wiki-fonts.mjs'
+import { displayCharacters, fontCharacters, formatUnicodeRange, unicodeRanges, wikiFonts } from '../scripts/wiki-fonts.mjs'
 
 test('font corpus includes async and dynamic text and picks up new content on the next build', t => {
   const parent = resolve(tmpdir())
@@ -192,4 +192,21 @@ test('wikiFonts invalidates only affected Unicode ranges when characters change'
   assert.notEqual(urls2[1], urls1[1], 'affected CJK range must use a new content-addressed WOFF2 file')
   assert.equal(readdirSync(cacheDir).filter(f => f.endsWith('.woff2')).length, 3)
   assert.match(res2.code, /U\+9b42/)
+})
+
+test('formatUnicodeRange collapses contiguous codepoints into U+start-end ranges', async t => {
+  assert.equal(formatUnicodeRange([]), '')
+  assert.equal(formatUnicodeRange(['A']), 'U+41')
+  assert.equal(formatUnicodeRange(['A', 'B', 'C', 'E', 'G', 'H', 'A']), 'U+41-43,U+45,U+47-48')
+  assert.equal(formatUnicodeRange(['一', '丁', '七', '万']), 'U+4e00-4e01,U+4e03,U+4e07')
+  assert.deepEqual(
+    unicodeRanges(formatUnicodeRange(['Z', 'A', 'B', 'C', 'F'])),
+    [[0x41, 0x43], [0x46, 0x46], [0x5a, 0x5a]]
+  )
+
+  const { root, notoCssPath } = createFontFixture(t)
+  const css = readFileSync(notoCssPath, 'utf8')
+  const plugin = wikiFonts({ root, subsetFont: async (buf, text) => Buffer.from(`subset:${text}`) })
+  const res = await plugin.transform.call({ emitFile() {} }, css, notoCssPath)
+  assert.match(res.code, /unicode-range:\s*U\+41-5a;/i)
 })
